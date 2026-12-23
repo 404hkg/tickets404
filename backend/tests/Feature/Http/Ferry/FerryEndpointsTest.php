@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Http\Ferry;
 
+use Carbon\Carbon;
 use HiEvents\DomainObjects\Enums\Role;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
@@ -41,8 +42,8 @@ class FerryEndpointsTest extends TestCase
         $copied = $this->getJson("/events/$target/ferry/sailings", $headers)->assertOk()->json('data.0');
         $original = $this->getJson("/events/$source/ferry/sailings", $headers)->assertOk()->json('data.0');
         $this->assertSame(
-            \Carbon\Carbon::parse($original['departs_at'])->addDays(2)->format('Y-m-d H:i'),
-            \Carbon\Carbon::parse($copied['departs_at'])->format('Y-m-d H:i'),
+            Carbon::parse($original['departs_at'])->addDays(2)->format('Y-m-d H:i'),
+            Carbon::parse($copied['departs_at'])->format('Y-m-d H:i'),
         );
         $this->deleteJson("/events/$source/ferry/sailings/$sailingId", [], $headers)->assertNoContent();
         $this->deleteJson("/events/$source/ferry/piers/$pier", [], $headers)->assertNoContent();

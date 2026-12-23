@@ -2,6 +2,4 @@
 
 namespace HiEvents\DomainObjects;
 
-class EventFerryPierDomainObject extends Generated\EventFerryPierDomainObjectAbstract
-{
-}
+class EventFerryPierDomainObject extends Generated\EventFerryPierDomainObjectAbstract {}

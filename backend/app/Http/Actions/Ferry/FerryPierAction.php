@@ -2,8 +2,8 @@
 
 namespace HiEvents\Http\Actions\Ferry;
 
-use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\Enums\Permission;
+use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Attributes\RequiresPermission;
 use HiEvents\Services\Application\Handlers\Ferry\FerryHandler;

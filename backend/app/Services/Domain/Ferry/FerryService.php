@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use HiEvents\Repository\Interfaces\FerryRepositoryInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class FerryService
 {
@@ -103,7 +104,7 @@ class FerryService
             $this->repository->lockEvent($eventId);
             try {
                 $pier = $this->repository->pier($eventId, (int) $data['departure_pier_id'], true);
-            } catch (\Symfony\Component\HttpKernel\Exception\HttpException $exception) {
+            } catch (HttpException $exception) {
                 throw ValidationException::withMessages(['departure_pier_id' => __('validation.exists', ['attribute' => 'departure_pier_id'])]);
             }
             $sailing = $sailingId === null
