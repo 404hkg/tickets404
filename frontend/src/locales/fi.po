@@ -1506,6 +1506,11 @@ msgstr "Lisää henkilöitä"
 msgid "Add photos"
 msgstr "Lisää kuvia"
 
+#: src/components/routes/event/Ferries/index.tsx:46
+#: src/components/routes/event/Ferries/index.tsx:237
+msgid "Add Pier"
+msgstr "Lisää laituri"
+
 #: src/components/common/ProductsTable/ProductsBlankSlate/index.tsx:69
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:185
 msgid "Add Product"
@@ -1524,6 +1529,11 @@ msgstr "Lisää kysymys"
 #: src/ee/box-office/components/routes/organizer/Payments/TerminalReaders/index.tsx:114
 msgid "Add reader"
 msgstr "Lisää lukija"
+
+#: src/components/routes/event/Ferries/index.tsx:113
+#: src/components/routes/event/Ferries/index.tsx:262
+msgid "Add Sailing"
+msgstr "Lisää vuoro"
 
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:220
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:227
@@ -2695,6 +2705,18 @@ msgstr "Alueen asetukset"
 msgid "Areas"
 msgstr "Alueet"
 
+#: src/components/routes/event/Ferries/index.tsx:145
+msgid "Arrival label"
+msgstr "Saapumispaikan nimi"
+
+#: src/components/routes/event/Ferries/index.tsx:102
+msgid "Arrival must not be before departure"
+msgstr "Saapuminen ei voi olla ennen lähtöä"
+
+#: src/components/routes/event/Ferries/index.tsx:144
+msgid "Arrival time"
+msgstr "Saapumisaika"
+
 #: src/constants/eventCategories.ts:14
 msgid "Art"
 msgstr "Taide"
@@ -3284,6 +3306,10 @@ msgstr "Bluesky"
 msgid "Blurred cover"
 msgstr "Sumennettu kansikuva"
 
+#: src/components/routes/event/Ferries/index.tsx:146
+msgid "Boat name"
+msgstr "Veneen nimi"
+
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:146
 msgid "Body"
 msgstr "Sisältö"
@@ -3681,6 +3707,9 @@ msgstr "Etkö voi käyttää todennussovellusta tai palautuskoodeja?"
 #: src/hooks/useAttendeeActions.tsx:116
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
+#: src/components/routes/event/Ferries/index.tsx:69
+#: src/components/routes/event/Ferries/index.tsx:154
+#: src/components/routes/event/Ferries/index.tsx:195
 msgid "Cancel"
 msgstr "Peruuta"
 
@@ -3789,6 +3818,7 @@ msgstr "Peruutetaan {0} päivämäärää. Tämä saattaa kestää hetken."
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1122
 #: src/ee/seating/components/routes/event/Reports/SeatingSalesReport/index.tsx:45
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:86
+#: src/components/routes/event/Ferries/index.tsx:147
 msgid "Capacity"
 msgstr "Kapasiteetti"
 
@@ -3815,6 +3845,10 @@ msgstr "Kapasiteetin hallinta"
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:118
 msgid "Capacity must be 0 or greater"
 msgstr "Kapasiteetin on oltava 0 tai suurempi"
+
+#: src/components/routes/event/Ferries/index.tsx:104
+msgid "Capacity must be between 1 and 500"
+msgstr "Kapasiteetin on oltava 1–500"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:301
 msgid "capacity updates"
@@ -4320,6 +4354,10 @@ msgstr "Valitse päivä nähdäksesi istumapaikat"
 msgid "Choose a date to sell tickets for"
 msgstr "Valitse päivämäärä, jolle myydään lippuja"
 
+#: src/components/routes/event/Ferries/index.tsx:100
+msgid "Choose a departure pier"
+msgstr "Valitse lähtölaituri"
+
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:337
 msgid "Choose a different action"
 msgstr "Valitse eri toiminto"
@@ -4477,6 +4515,7 @@ msgid "Choose your seats"
 msgstr "Valitse paikkasi"
 
 #: src/components/common/CapacityHelp/index.tsx:53
+#: src/components/routes/event/Ferries/index.tsx:63
 msgid "Circle"
 msgstr "Keskikerros"
 
@@ -4684,6 +4723,10 @@ msgstr "Väri"
 #: src/components/common/ThemeColorControls/index.tsx:133
 msgid "Color Mode"
 msgstr "Väritila"
+
+#: src/components/routes/event/Ferries/index.tsx:61
+msgid "Colour"
+msgstr "Väri"
 
 #: src/ee/seating/components/SeatMapDesigner/BandsPanel.tsx:29
 msgid "Colour for {0}"
@@ -5230,6 +5273,7 @@ msgstr "Kopioi vaiheittaiset ohjeet liitettäväksi ChatGPT:hen, Claudeen, Curso
 #: src/components/modals/ShareModal/index.tsx:255
 #: src/components/routes/settings/ApiKeys/CodeSnippet.tsx:20
 #: src/ee/box-office/components/modals/BoxOfficePinModal/index.tsx:51
+#: src/components/routes/event/Ferries/index.tsx:196
 msgid "Copy"
 msgstr "Kopioi"
 
@@ -5294,9 +5338,17 @@ msgstr "Kopioi tiedot ensimmäiselle osallistujalle"
 msgid "Copy Email"
 msgstr "Kopioi sähköpostiosoite"
 
+#: src/components/routes/event/Ferries/index.tsx:172
+msgid "Copy Ferry Schedule"
+msgstr "Kopioi lautta-aikataulu"
+
 #: src/components/common/WidgetEditor/InstallPanel.tsx:52
 msgid "Copy for AI agent"
 msgstr "Kopioi tekoälyagentille"
+
+#: src/components/routes/event/Ferries/index.tsx:236
+msgid "Copy from event"
+msgstr "Kopioi tapahtumasta"
 
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:188
 msgid "Copy key"
@@ -5403,6 +5455,10 @@ msgstr "Kulmien pyöristys"
 msgid "Could not add to the lineup. Please try again."
 msgstr "Esiintyjiin lisääminen epäonnistui. Yritä uudelleen."
 
+#: src/components/routes/event/Ferries/index.tsx:181
+msgid "Could not copy the ferry schedule. Please try again."
+msgstr "Lautta-aikataulua ei voitu kopioida. Yritä uudelleen."
+
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:158
 msgid "Could not delete {profileName}"
 msgstr "Kohteen {profileName} poistaminen epäonnistui"
@@ -5415,6 +5471,14 @@ msgstr "Kohteen {spaceName} poistaminen epäonnistui"
 msgid "Could not delete location"
 msgstr "Paikkaa ei voitu poistaa"
 
+#: src/components/routes/event/Ferries/index.tsx:250
+msgid "Could not delete the pier. Piers in use cannot be deleted."
+msgstr "Laituria ei voitu poistaa. Käytössä olevia laitureita ei voi poistaa."
+
+#: src/components/routes/event/Ferries/index.tsx:288
+msgid "Could not delete the sailing."
+msgstr "Vuoroa ei voitu poistaa."
+
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:286
 msgid "Could not download the template. Please try again."
 msgstr "Mallin lataaminen epäonnistui. Yritä uudelleen."
@@ -5422,6 +5486,14 @@ msgstr "Mallin lataaminen epäonnistui. Yritä uudelleen."
 #: src/components/routes/event/Lineup/index.tsx:123
 msgid "Could not export the run sheet. Please try again."
 msgstr "Ohjelmarungon vienti epäonnistui. Yritä uudelleen."
+
+#: src/components/routes/event/Ferries/index.tsx:185
+msgid "Could not load events. Please try again."
+msgstr "Tapahtumia ei voitu ladata. Yritä uudelleen."
+
+#: src/components/routes/event/Ferries/index.tsx:231
+msgid "Could not load ferry information. Please try again."
+msgstr "Lauttatietoja ei voitu ladata. Yritä uudelleen."
 
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleCalendar.tsx:114
 msgid "Could not move this slot. Please try again."
@@ -5446,6 +5518,10 @@ msgstr "Kuvan poistaminen epäonnistui"
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:138
 msgid "Could not remove the time slot"
 msgstr "Aikavälin poistaminen epäonnistui"
+
+#: src/components/routes/event/Ferries/index.tsx:223
+msgid "Could not reorder piers. Please try again."
+msgstr "Laiturien järjestystä ei voitu muuttaa. Yritä uudelleen."
 
 #: src/components/common/AddressAutocomplete/index.tsx:61
 #: src/components/common/LocationPicker/index.tsx:153
@@ -6430,6 +6506,10 @@ msgstr "Poista järjestäjä"
 msgid "Delete Permanently"
 msgstr "Poista pysyvästi"
 
+#: src/components/routes/event/Ferries/index.tsx:249
+msgid "Delete pier"
+msgstr "Poista laituri"
+
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:160
 msgid "Delete profile"
 msgstr "Poista profiili"
@@ -6437,6 +6517,10 @@ msgstr "Poista profiili"
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:197
 msgid "Delete profile everywhere"
 msgstr "Poista profiili kaikkialta"
+
+#: src/components/routes/event/Ferries/index.tsx:287
+msgid "Delete sailing"
+msgstr "Poista vuoro"
 
 #: src/components/common/EmailTemplateSettings/EmailTemplateSettingsBase.tsx:132
 msgid "Delete Template"
@@ -6462,6 +6546,10 @@ msgstr "Poistetaanko tämä tapahtuma ja heti myös tili {accountLabel}? Tätä 
 msgid "Delete this event? It will be marked as spam and removed."
 msgstr "Poistetaanko tämä tapahtuma? Se merkitään roskapostiksi ja poistetaan."
 
+#: src/components/routes/event/Ferries/index.tsx:249
+msgid "Delete this pier?"
+msgstr "Poistetaanko tämä laituri?"
+
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:110
 msgid "Delete this product? This cannot be undone."
 msgstr "Poistetaanko tämä tuote? Tätä ei voi peruuttaa."
@@ -6473,6 +6561,10 @@ msgstr "Poistetaanko tämä kysymys ja sen jatkokysymykset? Toimintoa ei voi kum
 #: src/components/routes/event/Questions/QuestionsBuilder.tsx:144
 msgid "Delete this question? This cannot be undone."
 msgstr "Poistetaanko tämä kysymys? Tätä ei voi peruuttaa."
+
+#: src/components/routes/event/Ferries/index.tsx:287
+msgid "Delete this sailing?"
+msgstr "Poistetaanko tämä vuoro?"
 
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:135
 msgid "Delete this seat map? Events that already use it keep their own copy."
@@ -6517,6 +6609,14 @@ msgstr "toimitettu"
 msgid "Delivered"
 msgstr "Toimitettu"
 
+#: src/components/routes/event/Ferries/index.tsx:142
+msgid "Departure pier"
+msgstr "Lähtölaituri"
+
+#: src/components/routes/event/Ferries/index.tsx:143
+msgid "Departure time"
+msgstr "Lähtöaika"
+
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:83
 msgid "Depth"
 msgstr "Syvyys"
@@ -6534,6 +6634,7 @@ msgstr "Syvyys"
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:206
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:99
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:107
+#: src/components/routes/event/Ferries/index.tsx:149
 msgid "Description"
 msgstr "Kuvaus"
 
@@ -6593,6 +6694,10 @@ msgstr "Laite poistettu"
 msgid "Diameter"
 msgstr "Halkaisija"
 
+#: src/components/routes/event/Ferries/index.tsx:64
+msgid "Diamond"
+msgstr "Vinoneliö"
+
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:144
 msgid "Didn't get it?"
 msgstr "Etkö saanut sitä?"
@@ -6609,6 +6714,10 @@ msgstr "Ruokavalio"
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:481
 msgid "Different location"
 msgstr "Eri sijainti"
+
+#: src/components/routes/event/Ferries/index.tsx:139
+msgid "Direction"
+msgstr "Suunta"
 
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:84
 msgid "Directly below Events, it's a Past tab on the events list. Anywhere else, it shows your most recent past events."
@@ -7223,6 +7332,14 @@ msgstr "Muokkaa jäsentä"
 msgid "Edit Order Details"
 msgstr "Muokkaa tilauksen tietoja"
 
+#: src/components/routes/event/Ferries/index.tsx:248
+msgid "Edit pier"
+msgstr "Muokkaa laituria"
+
+#: src/components/routes/event/Ferries/index.tsx:46
+msgid "Edit Pier"
+msgstr "Muokkaa laituria"
+
 #: src/components/modals/EditProductModal/index.tsx:113
 #: src/components/modals/EditProductModal/index.tsx:117
 msgid "Edit Product"
@@ -7239,6 +7356,14 @@ msgstr "Muokkaa kampanjakoodia"
 #: src/components/modals/EditQuestionModal/index.tsx:64
 msgid "Edit Question"
 msgstr "Muokkaa kysymystä"
+
+#: src/components/routes/event/Ferries/index.tsx:286
+msgid "Edit sailing"
+msgstr "Muokkaa vuoroa"
+
+#: src/components/routes/event/Ferries/index.tsx:113
+msgid "Edit Sailing"
+msgstr "Muokkaa vuoroa"
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:886
 msgid "Edit schedule"
@@ -7615,6 +7740,10 @@ msgstr "Englanti"
 msgid "Enter a capacity value or choose unlimited."
 msgstr "Anna kapasiteettiarvo tai valitse rajoittamaton."
 
+#: src/components/routes/event/Ferries/index.tsx:101
+msgid "Enter a departure time"
+msgstr "Anna lähtöaika"
+
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:378
 msgid "Enter a full link starting with https://"
 msgstr "Anna täydellinen linkki, joka alkaa https://"
@@ -7631,6 +7760,10 @@ msgstr "Anna tunniste tai valitse poista."
 msgid "Enter a message for people who aren't eligible"
 msgstr "Kirjoita viesti henkilöille, jotka eivät ole oikeutettuja"
 
+#: src/components/routes/event/Ferries/index.tsx:40
+msgid "Enter a pier name"
+msgstr "Anna laiturin nimi"
+
 #: src/components/forms/QuestionForm/questionFormValues.ts:86
 msgid "Enter a question"
 msgstr "Kirjoita kysymys"
@@ -7642,6 +7775,18 @@ msgstr "Anna otsikko ja sisältö nähdäksesi esikatselun"
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:113
 msgid "Enter a time to shift by."
 msgstr "Anna siirtoaika."
+
+#: src/components/routes/event/Ferries/index.tsx:41
+msgid "Enter a valid hex colour"
+msgstr "Anna kelvollinen heksadesimaaliväri"
+
+#: src/components/routes/event/Ferries/index.tsx:106
+msgid "Enter a valid price"
+msgstr "Anna kelvollinen hinta"
+
+#: src/components/routes/event/Ferries/index.tsx:107
+msgid "Enter a valid sort order"
+msgstr "Anna kelvollinen lajittelujärjestys"
 
 #: src/components/routes/organizer/Settings/Sections/AddressSettings/index.tsx:29
 msgid "Enter a venue name or address"
@@ -7670,6 +7815,10 @@ msgstr "Anna kumppanin nimi"
 #: src/components/modals/CreateAttendeeModal/index.tsx:309
 msgid "Enter an amount excluding taxes and fees."
 msgstr "Anna määrä ilman veroja ja maksuja."
+
+#: src/components/routes/event/Ferries/index.tsx:103
+msgid "Enter an arrival label"
+msgstr "Anna saapumispaikan nimi"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:435
 msgid "Enter capacity"
@@ -8766,6 +8915,15 @@ msgstr "Kulut"
 msgid "Fees Bypassed"
 msgstr "Kulut ohitettu"
 
+#: src/components/layouts/Event/index.tsx:162
+#: src/components/routes/event/Ferries/index.tsx:230
+msgid "Ferries"
+msgstr "Lautat"
+
+#: src/components/routes/event/Ferries/index.tsx:178
+msgid "Ferry schedule copied"
+msgstr "Lautta-aikataulu kopioitu"
+
 #: src/constants/eventCategories.ts:5
 msgid "Festival"
 msgstr "Festivaali"
@@ -9274,6 +9432,16 @@ msgstr "Hanki liput"
 msgid "Get your event ready"
 msgstr "Valmistele tapahtumasi"
 
+#: src/components/routes/event/Ferries/index.tsx:140
+#: src/components/routes/event/Ferries/index.tsx:261
+msgid "Getting back"
+msgstr "Paluumatka"
+
+#: src/components/routes/event/Ferries/index.tsx:140
+#: src/components/routes/event/Ferries/index.tsx:261
+msgid "Getting there"
+msgstr "Menomatka"
+
 #: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:102
 #: src/constants/socialMediaConfig.ts:47
 msgid "GitHub"
@@ -9565,6 +9733,8 @@ msgstr "Hi.Eventsin palvelumaksut ja ALV-erittely transaktiokohtaisesti"
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:662
 #: src/components/routes/event/Lineup/LineupPreview.tsx:107
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:319
+#: src/components/routes/event/Ferries/index.tsx:152
+#: src/components/routes/event/Ferries/index.tsx:284
 msgid "Hidden"
 msgstr "Piilotettu"
 
@@ -10107,6 +10277,7 @@ msgstr "Lisää tämä viite maksuusi, jotta järjestäjä voi yhdistää sen ti
 
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
+#: src/components/routes/event/Ferries/index.tsx:284
 msgid "Included"
 msgstr "Sisältyy"
 
@@ -11003,6 +11174,9 @@ msgstr "Webhookeja ladataan"
 #: src/components/common/ReportTable/index.tsx:219
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:89
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:94
+#: src/components/routes/event/Ferries/index.tsx:187
+#: src/components/routes/event/Ferries/index.tsx:240
+#: src/components/routes/event/Ferries/index.tsx:264
 msgid "Loading..."
 msgstr "Ladataan..."
 
@@ -11622,6 +11796,14 @@ msgstr "Siirrä vasemmalle"
 msgid "Move photo {position} of {total}"
 msgstr "Siirrä kuvaa {position}/{total}"
 
+#: src/components/routes/event/Ferries/index.tsx:247
+msgid "Move pier down"
+msgstr "Siirrä laituria alas"
+
+#: src/components/routes/event/Ferries/index.tsx:246
+msgid "Move pier up"
+msgstr "Siirrä laituria ylös"
+
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:234
 msgid "Move to area"
 msgstr "Siirrä alueelle"
@@ -11704,6 +11886,7 @@ msgstr "Lippuni"
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:86
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:112
 #: src/ee/sso/components/SingleSignOn/TestSignIn.tsx:125
+#: src/components/routes/event/Ferries/index.tsx:59
 msgid "Name"
 msgstr "Nimi"
 
@@ -11873,6 +12056,7 @@ msgid "New widget"
 msgstr "Uusi widget"
 
 #: src/ee/seating/components/SeatPicker/index.tsx:124
+#: src/components/routes/event/Ferries/index.tsx:191
 msgid "Next"
 msgstr "Seuraava"
 
@@ -12351,6 +12535,10 @@ msgstr "Maksua ei kirjata. Liput annetaan maksutta ja tilauksen kokonaissummaksi
 msgid "No photo"
 msgstr "Ei kuvaa"
 
+#: src/components/routes/event/Ferries/index.tsx:241
+msgid "No piers yet."
+msgstr "Ei vielä laitureita."
+
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:100
 msgid "No PIN"
 msgstr "Ei PIN-koodia"
@@ -12432,6 +12620,10 @@ msgstr "Ei tuloksia"
 #: src/components/routes/admin/Announcements/AnnouncementTargetPicker.tsx:62
 msgid "No results found"
 msgstr "Tuloksia ei löytynyt"
+
+#: src/components/routes/event/Ferries/index.tsx:265
+msgid "No sailings yet."
+msgstr "Ei vielä vuoroja."
 
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:93
 msgid "No sales"
@@ -14402,6 +14594,22 @@ msgstr "Valitse vieressäsi oleva lukija tai myy vain käteisellä"
 msgid "Picked up {label}, position {current} of {total}."
 msgstr "{label} poimittu, kohta {current}/{total}."
 
+#: src/components/routes/event/Ferries/index.tsx:53
+msgid "Pier added"
+msgstr "Laituri lisätty"
+
+#: src/components/routes/event/Ferries/index.tsx:53
+msgid "Pier updated"
+msgstr "Laituri päivitetty"
+
+#: src/components/routes/event/Ferries/index.tsx:234
+msgid "Piers"
+msgstr "Laiturit"
+
+#: src/components/routes/event/Ferries/index.tsx:184
+msgid "Piers and sailings will be added to this event."
+msgstr "Laiturit ja vuorot lisätään tähän tapahtumaan."
+
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:94
 msgid "Pillar"
 msgstr "Pilari"
@@ -14699,6 +14907,10 @@ msgstr "Esikatsele tapahtumasivua"
 msgid "Preview with sample data"
 msgstr "Esikatsele esimerkkitiedoilla"
 
+#: src/components/routes/event/Ferries/index.tsx:190
+msgid "Previous"
+msgstr "Edellinen"
+
 #: src/components/routes/event/Lineup/ScheduleBuilder/index.tsx:94
 msgid "Previous day"
 msgstr "Edellinen päivä"
@@ -14715,6 +14927,7 @@ msgstr "Edellinen kuva"
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
+#: src/components/routes/event/Ferries/index.tsx:150
 msgid "Price"
 msgstr "Hinta"
 
@@ -16195,6 +16408,14 @@ msgstr "Toistuu"
 msgid "Runs events: products, orders, attendees, messages and check-in."
 msgstr "Hoitaa tapahtumia: tuotteet, tilaukset, osallistujat, viestit ja sisäänkirjautuminen."
 
+#: src/components/routes/event/Ferries/index.tsx:133
+msgid "Sailing added"
+msgstr "Vuoro lisätty"
+
+#: src/components/routes/event/Ferries/index.tsx:133
+msgid "Sailing updated"
+msgstr "Vuoro päivitetty"
+
 #: src/ee/box-office/components/layouts/BoxOffice/CartPanel.tsx:52
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/SellTab.tsx:506
 msgid "Sale"
@@ -16370,6 +16591,8 @@ msgstr "Lauantai"
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:88
 #: src/ee/box-office/components/layouts/BoxOffice/BuyerSheet.tsx:105
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:312
+#: src/components/routes/event/Ferries/index.tsx:70
+#: src/components/routes/event/Ferries/index.tsx:155
 msgid "Save"
 msgstr "Tallenna"
 
@@ -16726,6 +16949,10 @@ msgstr "Hae päivämääriä…"
 msgid "Search engine"
 msgstr "Hakukone"
 
+#: src/components/routes/event/Ferries/index.tsx:186
+msgid "Search events"
+msgstr "Hae tapahtumia"
+
 #: src/components/common/AddressAutocomplete/index.tsx:86
 msgid "Search for an address"
 msgstr "Hae osoitetta"
@@ -17008,6 +17235,7 @@ msgid "Select all on {0}"
 msgstr "Valitse kaikki kohteessa {0}"
 
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
+#: src/components/routes/event/Ferries/index.tsx:187
 msgid "Select an event"
 msgstr "Valitse tapahtuma"
 
@@ -17590,6 +17818,10 @@ msgstr "Jaa maksutiedot"
 msgid "Shared Capacity Management"
 msgstr "Jaettu kapasiteetin hallinta"
 
+#: src/components/routes/event/Ferries/index.tsx:193
+msgid "Shift dates by days"
+msgstr "Siirrä päivämääriä päivillä"
+
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:34
 msgid "Shift times"
 msgstr "Siirrä aikoja"
@@ -17601,6 +17833,10 @@ msgstr "Aikoja siirretty {count} päivälle"
 #: src/components/forms/QuestionForm/questionTypes.ts:23
 msgid "Short answer"
 msgstr "Lyhyt vastaus"
+
+#: src/components/routes/event/Ferries/index.tsx:60
+msgid "Short description"
+msgstr "Lyhyt kuvaus"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:553
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:233
@@ -18256,6 +18492,10 @@ msgstr "Jotain meni pieleen. Yritä uudelleen."
 msgid "Sorry, this promo code is not recognized"
 msgstr "Valitettavasti tätä kampanjakoodia ei tunnisteta"
 
+#: src/components/routes/event/Ferries/index.tsx:151
+msgid "Sort order"
+msgstr "Lajittelujärjestys"
+
 #: src/ee/seating/components/routes/event/SeatingSales/index.tsx:204
 msgid "Sound desk, sponsor seats…"
 msgstr "Äänipöytä, sponsoripaikat…"
@@ -18263,6 +18503,10 @@ msgstr "Äänipöytä, sponsoripaikat…"
 #: src/components/routes/admin/Attribution/index.tsx:165
 msgid "Source"
 msgstr "Lähde"
+
+#: src/components/routes/event/Ferries/index.tsx:187
+msgid "Source event"
+msgstr "Lähdetapahtuma"
 
 #: src/components/routes/admin/EmailDelivery/index.tsx:100
 msgid "Spam complaints"
@@ -18329,6 +18573,10 @@ msgstr "Urheilu"
 msgid "Spotify, YouTube, SoundCloud, Instagram, LinkedIn, a website and more. Each link gets the right icon automatically."
 msgstr "Spotify, YouTube, SoundCloud, Instagram, LinkedIn, verkkosivusto ja paljon muuta. Jokainen linkki saa automaattisesti oikean kuvakkeen."
 
+#: src/components/routes/event/Ferries/index.tsx:64
+msgid "Square"
+msgstr "Neliö"
+
 #: src/components/routes/event/TicketDesigner/index.tsx:136
 msgid "Square, at least 200 × 200px"
 msgstr "Neliö, vähintään 200 × 200 px"
@@ -18355,6 +18603,18 @@ msgstr "Henkilökunta voi muuttaa tuotteen hintaa myynnin aikana"
 msgid "Staff can't sign in until a PIN is set"
 msgstr "Henkilökunta ei voi kirjautua sisään ennen kuin PIN-koodi on asetettu"
 
+#: src/components/routes/event/Ferries/index.tsx:148
+msgid "Staff hold"
+msgstr "Henkilökunnalle varatut paikat"
+
+#: src/components/routes/event/Ferries/index.tsx:279
+msgid "Staff hold and guest seats"
+msgstr "Henkilökunnalle varatut paikat ja vieraspaikat"
+
+#: src/components/routes/event/Ferries/index.tsx:105
+msgid "Staff hold must be between 0 and capacity"
+msgstr "Henkilökunnalle varattujen paikkojen määrän on oltava 0:n ja kapasiteetin välillä"
+
 #: src/components/common/CheckIn/CheckInInfoModal.tsx:84
 msgid "Staff instructions"
 msgstr "Henkilökunnan ohjeet"
@@ -18362,6 +18622,10 @@ msgstr "Henkilökunnan ohjeet"
 #: src/ee/box-office/components/modals/BoxOfficePinModal/index.tsx:27
 msgid "Staff need a PIN to sign in, so we generated one. Share the link and PIN below with your door staff."
 msgstr "Henkilökunta tarvitsee PIN-koodin kirjautuakseen sisään, joten loimme sellaisen. Jaa alla oleva linkki ja PIN-koodi ovihenkilökunnallesi."
+
+#: src/components/routes/event/Ferries/index.tsx:278
+msgid "Staff: {staff} · Guest seats: {guests} · Capacity: {capacity}"
+msgstr "Henkilökunta: {staff} · Vieraspaikat: {guests} · Kapasiteetti: {capacity}"
 
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:89
 msgctxt "Lineup spreadsheet column"
@@ -18449,6 +18713,10 @@ msgstr "Seisoma-alue ja parvi."
 #: src/ee/seating/components/lib/templates.ts:190
 msgid "Standing gallery"
 msgstr "Seisomaparvi"
+
+#: src/components/routes/event/Ferries/index.tsx:65
+msgid "Star"
+msgstr "Tähti"
 
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:86
 msgctxt "Lineup spreadsheet column"
@@ -19003,6 +19271,10 @@ msgstr "Vaihda tummaan tilaan"
 msgid "Switch to light mode"
 msgstr "Vaihda vaaleaan tilaan"
 
+#: src/components/routes/event/Ferries/index.tsx:62
+msgid "Symbol"
+msgstr "Symboli"
+
 #: src/components/routes/admin/Configurations/index.tsx:81
 msgid "System Default"
 msgstr "Järjestelmän oletus"
@@ -19134,6 +19406,11 @@ msgstr "Verot ja maksut"
 #: src/components/forms/ProductForm/index.tsx:491
 msgid "Taxes and Fees"
 msgstr "Verot ja maksut"
+
+#: src/components/routes/event/Ferries/index.tsx:244
+#: src/components/routes/event/Ferries/index.tsx:273
+msgid "TBC"
+msgstr "Vahvistetaan myöhemmin"
 
 #: src/components/layouts/Event/index.tsx:166
 #: src/components/layouts/OrganizerLayout/index.tsx:133
@@ -20552,6 +20829,10 @@ msgstr "–"
 msgid "To"
 msgstr "Vastaanottaja"
 
+#: src/components/routes/event/Ferries/index.tsx:67
+msgid "To be confirmed"
+msgstr "Vahvistetaan myöhemmin"
+
 #: src/components/routes/settings/Profile/index.tsx:287
 msgid "To change the email you sign in with, confirm it's you. We'll send a confirmation link to {0}."
 msgstr "Vahvista henkilöllisyytesi vaihtaaksesi kirjautumiseen käyttämäsi sähköpostiosoitteen. Lähetämme vahvistuslinkin osoitteeseen {0}."
@@ -20714,6 +20995,10 @@ msgstr "Käsitellään yhtenä henkilönä. Erota useat henkilöt puolipisteell�
 #: src/components/routes/settings/Billing/index.tsx:38
 msgid "Trial"
 msgstr "Kokeilu"
+
+#: src/components/routes/event/Ferries/index.tsx:63
+msgid "Triangle"
+msgstr "Kolmio"
 
 #: src/components/routes/auth/Login/TwoFactorChallenge.tsx:87
 #: src/components/routes/auth/Login/TwoFactorChallenge.tsx:125
@@ -21104,6 +21389,10 @@ msgstr "Tuntematon osallistuja"
 #: src/components/routes/settings/Security/describeDevice.ts:34
 msgid "Unknown device"
 msgstr "Tuntematon laite"
+
+#: src/components/routes/event/Ferries/index.tsx:273
+msgid "Unknown pier"
+msgstr "Tuntematon laituri"
 
 #: src/components/common/CapacityHelp/index.tsx:31
 #: src/components/common/CapacityHelp/index.tsx:51

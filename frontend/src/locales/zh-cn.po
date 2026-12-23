@@ -1506,6 +1506,11 @@ msgstr "添加人员"
 msgid "Add photos"
 msgstr "添加照片"
 
+#: src/components/routes/event/Ferries/index.tsx:46
+#: src/components/routes/event/Ferries/index.tsx:237
+msgid "Add Pier"
+msgstr "添加码头"
+
 #: src/components/common/ProductsTable/ProductsBlankSlate/index.tsx:69
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:185
 msgid "Add Product"
@@ -1524,6 +1529,11 @@ msgstr "添加问题"
 #: src/ee/box-office/components/routes/organizer/Payments/TerminalReaders/index.tsx:114
 msgid "Add reader"
 msgstr "添加读卡器"
+
+#: src/components/routes/event/Ferries/index.tsx:113
+#: src/components/routes/event/Ferries/index.tsx:262
+msgid "Add Sailing"
+msgstr "添加航班"
 
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:220
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:227
@@ -2695,6 +2705,18 @@ msgstr "区域选项"
 msgid "Areas"
 msgstr "区域"
 
+#: src/components/routes/event/Ferries/index.tsx:145
+msgid "Arrival label"
+msgstr "到达地点说明"
+
+#: src/components/routes/event/Ferries/index.tsx:102
+msgid "Arrival must not be before departure"
+msgstr "到达时间不能早于出发时间"
+
+#: src/components/routes/event/Ferries/index.tsx:144
+msgid "Arrival time"
+msgstr "到达时间"
+
 #: src/constants/eventCategories.ts:14
 msgid "Art"
 msgstr "艺术"
@@ -3284,6 +3306,10 @@ msgstr "Bluesky"
 msgid "Blurred cover"
 msgstr "模糊封面"
 
+#: src/components/routes/event/Ferries/index.tsx:146
+msgid "Boat name"
+msgstr "船名"
+
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:146
 msgid "Body"
 msgstr "正文"
@@ -3681,6 +3707,9 @@ msgstr "无法使用验证器应用或恢复码?"
 #: src/hooks/useAttendeeActions.tsx:116
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
+#: src/components/routes/event/Ferries/index.tsx:69
+#: src/components/routes/event/Ferries/index.tsx:154
+#: src/components/routes/event/Ferries/index.tsx:195
 msgid "Cancel"
 msgstr "取消"
 
@@ -3789,6 +3818,7 @@ msgstr "正在取消 {0} 个日期，可能需要一点时间。"
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1122
 #: src/ee/seating/components/routes/event/Reports/SeatingSalesReport/index.tsx:45
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:86
+#: src/components/routes/event/Ferries/index.tsx:147
 msgid "Capacity"
 msgstr "容量"
 
@@ -3815,6 +3845,10 @@ msgstr "容量管理"
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:118
 msgid "Capacity must be 0 or greater"
 msgstr "容量必须大于或等于 0"
+
+#: src/components/routes/event/Ferries/index.tsx:104
+msgid "Capacity must be between 1 and 500"
+msgstr "容量必须介于 1 和 500 之间"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:301
 msgid "capacity updates"
@@ -4320,6 +4354,10 @@ msgstr "选择日期以查看座位"
 msgid "Choose a date to sell tickets for"
 msgstr "请选择要销售门票的日期"
 
+#: src/components/routes/event/Ferries/index.tsx:100
+msgid "Choose a departure pier"
+msgstr "选择出发码头"
+
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:337
 msgid "Choose a different action"
 msgstr "选择其他操作"
@@ -4477,6 +4515,7 @@ msgid "Choose your seats"
 msgstr "选择您的座位"
 
 #: src/components/common/CapacityHelp/index.tsx:53
+#: src/components/routes/event/Ferries/index.tsx:63
 msgid "Circle"
 msgstr "环形座"
 
@@ -4684,6 +4723,10 @@ msgstr "颜色"
 #: src/components/common/ThemeColorControls/index.tsx:133
 msgid "Color Mode"
 msgstr "颜色模式"
+
+#: src/components/routes/event/Ferries/index.tsx:61
+msgid "Colour"
+msgstr "颜色"
 
 #: src/ee/seating/components/SeatMapDesigner/BandsPanel.tsx:29
 msgid "Colour for {0}"
@@ -5230,6 +5273,7 @@ msgstr "复制分步说明，可粘贴到 ChatGPT、Claude、Cursor 或网站建
 #: src/components/modals/ShareModal/index.tsx:255
 #: src/components/routes/settings/ApiKeys/CodeSnippet.tsx:20
 #: src/ee/box-office/components/modals/BoxOfficePinModal/index.tsx:51
+#: src/components/routes/event/Ferries/index.tsx:196
 msgid "Copy"
 msgstr "复制"
 
@@ -5294,9 +5338,17 @@ msgstr "将详情复制到第一位参与者"
 msgid "Copy Email"
 msgstr "复制邮箱"
 
+#: src/components/routes/event/Ferries/index.tsx:172
+msgid "Copy Ferry Schedule"
+msgstr "复制渡轮时刻表"
+
 #: src/components/common/WidgetEditor/InstallPanel.tsx:52
 msgid "Copy for AI agent"
 msgstr "复制给 AI 智能体"
+
+#: src/components/routes/event/Ferries/index.tsx:236
+msgid "Copy from event"
+msgstr "从活动复制"
 
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:188
 msgid "Copy key"
@@ -5403,6 +5455,10 @@ msgstr "圆角大小"
 msgid "Could not add to the lineup. Please try again."
 msgstr "无法添加到阵容，请重试。"
 
+#: src/components/routes/event/Ferries/index.tsx:181
+msgid "Could not copy the ferry schedule. Please try again."
+msgstr "无法复制渡轮时刻表。请重试。"
+
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:158
 msgid "Could not delete {profileName}"
 msgstr "无法删除 {profileName}"
@@ -5415,6 +5471,14 @@ msgstr "无法删除 {spaceName}"
 msgid "Could not delete location"
 msgstr "无法删除地点"
 
+#: src/components/routes/event/Ferries/index.tsx:250
+msgid "Could not delete the pier. Piers in use cannot be deleted."
+msgstr "无法删除码头。正在使用的码头无法删除。"
+
+#: src/components/routes/event/Ferries/index.tsx:288
+msgid "Could not delete the sailing."
+msgstr "无法删除航班。"
+
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:286
 msgid "Could not download the template. Please try again."
 msgstr "无法下载模板，请重试。"
@@ -5422,6 +5486,14 @@ msgstr "无法下载模板，请重试。"
 #: src/components/routes/event/Lineup/index.tsx:123
 msgid "Could not export the run sheet. Please try again."
 msgstr "无法导出流程单，请重试。"
+
+#: src/components/routes/event/Ferries/index.tsx:185
+msgid "Could not load events. Please try again."
+msgstr "无法加载活动。请重试。"
+
+#: src/components/routes/event/Ferries/index.tsx:231
+msgid "Could not load ferry information. Please try again."
+msgstr "无法加载渡轮信息。请重试。"
 
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleCalendar.tsx:114
 msgid "Could not move this slot. Please try again."
@@ -5446,6 +5518,10 @@ msgstr "无法移除照片"
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:138
 msgid "Could not remove the time slot"
 msgstr "无法移除时段"
+
+#: src/components/routes/event/Ferries/index.tsx:223
+msgid "Could not reorder piers. Please try again."
+msgstr "无法调整码头顺序。请重试。"
 
 #: src/components/common/AddressAutocomplete/index.tsx:61
 #: src/components/common/LocationPicker/index.tsx:153
@@ -6430,6 +6506,10 @@ msgstr "删除主办方"
 msgid "Delete Permanently"
 msgstr "永久删除"
 
+#: src/components/routes/event/Ferries/index.tsx:249
+msgid "Delete pier"
+msgstr "删除码头"
+
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:160
 msgid "Delete profile"
 msgstr "删除档案"
@@ -6437,6 +6517,10 @@ msgstr "删除档案"
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:197
 msgid "Delete profile everywhere"
 msgstr "在所有位置删除档案"
+
+#: src/components/routes/event/Ferries/index.tsx:287
+msgid "Delete sailing"
+msgstr "删除航班"
 
 #: src/components/common/EmailTemplateSettings/EmailTemplateSettingsBase.tsx:132
 msgid "Delete Template"
@@ -6462,6 +6546,10 @@ msgstr "是否删除此活动并立即删除账户 {accountLabel}？此操作无
 msgid "Delete this event? It will be marked as spam and removed."
 msgstr "是否删除此活动？它将被标记为垃圾信息并被移除。"
 
+#: src/components/routes/event/Ferries/index.tsx:249
+msgid "Delete this pier?"
+msgstr "删除此码头？"
+
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:110
 msgid "Delete this product? This cannot be undone."
 msgstr "删除这个产品？此操作无法撤销。"
@@ -6473,6 +6561,10 @@ msgstr "删除此问题及其后续问题？此操作无法撤销。"
 #: src/components/routes/event/Questions/QuestionsBuilder.tsx:144
 msgid "Delete this question? This cannot be undone."
 msgstr "删除此问题？此操作无法撤销。"
+
+#: src/components/routes/event/Ferries/index.tsx:287
+msgid "Delete this sailing?"
+msgstr "删除此航班？"
 
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:135
 msgid "Delete this seat map? Events that already use it keep their own copy."
@@ -6517,6 +6609,14 @@ msgstr "已送达"
 msgid "Delivered"
 msgstr "已送达"
 
+#: src/components/routes/event/Ferries/index.tsx:142
+msgid "Departure pier"
+msgstr "出发码头"
+
+#: src/components/routes/event/Ferries/index.tsx:143
+msgid "Departure time"
+msgstr "出发时间"
+
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:83
 msgid "Depth"
 msgstr "深度"
@@ -6534,6 +6634,7 @@ msgstr "深度"
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:206
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:99
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:107
+#: src/components/routes/event/Ferries/index.tsx:149
 msgid "Description"
 msgstr "说明"
 
@@ -6593,6 +6694,10 @@ msgstr "设备已移除"
 msgid "Diameter"
 msgstr "直径"
 
+#: src/components/routes/event/Ferries/index.tsx:64
+msgid "Diamond"
+msgstr "菱形"
+
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:144
 msgid "Didn't get it?"
 msgstr "没有收到？"
@@ -6609,6 +6714,10 @@ msgstr "饮食需求"
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:481
 msgid "Different location"
 msgstr "不同地点"
+
+#: src/components/routes/event/Ferries/index.tsx:139
+msgid "Direction"
+msgstr "方向"
 
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:84
 msgid "Directly below Events, it's a Past tab on the events list. Anywhere else, it shows your most recent past events."
@@ -7223,6 +7332,14 @@ msgstr "编辑成员"
 msgid "Edit Order Details"
 msgstr "编辑订单详情"
 
+#: src/components/routes/event/Ferries/index.tsx:248
+msgid "Edit pier"
+msgstr "编辑码头"
+
+#: src/components/routes/event/Ferries/index.tsx:46
+msgid "Edit Pier"
+msgstr "编辑码头"
+
 #: src/components/modals/EditProductModal/index.tsx:113
 #: src/components/modals/EditProductModal/index.tsx:117
 msgid "Edit Product"
@@ -7239,6 +7356,14 @@ msgstr "编辑促销代码"
 #: src/components/modals/EditQuestionModal/index.tsx:64
 msgid "Edit Question"
 msgstr "编辑问题"
+
+#: src/components/routes/event/Ferries/index.tsx:286
+msgid "Edit sailing"
+msgstr "编辑航班"
+
+#: src/components/routes/event/Ferries/index.tsx:113
+msgid "Edit Sailing"
+msgstr "编辑航班"
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:886
 msgid "Edit schedule"
@@ -7615,6 +7740,10 @@ msgstr "英语"
 msgid "Enter a capacity value or choose unlimited."
 msgstr "请输入容量值或选择不限。"
 
+#: src/components/routes/event/Ferries/index.tsx:101
+msgid "Enter a departure time"
+msgstr "输入出发时间"
+
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:378
 msgid "Enter a full link starting with https://"
 msgstr "请输入以 https:// 开头的完整链接"
@@ -7631,6 +7760,10 @@ msgstr "请输入标签，或选择将其移除。"
 msgid "Enter a message for people who aren't eligible"
 msgstr "请输入给不符合条件者的提示信息"
 
+#: src/components/routes/event/Ferries/index.tsx:40
+msgid "Enter a pier name"
+msgstr "输入码头名称"
+
 #: src/components/forms/QuestionForm/questionFormValues.ts:86
 msgid "Enter a question"
 msgstr "请输入问题"
@@ -7642,6 +7775,18 @@ msgstr "输入主题和正文以查看预览"
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:113
 msgid "Enter a time to shift by."
 msgstr "请输入要平移的时长。"
+
+#: src/components/routes/event/Ferries/index.tsx:41
+msgid "Enter a valid hex colour"
+msgstr "输入有效的十六进制颜色"
+
+#: src/components/routes/event/Ferries/index.tsx:106
+msgid "Enter a valid price"
+msgstr "输入有效价格"
+
+#: src/components/routes/event/Ferries/index.tsx:107
+msgid "Enter a valid sort order"
+msgstr "输入有效的排序顺序"
 
 #: src/components/routes/organizer/Settings/Sections/AddressSettings/index.tsx:29
 msgid "Enter a venue name or address"
@@ -7670,6 +7815,10 @@ msgstr "输入推广员姓名"
 #: src/components/modals/CreateAttendeeModal/index.tsx:309
 msgid "Enter an amount excluding taxes and fees."
 msgstr "输入不含税费的金额。"
+
+#: src/components/routes/event/Ferries/index.tsx:103
+msgid "Enter an arrival label"
+msgstr "输入到达地点说明"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:435
 msgid "Enter capacity"
@@ -8766,6 +8915,15 @@ msgstr "费用"
 msgid "Fees Bypassed"
 msgstr "费用已绕过"
 
+#: src/components/layouts/Event/index.tsx:162
+#: src/components/routes/event/Ferries/index.tsx:230
+msgid "Ferries"
+msgstr "渡轮"
+
+#: src/components/routes/event/Ferries/index.tsx:178
+msgid "Ferry schedule copied"
+msgstr "渡轮时刻表已复制"
+
 #: src/constants/eventCategories.ts:5
 msgid "Festival"
 msgstr "节日"
@@ -9274,6 +9432,16 @@ msgstr "获取门票"
 msgid "Get your event ready"
 msgstr "准备好您的活动"
 
+#: src/components/routes/event/Ferries/index.tsx:140
+#: src/components/routes/event/Ferries/index.tsx:261
+msgid "Getting back"
+msgstr "返程"
+
+#: src/components/routes/event/Ferries/index.tsx:140
+#: src/components/routes/event/Ferries/index.tsx:261
+msgid "Getting there"
+msgstr "去程"
+
 #: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:102
 #: src/constants/socialMediaConfig.ts:47
 msgid "GitHub"
@@ -9565,6 +9733,8 @@ msgstr "Hi.Events 平台费用和每笔交易的增值税明细"
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:662
 #: src/components/routes/event/Lineup/LineupPreview.tsx:107
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:319
+#: src/components/routes/event/Ferries/index.tsx:152
+#: src/components/routes/event/Ferries/index.tsx:284
 msgid "Hidden"
 msgstr "隐藏"
 
@@ -10107,6 +10277,7 @@ msgstr "付款时请注明此参考号,以便主办方将款项与您的订单�
 
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
+#: src/components/routes/event/Ferries/index.tsx:284
 msgid "Included"
 msgstr "已包含"
 
@@ -11003,6 +11174,9 @@ msgstr "正在加载 Webhook"
 #: src/components/common/ReportTable/index.tsx:219
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:89
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:94
+#: src/components/routes/event/Ferries/index.tsx:187
+#: src/components/routes/event/Ferries/index.tsx:240
+#: src/components/routes/event/Ferries/index.tsx:264
 msgid "Loading..."
 msgstr "加载中..."
 
@@ -11622,6 +11796,14 @@ msgstr "左移"
 msgid "Move photo {position} of {total}"
 msgstr "移动第 {position} 张照片（共 {total} 张）"
 
+#: src/components/routes/event/Ferries/index.tsx:247
+msgid "Move pier down"
+msgstr "下移码头"
+
+#: src/components/routes/event/Ferries/index.tsx:246
+msgid "Move pier up"
+msgstr "上移码头"
+
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:234
 msgid "Move to area"
 msgstr "移至区域"
@@ -11704,6 +11886,7 @@ msgstr "我的票"
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:86
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:112
 #: src/ee/sso/components/SingleSignOn/TestSignIn.tsx:125
+#: src/components/routes/event/Ferries/index.tsx:59
 msgid "Name"
 msgstr "名称"
 
@@ -11873,6 +12056,7 @@ msgid "New widget"
 msgstr "新建小部件"
 
 #: src/ee/seating/components/SeatPicker/index.tsx:124
+#: src/components/routes/event/Ferries/index.tsx:191
 msgid "Next"
 msgstr "下一步"
 
@@ -12351,6 +12535,10 @@ msgstr "不会记录任何付款。门票免费发放，订单总额变为零。
 msgid "No photo"
 msgstr "无照片"
 
+#: src/components/routes/event/Ferries/index.tsx:241
+msgid "No piers yet."
+msgstr "暂无码头。"
+
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:100
 msgid "No PIN"
 msgstr "无 PIN 码"
@@ -12432,6 +12620,10 @@ msgstr "无结果"
 #: src/components/routes/admin/Announcements/AnnouncementTargetPicker.tsx:62
 msgid "No results found"
 msgstr "未找到结果"
+
+#: src/components/routes/event/Ferries/index.tsx:265
+msgid "No sailings yet."
+msgstr "暂无航班。"
 
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:93
 msgid "No sales"
@@ -14402,6 +14594,22 @@ msgstr "选择你旁边的刷卡机，或仅收现金"
 msgid "Picked up {label}, position {current} of {total}."
 msgstr "已拿起 {label}，当前位于第 {current} 个位置（共 {total} 个）。"
 
+#: src/components/routes/event/Ferries/index.tsx:53
+msgid "Pier added"
+msgstr "码头已添加"
+
+#: src/components/routes/event/Ferries/index.tsx:53
+msgid "Pier updated"
+msgstr "码头已更新"
+
+#: src/components/routes/event/Ferries/index.tsx:234
+msgid "Piers"
+msgstr "码头"
+
+#: src/components/routes/event/Ferries/index.tsx:184
+msgid "Piers and sailings will be added to this event."
+msgstr "码头和航班将添加到此活动。"
+
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:94
 msgid "Pillar"
 msgstr "柱子"
@@ -14699,6 +14907,10 @@ msgstr "预览活动页面"
 msgid "Preview with sample data"
 msgstr "使用示例数据预览"
 
+#: src/components/routes/event/Ferries/index.tsx:190
+msgid "Previous"
+msgstr "上一页"
+
 #: src/components/routes/event/Lineup/ScheduleBuilder/index.tsx:94
 msgid "Previous day"
 msgstr "前一天"
@@ -14715,6 +14927,7 @@ msgstr "上一张照片"
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
+#: src/components/routes/event/Ferries/index.tsx:150
 msgid "Price"
 msgstr "价格"
 
@@ -16195,6 +16408,14 @@ msgstr "持续时间"
 msgid "Runs events: products, orders, attendees, messages and check-in."
 msgstr "管理活动：产品、订单、参与者、消息和签到。"
 
+#: src/components/routes/event/Ferries/index.tsx:133
+msgid "Sailing added"
+msgstr "航班已添加"
+
+#: src/components/routes/event/Ferries/index.tsx:133
+msgid "Sailing updated"
+msgstr "航班已更新"
+
 #: src/ee/box-office/components/layouts/BoxOffice/CartPanel.tsx:52
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/SellTab.tsx:506
 msgid "Sale"
@@ -16370,6 +16591,8 @@ msgstr "星期六"
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:88
 #: src/ee/box-office/components/layouts/BoxOffice/BuyerSheet.tsx:105
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:312
+#: src/components/routes/event/Ferries/index.tsx:70
+#: src/components/routes/event/Ferries/index.tsx:155
 msgid "Save"
 msgstr "节省"
 
@@ -16726,6 +16949,10 @@ msgstr "搜索日期…"
 msgid "Search engine"
 msgstr "搜索引擎"
 
+#: src/components/routes/event/Ferries/index.tsx:186
+msgid "Search events"
+msgstr "搜索活动"
+
 #: src/components/common/AddressAutocomplete/index.tsx:86
 msgid "Search for an address"
 msgstr "搜索地址"
@@ -17008,6 +17235,7 @@ msgid "Select all on {0}"
 msgstr "全选 {0} 当天"
 
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
+#: src/components/routes/event/Ferries/index.tsx:187
 msgid "Select an event"
 msgstr "选择活动"
 
@@ -17590,6 +17818,10 @@ msgstr "分享付款信息"
 msgid "Shared Capacity Management"
 msgstr "共享容量管理"
 
+#: src/components/routes/event/Ferries/index.tsx:193
+msgid "Shift dates by days"
+msgstr "按天数调整日期"
+
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:34
 msgid "Shift times"
 msgstr "平移时间"
@@ -17601,6 +17833,10 @@ msgstr "已平移 {count} 个日期的时间"
 #: src/components/forms/QuestionForm/questionTypes.ts:23
 msgid "Short answer"
 msgstr "简短回答"
+
+#: src/components/routes/event/Ferries/index.tsx:60
+msgid "Short description"
+msgstr "简短描述"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:553
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:233
@@ -18256,6 +18492,10 @@ msgstr "出错了。请重试。"
 msgid "Sorry, this promo code is not recognized"
 msgstr "对不起，此优惠代码不可用"
 
+#: src/components/routes/event/Ferries/index.tsx:151
+msgid "Sort order"
+msgstr "排序顺序"
+
 #: src/ee/seating/components/routes/event/SeatingSales/index.tsx:204
 msgid "Sound desk, sponsor seats…"
 msgstr "调音台、赞助商座位……"
@@ -18263,6 +18503,10 @@ msgstr "调音台、赞助商座位……"
 #: src/components/routes/admin/Attribution/index.tsx:165
 msgid "Source"
 msgstr "来源"
+
+#: src/components/routes/event/Ferries/index.tsx:187
+msgid "Source event"
+msgstr "源活动"
 
 #: src/components/routes/admin/EmailDelivery/index.tsx:100
 msgid "Spam complaints"
@@ -18329,6 +18573,10 @@ msgstr "体育"
 msgid "Spotify, YouTube, SoundCloud, Instagram, LinkedIn, a website and more. Each link gets the right icon automatically."
 msgstr "支持 Spotify、YouTube、SoundCloud、Instagram、LinkedIn、网站等。每个链接会自动匹配相应图标。"
 
+#: src/components/routes/event/Ferries/index.tsx:64
+msgid "Square"
+msgstr "正方形"
+
 #: src/components/routes/event/TicketDesigner/index.tsx:136
 msgid "Square, at least 200 × 200px"
 msgstr "正方形，至少 200 × 200 像素"
@@ -18355,6 +18603,18 @@ msgstr "工作人员可在销售时修改商品价格"
 msgid "Staff can't sign in until a PIN is set"
 msgstr "设置 PIN 码前工作人员无法登录"
 
+#: src/components/routes/event/Ferries/index.tsx:148
+msgid "Staff hold"
+msgstr "员工预留座位"
+
+#: src/components/routes/event/Ferries/index.tsx:279
+msgid "Staff hold and guest seats"
+msgstr "员工预留座位和宾客座位"
+
+#: src/components/routes/event/Ferries/index.tsx:105
+msgid "Staff hold must be between 0 and capacity"
+msgstr "员工预留座位数必须介于 0 和容量之间"
+
 #: src/components/common/CheckIn/CheckInInfoModal.tsx:84
 msgid "Staff instructions"
 msgstr "工作人员须知"
@@ -18362,6 +18622,10 @@ msgstr "工作人员须知"
 #: src/ee/box-office/components/modals/BoxOfficePinModal/index.tsx:27
 msgid "Staff need a PIN to sign in, so we generated one. Share the link and PIN below with your door staff."
 msgstr "工作人员需要 PIN 码才能登录，我们已生成一个。请把下方的链接和 PIN 码发给门口工作人员。"
+
+#: src/components/routes/event/Ferries/index.tsx:278
+msgid "Staff: {staff} · Guest seats: {guests} · Capacity: {capacity}"
+msgstr "员工：{staff} · 宾客座位：{guests} · 容量：{capacity}"
 
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:89
 msgctxt "Lineup spreadsheet column"
@@ -18449,6 +18713,10 @@ msgstr "站立区和夹层。"
 #: src/ee/seating/components/lib/templates.ts:190
 msgid "Standing gallery"
 msgstr "站席楼廊"
+
+#: src/components/routes/event/Ferries/index.tsx:65
+msgid "Star"
+msgstr "星形"
 
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:86
 msgctxt "Lineup spreadsheet column"
@@ -19003,6 +19271,10 @@ msgstr "切换到深色模式"
 msgid "Switch to light mode"
 msgstr "切换到浅色模式"
 
+#: src/components/routes/event/Ferries/index.tsx:62
+msgid "Symbol"
+msgstr "符号"
+
 #: src/components/routes/admin/Configurations/index.tsx:81
 msgid "System Default"
 msgstr "系统默认"
@@ -19134,6 +19406,11 @@ msgstr "税费"
 #: src/components/forms/ProductForm/index.tsx:491
 msgid "Taxes and Fees"
 msgstr "税费"
+
+#: src/components/routes/event/Ferries/index.tsx:244
+#: src/components/routes/event/Ferries/index.tsx:273
+msgid "TBC"
+msgstr "待确认"
 
 #: src/components/layouts/Event/index.tsx:166
 #: src/components/layouts/OrganizerLayout/index.tsx:133
@@ -20552,6 +20829,10 @@ msgstr "至"
 msgid "To"
 msgstr "收件人"
 
+#: src/components/routes/event/Ferries/index.tsx:67
+msgid "To be confirmed"
+msgstr "待确认"
+
 #: src/components/routes/settings/Profile/index.tsx:287
 msgid "To change the email you sign in with, confirm it's you. We'll send a confirmation link to {0}."
 msgstr "要更改您用于登录的电子邮件，请先确认是您本人。我们会向 {0} 发送确认链接。"
@@ -20714,6 +20995,10 @@ msgstr "将被视为一个人。多人之间请用分号分隔。"
 #: src/components/routes/settings/Billing/index.tsx:38
 msgid "Trial"
 msgstr "试用"
+
+#: src/components/routes/event/Ferries/index.tsx:63
+msgid "Triangle"
+msgstr "三角形"
 
 #: src/components/routes/auth/Login/TwoFactorChallenge.tsx:87
 #: src/components/routes/auth/Login/TwoFactorChallenge.tsx:125
@@ -21104,6 +21389,10 @@ msgstr "未知参会者"
 #: src/components/routes/settings/Security/describeDevice.ts:34
 msgid "Unknown device"
 msgstr "未知设备"
+
+#: src/components/routes/event/Ferries/index.tsx:273
+msgid "Unknown pier"
+msgstr "未知码头"
 
 #: src/components/common/CapacityHelp/index.tsx:31
 #: src/components/common/CapacityHelp/index.tsx:51

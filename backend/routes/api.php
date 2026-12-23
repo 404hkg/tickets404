@@ -241,6 +241,9 @@ use HiEvents\Http\Actions\EventSettings\EditEventSettingsAction;
 use HiEvents\Http\Actions\EventSettings\GetEventSettingsAction;
 use HiEvents\Http\Actions\EventSettings\GetPlatformFeePreviewAction;
 use HiEvents\Http\Actions\EventSettings\PartialEditEventSettingsAction;
+use HiEvents\Http\Actions\Ferry\CopyFerriesAction;
+use HiEvents\Http\Actions\Ferry\FerryPierAction;
+use HiEvents\Http\Actions\Ferry\FerrySailingAction;
 use HiEvents\Http\Actions\Images\CreateImageAction;
 use HiEvents\Http\Actions\Images\DeleteImageAction;
 use HiEvents\Http\Actions\LifecycleEmails\UnsubscribeFromLifecycleEmailsAction;
@@ -786,6 +789,20 @@ $router->middleware(['auth:api,sanctum'])->group(
         $router->get('/events/{event_id}/capacity-assignments/{capacity_assignment_id}', GetCapacityAssignmentAction::class);
         $router->put('/events/{event_id}/capacity-assignments/{capacity_assignment_id}', UpdateCapacityAssignmentAction::class);
         $router->delete('/events/{event_id}/capacity-assignments/{capacity_assignment_id}', DeleteCapacityAssignmentAction::class);
+
+        $router->get('/events/{event_id}/ferry/piers', [FerryPierAction::class, 'index']);
+        $router->post('/events/{event_id}/ferry/piers', [FerryPierAction::class, 'create']);
+        $router->put('/events/{event_id}/ferry/piers/reorder', [FerryPierAction::class, 'reorder']);
+        $router->get('/events/{event_id}/ferry/piers/{pier_id}', [FerryPierAction::class, 'show']);
+        $router->put('/events/{event_id}/ferry/piers/{pier_id}', [FerryPierAction::class, 'update']);
+        $router->delete('/events/{event_id}/ferry/piers/{pier_id}', [FerryPierAction::class, 'delete']);
+        $router->get('/events/{event_id}/ferry/sailings', [FerrySailingAction::class, 'index']);
+        $router->get('/events/{event_id}/ferry/sailings/grouped', [FerrySailingAction::class, 'grouped']);
+        $router->post('/events/{event_id}/ferry/sailings', [FerrySailingAction::class, 'create']);
+        $router->get('/events/{event_id}/ferry/sailings/{sailing_id}', [FerrySailingAction::class, 'show']);
+        $router->put('/events/{event_id}/ferry/sailings/{sailing_id}', [FerrySailingAction::class, 'update']);
+        $router->delete('/events/{event_id}/ferry/sailings/{sailing_id}', [FerrySailingAction::class, 'delete']);
+        $router->post('/events/{event_id}/ferry/copy', CopyFerriesAction::class);
 
         // Check-In Lists
         $router->post('/events/{event_id}/check-in-lists', CreateCheckInListAction::class);

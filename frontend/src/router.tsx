@@ -576,6 +576,13 @@ export const router: RouteObject[] = [
                 }
             },
             {
+                path: "ferry",
+                async lazy() {
+                    const Ferry = await import("./components/routes/event/Ferries");
+                    return { Component: Ferry.default };
+                }
+            },
+            {
                 path: "check-in",
                 async lazy() {
                     const CheckIn = await import("./components/routes/event/CheckInLists");

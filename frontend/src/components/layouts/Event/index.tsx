@@ -18,6 +18,7 @@ import {
     IconSend,
     IconSettings,
     IconShare,
+    IconShip,
     IconCashRegister,
     IconTicket,
     IconTrendingUp,
@@ -158,6 +159,7 @@ const EventLayout = () => {
             icon: IconUsersGroup,
             showWhen: () => event?.type !== EventType.RECURRING,
         },
+        {link: 'ferry', label: t`Ferries`, icon: IconShip, showWhen: () => can('EDIT')},
 
         // 5. INTEGRATIONS
         {label: t`Integrations`},

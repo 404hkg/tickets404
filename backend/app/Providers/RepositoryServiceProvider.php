@@ -100,6 +100,7 @@ use HiEvents\Repository\Eloquent\WaitlistEntryRepository;
 use HiEvents\Repository\Eloquent\WebhookLogRepository;
 use HiEvents\Repository\Eloquent\WebhookRepository;
 use HiEvents\Repository\Eloquent\WidgetRepository;
+use HiEvents\Repository\FerryRepository;
 use HiEvents\Repository\Interfaces\AccountAttributionRepositoryInterface;
 use HiEvents\Repository\Interfaces\AccountConfigurationRepositoryInterface;
 use HiEvents\Repository\Interfaces\AccountDeletionRequestRepositoryInterface;
@@ -134,6 +135,7 @@ use HiEvents\Repository\Interfaces\EventSpaceRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSpamCheckRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\FeatureFlagRepositoryInterface;
+use HiEvents\Repository\Interfaces\FerryRepositoryInterface;
 use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
 use HiEvents\Repository\Interfaces\InvoiceRepositoryInterface;
 use HiEvents\Repository\Interfaces\LifecycleEmailTemplateRepositoryInterface;
@@ -188,6 +190,7 @@ class RepositoryServiceProvider extends ServiceProvider
      * @todo - find a way to auto-bind these
      */
     private static array $interfaceToConcreteMap = [
+        FerryRepositoryInterface::class => FerryRepository::class,
         UserRepositoryInterface::class => UserRepository::class,
         UserTrustedDeviceRepositoryInterface::class => UserTrustedDeviceRepository::class,
         AccountRepositoryInterface::class => AccountRepository::class,
