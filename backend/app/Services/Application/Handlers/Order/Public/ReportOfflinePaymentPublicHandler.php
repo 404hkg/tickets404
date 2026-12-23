@@ -29,7 +29,7 @@ class ReportOfflinePaymentPublicHandler
         private readonly TransactionLockService $transactionLockService,
         private readonly DatabaseManager $databaseManager,
         private readonly Mailer $mailer,
-        private readonly ?FerryCheckoutService $ferryCheckoutService = null,
+        private readonly FerryCheckoutService $ferryCheckoutService,
     ) {}
 
     /**
@@ -49,7 +49,7 @@ class ReportOfflinePaymentPublicHandler
                 throw new ResourceNotFoundException(__('Order not found'));
             }
 
-            $this->ferryCheckoutService?->assertCheckoutRequirementsMet($order);
+            $this->ferryCheckoutService->assertCheckoutRequirementsMet($order);
 
             $event = $this->eventRepository
                 ->loadRelation(new Relationship(OrganizerDomainObject::class, name: 'organizer'))

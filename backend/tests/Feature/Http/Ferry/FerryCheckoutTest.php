@@ -3,6 +3,7 @@
 namespace Tests\Feature\Http\Ferry;
 
 use HiEvents\DomainObjects\OrderDomainObject;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderProductDataDTO;
@@ -205,6 +206,43 @@ class FerryCheckoutTest extends TestCase
         } catch (ValidationException $exception) {
             $this->assertArrayHasKey('community_rules', $exception->errors());
         }
+    }
+
+    public function test_duplicate_agreed_rule_ids_are_normalized_when_saving_and_enforcing(): void
+    {
+        DB::table('event_community_rule_settings')->insert([
+            'event_id' => $this->eventId,
+            'is_enabled' => true,
+            'confirmation_phrase' => 'I agree',
+            'rules_version' => 1,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        $ruleId = DB::table('event_community_rules')->insertGetId([
+            'event_id' => $this->eventId,
+            'title' => 'Rule',
+            'body' => 'Be kind',
+            'short_reminder' => 'Be kind',
+            'is_group_only' => false,
+            'is_active' => true,
+            'sort_order' => 0,
+            'version' => 1,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->saveRequirements(
+            ['OUTBOUND' => $this->sailingId],
+            ['agreed_rule_ids' => [$ruleId, $ruleId], 'confirmation_phrase' => 'I agree'],
+        );
+
+        $agreement = DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->first();
+        $this->assertSame([$ruleId], json_decode($agreement->agreed_rule_ids, true));
+
+        DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->update([
+            'agreed_rule_ids' => json_encode([$ruleId, $ruleId]),
+        ]);
+        app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
     }
 
     public function test_sailing_with_an_active_booking_cannot_be_deleted(): void

@@ -78,7 +78,7 @@ class CompleteOrderHandler
         private readonly TransactionLockService $transactionLockService,
         private readonly QuestionRepositoryInterface $questionRepository,
         private readonly QuestionVisibilityService $questionVisibilityService,
-        private readonly ?FerryCheckoutService $ferryCheckoutService = null,
+        private readonly FerryCheckoutService $ferryCheckoutService,
     ) {}
 
     /**
@@ -248,7 +248,7 @@ class CompleteOrderHandler
             $this->seatClaimService->pairWithAttendees($order->getId());
         }
 
-        $this->ferryCheckoutService?->saveForAttendees($order, $createdProductData, $communityRules);
+        $this->ferryCheckoutService->saveForAttendees($order, $createdProductData, $communityRules);
 
         $this->createProductQuestions(
             createdAttendees: $createdProductData,

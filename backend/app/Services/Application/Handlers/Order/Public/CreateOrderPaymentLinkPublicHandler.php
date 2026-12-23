@@ -42,7 +42,7 @@ class CreateOrderPaymentLinkPublicHandler
         private readonly TransactionLockService $transactionLockService,
         private readonly DatabaseManager $databaseManager,
         private readonly Mailer $mailer,
-        private readonly ?FerryCheckoutService $ferryCheckoutService = null,
+        private readonly FerryCheckoutService $ferryCheckoutService,
     ) {}
 
     /**
@@ -63,7 +63,7 @@ class CreateOrderPaymentLinkPublicHandler
 
             if ($order->isOrderAwaitingOfflinePayment()) {
                 $this->validatePlacedOrder($order, $event->getEventSettings());
-                $this->ferryCheckoutService?->assertCheckoutRequirementsMet($order);
+                $this->ferryCheckoutService->assertCheckoutRequirementsMet($order);
 
                 if (! $order->hasPaymentLink()) {
                     $order = $this->createLinkForPlacedOrder($order);
@@ -74,7 +74,7 @@ class CreateOrderPaymentLinkPublicHandler
                 }
 
                 $this->validateReservedOrder($order, $event->getEventSettings());
-                $this->ferryCheckoutService?->assertCheckoutRequirementsMet($order);
+                $this->ferryCheckoutService->assertCheckoutRequirementsMet($order);
 
                 if (! $order->hasPaymentLink()) {
                     $order = $this->createLinkForReservedOrder($order, $event);

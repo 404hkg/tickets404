@@ -45,7 +45,7 @@ readonly class CreatePaymentIntentHandler
         private OrganizerRepositoryInterface $organizerRepository,
         private StripeClientFactory $stripeClientFactory,
         private StripeConfigurationService $stripeConfigurationService,
-        private ?FerryCheckoutService $ferryCheckoutService = null,
+        private FerryCheckoutService $ferryCheckoutService,
     ) {}
 
     /**
@@ -73,7 +73,7 @@ readonly class CreatePaymentIntentHandler
             throw new ResourceConflictException(__('Sorry, is expired or not in a valid state.'));
         }
 
-        $this->ferryCheckoutService?->assertCheckoutRequirementsMet($order);
+        $this->ferryCheckoutService->assertCheckoutRequirementsMet($order);
 
         $event = $order->getEvent();
 

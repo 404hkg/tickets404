@@ -38,7 +38,7 @@ class TransitionOrderToOfflinePaymentHandler
         private readonly OrderCheckoutAccessService $checkoutAccessService,
         private readonly SeatedOrderCompletionGuard $seatedOrderCompletionGuard,
         private readonly TransactionLockService $transactionLockService,
-        private readonly ?FerryCheckoutService $ferryCheckoutService = null,
+        private readonly FerryCheckoutService $ferryCheckoutService,
     ) {}
 
     public function handle(TransitionOrderToOfflinePaymentPublicDTO $dto): OrderDomainObject
@@ -61,7 +61,7 @@ class TransitionOrderToOfflinePaymentHandler
                 );
             }
 
-            $this->ferryCheckoutService?->assertCheckoutRequirementsMet($order);
+            $this->ferryCheckoutService->assertCheckoutRequirementsMet($order);
 
             /** @var EventSettingDomainObject $eventSettings */
             $eventSettings = $this->eventSettingsRepository->findFirstWhere([

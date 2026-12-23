@@ -269,7 +269,10 @@ class FerryCheckoutService
         }
         $agreement = DB::table('order_community_rule_agreements')->where('order_id', $order->getId())->first();
         $requiredRuleIds = $this->applicableRuleIds($order->getEventId(), $attendees->count());
-        $agreedRuleIds = $agreement ? (json_decode((string) $agreement->agreed_rule_ids, true) ?? []) : [];
+        $agreedRuleIds = $agreement
+            ? array_values(array_unique(json_decode((string) $agreement->agreed_rule_ids, true) ?? []))
+            : [];
+        $agreedRuleIds = array_map('intval', $agreedRuleIds);
         sort($requiredRuleIds);
         sort($agreedRuleIds);
 
@@ -313,7 +316,7 @@ class FerryCheckoutService
             return;
         }
         $phrase = trim((string) ($input['confirmation_phrase'] ?? ''));
-        $ruleIds = array_map('intval', $input['agreed_rule_ids'] ?? []);
+        $ruleIds = array_values(array_unique(array_map('intval', $input['agreed_rule_ids'] ?? [])));
         $requiredRuleIds = $this->applicableRuleIds($order->getEventId(), $attendeeCount);
         $sortedRuleIds = $ruleIds;
         sort($sortedRuleIds);
