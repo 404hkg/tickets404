@@ -6,7 +6,7 @@ use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\Enums\Permission;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Attributes\RequiresPermission;
-use HiEvents\Services\Domain\Ferry\FerryService;
+use HiEvents\Services\Application\Handlers\Ferry\FerryHandler;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Validator;
@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Validator;
 #[RequiresPermission(Permission::EDIT)]
 class CopyFerriesAction extends BaseAction
 {
-    public function __construct(private readonly FerryService $service) {}
+    public function __construct(private readonly FerryHandler $service) {}
 
     public function __invoke(int $eventId, Request $request): Response
     {

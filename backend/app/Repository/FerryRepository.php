@@ -2,10 +2,11 @@
 
 namespace HiEvents\Repository;
 
+use HiEvents\Repository\Interfaces\FerryRepositoryInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class FerryRepository
+class FerryRepository implements FerryRepositoryInterface
 {
     public function lockEvent(int $eventId): void
     {

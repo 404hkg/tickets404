@@ -3,17 +3,13 @@
 namespace HiEvents\Services\Domain\Ferry;
 
 use Carbon\Carbon;
-use HiEvents\DomainObjects\Enums\FerryDirection;
-use HiEvents\DomainObjects\Enums\FerryPierSymbol;
-use HiEvents\Repository\FerryRepository;
+use HiEvents\Repository\Interfaces\FerryRepositoryInterface;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class FerryService
 {
-    public function __construct(private readonly FerryRepository $repository) {}
+    public function __construct(private readonly FerryRepositoryInterface $repository) {}
 
     public function piers(int $eventId): array
     {
@@ -25,17 +21,8 @@ class FerryService
         return $this->pierData($this->repository->pier($eventId, $pierId));
     }
 
-    public function savePier(int $eventId, array $input, ?int $pierId = null): array
+    public function savePier(int $eventId, array $data, ?int $pierId = null): array
     {
-        $data = Validator::make($input, [
-            'name' => ['required', 'string', 'max:255'],
-            'short_description' => ['nullable', 'string', 'max:255'],
-            'colour' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
-            'symbol' => ['required', Rule::enum(FerryPierSymbol::class)],
-            'sort_order' => ['sometimes', 'integer', 'min:0'],
-            'is_tbc' => ['sometimes', 'boolean'],
-        ])->validate();
-
         return DB::transaction(function () use ($eventId, $pierId, $data) {
             $this->repository->lockEvent($eventId);
             $pier = $pierId === null
@@ -58,9 +45,8 @@ class FerryService
         });
     }
 
-    public function reorder(int $eventId, array $input): void
+    public function reorder(int $eventId, array $data): void
     {
-        $data = Validator::make($input, ['pier_ids' => ['required', 'array'], 'pier_ids.*' => ['required', 'integer']])->validate();
         DB::transaction(function () use ($eventId, $data) {
             $this->repository->lockEvent($eventId);
             $ids = array_map('intval', $data['pier_ids']);
@@ -104,22 +90,8 @@ class FerryService
         return $this->sailingData($sailing, $pier, $this->repository->timezone($eventId));
     }
 
-    public function saveSailing(int $eventId, array $input, ?int $sailingId = null): array
+    public function saveSailing(int $eventId, array $data, ?int $sailingId = null): array
     {
-        $data = Validator::make($input, [
-            'direction' => ['required', Rule::enum(FerryDirection::class)],
-            'departs_at' => ['required', 'date'],
-            'arrives_at' => ['nullable', 'date', 'after_or_equal:departs_at'],
-            'departure_pier_id' => ['required', 'integer'],
-            'arrival_label' => ['required', 'string'],
-            'boat_name' => ['nullable', 'string', 'max:255'],
-            'capacity' => ['required', 'integer', 'between:1,500'],
-            'staff_hold' => ['required', 'integer', 'min:0', 'lte:capacity'],
-            'description' => ['nullable', 'string'],
-            'price' => ['sometimes', 'numeric', 'min:0', 'max:9999999999.99', 'decimal:0,2'],
-            'is_hidden' => ['sometimes', 'boolean'],
-            'sort_order' => ['sometimes', 'integer', 'min:0'],
-        ])->validate();
         $timezone = $this->repository->timezone($eventId);
         foreach (['departs_at', 'arrives_at'] as $field) {
             if (! empty($data[$field])) {
