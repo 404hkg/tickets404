@@ -1,6 +1,7 @@
 import { test, expect } from '../../fixtures';
 import { createDraftEvent } from '../../api/factory';
 import { FerryPage } from '../../pages/ferry.page';
+import { API_BASE_URL } from '../../utils/env';
 import { uniqueName } from '../../utils/unique';
 
 test('an organizer manages an event ferry sailing', async ({ authedPage, api, account }) => {
@@ -21,11 +22,25 @@ test('an organizer manages an event ferry sailing', async ({ authedPage, api, ac
   await expect(ferries.row(editedPier)).toBeVisible();
 
   const sailing = ferries.row(boat);
+  const invalidSailing = await authedPage.context().request.post(
+    `${API_BASE_URL}events/${event.eventId}/ferry/sailings`,
+    {
+      headers: { Accept: 'application/json', Authorization: 'Bearer ' + account.token },
+      data: {
+        direction: 'OUTBOUND',
+        departs_at: '2035-06-14T09:00:00Z',
+        departure_pier_id: 1,
+        arrival_label: 'Island',
+        capacity: 50,
+        staff_hold: 51,
+      },
+    },
+  );
+  expect(invalidSailing.status()).toBe(422);
+  expect((await invalidSailing.json()).errors).toHaveProperty('staff_hold');
+
   const sailingDialog = await ferries.openOutboundSailing();
-  await ferries.fillOutboundSailing(sailingDialog, editedPier, boat, '51');
-  await sailingDialog.getByRole('button', { name: 'Save' }).click();
-  await expect(sailingDialog.getByText('Staff hold must be between 0 and capacity')).toBeVisible();
-  await sailingDialog.getByLabel('Staff hold').fill('10');
+  await ferries.fillOutboundSailing(sailingDialog, editedPier, boat, '10');
   await sailingDialog.getByRole('button', { name: 'Save' }).click();
   await expect(sailingDialog).toBeHidden();
 
