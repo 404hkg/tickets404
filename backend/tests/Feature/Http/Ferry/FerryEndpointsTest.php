@@ -75,7 +75,9 @@ class FerryEndpointsTest extends TestCase
             'direction' => 'OUTBOUND', 'departs_at' => '2030-06-01T10:00:00+00:00',
             'departure_pier_id' => $pier, 'arrival_label' => 'Island', 'capacity' => 20, 'staff_hold' => 0, 'price' => 12,
         ];
-        $id = $this->postJson("/events/$event/ferry/sailings", $data, $ownerHeaders)->assertCreated()->json('data.id');
+        $created = $this->postJson("/events/$event/ferry/sailings", $data, $ownerHeaders)->assertCreated();
+        $this->assertEquals(12, $created->json('data.price'));
+        $id = $created->json('data.id');
         $editor = $this->addAccountUser($accountId, Role::ORGANIZER);
         $this->setPermissionOverrides($editor, $accountId, ['VIEW_FINANCIALS' => false]);
         $headers = $this->headersFor($editor, $accountId);
@@ -87,7 +89,7 @@ class FerryEndpointsTest extends TestCase
         unset($data['price']);
         $this->assertArrayNotHasKey('price', $this->putJson("/events/$event/ferry/sailings/$id", $data, $headers)->assertOk()->json('data'));
         $this->assertArrayNotHasKey('price', $this->postJson("/events/$event/ferry/sailings", $data, $headers)->assertCreated()->json('data'));
-        $this->assertEquals(12, $this->getJson("/events/$event/ferry/sailings/$id", $ownerHeaders)->json('data.price'));
+        $this->assertEquals(12, $this->getJson("/events/$event/ferry/sailings/$id", $this->headersFor($owner, $accountId))->json('data.price'));
     }
 
     public function test_copy_shifts_event_local_calendar_days_across_daylight_saving(): void
