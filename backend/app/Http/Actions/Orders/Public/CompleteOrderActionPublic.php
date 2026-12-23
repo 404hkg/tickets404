@@ -42,6 +42,7 @@ class CompleteOrderActionPublic extends BaseAction
                 ]),
                 'products' => $request->input('products'),
                 'event_id' => $eventId,
+                'community_rules' => $request->input('community_rules'),
             ]));
         } catch (ResourceConflictException $e) {
             return $this->errorResponse($e->getMessage(), Response::HTTP_CONFLICT);

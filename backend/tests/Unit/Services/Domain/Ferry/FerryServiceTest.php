@@ -5,6 +5,7 @@ namespace Tests\Unit\Services\Domain\Ferry;
 use HiEvents\Repository\Interfaces\FerryRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Ferry\FerryHandler;
 use HiEvents\Services\Domain\Ferry\FerryService;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Mockery;
 use Tests\TestCase;
@@ -32,5 +33,19 @@ class FerryServiceTest extends TestCase
         } catch (ValidationException $exception) {
             $this->assertArrayHasKey('staff_hold', $exception->errors());
         }
+    }
+
+    public function test_sailing_with_active_bookings_cannot_be_deleted(): void
+    {
+        DB::shouldReceive('transaction')->once()->andReturnUsing(fn ($callback) => $callback());
+        $repository = Mockery::mock(FerryRepositoryInterface::class);
+        $repository->shouldReceive('lockEvent')->once()->with(1);
+        $repository->shouldReceive('sailing')->once()->with(1, 2, true)->andReturn((object) ['id' => 2]);
+        $repository->shouldReceive('sailingHasActiveBookings')->once()->with(1, 2)->andReturnTrue();
+        $repository->shouldNotReceive('deleteSailing');
+
+        $this->expectException(ValidationException::class);
+
+        (new FerryService($repository))->deleteSailing(1, 2);
     }
 }

@@ -42,6 +42,7 @@ use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderOrderDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderProductDataDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\CreatedProductDataDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\OrderQuestionsDTO;
+use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Domain\Question\QuestionVisibilityService;
@@ -77,6 +78,7 @@ class CompleteOrderHandler
         private readonly TransactionLockService $transactionLockService,
         private readonly QuestionRepositoryInterface $questionRepository,
         private readonly QuestionVisibilityService $questionVisibilityService,
+        private readonly ?FerryCheckoutService $ferryCheckoutService = null,
     ) {}
 
     /**
@@ -109,7 +111,15 @@ class CompleteOrderHandler
             );
             $orderAnswers = $this->answersByQuestionId($orderDTO->questions);
 
-            $this->createAttendees($orderData->products, $order, $orderDTO, $eventSettings, $questionsById, $orderAnswers);
+            $this->createAttendees(
+                $orderData->products,
+                $order,
+                $orderDTO,
+                $eventSettings,
+                $questionsById,
+                $orderAnswers,
+                $orderData->community_rules,
+            );
 
             if ($orderData->order->questions) {
                 $this->createOrderQuestions($orderDTO->questions, $order, $questionsById, $orderAnswers);
@@ -152,6 +162,7 @@ class CompleteOrderHandler
         EventSettingDomainObject $eventSettings,
         Collection $questionsById,
         array $orderAnswers,
+        ?array $communityRules,
     ): void {
         $inserts = [];
         $createdProductData = collect();
@@ -236,6 +247,8 @@ class CompleteOrderHandler
         if ($orderHasSeatClaims) {
             $this->seatClaimService->pairWithAttendees($order->getId());
         }
+
+        $this->ferryCheckoutService?->saveForAttendees($order, $createdProductData, $communityRules);
 
         $this->createProductQuestions(
             createdAttendees: $createdProductData,

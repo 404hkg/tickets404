@@ -32,5 +32,7 @@ interface FerryRepositoryInterface
 
     public function deleteSailing(int $eventId, int $id): void;
 
+    public function sailingHasActiveBookings(int $eventId, int $id): bool;
+
     public function timezone(int $eventId): string;
 }

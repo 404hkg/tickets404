@@ -94,6 +94,32 @@ class FerryRepository implements FerryRepositoryInterface
         DB::table('event_ferry_sailings')->where('event_id', $eventId)->where('id', $id)->whereNull('deleted_at')->update(['deleted_at' => now(), 'updated_at' => now()]);
     }
 
+    public function sailingHasActiveBookings(int $eventId, int $id): bool
+    {
+        return DB::table('attendee_ferry_bookings')
+            ->join('orders', 'orders.id', '=', 'attendee_ferry_bookings.order_id')
+            ->where('attendee_ferry_bookings.event_id', $eventId)
+            ->where('attendee_ferry_bookings.ferry_sailing_id', $id)
+            ->whereIn('attendee_ferry_bookings.status', ['RESERVED', 'CONFIRMED'])
+            ->where(function ($refund) {
+                $refund->whereNull('orders.refund_status')->orWhere('orders.refund_status', '!=', 'REFUNDED');
+            })
+            ->where(function ($query) {
+                $query->where(function ($reserved) {
+                    $reserved->where('orders.status', 'RESERVED')->where('orders.reserved_until', '>', now());
+                })
+                    ->orWhere('orders.status', 'AWAITING_OFFLINE_PAYMENT')
+                    ->orWhere(function ($completed) {
+                        $completed->where('orders.status', 'COMPLETED')
+                            ->whereIn('orders.payment_status', ['PAYMENT_RECEIVED', 'NO_PAYMENT_REQUIRED'])
+                            ->where(function ($refund) {
+                                $refund->whereNull('orders.refund_status')->orWhere('orders.refund_status', '!=', 'REFUNDED');
+                            });
+                    });
+            })
+            ->exists();
+    }
+
     public function timezone(int $eventId): string
     {
         return DB::table('events')->where('id', $eventId)->value('timezone') ?? 'UTC';

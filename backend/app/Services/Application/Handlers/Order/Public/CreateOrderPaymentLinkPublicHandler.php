@@ -24,6 +24,7 @@ use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\Interfaces\WaitlistEntryRepositoryInterface;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderPaymentLinkTokenService;
+use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
 use Illuminate\Contracts\Mail\Mailer;
 use Illuminate\Database\DatabaseManager;
@@ -41,6 +42,7 @@ class CreateOrderPaymentLinkPublicHandler
         private readonly TransactionLockService $transactionLockService,
         private readonly DatabaseManager $databaseManager,
         private readonly Mailer $mailer,
+        private readonly ?FerryCheckoutService $ferryCheckoutService = null,
     ) {}
 
     /**
@@ -61,6 +63,7 @@ class CreateOrderPaymentLinkPublicHandler
 
             if ($order->isOrderAwaitingOfflinePayment()) {
                 $this->validatePlacedOrder($order, $event->getEventSettings());
+                $this->ferryCheckoutService?->assertCheckoutRequirementsMet($order);
 
                 if (! $order->hasPaymentLink()) {
                     $order = $this->createLinkForPlacedOrder($order);
@@ -71,6 +74,7 @@ class CreateOrderPaymentLinkPublicHandler
                 }
 
                 $this->validateReservedOrder($order, $event->getEventSettings());
+                $this->ferryCheckoutService?->assertCheckoutRequirementsMet($order);
 
                 if (! $order->hasPaymentLink()) {
                     $order = $this->createLinkForReservedOrder($order, $event);

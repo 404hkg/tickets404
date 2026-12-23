@@ -16,5 +16,6 @@ class CompleteOrderDTO extends BaseDTO
         #[CollectionOf(CompleteOrderProductDataDTO::class)]
         public Collection $products,
         public int $event_id,
+        public ?array $community_rules = null,
     ) {}
 }

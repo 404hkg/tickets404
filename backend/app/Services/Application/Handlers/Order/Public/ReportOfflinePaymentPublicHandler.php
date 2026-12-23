@@ -14,6 +14,7 @@ use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Domain\Mail\TeamOrderNotificationRecipientService;
+use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
 use Illuminate\Contracts\Mail\Mailer;
 use Illuminate\Database\DatabaseManager;
@@ -28,6 +29,7 @@ class ReportOfflinePaymentPublicHandler
         private readonly TransactionLockService $transactionLockService,
         private readonly DatabaseManager $databaseManager,
         private readonly Mailer $mailer,
+        private readonly ?FerryCheckoutService $ferryCheckoutService = null,
     ) {}
 
     /**
@@ -46,6 +48,8 @@ class ReportOfflinePaymentPublicHandler
             if ($order === null) {
                 throw new ResourceNotFoundException(__('Order not found'));
             }
+
+            $this->ferryCheckoutService?->assertCheckoutRequirementsMet($order);
 
             $event = $this->eventRepository
                 ->loadRelation(new Relationship(OrganizerDomainObject::class, name: 'organizer'))
