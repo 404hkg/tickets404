@@ -1,0 +1,47 @@
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {ferryClient, FerryPierInput, FerrySailingInput} from "../api/ferry.client";
+import {IdParam} from "../types";
+
+export const useFerry = (eventId: IdParam) => {
+    const queryClient = useQueryClient();
+    const queryKey = ["ferry", eventId];
+    const invalidate = () => queryClient.invalidateQueries({queryKey});
+    const piers = useQuery({
+        queryKey: [...queryKey, "piers"],
+        queryFn: () => ferryClient.piers(eventId),
+        enabled: !!eventId,
+    });
+    const sailings = useQuery({
+        queryKey: [...queryKey, "sailings"],
+        queryFn: () => ferryClient.sailings(eventId),
+        enabled: !!eventId,
+    });
+    const savePier = useMutation({
+        mutationFn: ({pier, id}: {pier: FerryPierInput; id?: number}) => ferryClient.savePier(eventId, pier, id),
+        onSuccess: invalidate,
+    });
+    const deletePier = useMutation({
+        mutationFn: (id: number) => ferryClient.deletePier(eventId, id),
+        onSuccess: invalidate,
+    });
+    const reorderPiers = useMutation({
+        mutationFn: (ids: number[]) => ferryClient.reorderPiers(eventId, ids),
+        onSuccess: invalidate,
+    });
+    const saveSailing = useMutation({
+        mutationFn: ({sailing, id}: {sailing: FerrySailingInput; id?: number}) =>
+            ferryClient.saveSailing(eventId, sailing, id),
+        onSuccess: invalidate,
+    });
+    const deleteSailing = useMutation({
+        mutationFn: (id: number) => ferryClient.deleteSailing(eventId, id),
+        onSuccess: invalidate,
+    });
+    const copy = useMutation({
+        mutationFn: ({sourceEventId, daysShift}: {sourceEventId: number; daysShift: number}) =>
+            ferryClient.copy(eventId, sourceEventId, daysShift),
+        onSuccess: invalidate,
+    });
+
+    return {piers, sailings, savePier, deletePier, reorderPiers, saveSailing, deleteSailing, copy};
+};

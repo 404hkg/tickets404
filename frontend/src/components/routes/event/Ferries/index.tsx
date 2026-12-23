@@ -1,0 +1,306 @@
+import {t} from "@lingui/macro";
+import {
+    ActionIcon, Alert, Badge, Button, Checkbox, ColorInput, Group, NumberInput, Progress, Select,
+    Stack, Table, Text, Textarea, TextInput, Title,
+} from "@mantine/core";
+import {useForm} from "@mantine/form";
+import {IconArrowDown, IconArrowUp, IconPencil, IconTrash} from "@tabler/icons-react";
+import dayjs from "dayjs";
+import {useState} from "react";
+import {useParams} from "react-router";
+import {FerryDirection, FerryPier, FerrySailing, FerrySymbol} from "../../../../api/ferry.client";
+import {useFormErrorResponseHandler} from "../../../../hooks/useFormErrorResponseHandler";
+import {useAccess} from "../../../../hooks/useAccess";
+import {useGetEvent} from "../../../../queries/useGetEvent";
+import {useGetEvents} from "../../../../queries/useGetEvents";
+import {useFerry} from "../../../../queries/useFerry";
+import {confirmationDialog} from "../../../../utilites/confirmationDialog";
+import {prettyDate} from "../../../../utilites/dates";
+import {showError, showSuccess} from "../../../../utilites/notifications";
+import {CreateButton} from "../../../common/CreateButton";
+import {Modal, ModalFooter} from "../../../common/Modal";
+import {PageBody} from "../../../common/PageBody";
+import {PageTitle} from "../../../common/PageTitle";
+import {RequirePermission, WriteAccess} from "../../../common/WriteAccess";
+
+type FerryActions = ReturnType<typeof useFerry>;
+const symbols: Record<FerrySymbol, string> = {circle: "●", triangle: "▲", square: "■", diamond: "◆", star: "★"};
+
+function PierModal({pier, actions, onClose}: {pier: FerryPier | null; actions: FerryActions; onClose: () => void}) {
+    const handleError = useFormErrorResponseHandler();
+    const form = useForm({
+        initialValues: {
+            name: pier?.name ?? "",
+            short_description: pier?.short_description ?? "",
+            colour: pier?.colour ?? "#228be6",
+            symbol: pier?.symbol ?? "circle" as FerrySymbol,
+            is_tbc: pier?.is_tbc ?? false,
+        },
+        validate: {
+            name: value => value.trim() ? null : t`Enter a pier name`,
+            colour: value => /^#[0-9a-f]{6}$/i.test(value) ? null : t`Enter a valid hex colour`,
+        },
+    });
+
+    return (
+        <Modal opened onClose={onClose} heading={pier ? t`Edit Pier` : t`Add Pier`} size="md">
+            <form onSubmit={form.onSubmit(async values => {
+                try {
+                    await actions.savePier.mutateAsync({
+                        id: pier?.id,
+                        pier: {...values, name: values.name.trim(), short_description: values.short_description.trim() || null},
+                    });
+                    showSuccess(pier ? t`Pier updated` : t`Pier added`);
+                    onClose();
+                } catch (error) {
+                    handleError(form, error);
+                }
+            })}>
+                <TextInput label={t`Name`} required {...form.getInputProps("name")}/>
+                <TextInput label={t`Short description`} {...form.getInputProps("short_description")}/>
+                <ColorInput label={t`Colour`} required format="hex" {...form.getInputProps("colour")}/>
+                <Select label={t`Symbol`} required allowDeselect={false} data={[
+                    {value: "circle", label: t`Circle`}, {value: "triangle", label: t`Triangle`},
+                    {value: "square", label: t`Square`}, {value: "diamond", label: t`Diamond`},
+                    {value: "star", label: t`Star`},
+                ]} {...form.getInputProps("symbol")}/>
+                <Checkbox label={t`To be confirmed`} {...form.getInputProps("is_tbc", {type: "checkbox"})}/>
+                <ModalFooter>
+                    <Button variant="default" onClick={onClose}>{t`Cancel`}</Button>
+                    <Button type="submit" loading={actions.savePier.isPending}>{t`Save`}</Button>
+                </ModalFooter>
+            </form>
+        </Modal>
+    );
+}
+
+function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
+    sailing: FerrySailing | null; direction: FerryDirection; piers: FerryPier[];
+    actions: FerryActions; timezone: string; onClose: () => void;
+}) {
+    const handleError = useFormErrorResponseHandler();
+    const {can} = useAccess();
+    const canEditPrice = can("VIEW_FINANCIALS") && (!sailing || sailing.price != null);
+    const form = useForm({
+        initialValues: {
+            direction: sailing?.direction ?? direction,
+            departure_pier_id: sailing ? String(sailing.departure_pier_id) : "",
+            departs_at: sailing ? dayjs(sailing.departs_at).tz(timezone).format().slice(0, 16) : "",
+            arrives_at: sailing?.arrives_at ? dayjs(sailing.arrives_at).tz(timezone).format().slice(0, 16) : "",
+            arrival_label: sailing?.arrival_label ?? "",
+            boat_name: sailing?.boat_name ?? "",
+            capacity: sailing?.capacity ?? 1,
+            staff_hold: sailing?.staff_hold ?? 0,
+            description: sailing?.description ?? "",
+            price: Number(sailing?.price ?? 0),
+            is_hidden: sailing?.is_hidden ?? false,
+            sort_order: sailing?.sort_order ?? 0,
+        },
+        validate: {
+            departure_pier_id: value => value ? null : t`Choose a departure pier`,
+            departs_at: value => value ? null : t`Enter a departure time`,
+            arrives_at: (value, values) => value && value < values.departs_at ? t`Arrival must not be before departure` : null,
+            arrival_label: value => value.trim() ? null : t`Enter an arrival label`,
+            capacity: value => Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= 500 ? null : t`Capacity must be between 1 and 500`,
+            staff_hold: (value, values) => Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= Number(values.capacity) ? null : t`Staff hold must be between 0 and capacity`,
+            price: value => !canEditPrice || (String(value).trim() !== "" && Number(value) >= 0) ? null : t`Enter a valid price`,
+            sort_order: value => Number.isInteger(Number(value)) && Number(value) >= 0 ? null : t`Enter a valid sort order`,
+        },
+    });
+    const timeInZone = (value: string) => dayjs.tz(value, timezone).format();
+
+    return (
+        <Modal opened onClose={onClose} heading={sailing ? t`Edit Sailing` : t`Add Sailing`} size="lg">
+            <form onSubmit={form.onSubmit(async values => {
+                try {
+                    const {price, ...otherValues} = values;
+                    await actions.saveSailing.mutateAsync({
+                        id: sailing?.id,
+                        sailing: {
+                            ...otherValues,
+                            departure_pier_id: Number(values.departure_pier_id),
+                            departs_at: timeInZone(values.departs_at),
+                            arrives_at: values.arrives_at ? timeInZone(values.arrives_at) : null,
+                            arrival_label: values.arrival_label.trim(),
+                            boat_name: values.boat_name.trim() || null,
+                            description: values.description.trim() || null,
+                            capacity: Number(values.capacity),
+                            staff_hold: Number(values.staff_hold),
+                            ...(canEditPrice ? {price: Number(price)} : {}),
+                            sort_order: Number(values.sort_order),
+                        },
+                    });
+                    showSuccess(sailing ? t`Sailing updated` : t`Sailing added`);
+                    onClose();
+                } catch (error) {
+                    handleError(form, error);
+                }
+            })}>
+                <Select label={t`Direction`} required allowDeselect={false}
+                    data={[{value: "OUTBOUND", label: t`Getting there`}, {value: "RETURN", label: t`Getting back`}]}
+                    {...form.getInputProps("direction")}/>
+                <Select label={t`Departure pier`} required searchable data={piers.map(pier => ({value: String(pier.id), label: pier.name}))} {...form.getInputProps("departure_pier_id")}/>
+                <TextInput type="datetime-local" label={t`Departure time`} description={timezone} required {...form.getInputProps("departs_at")}/>
+                <TextInput type="datetime-local" label={t`Arrival time`} description={timezone} {...form.getInputProps("arrives_at")}/>
+                <TextInput label={t`Arrival label`} required {...form.getInputProps("arrival_label")}/>
+                <TextInput label={t`Boat name`} {...form.getInputProps("boat_name")}/>
+                <NumberInput label={t`Capacity`} required min={1} max={500} allowDecimal={false} {...form.getInputProps("capacity")}/>
+                <NumberInput label={t`Staff hold`} required min={0} max={Number(form.values.capacity)} allowDecimal={false} {...form.getInputProps("staff_hold")}/>
+                <Textarea label={t`Description`} {...form.getInputProps("description")}/>
+                {canEditPrice && <NumberInput label={t`Price`} required min={0} decimalScale={2} {...form.getInputProps("price")}/>}
+                <NumberInput label={t`Sort order`} min={0} allowDecimal={false} {...form.getInputProps("sort_order")}/>
+                <Checkbox label={t`Hidden`} {...form.getInputProps("is_hidden", {type: "checkbox"})}/>
+                <ModalFooter>
+                    <Button variant="default" onClick={onClose}>{t`Cancel`}</Button>
+                    <Button type="submit" loading={actions.saveSailing.isPending}>{t`Save`}</Button>
+                </ModalFooter>
+            </form>
+        </Modal>
+    );
+}
+
+function CopyModal({eventId, actions, onClose}: {eventId: string | undefined; actions: FerryActions; onClose: () => void}) {
+    const [page, setPage] = useState(1);
+    const [search, setSearch] = useState("");
+    const [sourceId, setSourceId] = useState<string | null>(null);
+    const [daysShift, setDaysShift] = useState<number | string>(0);
+    const {data, isLoading, isError} = useGetEvents({pageNumber: page, perPage: 50, query: search});
+    const options = (data?.data ?? []).filter(event => event.id != null && String(event.id) !== eventId)
+        .map(event => ({value: String(event.id), label: event.title}));
+
+    return (
+        <Modal opened onClose={onClose} heading={t`Copy Ferry Schedule`} size="md">
+            <form onSubmit={async event => {
+                event.preventDefault();
+                if (!sourceId || daysShift === "" || !Number.isInteger(Number(daysShift))) return;
+                try {
+                    await actions.copy.mutateAsync({sourceEventId: Number(sourceId), daysShift: Number(daysShift)});
+                    showSuccess(t`Ferry schedule copied`);
+                    onClose();
+                } catch {
+                    showError(t`Could not copy the ferry schedule. Please try again.`);
+                }
+            }}>
+                <Text size="sm">{t`Piers and sailings will be added to this event.`}</Text>
+                {isError && <Alert color="red">{t`Could not load events. Please try again.`}</Alert>}
+                <TextInput label={t`Search events`} value={search} onChange={event => {setSearch(event.currentTarget.value); setPage(1); setSourceId(null);}}/>
+                <Select label={t`Source event`} placeholder={isLoading ? t`Loading...` : t`Select an event`}
+                    data={options} value={sourceId} onChange={setSourceId} searchable required disabled={isLoading || isError}/>
+                <Group>
+                    <Button type="button" variant="subtle" disabled={page <= 1} onClick={() => {setPage(page - 1); setSourceId(null);}}>{t`Previous`}</Button>
+                    <Button type="button" variant="subtle" disabled={!data?.meta?.last_page || page >= Number(data.meta.last_page)} onClick={() => {setPage(page + 1); setSourceId(null);}}>{t`Next`}</Button>
+                </Group>
+                <NumberInput label={t`Shift dates by days`} value={daysShift} onChange={setDaysShift} allowDecimal={false} required/>
+                <ModalFooter>
+                    <Button variant="default" onClick={onClose}>{t`Cancel`}</Button>
+                    <Button type="submit" disabled={!sourceId || daysShift === ""} loading={actions.copy.isPending}>{t`Copy`}</Button>
+                </ModalFooter>
+            </form>
+        </Modal>
+    );
+}
+
+function FerryContent() {
+    const {eventId} = useParams();
+    const {data: event} = useGetEvent(eventId);
+    const {can} = useAccess();
+    const timezone = event?.timezone || "UTC";
+    const actions = useFerry(eventId);
+    const [pierModal, setPierModal] = useState<FerryPier | "new" | null>(null);
+    const [sailingModal, setSailingModal] = useState<{sailing: FerrySailing | null; direction: FerryDirection} | null>(null);
+    const [copyOpen, setCopyOpen] = useState(false);
+    const piers = [...(actions.piers.data ?? [])].sort((a, b) => a.sort_order - b.sort_order);
+    const pierById = new Map(piers.map(pier => [pier.id, pier]));
+
+    const movePier = async (index: number, step: number) => {
+        const ids = piers.map(pier => pier.id);
+        const target = index + step;
+        if (target < 0 || target >= ids.length) return;
+        [ids[index], ids[target]] = [ids[target], ids[index]];
+        try {
+            await actions.reorderPiers.mutateAsync(ids);
+        } catch {
+            showError(t`Could not reorder piers. Please try again.`);
+        }
+
+    };
+
+    return (
+        <PageBody>
+            <PageTitle>{t`Ferries`}</PageTitle>
+            {(actions.piers.isError || actions.sailings.isError) && <Alert color="red">{t`Could not load ferry information. Please try again.`}</Alert>}
+            <Stack gap="xl">
+                <Group justify="space-between">
+                    <Title order={2}>{t`Piers`}</Title>
+                    <Group>
+                        <WriteAccess><Button variant="default" onClick={() => setCopyOpen(true)}>{t`Copy from event`}</Button></WriteAccess>
+                        <CreateButton onClick={() => setPierModal("new")}>{t`Add Pier`}</CreateButton>
+                    </Group>
+                </Group>
+                {actions.piers.isLoading ? <Text>{t`Loading...`}</Text> : actions.piers.isSuccess && (
+                    piers.length === 0 ? <Text>{t`No piers yet.`}</Text> :
+                    <Table><Table.Tbody>{piers.map((pier, index) => (
+                        <Table.Tr key={pier.id}>
+                            <Table.Td><Text component="span" c={pier.colour}>{symbols[pier.symbol]}</Text> {pier.name} {pier.is_tbc && <Badge>{t`TBC`}</Badge>}{pier.short_description && <Text size="sm">{pier.short_description}</Text>}</Table.Td>
+                            <Table.Td><WriteAccess><Group justify="flex-end" gap="xs">
+                                <ActionIcon variant="subtle" aria-label={t`Move pier up`} disabled={index === 0 || actions.reorderPiers.isPending} onClick={() => movePier(index, -1)}><IconArrowUp size={18}/></ActionIcon>
+                                <ActionIcon variant="subtle" aria-label={t`Move pier down`} disabled={index === piers.length - 1 || actions.reorderPiers.isPending} onClick={() => movePier(index, 1)}><IconArrowDown size={18}/></ActionIcon>
+                                <ActionIcon variant="subtle" aria-label={t`Edit pier`} onClick={() => setPierModal(pier)}><IconPencil size={18}/></ActionIcon>
+                                <ActionIcon variant="subtle" color="red" aria-label={t`Delete pier`} onClick={() => confirmationDialog(t`Delete this pier?`, () => {
+                                    actions.deletePier.mutate(pier.id, {onError: () => showError(t`Could not delete the pier. Piers in use cannot be deleted.`)});
+                                }, {destructive: true})}><IconTrash size={18}/></ActionIcon>
+                            </Group></WriteAccess></Table.Td>
+                        </Table.Tr>
+                    ))}</Table.Tbody></Table>
+                )}
+                {(["OUTBOUND", "RETURN"] as FerryDirection[]).map(direction => {
+                    const sailings = (actions.sailings.data ?? []).filter(sailing => sailing.direction === direction)
+                        .sort((a, b) => Date.parse(a.departs_at) - Date.parse(b.departs_at));
+                    return <Stack key={direction}>
+                        <Group justify="space-between">
+                            <Title order={2}>{direction === "OUTBOUND" ? t`Getting there` : t`Getting back`}</Title>
+                            <CreateButton disabled={!piers.length || !event} onClick={() => setSailingModal({sailing: null, direction})}>{t`Add Sailing`}</CreateButton>
+                        </Group>
+                        {actions.sailings.isLoading ? <Text>{t`Loading...`}</Text> : actions.sailings.isSuccess && (
+                            sailings.length === 0 ? <Text>{t`No sailings yet.`}</Text> :
+                            <Table><Table.Tbody>{sailings.map(sailing => {
+                                const pier = pierById.get(sailing.departure_pier_id);
+                                const guests = sailing.seats_available;
+                                const staff = sailing.staff_hold;
+                                const capacity = sailing.capacity;
+                                return <Table.Tr key={sailing.id}>
+                                    <Table.Td>
+                                        {pier ? <><Text component="span" c={pier.colour}>{symbols[pier.symbol]}</Text> {pier.name} {pier.is_tbc && <Badge>{t`TBC`}</Badge>}</> : t`Unknown pier`}
+                                        <Text size="sm">{prettyDate(sailing.departs_at, timezone)}{sailing.arrives_at ? ` – ${prettyDate(sailing.arrives_at, timezone)}` : ""}</Text>
+                                        <Text size="sm">{sailing.arrival_label}{sailing.boat_name ? ` · ${sailing.boat_name}` : ""}</Text>
+                                    </Table.Td>
+                                    <Table.Td>
+                                        <Text size="sm">{t`Staff: ${staff} · Guest seats: ${guests} · Capacity: ${capacity}`}</Text>
+                                        <Progress.Root size="lg" aria-label={t`Staff hold and guest seats`}>
+                                            <Progress.Section value={sailing.staff_hold / sailing.capacity * 100} color="orange"/>
+                                            <Progress.Section value={guests / sailing.capacity * 100} color="blue"/>
+                                        </Progress.Root>
+                                    </Table.Td>
+                                    <Table.Td>{can("VIEW_FINANCIALS") && sailing.price != null && (Number(sailing.price) === 0 ? t`Included` : `${event?.currency ?? ""} ${Number(sailing.price).toFixed(2)}`)} {sailing.is_hidden && <Badge>{t`Hidden`}</Badge>}</Table.Td>
+                                    <Table.Td><WriteAccess><Group justify="flex-end" gap="xs">
+                                        <ActionIcon variant="subtle" aria-label={t`Edit sailing`} onClick={() => setSailingModal({sailing, direction})}><IconPencil size={18}/></ActionIcon>
+                                        <ActionIcon variant="subtle" color="red" aria-label={t`Delete sailing`} onClick={() => confirmationDialog(t`Delete this sailing?`, () => {
+                                            actions.deleteSailing.mutate(sailing.id, {onError: () => showError(t`Could not delete the sailing.`)});
+                                        }, {destructive: true})}><IconTrash size={18}/></ActionIcon>
+                                    </Group></WriteAccess></Table.Td>
+                                </Table.Tr>;
+                            })}</Table.Tbody></Table>
+                        )}
+                    </Stack>;
+                })}
+            </Stack>
+            {pierModal && <PierModal pier={pierModal === "new" ? null : pierModal} actions={actions} onClose={() => setPierModal(null)}/>}
+            {sailingModal && <SailingModal {...sailingModal} piers={piers} timezone={timezone} actions={actions} onClose={() => setSailingModal(null)}/>}
+            {copyOpen && <CopyModal eventId={eventId} actions={actions} onClose={() => setCopyOpen(false)}/>}
+        </PageBody>
+    );
+}
+
+export default function Ferry() {
+    return <RequirePermission permission="EDIT"><FerryContent/></RequirePermission>;
+}

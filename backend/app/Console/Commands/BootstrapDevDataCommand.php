@@ -26,6 +26,7 @@ use HiEvents\Services\Application\Handlers\Product\DTO\UpsertProductDTO;
 use HiEvents\Services\Application\Handlers\PromoCode\CreatePromoCodeHandler;
 use HiEvents\Services\Application\Handlers\PromoCode\DTO\UpsertPromoCodeDTO;
 use HiEvents\Services\Domain\Auth\LoginService;
+use HiEvents\Services\Domain\Ferry\FerryService;
 use HiEvents\Services\Domain\Product\DTO\ProductPriceDTO;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -49,6 +50,7 @@ class BootstrapDevDataCommand extends Command
         CreateAffiliateHandler $createAffiliateHandler,
         GenerateOccurrencesFromRuleHandler $generateOccurrencesHandler,
         LoginService $loginService,
+        FerryService $ferryService,
     ): int {
         if (app()->environment('production') && ! $this->option('force')) {
             $this->error('Refusing to run in production. Pass --force to override.');
@@ -98,6 +100,15 @@ class BootstrapDevDataCommand extends Command
             category: EventCategory::MUSIC,
             status: EventStatus::LIVE->name,
         ));
+
+        if (! app()->environment('production')) {
+            $ferryService->savePier($singleEvent->getId(), [
+                'name' => 'Central Pier No. 9', 'colour' => '#1c7ed6', 'symbol' => 'circle', 'sort_order' => 0,
+            ]);
+            $ferryService->savePier($singleEvent->getId(), [
+                'name' => 'Cheung Chau Public Pier', 'colour' => '#f08c00', 'symbol' => 'triangle', 'sort_order' => 1, 'is_tbc' => true,
+            ]);
+        }
 
         $recurringEvent = $createEventHandler->handle(new CreateEventDTO(
             title: 'Bootstrap Recurring Event',
