@@ -20,6 +20,7 @@ use HiEvents\Enterprise\Sso\Repository\Eloquent\AccountSsoConnectionRepository;
 use HiEvents\Enterprise\Sso\Repository\Eloquent\AccountSsoDomainRepository;
 use HiEvents\Enterprise\Sso\Repository\Interfaces\AccountSsoConnectionRepositoryInterface;
 use HiEvents\Enterprise\Sso\Repository\Interfaces\AccountSsoDomainRepositoryInterface;
+use HiEvents\Repository\CommunityRulesRepository;
 use HiEvents\Repository\Eloquent\AccountAttributionRepository;
 use HiEvents\Repository\Eloquent\AccountConfigurationRepository;
 use HiEvents\Repository\Eloquent\AccountDeletionRequestRepository;
@@ -119,6 +120,7 @@ use HiEvents\Repository\Interfaces\AttendeeCheckInRepositoryInterface;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\CapacityAssignmentRepositoryInterface;
 use HiEvents\Repository\Interfaces\CheckInListRepositoryInterface;
+use HiEvents\Repository\Interfaces\CommunityRulesRepositoryInterface;
 use HiEvents\Repository\Interfaces\EmailDeliveryRepositoryInterface;
 use HiEvents\Repository\Interfaces\EmailTemplateRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventDailyStatisticRepositoryInterface;
@@ -190,6 +192,7 @@ class RepositoryServiceProvider extends ServiceProvider
      * @todo - find a way to auto-bind these
      */
     private static array $interfaceToConcreteMap = [
+        CommunityRulesRepositoryInterface::class => CommunityRulesRepository::class,
         FerryRepositoryInterface::class => FerryRepository::class,
         UserRepositoryInterface::class => UserRepository::class,
         UserTrustedDeviceRepositoryInterface::class => UserTrustedDeviceRepository::class,
