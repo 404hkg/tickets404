@@ -26,6 +26,7 @@ use HiEvents\Services\Application\Handlers\Product\DTO\UpsertProductDTO;
 use HiEvents\Services\Application\Handlers\PromoCode\CreatePromoCodeHandler;
 use HiEvents\Services\Application\Handlers\PromoCode\DTO\UpsertPromoCodeDTO;
 use HiEvents\Services\Domain\Auth\LoginService;
+use HiEvents\Services\Domain\CommunityRules\CommunityRulesService;
 use HiEvents\Services\Domain\Ferry\FerryService;
 use HiEvents\Services\Domain\Product\DTO\ProductPriceDTO;
 use Illuminate\Console\Command;
@@ -51,6 +52,7 @@ class BootstrapDevDataCommand extends Command
         GenerateOccurrencesFromRuleHandler $generateOccurrencesHandler,
         LoginService $loginService,
         FerryService $ferryService,
+        CommunityRulesService $communityRulesService,
     ): int {
         if (app()->environment('production') && ! $this->option('force')) {
             $this->error('Refusing to run in production. Pass --force to override.');
@@ -108,6 +110,7 @@ class BootstrapDevDataCommand extends Command
             $ferryService->savePier($singleEvent->getId(), [
                 'name' => 'Cheung Chau Public Pier', 'colour' => '#f08c00', 'symbol' => 'triangle', 'sort_order' => 1, 'is_tbc' => true,
             ]);
+            $this->seedCommunityRules($singleEvent->getId(), $communityRulesService);
         }
 
         $recurringEvent = $createEventHandler->handle(new CreateEventDTO(
@@ -252,6 +255,52 @@ class BootstrapDevDataCommand extends Command
                 'default_for_currency' => $currency,
                 'created_at' => now(),
                 'updated_at' => now(),
+            ]);
+        }
+    }
+
+    private function seedCommunityRules(int $eventId, CommunityRulesService $communityRulesService): void
+    {
+        $rules = [
+            [
+                'title' => 'Keep the location secret',
+                'body' => 'Keep the location of the festival secret; do not share it on social media.',
+                'short_reminder' => 'Keep the location secret — do not share it on social media.',
+            ],
+            [
+                'title' => 'Post with care, and only afterwards',
+                'body' => 'Be mindful of what you share on social media: keep out incriminating and identifying elements, and only post after the event is finished.',
+                'short_reminder' => 'Post only after the event, without identifying or incriminating details.',
+            ],
+            [
+                'title' => 'Respect the island',
+                'body' => 'Respect the island: clean up after yourselves.',
+                'short_reminder' => 'Respect the island and clean up after yourselves.',
+            ],
+            [
+                'title' => 'Respect each other',
+                'body' => 'Respect other people: you may be refused entry at future events if there are reports of misconduct.',
+                'short_reminder' => 'Respect everyone — misconduct may lead to being refused entry.',
+            ],
+            [
+                'title' => "You're responsible for your group",
+                'body' => 'As the ticket buyer, you agree on behalf of everyone in your order and are responsible for telling them all of these rules.',
+                'short_reminder' => 'The buyer is responsible for sharing these rules with their group.',
+                'is_group_only' => true,
+            ],
+        ];
+
+        $communityRulesService->saveSettings($eventId, [
+            'is_enabled' => true,
+            'confirmation_phrase' => "I'll respect the island",
+        ]);
+
+        foreach ($rules as $sortOrder => $rule) {
+            $communityRulesService->saveRule($eventId, [
+                ...$rule,
+                'is_group_only' => $rule['is_group_only'] ?? false,
+                'is_active' => true,
+                'sort_order' => $sortOrder,
             ]);
         }
     }

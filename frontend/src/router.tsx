@@ -583,6 +583,13 @@ export const router: RouteObject[] = [
                 }
             },
             {
+                path: "community-rules",
+                async lazy() {
+                    const CommunityRules = await import("./components/routes/event/CommunityRules");
+                    return { Component: CommunityRules.default };
+                }
+            },
+            {
                 path: "check-in",
                 async lazy() {
                     const CheckIn = await import("./components/routes/event/CheckInLists");

@@ -1,0 +1,197 @@
+import {t} from "@lingui/macro";
+import {ActionIcon, Alert, Button, Checkbox, Group, Select, Stack, Switch, Table, Text, Textarea, TextInput, Title} from "@mantine/core";
+import {useForm} from "@mantine/form";
+import {IconArrowDown, IconArrowUp, IconPencil, IconTrash} from "@tabler/icons-react";
+import {useState} from "react";
+import {useParams} from "react-router";
+import {CommunityRule, CommunityRuleInput, CommunityRuleSettings} from "../../../../api/communityRules.client";
+import {useFormErrorResponseHandler} from "../../../../hooks/useFormErrorResponseHandler";
+import {useCommunityRules} from "../../../../queries/useCommunityRules";
+import {useGetEvents} from "../../../../queries/useGetEvents";
+import {confirmationDialog} from "../../../../utilites/confirmationDialog";
+import {showError, showSuccess} from "../../../../utilites/notifications";
+import {CreateButton} from "../../../common/CreateButton";
+import {Modal, ModalFooter} from "../../../common/Modal";
+import {PageBody} from "../../../common/PageBody";
+import {PageTitle} from "../../../common/PageTitle";
+import {RequirePermission, WriteAccess} from "../../../common/WriteAccess";
+
+type Actions = ReturnType<typeof useCommunityRules>;
+
+function SettingsForm({settings, actions}: {settings: CommunityRuleSettings; actions: Actions}) {
+    const handleError = useFormErrorResponseHandler();
+    const rulesVersion = settings.rules_version;
+    const form = useForm({
+        initialValues: {is_enabled: settings.is_enabled, confirmation_phrase: settings.confirmation_phrase ?? ""},
+        validate: {confirmation_phrase: value => value.trim() ? null : t`Required`},
+    });
+
+    return <form onSubmit={form.onSubmit(async values => {
+        try {
+            await actions.saveSettings.mutateAsync({...values, confirmation_phrase: values.confirmation_phrase.trim()});
+            showSuccess(t`Changes saved`);
+        } catch (error) {
+            handleError(form, error);
+        }
+    })}>
+        <Stack>
+            <Switch label={t`Enable community rules`} {...form.getInputProps("is_enabled", {type: "checkbox"})}/>
+            <TextInput label={t`Confirmation phrase`} required maxLength={120} {...form.getInputProps("confirmation_phrase")}/>
+            <Text size="sm">{t`Rules version: ${rulesVersion}`}</Text>
+            <Group><Button type="submit" loading={actions.saveSettings.isPending}>{t`Save settings`}</Button></Group>
+        </Stack>
+    </form>;
+}
+
+function RuleModal({rule, actions, onClose}: {rule: CommunityRule | null; actions: Actions; onClose: () => void}) {
+    const handleError = useFormErrorResponseHandler();
+    const form = useForm({
+        initialValues: {
+            title: rule?.title ?? "",
+            body: rule?.body ?? "",
+            short_reminder: rule?.short_reminder ?? "",
+            is_group_only: rule?.is_group_only ?? false,
+            is_active: rule?.is_active ?? true,
+        },
+        validate: {
+            title: value => value.trim() ? null : t`Required`,
+            body: value => value.trim() ? null : t`Required`,
+            short_reminder: value => value.trim() ? null : t`Required`,
+        },
+    });
+
+    return <Modal opened onClose={onClose} heading={rule ? t`Edit rule` : t`Add rule`} size="md">
+        <form onSubmit={form.onSubmit(async values => {
+            try {
+                await actions.saveRule.mutateAsync({
+                    id: rule?.id,
+                    rule: {...values, title: values.title.trim(), body: values.body.trim(), short_reminder: values.short_reminder.trim()},
+                });
+                showSuccess(t`Rules saved`);
+                onClose();
+            } catch (error) {
+                handleError(form, error);
+            }
+        })}>
+            <TextInput label={t`Title`} required maxLength={120} {...form.getInputProps("title")}/>
+            <Textarea label={t`Body`} required {...form.getInputProps("body")}/>
+            <TextInput label={t`Short reminder`} required maxLength={160} {...form.getInputProps("short_reminder")}/>
+            <Checkbox label={t`Group only`} {...form.getInputProps("is_group_only", {type: "checkbox"})}/>
+            <Checkbox label={t`Active`} {...form.getInputProps("is_active", {type: "checkbox"})}/>
+            <ModalFooter>
+                <Button variant="default" onClick={onClose}>{t`Cancel`}</Button>
+                <Button type="submit" loading={actions.saveRule.isPending}>{t`Save`}</Button>
+            </ModalFooter>
+        </form>
+    </Modal>;
+}
+
+function CopyModal({eventId, actions, onClose}: {eventId: string | undefined; actions: Actions; onClose: () => void}) {
+    const [page, setPage] = useState(1);
+    const [search, setSearch] = useState("");
+    const [sourceId, setSourceId] = useState<string | null>(null);
+    const {data, isLoading, isError} = useGetEvents({pageNumber: page, perPage: 50, query: search});
+    const options = (data?.data ?? []).filter(event => event.id != null && String(event.id) !== eventId)
+        .map(event => ({value: String(event.id), label: event.title}));
+
+    return <Modal opened onClose={onClose} heading={t`Copy from event`} size="md">
+        <form onSubmit={async event => {
+            event.preventDefault();
+            if (!sourceId) return;
+            try {
+                await actions.copy.mutateAsync(Number(sourceId));
+                showSuccess(t`Changes saved`);
+                onClose();
+            } catch {
+                showError(t`Something went wrong. Please try again.`);
+            }
+        }}>
+            <Alert color="orange">{t`Copying replaces all community rules and settings in this event.`}</Alert>
+            {isError && <Alert color="red">{t`Could not load events. Please try again.`}</Alert>}
+            <TextInput label={t`Search events`} value={search} onChange={event => {
+                setSearch(event.currentTarget.value); setPage(1); setSourceId(null);
+            }}/>
+            <Select label={t`Source event`} placeholder={isLoading ? t`Loading...` : t`Select an event`}
+                data={options} value={sourceId} onChange={setSourceId} searchable required disabled={isLoading || isError}/>
+            <Group>
+                <Button type="button" variant="subtle" disabled={page <= 1} onClick={() => {setPage(page - 1); setSourceId(null);}}>{t`Previous`}</Button>
+                <Button type="button" variant="subtle" disabled={!data?.meta?.last_page || page >= Number(data.meta.last_page)} onClick={() => {setPage(page + 1); setSourceId(null);}}>{t`Next`}</Button>
+            </Group>
+            <ModalFooter>
+                <Button variant="default" onClick={onClose}>{t`Cancel`}</Button>
+                <Button type="submit" disabled={!sourceId} loading={actions.copy.isPending}>{t`Copy`}</Button>
+            </ModalFooter>
+        </form>
+    </Modal>;
+}
+
+function CommunityRulesContent() {
+    const {eventId} = useParams();
+    const actions = useCommunityRules(eventId);
+    const [ruleModal, setRuleModal] = useState<CommunityRule | "new" | null>(null);
+    const [copyOpen, setCopyOpen] = useState(false);
+    const rules = [...(actions.rules.data?.rules ?? [])].sort((a, b) => a.sort_order - b.sort_order);
+    const settings = actions.rules.data?.settings;
+    const busy = actions.saveRule.isPending || actions.reorder.isPending || actions.deleteRule.isPending || actions.copy.isPending || actions.rules.isFetching;
+
+    const moveRule = async (index: number, step: number) => {
+        const ids = rules.map(rule => rule.id);
+        const target = index + step;
+        if (target < 0 || target >= ids.length) return;
+        [ids[index], ids[target]] = [ids[target], ids[index]];
+        try {
+            await actions.reorder.mutateAsync(ids);
+        } catch {
+            showError(t`Something went wrong. Please try again.`);
+        }
+    };
+
+    const toggleRule = async (rule: CommunityRule, field: "is_active" | "is_group_only", checked: boolean) => {
+        const input: CommunityRuleInput = {
+            title: rule.title, body: rule.body, short_reminder: rule.short_reminder,
+            is_active: rule.is_active, is_group_only: rule.is_group_only, [field]: checked,
+        };
+        try {
+            await actions.saveRule.mutateAsync({id: rule.id, rule: input});
+        } catch {
+            showError(t`Something went wrong. Please try again.`);
+        }
+    };
+
+    return <PageBody>
+        <PageTitle>{t`Community Rules`}</PageTitle>
+        {actions.rules.isError && <Alert color="red">{t`Could not load community rules. Please try again.`}</Alert>}
+        {actions.rules.isLoading && <Text>{t`Loading...`}</Text>}
+        {settings && <Stack gap="xl">
+            <WriteAccess><SettingsForm key={`${settings.is_enabled}:${settings.confirmation_phrase}`} settings={settings} actions={actions}/></WriteAccess>
+            <Group justify="space-between">
+                <Title order={2}>{t`Community Rules`}</Title>
+                <Group>
+                    <WriteAccess><Button variant="default" disabled={busy} onClick={() => setCopyOpen(true)}>{t`Copy from event`}</Button></WriteAccess>
+                    <CreateButton disabled={busy} onClick={() => setRuleModal("new")}>{t`Add rule`}</CreateButton>
+                </Group>
+            </Group>
+            {rules.length === 0 ? <Text>{t`No rules yet.`}</Text> : <Table><Table.Tbody>{rules.map((rule, index) =>
+                <Table.Tr key={rule.id}>
+                    <Table.Td><Text fw={600}>{rule.title}</Text><Text size="sm">{rule.body}</Text><Text size="sm">{rule.short_reminder}</Text></Table.Td>
+                    <Table.Td><WriteAccess><Switch label={t`Active`} checked={rule.is_active} disabled={busy} onChange={event => toggleRule(rule, "is_active", event.currentTarget.checked)}/></WriteAccess></Table.Td>
+                    <Table.Td><WriteAccess><Switch label={t`Group only`} checked={rule.is_group_only} disabled={busy} onChange={event => toggleRule(rule, "is_group_only", event.currentTarget.checked)}/></WriteAccess></Table.Td>
+                    <Table.Td><WriteAccess><Group justify="flex-end" gap="xs">
+                        <ActionIcon variant="subtle" aria-label={t`Move up`} disabled={busy || index === 0} onClick={() => moveRule(index, -1)}><IconArrowUp size={18}/></ActionIcon>
+                        <ActionIcon variant="subtle" aria-label={t`Move down`} disabled={busy || index === rules.length - 1} onClick={() => moveRule(index, 1)}><IconArrowDown size={18}/></ActionIcon>
+                        <ActionIcon variant="subtle" aria-label={t`Edit rule`} disabled={busy} onClick={() => setRuleModal(rule)}><IconPencil size={18}/></ActionIcon>
+                        <ActionIcon variant="subtle" color="red" aria-label={t`Delete rule`} disabled={busy} onClick={() => confirmationDialog(t`Delete this rule?`, () => {
+                            actions.deleteRule.mutate(rule.id, {onError: () => showError(t`Something went wrong. Please try again.`)});
+                        }, {destructive: true})}><IconTrash size={18}/></ActionIcon>
+                    </Group></WriteAccess></Table.Td>
+                </Table.Tr>
+            )}</Table.Tbody></Table>}
+        </Stack>}
+        {ruleModal && <RuleModal rule={ruleModal === "new" ? null : ruleModal} actions={actions} onClose={() => setRuleModal(null)}/>}
+        {copyOpen && <CopyModal eventId={eventId} actions={actions} onClose={() => setCopyOpen(false)}/>}
+    </PageBody>;
+}
+
+export default function CommunityRules() {
+    return <RequirePermission permission="EDIT"><CommunityRulesContent/></RequirePermission>;
+}

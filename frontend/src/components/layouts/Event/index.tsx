@@ -28,6 +28,7 @@ import {
     IconUsersGroup,
     IconWebhook,
     IconListCheck,
+    IconShieldCheck,
 } from "@tabler/icons-react";
 import {useAccess} from "../../../hooks/useAccess.ts";
 import {t} from "@lingui/macro";
@@ -160,6 +161,7 @@ const EventLayout = () => {
             showWhen: () => event?.type !== EventType.RECURRING,
         },
         {link: 'ferry', label: t`Ferries`, icon: IconShip, showWhen: () => can('EDIT')},
+        {link: 'community-rules', label: t`Community Rules`, icon: IconShieldCheck, showWhen: () => can('EDIT')},
 
         // 5. INTEGRATIONS
         {label: t`Integrations`},

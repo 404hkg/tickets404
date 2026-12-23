@@ -191,6 +191,7 @@ use HiEvents\Http\Actions\CheckInLists\UpdateCheckInListAction;
 use HiEvents\Http\Actions\Common\GetColorThemesAction;
 use HiEvents\Http\Actions\Common\Webhooks\HandleEmailDeliveryWebhookPublicAction;
 use HiEvents\Http\Actions\Common\Webhooks\StripeIncomingWebhookAction;
+use HiEvents\Http\Actions\CommunityRules\CommunityRulesAction;
 use HiEvents\Http\Actions\EmailTemplates\CreateEventEmailTemplateAction;
 use HiEvents\Http\Actions\EmailTemplates\CreateOrganizerEmailTemplateAction;
 use HiEvents\Http\Actions\EmailTemplates\DeleteEventEmailTemplateAction;
@@ -789,6 +790,14 @@ $router->middleware(['auth:api,sanctum'])->group(
         $router->get('/events/{event_id}/capacity-assignments/{capacity_assignment_id}', GetCapacityAssignmentAction::class);
         $router->put('/events/{event_id}/capacity-assignments/{capacity_assignment_id}', UpdateCapacityAssignmentAction::class);
         $router->delete('/events/{event_id}/capacity-assignments/{capacity_assignment_id}', DeleteCapacityAssignmentAction::class);
+
+        $router->get('/events/{event_id}/community-rules', [CommunityRulesAction::class, 'index']);
+        $router->put('/events/{event_id}/community-rules/settings', [CommunityRulesAction::class, 'settings']);
+        $router->put('/events/{event_id}/community-rules/reorder', [CommunityRulesAction::class, 'reorder']);
+        $router->post('/events/{event_id}/community-rules/copy', [CommunityRulesAction::class, 'copy']);
+        $router->post('/events/{event_id}/community-rules', [CommunityRulesAction::class, 'create']);
+        $router->put('/events/{event_id}/community-rules/{rule_id}', [CommunityRulesAction::class, 'update']);
+        $router->delete('/events/{event_id}/community-rules/{rule_id}', [CommunityRulesAction::class, 'delete']);
 
         $router->get('/events/{event_id}/ferry/piers', [FerryPierAction::class, 'index']);
         $router->post('/events/{event_id}/ferry/piers', [FerryPierAction::class, 'create']);

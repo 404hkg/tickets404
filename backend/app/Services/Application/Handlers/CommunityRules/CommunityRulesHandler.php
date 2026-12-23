@@ -1,0 +1,78 @@
+<?php
+
+namespace HiEvents\Services\Application\Handlers\CommunityRules;
+
+use HiEvents\Services\Domain\CommunityRules\CommunityRulesService;
+use HiEvents\Services\Infrastructure\HtmlPurifier\HtmlPurifierService;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
+use Illuminate\Validation\Validator as ValidationValidator;
+
+class CommunityRulesHandler
+{
+    public function __construct(
+        private readonly CommunityRulesService $service,
+        private readonly HtmlPurifierService $purifier,
+    ) {}
+
+    public function get(int $eventId): array
+    {
+        return $this->service->get($eventId);
+    }
+
+    public function saveSettings(int $eventId, array $input): array
+    {
+        $data = Validator::make($input, [
+            'is_enabled' => ['required', 'boolean'],
+            'confirmation_phrase' => ['required', 'string', 'max:120'],
+        ])->validate();
+
+        return $this->service->saveSettings($eventId, $data);
+    }
+
+    public function saveRule(int $eventId, array $input, ?int $ruleId = null): array
+    {
+        $data = Validator::make($input, [
+            'title' => ['required', 'string', 'max:120'],
+            'body' => ['required', 'string'],
+            'short_reminder' => ['required', 'string', 'max:160'],
+            'is_group_only' => ['sometimes', 'boolean'],
+            'is_active' => ['sometimes', 'boolean'],
+            'sort_order' => ['sometimes', 'integer', 'min:0'],
+        ])->validate();
+        $data['body'] = $this->purifier->purify($data['body']);
+        if (trim(html_entity_decode(strip_tags($data['body']), ENT_QUOTES | ENT_HTML5, 'UTF-8'), " \t\n\r\0\x0B\xC2\xA0") === '') {
+            throw ValidationException::withMessages(['body' => __('validation.required', ['attribute' => 'body'])]);
+        }
+
+        return $this->service->saveRule($eventId, $data, $ruleId);
+    }
+
+    public function deleteRule(int $eventId, int $ruleId): void
+    {
+        $this->service->deleteRule($eventId, $ruleId);
+    }
+
+    public function reorder(int $eventId, array $input): void
+    {
+        $validator = Validator::make($input, [
+            'rule_ids' => ['present', 'array'],
+            'rule_ids.*' => ['required', 'integer', 'min:1'],
+        ]);
+        $validator->after(function (ValidationValidator $validator) use ($input) {
+            if ($validator->errors()->isNotEmpty()) {
+                return;
+            }
+            $ids = $input['rule_ids'] ?? null;
+            if (is_array($ids) && count(array_unique(array_map('intval', $ids))) !== count($ids)) {
+                $validator->errors()->add('rule_ids', __('validation.distinct', ['attribute' => 'rule_ids']));
+            }
+        });
+        $this->service->reorder($eventId, $validator->validate()['rule_ids']);
+    }
+
+    public function copy(int $sourceId, int $targetId): void
+    {
+        $this->service->copy($sourceId, $targetId);
+    }
+}
