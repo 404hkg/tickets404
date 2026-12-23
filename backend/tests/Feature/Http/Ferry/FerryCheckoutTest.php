@@ -101,6 +101,32 @@ class FerryCheckoutTest extends TestCase
         $this->assertSame('RELEASED', DB::table('attendee_ferry_bookings')->where('order_id', $refunded)->value('status'));
     }
 
+    public function test_payment_guard_rejects_a_sailing_that_becomes_paid_after_booking(): void
+    {
+        DB::table('attendee_ferry_bookings')->insert([
+            'event_id' => $this->eventId,
+            'order_id' => $this->orderId,
+            'attendee_id' => $this->attendeeId,
+            'direction' => 'OUTBOUND',
+            'ferry_sailing_id' => $this->sailingId,
+            'price' => 0,
+            'status' => 'RESERVED',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 5]);
+
+        try {
+            app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
+            $this->fail('Expected paid sailing validation');
+        } catch (ValidationException $exception) {
+            $this->assertSame(
+                'Paid ferry sailings are not supported in checkout yet',
+                $exception->errors()['ferry_sailings'][0],
+            );
+        }
+    }
+
     public function test_group_only_rules_and_confirmation_phrase_are_required_for_group_orders(): void
     {
         DB::table('event_community_rule_settings')->insert([

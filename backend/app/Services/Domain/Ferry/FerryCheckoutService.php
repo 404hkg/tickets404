@@ -72,6 +72,8 @@ class FerryCheckoutService
 
     public function saveForAttendees(OrderDomainObject $order, Collection $createdProductData, ?array $communityRules): void
     {
+        DB::table('events')->where('id', $order->getEventId())->lockForUpdate()->first() ?? abort(404);
+
         $attendeeShortIds = $createdProductData
             ->pluck('shortId')
             ->filter()
@@ -214,7 +216,8 @@ class FerryCheckoutService
         }
 
         foreach ($requiredDirections as $direction) {
-            $bookedAttendees = DB::table('attendee_ferry_bookings')
+            $activeBookings = DB::table('attendee_ferry_bookings')
+                ->join('orders', 'orders.id', '=', 'attendee_ferry_bookings.order_id')
                 ->join('event_ferry_sailings', 'event_ferry_sailings.id', '=', 'attendee_ferry_bookings.ferry_sailing_id')
                 ->join('event_ferry_piers', 'event_ferry_piers.id', '=', 'event_ferry_sailings.departure_pier_id')
                 ->where('attendee_ferry_bookings.order_id', $order->getId())
@@ -225,10 +228,32 @@ class FerryCheckoutService
                 ->whereNull('event_ferry_sailings.deleted_at')
                 ->whereNull('event_ferry_piers.deleted_at')
                 ->where('event_ferry_sailings.is_hidden', false)
+                ->where(function ($query) {
+                    $query->where(function ($reserved) {
+                        $reserved->where('orders.status', 'RESERVED')
+                            ->where('orders.reserved_until', '>', now());
+                    })
+                        ->orWhere('orders.status', 'AWAITING_OFFLINE_PAYMENT')
+                        ->orWhere(function ($completed) {
+                            $completed->where('orders.status', 'COMPLETED')
+                                ->whereIn('orders.payment_status', ['PAYMENT_RECEIVED', 'NO_PAYMENT_REQUIRED'])
+                                ->where(function ($refund) {
+                                    $refund->whereNull('orders.refund_status')
+                                        ->orWhere('orders.refund_status', '!=', 'REFUNDED');
+                                });
+                        });
+                })
                 ->distinct()
-                ->pluck('attendee_ferry_bookings.attendee_id')
-                ->map(fn ($id) => (int) $id)
-                ->all();
+                ->get([
+                    'attendee_ferry_bookings.attendee_id',
+                    'event_ferry_sailings.price',
+                ]);
+            if ($activeBookings->contains(fn ($booking) => (float) $booking->price > 0)) {
+                throw ValidationException::withMessages([
+                    'ferry_sailings' => __('Paid ferry sailings are not supported in checkout yet'),
+                ]);
+            }
+            $bookedAttendees = $activeBookings->pluck('attendee_id')->map(fn ($id) => (int) $id)->all();
             $expectedAttendees = $attendees->pluck('id')->map(fn ($id) => (int) $id)->all();
             sort($bookedAttendees);
             sort($expectedAttendees);
