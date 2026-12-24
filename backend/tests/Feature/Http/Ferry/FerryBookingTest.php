@@ -49,6 +49,8 @@ class FerryBookingTest extends TestCase
     public function test_counts_match_checkout_and_only_active_bookings_are_listed(): void
     {
         $this->booking('RESERVED', now()->addHour(), 'Alice');
+        $cancelledAttendee = $this->booking('COMPLETED', null, 'Partial', 'PAYMENT_RECEIVED');
+        DB::table('attendees')->where('order_id', $cancelledAttendee['order'])->update(['status' => 'CANCELLED']);
         $expired = $this->booking('RESERVED', now()->subMinute(), 'Expired');
         $this->booking('AWAITING_OFFLINE_PAYMENT', null, 'Offline');
         $this->booking('COMPLETED', null, 'Paid', 'PAYMENT_RECEIVED');
@@ -63,7 +65,8 @@ class FerryBookingTest extends TestCase
             ->assertJsonPath('data.0.remaining_seats', 1);
         $this->getJson($this->base()."/sailings/{$this->sailingId}/bookings", $this->headers())
             ->assertOk()->assertJsonCount(3, 'data')
-            ->assertJsonMissing(['attendee_name' => 'Cancelled Example']);
+            ->assertJsonMissing(['attendee_name' => 'Cancelled Example'])
+            ->assertJsonMissing(['attendee_name' => 'Partial Example']);
         $this->getJson($this->base()."/sailings/{$this->sailingId}/bookings?search=alice", $this->headers())
             ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.attendee_name', 'Alice Example')
             ->assertJsonMissingPath('data.0.price');

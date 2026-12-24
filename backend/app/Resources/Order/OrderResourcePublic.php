@@ -76,9 +76,7 @@ class OrderResourcePublic extends BaseResource
             ),
             'attendees' => $this->when(
                 ! is_null($this->getAttendees()),
-                fn () => $this->getAttendees()->map(
-                    fn ($attendee) => new AttendeeResourcePublic($attendee, $includePostCheckoutData),
-                )
+                fn () => AttendeeResourcePublic::collection($this->getAttendees(), $includePostCheckoutData),
             ),
             'seats' => $this->when(
                 ! is_null($this->getSeatClaims()),

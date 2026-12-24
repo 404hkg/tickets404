@@ -15,9 +15,27 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class AttendeeResourcePublic extends JsonResource
 {
-    public function __construct($resource, private readonly ?bool $includeOnlineConnectionDetails = null)
-    {
+    private readonly ?bool $includeOnlineConnectionDetails;
+
+    private ?array $ferryBookings;
+
+    private ?array $communityRuleReminders;
+
+    public function __construct(
+        $resource,
+        ?bool $includeOnlineConnectionDetails = null,
+        ?array $ferryBookings = null,
+        ?array $communityRuleReminders = null,
+    ) {
         parent::__construct($resource);
+        $this->includeOnlineConnectionDetails = $includeOnlineConnectionDetails;
+        $this->ferryBookings = $ferryBookings;
+        $this->communityRuleReminders = $communityRuleReminders;
+    }
+
+    public static function collection($resource, ?bool $includeOnlineConnectionDetails = null): AttendeeResourceCollection
+    {
+        return new AttendeeResourceCollection($resource, self::class, $includeOnlineConnectionDetails);
     }
 
     public function toArray(Request $request): array
@@ -36,8 +54,8 @@ class AttendeeResourcePublic extends JsonResource
             'short_id' => $this->getShortId(),
             'seat_uid' => $this->getSeatUid(),
             'seat_label' => $this->getSeatLabel(),
-            'ferry_bookings' => app(FerryTicketDetailsService::class)->forAttendee($this->getEventId(), $this->getId()),
-            'community_rule_reminders' => app(FerryTicketDetailsService::class)->communityRuleReminders($this->getEventId()),
+            'ferry_bookings' => $this->ferryBookings ?? app(FerryTicketDetailsService::class)->forAttendee($this->getEventId(), $this->getId()),
+            'community_rule_reminders' => $this->communityRuleReminders ?? app(FerryTicketDetailsService::class)->communityRuleReminders($this->getEventId()),
             'product_id' => $this->getProductId(),
             'product_price_id' => $this->getProductPriceId(),
             'product' => $this->when((bool) $this->getProduct(), fn () => new ProductMinimalResourcePublic($this->getProduct())),
