@@ -22,7 +22,45 @@ export interface AttendeeDetails extends OrderDetails {
 
 export interface FinaliseOrderPayload {
     order: OrderDetails,
-    attendees: AttendeeDetails[],
+    products: (AttendeeDetails & {
+        product_price_id: number | string,
+        ferry_sailings?: Partial<Record<FerryDirection, number | null>>,
+    })[],
+    community_rules?: {
+        agreed_rule_ids: number[],
+        confirmation_phrase: string,
+    },
+}
+
+export type FerryDirection = 'OUTBOUND' | 'RETURN';
+
+export interface CheckoutSailing {
+    id: number;
+    direction: FerryDirection;
+    departs_at: string;
+    arrives_at: string | null;
+    arrival_label: string | null;
+    boat_name: string | null;
+    capacity: number;
+    staff_hold: number;
+    remaining_seats: number;
+    price: number;
+    description: string | null;
+    departure_pier: {
+        name: string;
+        colour: string | null;
+        symbol: string | null;
+        is_tbc: boolean;
+        short_description: string | null;
+    };
+}
+
+export interface CheckoutRequirements {
+    sailings: Record<FerryDirection, CheckoutSailing[]>;
+    community_rules: {
+        settings: {is_enabled: boolean; confirmation_phrase: string; rules_version: number};
+        rules: {id: number; title: string; body: string; short_reminder: string | null; is_group_only: boolean; sort_order: number}[];
+    };
 }
 
 export interface EditOrderPayload {
@@ -121,6 +159,13 @@ export const orderClient = {
 }
 
 export const orderClientPublic = {
+    checkoutRequirements: async (eventId: number, orderShortId: string) => {
+        const response = await publicApi.get<GenericDataResponse<CheckoutRequirements>>(
+            `events/${eventId}/order/${orderShortId}/checkout-requirements`
+        );
+        return response.data;
+    },
+
     create: async (eventId: number, createOrderPayload: ProductFormPayload) => {
         const response = await publicApi.post<GenericDataResponse<Order>>('events/' + eventId + '/order', createOrderPayload);
         return response.data;

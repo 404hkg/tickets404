@@ -38,6 +38,8 @@ import {clearWaitlistJoinedForEvent} from "../../../../hooks/useWaitlistJoined.t
 import {useCheckoutPrefill, CheckoutPrefill} from "../../../../hooks/useCheckoutPrefill.ts";
 import {UserGeneratedContent} from "../../../common/UserGeneratedContent";
 import {answersByQuestionId, findDisqualifyingQuestion, indexQuestions} from "../../../../utilites/questionLogic.ts";
+import {useGetCheckoutRequirements} from "../../../../queries/useGetCheckoutRequirements.ts";
+import {CheckoutFerries, ferrySelectionsValid, FerrySelections} from "./CheckoutFerries.tsx";
 
 const LoadingSkeleton = () =>
     (
@@ -89,6 +91,16 @@ export const CollectInformation = () => {
     const isPerOrderCollection = event?.settings?.attendee_details_collection_method === 'PER_ORDER';
     const allowCopyToAllAttendees = event?.settings?.allow_copy_details_to_all_attendees ?? true;
     const [copyOption, setCopyOption] = useState<'none' | 'first' | 'all'>('none');
+    const [ferrySelections, setFerrySelections] = useState<FerrySelections>({});
+    const [ruleStep, setRuleStep] = useState(-1);
+    const [agreedRuleIds, setAgreedRuleIds] = useState<number[]>([]);
+    const [confirmationPhrase, setConfirmationPhrase] = useState('');
+    const [checkoutErrors, setCheckoutErrors] = useState<string[]>([]);
+    const requirementsQuery = useGetCheckoutRequirements(
+        eventId, orderShortId,
+        order?.status === 'RESERVED' && !order.is_expired && order.payment_status !== 'AWAITING_PAYMENT',
+    );
+    const requirements = requirementsQuery.data;
 
     const isEmailValid = (email: string) => {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -161,6 +173,19 @@ export const CollectInformation = () => {
     };
 
     const totalTicketAttendees = getTicketAttendeeIndices().length;
+    const ticketIndices = getTicketAttendeeIndices();
+    const applicableRules = requirements?.community_rules.settings.is_enabled
+        ? requirements.community_rules.rules.filter(rule => !rule.is_group_only || totalTicketAttendees >= 2)
+        : [];
+    const rulesKey = JSON.stringify([requirements?.community_rules.settings, applicableRules]);
+    useEffect(() => {
+        setRuleStep(-1);
+        setAgreedRuleIds([]);
+        setConfirmationPhrase('');
+    }, [rulesKey]);
+    const ferryValid = !!requirements && ferrySelectionsValid(requirements, ticketIndices, ferrySelections);
+    const hasFerries = !!requirements && ticketIndices.length > 0
+        && (requirements.sailings.OUTBOUND.length > 0 || requirements.sailings.RETURN.length > 0);
 
     const areOrderDetailsComplete = () => {
         const {first_name, last_name, email} = form.values.order;
@@ -238,6 +263,9 @@ export const CollectInformation = () => {
         onError: (error: any) => {
             if (error?.response?.data?.errors && Object.keys(error?.response?.data?.errors).length > 0) {
                 form.setErrors(error.response.data.errors);
+                setCheckoutErrors(Object.values(error.response.data.errors).flatMap(value =>
+                    Array.isArray(value) ? value.map(String) : [String(value)]
+                ));
             } else if (error?.response?.data?.message) {
                 notifications.show({
                     message: error?.response?.data?.message,
@@ -246,6 +274,13 @@ export const CollectInformation = () => {
                 if (error.response.status === 409 && getEmbedMode() !== 'modal') {
                     navigate(eventHomepagePath(event as Event));
                 }
+            }
+            if (error?.response?.status === 422) {
+                if (!error.response.data?.errors) {
+                    setCheckoutErrors([error.response.data?.message || t`Something went wrong`]);
+                }
+                requirementsQuery.refetch();
+                setRuleStep(-1);
             }
         }
     });
@@ -337,7 +372,30 @@ export const CollectInformation = () => {
     };
 
     const handleSubmit = (values: any) => {
-        mutation.mutate(values);
+        if (!requirements || !ferryValid) return;
+        if (applicableRules.length > 0) {
+            if (ruleStep < 0) {
+                setRuleStep(0);
+                return;
+            }
+            if (ruleStep < applicableRules.length
+                || applicableRules.some(rule => !agreedRuleIds.includes(rule.id))
+                || confirmationPhrase.trim().toLocaleLowerCase() !== requirements.community_rules.settings.confirmation_phrase.trim().toLocaleLowerCase()) return;
+        }
+        setCheckoutErrors([]);
+        mutation.mutate({
+            ...values,
+            products: values.products.map((product: any, index: number) => ({
+                ...product,
+                ...(ticketIndices.includes(index) && hasFerries ? {ferry_sailings: ferrySelections[index]} : {}),
+            })),
+            ...(requirements.community_rules.settings.is_enabled ? {
+                community_rules: {
+                    agreed_rule_ids: [...new Set(agreedRuleIds)],
+                    confirmation_phrase: applicableRules.length ? confirmationPhrase : requirements.community_rules.settings.confirmation_phrase,
+                },
+            } : {}),
+        });
     };
 
     useEffect(() => {
@@ -460,6 +518,17 @@ export const CollectInformation = () => {
                 linkText={t`Back to Event`}
             />
         );
+    }
+
+    if (requirementsQuery.isLoading) return <LoadingSkeleton/>;
+    if (requirementsQuery.isError || !requirements) {
+        return <HomepageInfoMessage
+            status="error"
+            message={t`Something went wrong`}
+            subtitle={t`We hit a snag loading this page. Please try again.`}
+            link={eventHomepagePath(event as Event)}
+            linkText={t`Back to Event`}
+        />;
     }
 
     const orderRequiresAttendeeDetails = orderItems?.some(orderItem => {
@@ -792,16 +861,65 @@ export const CollectInformation = () => {
                     </Card>
                 )}
 
+                {hasFerries && <CheckoutFerries
+                    requirements={requirements}
+                    indices={ticketIndices}
+                    selections={ferrySelections}
+                    timezone={event?.timezone || 'UTC'}
+                    currency={event?.currency || 'USD'}
+                    onChange={selections => {
+                        setFerrySelections(selections);
+                        setRuleStep(-1);
+                        setCheckoutErrors([]);
+                    }}
+                />}
+
+                {checkoutErrors.length > 0 && <Card>
+                    <div role="alert">{checkoutErrors.map((message, index) => <Text c="red" key={index}>{message}</Text>)}</div>
+                </Card>}
+
+                {ruleStep >= 0 && applicableRules.length > 0 && <Card>
+                    {ruleStep < applicableRules.length ? <>
+                        <Text size="sm">{t`${ruleStep + 1} of ${applicableRules.length}`}</Text>
+                        <Text fw={700} size="lg">{applicableRules[ruleStep].title}</Text>
+                        <Text style={{whiteSpace: 'pre-wrap'}}>{applicableRules[ruleStep].body}</Text>
+                        <Checkbox
+                            mt="md"
+                            label={t`I agree`}
+                            checked={agreedRuleIds.includes(applicableRules[ruleStep].id)}
+                            onChange={event => {
+                                const id = applicableRules[ruleStep].id;
+                                setAgreedRuleIds(event.currentTarget.checked
+                                    ? [...new Set([...agreedRuleIds, id])]
+                                    : agreedRuleIds.filter(ruleId => ruleId !== id));
+                            }}
+                        />
+                        <Button type="button" mt="md" disabled={!agreedRuleIds.includes(applicableRules[ruleStep].id)}
+                                onClick={() => setRuleStep(ruleStep + 1)}>{t`Next`}</Button>
+                    </> : <>
+                        <Text>{t`You agree for yourself and are responsible for informing everyone in your group.`}</Text>
+                        <TextInput
+                            mt="md"
+                            label={t`Type the confirmation phrase: ${requirements.community_rules.settings.confirmation_phrase}`}
+                            value={confirmationPhrase}
+                            onChange={event => setConfirmationPhrase(event.currentTarget.value)}
+                        />
+                    </>}
+                </Card>}
+
                 <div className={classes.checkoutActions}>
                     <Button
                         className={classes.continueButton}
                         loading={mutation.isPending}
-                        disabled={!!ineligibleAnswer}
+                        disabled={!!ineligibleAnswer || !ferryValid || (ruleStep >= 0 && ruleStep < applicableRules.length)
+                            || (ruleStep >= applicableRules.length && applicableRules.length > 0
+                                && confirmationPhrase.trim().toLocaleLowerCase() !== requirements.community_rules.settings.confirmation_phrase.trim().toLocaleLowerCase())}
                         type="submit"
                         rightSection={order?.is_payment_required ? <IconArrowRight size={18}/> : undefined}
                         leftSection={!order?.is_payment_required ? <IconCheck size={18}/> : undefined}
                     >
-                        {order?.is_payment_required ? t`Continue to Payment` : t`Complete Order`}
+                        {applicableRules.length > 0 && ruleStep < 0 ? t`Continue to community rules`
+                            : order?.is_payment_required ? t`Continue to Payment` : t`Complete Order`}
                     </Button>
                     {ineligibleAnswer && (
                         <div className={classes.ineligibleHint} data-testid="checkout-ineligible-hint">

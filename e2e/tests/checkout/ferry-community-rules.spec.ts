@@ -1,0 +1,91 @@
+import {test, expect} from '../../fixtures';
+import {createLiveEventWithFreeTicket} from '../../api/factory';
+import {CheckoutPage} from '../../pages/checkout.page';
+import {API_BASE_URL} from '../../utils/env';
+import {uniqueEmail} from '../../utils/unique';
+
+test('selects ferries for each guest and agrees to rules before completing the order', async ({page, api, account, playwright}) => {
+  const event = await createLiveEventWithFreeTicket(api, account.organizerId);
+  const request = await playwright.request.newContext({
+    baseURL: API_BASE_URL,
+    ignoreHTTPSErrors: true,
+    extraHTTPHeaders: {Authorization: ['Bearer', account.token].join(' '), Accept: 'application/json'},
+  });
+  const create = async (path: string, data: object) => {
+    const response = await request.post(`events/${event.eventId}/${path}`, {data});
+    expect(response.ok(), await response.text()).toBeTruthy();
+    return (await response.json()).data;
+  };
+  const pier = await create('ferry/piers', {name: 'North Pier', colour: '#123456', symbol: 'star', is_tbc: true});
+  const sailing = async (direction: string, boat: string, capacity: number, price = 0) => create('ferry/sailings', {
+    direction, departs_at: '2030-07-01 10:00:00', arrives_at: '2030-07-01 11:00:00',
+    departure_pier_id: pier.id, arrival_label: 'Island', boat_name: boat, capacity, staff_hold: 0, price,
+  });
+  const small = await sailing('OUTBOUND', 'Small boat', 1);
+  const large = await sailing('OUTBOUND', 'Large boat', 3);
+  const back = await sailing('RETURN', 'Home boat', 3);
+  await sailing('RETURN', 'Paid boat', 3, 10);
+  const settings = await request.put(`events/${event.eventId}/community-rules/settings`, {
+    data: {is_enabled: true, confirmation_phrase: 'Respect the island'},
+  });
+  expect(settings.ok(), await settings.text()).toBeTruthy();
+  const rule = await create('community-rules', {
+    title: 'Leave no trace', body: 'Take everything home.', short_reminder: 'Leave no trace',
+    is_group_only: false, is_active: true,
+  });
+  const groupRule = await create('community-rules', {
+    title: 'Look after your group', body: 'Tell your friends.', short_reminder: 'Tell your friends',
+    is_group_only: true, is_active: true,
+  });
+  await request.dispose();
+
+  const checkout = new CheckoutPage(page);
+  await checkout.gotoPublicEvent(event.eventId, event.slug);
+  await checkout.setFirstProductQuantity(2);
+  await checkout.continueToCheckout();
+  await checkout.fillOrderAndAttendees({firstName: 'Ferry', lastName: 'Buyer', email: uniqueEmail('ferry')}, 2);
+  await expect(page.getByRole('radio', {name: /Paid boat/}).first()).toBeDisabled();
+  await page.getByRole('radio', {name: /Small boat/}).first().check();
+  await expect(page.getByRole('radio', {name: /Small boat/}).nth(1)).toBeDisabled();
+  await page.getByLabel('Use the same boats for everyone').check();
+  await expect(page.getByRole('radio', {name: /Small boat/})).toBeDisabled();
+  await page.getByRole('radio', {name: /Large boat/}).check();
+  await page.getByRole('radio', {name: /Home boat/}).check();
+  await page.getByLabel('Use the same boats for everyone').uncheck();
+  await page.getByRole('radio', {name: /Small boat/}).first().check();
+  await page.getByRole('button', {name: 'Continue to community rules'}).click();
+
+  await expect(page.getByText('Leave no trace', {exact: true})).toBeVisible();
+  await expect(page.getByText('Look after your group', {exact: true})).toBeHidden();
+  await expect(page.getByRole('button', {name: 'Next'})).toBeDisabled();
+  await page.getByLabel('I agree').check();
+  await page.getByRole('button', {name: 'Next'}).click();
+  await expect(page.getByText('Look after your group', {exact: true})).toBeVisible();
+  await page.getByLabel('I agree').check();
+  await page.getByRole('button', {name: 'Next'}).click();
+  await expect(page.getByRole('button', {name: 'Complete Order'})).toBeDisabled();
+  await page.getByLabel(/Type the confirmation phrase/).fill('  RESPECT THE ISLAND  ');
+
+  await page.route(/\/public\/events\/\d+\/order\/[^/]+$/, route => route.fulfill({
+    status: 422,
+    json: {message: 'Validation failed', errors: {ferry_sailings: ['This sailing just filled up.']}},
+  }), {times: 1});
+  const refreshed = page.waitForResponse(response => response.url().includes('/checkout-requirements') && response.ok());
+  await page.getByRole('button', {name: 'Complete Order'}).click();
+  await refreshed;
+  await expect(page.getByRole('alert')).toContainText('This sailing just filled up.');
+  await page.getByRole('button', {name: 'Continue to community rules'}).click();
+  await page.getByRole('button', {name: 'Next'}).click();
+  await page.getByRole('button', {name: 'Next'}).click();
+
+  const completed = page.waitForRequest(request => request.method() === 'PUT' && /\/public\/events\/\d+\/order\/[^/]+$/.test(new URL(request.url()).pathname));
+  await checkout.completeFreeOrder();
+  const payload = (await completed).postDataJSON();
+  expect(payload.products.map((product: {ferry_sailings: object}) => product.ferry_sailings)).toEqual([
+    {OUTBOUND: small.id, RETURN: back.id},
+    {OUTBOUND: large.id, RETURN: back.id},
+  ]);
+  expect(payload.community_rules.agreed_rule_ids).toEqual([rule.id, groupRule.id]);
+  expect(payload.community_rules.confirmation_phrase.trim()).toBe('RESPECT THE ISLAND');
+  expect(await page.getByText(`You're going to ${event.title}`).isVisible()).toBeTruthy();
+});
