@@ -74,6 +74,22 @@ class FerryServiceTest extends TestCase
         (new FerryService($repository, $notification))->saveSailing(1, $this->sailingInput(), 2);
     }
 
+    public function test_direction_changes_register_a_notification_after_commit(): void
+    {
+        DB::shouldReceive('transaction')->once()->andReturnUsing(fn ($callback) => $callback());
+        $notification = Mockery::mock(FerrySailingChangeNotificationService::class);
+        $notification->shouldReceive('queueAfterCommit')->once()->withArgs(function ($eventId, $sailingId, $old, $new) {
+            $this->assertSame('OUTBOUND', $old['direction']);
+            $this->assertSame('RETURN', $new['direction']);
+
+            return true;
+        });
+
+        (new FerryService($this->sailingRepository(
+            changed: ['direction' => 'RETURN'],
+        ), $notification))->saveSailing(1, $this->sailingInput(), 2);
+    }
+
     public function test_non_schedule_edits_do_not_register_notifications(): void
     {
         DB::shouldReceive('transaction')->once()->andReturnUsing(fn ($callback) => $callback());

@@ -200,7 +200,7 @@ class FerryService
 
     private function scheduleChanged(object $previous, object $updated): bool
     {
-        foreach (['departs_at', 'arrives_at', 'departure_pier_id', 'arrival_label', 'boat_name'] as $field) {
+        foreach (['direction', 'departs_at', 'arrives_at', 'departure_pier_id', 'arrival_label', 'boat_name'] as $field) {
             $oldValue = $previous->{$field} ?? null;
             $newValue = $updated->{$field} ?? null;
             if ($field === 'departure_pier_id') {

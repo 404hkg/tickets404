@@ -33,8 +33,9 @@ class FerrySailingChangeNotificationService
                 ->join('attendees', 'attendees.id', '=', 'attendee_ferry_bookings.attendee_id')
                 ->where('attendee_ferry_bookings.ferry_sailing_id', $sailingId)
                 ->whereNotNull('attendees.email')
-                ->distinct()
-                ->get(['attendees.id', 'attendees.email', 'attendees.locale']);
+                ->orderBy('attendees.id')
+                ->get(['attendees.email', 'attendees.locale'])
+                ->unique(fn ($recipient) => strtolower(trim($recipient->email)));
 
             foreach ($recipients as $recipient) {
                 Mail::to($recipient->email)

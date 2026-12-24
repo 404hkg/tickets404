@@ -22,14 +22,15 @@ class FerrySailingChangeNotificationServiceTest extends TestCase
         Mail::fake();
         $recipients = collect([
             (object) ['id' => 4, 'email' => 'one@example.com', 'locale' => 'en'],
-            (object) ['id' => 5, 'email' => 'two@example.com', 'locale' => 'fr'],
+            (object) ['id' => 5, 'email' => 'ONE@example.com', 'locale' => 'fr'],
+            (object) ['id' => 6, 'email' => 'two@example.com', 'locale' => 'fr'],
         ]);
         $query = Mockery::mock(Builder::class);
         $query->shouldReceive('join')->once()->with('attendees', 'attendees.id', '=', 'attendee_ferry_bookings.attendee_id')->andReturnSelf();
         $query->shouldReceive('where')->once()->with('attendee_ferry_bookings.ferry_sailing_id', 8)->andReturnSelf();
         $query->shouldReceive('whereNotNull')->once()->with('attendees.email')->andReturnSelf();
-        $query->shouldReceive('distinct')->once()->andReturnSelf();
-        $query->shouldReceive('get')->once()->with(['attendees.id', 'attendees.email', 'attendees.locale'])->andReturn($recipients);
+        $query->shouldReceive('orderBy')->once()->with('attendees.id')->andReturnSelf();
+        $query->shouldReceive('get')->once()->with(['attendees.email', 'attendees.locale'])->andReturn($recipients);
 
         $bookingRepository = Mockery::mock(FerryBookingRepository::class);
         $bookingRepository->shouldReceive('activeBookings')->once()->with(10)->andReturn($query);
