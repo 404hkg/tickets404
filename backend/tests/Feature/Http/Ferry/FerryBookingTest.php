@@ -53,6 +53,7 @@ class FerryBookingTest extends TestCase
         $this->booking('AWAITING_OFFLINE_PAYMENT', null, 'Offline');
         $this->booking('COMPLETED', null, 'Paid', 'PAYMENT_RECEIVED');
         $this->booking('COMPLETED', null, 'Unpaid', 'AWAITING_PAYMENT');
+        $this->booking('CANCELLED', null, 'Cancelled');
         $refunded = $this->booking('COMPLETED', null, 'Refunded', 'PAYMENT_RECEIVED');
         DB::table('orders')->where('id', $refunded['order'])->update(['refund_status' => 'REFUNDED']);
 
@@ -60,6 +61,9 @@ class FerryBookingTest extends TestCase
             ->assertJsonPath('data.0.booked_count', 3)
             ->assertJsonPath('data.0.bookable_capacity', 4)
             ->assertJsonPath('data.0.remaining_seats', 1);
+        $this->getJson($this->base()."/sailings/{$this->sailingId}/bookings", $this->headers())
+            ->assertOk()->assertJsonCount(3, 'data')
+            ->assertJsonMissing(['attendee_name' => 'Cancelled Example']);
         $this->getJson($this->base()."/sailings/{$this->sailingId}/bookings?search=alice", $this->headers())
             ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.attendee_name', 'Alice Example')
             ->assertJsonMissingPath('data.0.price');
@@ -136,6 +140,26 @@ class FerryBookingTest extends TestCase
         DB::table('event_ferry_sailings')->where('id', $otherSailing)->update(['event_id' => $otherEvent]);
         $this->getJson($this->base()."/sailings/$otherSailing/bookings", $this->headers())->assertNotFound();
         $this->putJson($this->base()."/bookings/$booking/move", ['target_sailing_id' => $otherSailing], $this->headers())->assertUnprocessable();
+        $this->assertSame($this->sailingId, (int) DB::table('attendee_ferry_bookings')->where('id', $booking)->value('ferry_sailing_id'));
+    }
+
+    public function test_booking_from_another_event_cannot_be_moved(): void
+    {
+        $booking = $this->booking('RESERVED', now()->addHour(), 'Alice')['booking'];
+        $otherEvent = $this->insertEvent();
+        $otherPier = DB::table('event_ferry_piers')->insertGetId([
+            'event_id' => $otherEvent, 'name' => 'Other pier', 'colour' => '#123456', 'symbol' => 'circle',
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $target = DB::table('event_ferry_sailings')->insertGetId([
+            'event_id' => $otherEvent, 'direction' => 'OUTBOUND', 'departs_at' => now()->addDay(),
+            'departure_pier_id' => $otherPier, 'arrival_label' => 'Island', 'capacity' => 5,
+            'staff_hold' => 0, 'price' => 0, 'is_hidden' => false,
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+
+        $this->putJson("/events/$otherEvent/ferry/bookings/$booking/move", ['target_sailing_id' => $target], $this->headers())
+            ->assertNotFound();
         $this->assertSame($this->sailingId, (int) DB::table('attendee_ferry_bookings')->where('id', $booking)->value('ferry_sailing_id'));
     }
 
