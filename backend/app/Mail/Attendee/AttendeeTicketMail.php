@@ -39,6 +39,10 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
 
     private ?EmailLineupHighlightsDTO $lineup = null;
 
+    private ?array $ferryBookings = null;
+
+    private ?array $communityRuleReminders = null;
+
     public function __construct(
         private readonly OrderDomainObject $order,
         private readonly AttendeeDomainObject $attendee,
@@ -49,10 +53,14 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
         private readonly ?EventOccurrenceDomainObject $occurrence = null,
         private readonly ?Collection $attendees = null,
         ?EmailLineupHighlightsDTO $lineup = null,
+        ?array $ferryBookings = null,
+        ?array $communityRuleReminders = null,
     ) {
         parent::__construct();
         $this->renderedTemplate = $renderedTemplate;
         $this->lineup = $lineup;
+        $this->ferryBookings = $ferryBookings;
+        $this->communityRuleReminders = $communityRuleReminders;
     }
 
     public function showsHiEventsPromo(): bool
@@ -94,6 +102,7 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
                 'organizer' => $this->organizer,
                 'order' => $this->order,
                 'lineup' => $this->lineup,
+                'communityRuleReminders' => $this->communityRuleReminders ?? [],
                 'tickets' => $this->tickets()
                     ->map(fn (AttendeeDomainObject $attendee) => $this->ticketViewData($attendee))
                     ->all(),
@@ -135,7 +144,17 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
                 $this->event->getId(),
                 $attendee->getShortId(),
             ),
+            'ferryBookings' => $this->attendeeFerryBookings($attendee),
         ];
+    }
+
+    private function attendeeFerryBookings(AttendeeDomainObject $attendee): array
+    {
+        if ($this->attendees === null) {
+            return $this->ferryBookings ?? [];
+        }
+
+        return $this->ferryBookings[$attendee->getId()] ?? [];
     }
 
     private function startDateFor(?EventOccurrenceDomainObject $occurrence): ?string

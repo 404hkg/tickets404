@@ -5,6 +5,7 @@
 @php /** @var \HiEvents\DomainObjects\OrderDomainObject $order */ @endphp
 @php /** @var array<int, array{attendee: \HiEvents\DomainObjects\AttendeeDomainObject, occurrence: ?\HiEvents\DomainObjects\EventOccurrenceDomainObject, startDate: ?string, endDate: ?string, venueName: ?string, addressString: ?string, ticketUrl: string}> $tickets */ @endphp
 @php /** @var \HiEvents\Services\Domain\Lineup\DTO\EmailLineupHighlightsDTO|null $lineup */ @endphp
+@php /** @var array<int, array{id: int, title: string, short_reminder: string}> $communityRuleReminders */ @endphp
 @php /** @see \HiEvents\Mail\Attendee\AttendeeTicketMail */ @endphp
 
 @php
@@ -48,6 +49,7 @@
     }
 
     $productTitle = $attendee->getProduct()?->getTitle();
+    $ferryBookings = $ticket['ferryBookings'];
 @endphp
 @if($startFormatted || $venueName || $addressString || $productTitle)
 <div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 16px; margin: 16px 0; line-height: 1.6;">
@@ -70,11 +72,37 @@
 </div>
 @endif
 
+@if($ferryBookings !== [])
+<div style="border: 1px solid #dbeafe; border-radius: 6px; padding: 14px; margin: 12px 0; line-height: 1.6;">
+<strong>{{ __('Ferry sailings') }}</strong><br>
+@foreach($ferryBookings as $booking)
+<strong>{{ $booking['direction'] === 'OUTBOUND' ? __('Outbound ferry') : __('Return ferry') }}:</strong>
+{{ $booking['departure_pier']['name'] }}@if($booking['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif,
+{{ Carbon::parse($booking['departs_at'])->setTimezone($tz)->format('M j, g:i A') }}
+→ {{ $booking['arrival_label'] }}
+@if($booking['arrives_at']) ({{ Carbon::parse($booking['arrives_at'])->setTimezone($tz)->format('g:i A') }})@endif
+@if($booking['boat_name']) · {{ $booking['boat_name'] }}@endif<br>
+@endforeach
+</div>
+@endif
+
 <x-mail::button :url="$ticket['ticketUrl']">
 {{ __('View Ticket') }}
 </x-mail::button>
 
 @endforeach
+
+@if($communityRuleReminders !== [])
+<div style="border-radius: 6px; background-color: #fff7ed; color: #7c2d12; margin: 1.5rem 0; padding: 1rem;">
+<strong>{{ __('Community reminders') }}</strong>
+<ul>
+@foreach($communityRuleReminders as $rule)
+<li>{{ $rule['short_reminder'] }}</li>
+@endforeach
+</ul>
+</div>
+@endif
+
 @include('emails.partials.lineup-highlights', ['lineup' => $lineup])
 
 {{ __('If you have any questions or need assistance, please reply to this email or contact the event organizer') }}
