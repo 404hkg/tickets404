@@ -23,6 +23,7 @@ use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use HiEvents\Repository\Interfaces\StripePaymentsRepositoryInterface;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
+use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\CreatePaymentIntentRequestDTO;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\CreatePaymentIntentResponseDTO;
 use HiEvents\Services\Domain\Payment\Stripe\StripePaymentIntentCreationService;
@@ -44,6 +45,7 @@ readonly class CreatePaymentIntentHandler
         private OrganizerRepositoryInterface $organizerRepository,
         private StripeClientFactory $stripeClientFactory,
         private StripeConfigurationService $stripeConfigurationService,
+        private FerryCheckoutService $ferryCheckoutService,
     ) {}
 
     /**
@@ -70,6 +72,8 @@ readonly class CreatePaymentIntentHandler
         if ($order->getStatus() !== OrderStatus::RESERVED->name || $order->isReservedOrderExpired()) {
             throw new ResourceConflictException(__('Sorry, is expired or not in a valid state.'));
         }
+
+        $this->ferryCheckoutService->assertCheckoutRequirementsMet($order);
 
         $event = $order->getEvent();
 

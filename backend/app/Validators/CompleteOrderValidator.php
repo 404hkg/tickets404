@@ -72,6 +72,13 @@ class CompleteOrderValidator extends BaseValidator
                 $eventSettings->getAttendeeDetailsCollectionMethod(),
             ),
             'products.*.seat_uid' => ['nullable', 'string', 'max:24'],
+            'products.*.ferry_sailings' => ['nullable', 'array'],
+            'products.*.ferry_sailings.OUTBOUND' => ['nullable', 'integer', 'min:1'],
+            'products.*.ferry_sailings.RETURN' => ['nullable', 'integer', 'min:1'],
+            'community_rules' => ['nullable', 'array'],
+            'community_rules.agreed_rule_ids' => ['nullable', 'array'],
+            'community_rules.agreed_rule_ids.*' => ['integer', 'min:1'],
+            'community_rules.confirmation_phrase' => ['nullable', 'string', 'max:120'],
             ...$addressRules,
         ];
     }

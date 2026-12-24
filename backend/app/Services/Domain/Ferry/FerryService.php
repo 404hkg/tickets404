@@ -119,6 +119,12 @@ class FerryService
     {
         DB::transaction(function () use ($eventId, $sailingId) {
             $this->repository->lockEvent($eventId);
+            $this->repository->sailing($eventId, $sailingId, true);
+            if ($this->repository->sailingHasActiveBookings($eventId, $sailingId)) {
+                throw ValidationException::withMessages([
+                    'sailing_id' => __('A sailing with active bookings cannot be deleted.'),
+                ]);
+            }
             $this->repository->deleteSailing($eventId, $sailingId);
         });
     }

@@ -17,6 +17,7 @@ use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\DTO\TransitionOrderToOfflinePaymentPublicDTO;
 use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
+use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
@@ -37,6 +38,7 @@ class TransitionOrderToOfflinePaymentHandler
         private readonly OrderCheckoutAccessService $checkoutAccessService,
         private readonly SeatedOrderCompletionGuard $seatedOrderCompletionGuard,
         private readonly TransactionLockService $transactionLockService,
+        private readonly FerryCheckoutService $ferryCheckoutService,
     ) {}
 
     public function handle(TransitionOrderToOfflinePaymentPublicDTO $dto): OrderDomainObject
@@ -58,6 +60,8 @@ class TransitionOrderToOfflinePaymentHandler
                     __('Sorry, we could not verify your session. Please restart your order.')
                 );
             }
+
+            $this->ferryCheckoutService->assertCheckoutRequirementsMet($order);
 
             /** @var EventSettingDomainObject $eventSettings */
             $eventSettings = $this->eventSettingsRepository->findFirstWhere([

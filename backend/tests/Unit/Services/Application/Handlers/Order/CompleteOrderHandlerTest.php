@@ -34,6 +34,7 @@ use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderOrderDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderProductDataDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\OrderQuestionsDTO;
 use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
+use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Domain\Question\QuestionVisibilityService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
@@ -135,6 +136,9 @@ class CompleteOrderHandlerTest extends TestCase
         $this->questionRepository->shouldReceive('loadRelation')->andReturnSelf()->byDefault();
         $this->questionRepository->shouldReceive('findWhere')->andReturn(collect())->byDefault();
 
+        $ferryCheckoutService = Mockery::mock(FerryCheckoutService::class);
+        $ferryCheckoutService->shouldReceive('saveForAttendees')->byDefault();
+
         $this->completeOrderHandler = new CompleteOrderHandler(
             $this->orderRepository,
             $this->affiliateRepository,
@@ -152,6 +156,7 @@ class CompleteOrderHandlerTest extends TestCase
             new TransactionLockService(DB::getFacadeRoot()),
             $this->questionRepository,
             new QuestionVisibilityService,
+            $ferryCheckoutService,
         );
     }
 
