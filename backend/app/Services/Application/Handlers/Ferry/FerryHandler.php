@@ -80,9 +80,15 @@ class FerryHandler
             'price' => ['sometimes', 'numeric', 'min:0', 'max:9999999999.99', 'decimal:0,2'],
             'is_hidden' => ['sometimes', 'boolean'],
             'sort_order' => ['sometimes', 'integer', 'min:0'],
+            'notify_guests' => ['sometimes', 'boolean'],
+            'change_note' => ['nullable', 'string', 'max:500'],
         ])->validate();
 
-        return $this->service->saveSailing($eventId, $data, $sailingId);
+        $notifyGuests = (bool) ($data['notify_guests'] ?? true);
+        $changeNote = isset($data['change_note']) ? trim($data['change_note']) : null;
+        unset($data['notify_guests'], $data['change_note']);
+
+        return $this->service->saveSailing($eventId, $data, $sailingId, $notifyGuests, $changeNote);
     }
 
     public function deleteSailing(int $eventId, int $sailingId): void

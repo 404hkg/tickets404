@@ -10,7 +10,10 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class FerryService
 {
-    public function __construct(private readonly FerryRepositoryInterface $repository) {}
+    public function __construct(
+        private readonly FerryRepositoryInterface $repository,
+        private readonly ?FerrySailingChangeNotificationService $sailingChangeNotificationService = null,
+    ) {}
 
     public function piers(int $eventId): array
     {
@@ -92,8 +95,13 @@ class FerryService
         return $this->sailingData($sailing, $pier, $this->repository->timezone($eventId), (int) $this->repository->bookingCounts($eventId)->get($sailingId, 0));
     }
 
-    public function saveSailing(int $eventId, array $data, ?int $sailingId = null): array
-    {
+    public function saveSailing(
+        int $eventId,
+        array $data,
+        ?int $sailingId = null,
+        bool $notifyGuests = true,
+        ?string $changeNote = null,
+    ): array {
         $timezone = $this->repository->timezone($eventId);
         foreach (['departs_at', 'arrives_at'] as $field) {
             if (! empty($data[$field])) {
@@ -101,16 +109,32 @@ class FerryService
             }
         }
 
-        return DB::transaction(function () use ($eventId, $sailingId, $data, $timezone) {
+        return DB::transaction(function () use ($eventId, $sailingId, $data, $timezone, $notifyGuests, $changeNote) {
             $this->repository->lockEvent($eventId);
             try {
                 $pier = $this->repository->pier($eventId, (int) $data['departure_pier_id'], true);
             } catch (HttpException $exception) {
                 throw ValidationException::withMessages(['departure_pier_id' => __('validation.exists', ['attribute' => 'departure_pier_id'])]);
             }
+            $previous = $sailingId === null ? null : $this->repository->sailing($eventId, $sailingId, true);
+            $previousPier = $previous === null
+                ? null
+                : $this->repository->piersIncludingDeleted($eventId)->firstWhere('id', $previous->departure_pier_id);
             $sailing = $sailingId === null
                 ? $this->repository->createSailing($eventId, $data)
                 : $this->repository->updateSailing($eventId, $sailingId, $data);
+            $pier = $this->repository->piersIncludingDeleted($eventId)->firstWhere('id', $sailing->departure_pier_id);
+
+            if ($notifyGuests && $previous !== null && $this->scheduleChanged($previous, $sailing)
+                && $this->sailingChangeNotificationService !== null) {
+                $this->sailingChangeNotificationService->queueAfterCommit(
+                    eventId: $eventId,
+                    sailingId: $sailingId,
+                    oldSailing: $this->sailingSnapshot($previous, $previousPier, $timezone),
+                    newSailing: $this->sailingSnapshot($sailing, $pier, $timezone),
+                    changeNote: $changeNote,
+                );
+            }
 
             return $this->sailingData($sailing, $pier, $timezone, (int) $this->repository->bookingCounts($eventId)->get($sailing->id, 0));
         });
@@ -171,6 +195,43 @@ class FerryService
         return [
             'id' => (int) $pier->id, 'name' => $pier->name, 'short_description' => $pier->short_description,
             'colour' => $pier->colour, 'symbol' => $pier->symbol, 'sort_order' => (int) $pier->sort_order, 'is_tbc' => filter_var($pier->is_tbc, FILTER_VALIDATE_BOOLEAN),
+        ];
+    }
+
+    private function scheduleChanged(object $previous, object $updated): bool
+    {
+        foreach (['departs_at', 'arrives_at', 'departure_pier_id', 'arrival_label', 'boat_name'] as $field) {
+            $oldValue = $previous->{$field} ?? null;
+            $newValue = $updated->{$field} ?? null;
+            if ($field === 'departure_pier_id') {
+                $oldValue = (int) $oldValue;
+                $newValue = (int) $newValue;
+            }
+
+            if ($oldValue !== $newValue) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private function sailingSnapshot(object $sailing, object $pier, string $timezone): array
+    {
+        return [
+            'direction' => $sailing->direction,
+            'departs_at' => Carbon::parse($sailing->departs_at, $timezone)->setTimezone($timezone)->toIso8601String(),
+            'arrives_at' => $sailing->arrives_at === null
+                ? null
+                : Carbon::parse($sailing->arrives_at, $timezone)->setTimezone($timezone)->toIso8601String(),
+            'departure_pier' => [
+                'name' => $pier->name,
+                'symbol' => $pier->symbol,
+                'colour' => $pier->colour,
+                'is_tbc' => filter_var($pier->is_tbc, FILTER_VALIDATE_BOOLEAN),
+            ],
+            'arrival_label' => $sailing->arrival_label,
+            'boat_name' => $sailing->boat_name,
         ];
     }
 

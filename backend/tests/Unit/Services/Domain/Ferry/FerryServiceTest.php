@@ -4,6 +4,7 @@ namespace Tests\Unit\Services\Domain\Ferry;
 
 use HiEvents\Repository\Interfaces\FerryRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Ferry\FerryHandler;
+use HiEvents\Services\Domain\Ferry\FerrySailingChangeNotificationService;
 use HiEvents\Services\Domain\Ferry\FerryService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -47,5 +48,104 @@ class FerryServiceTest extends TestCase
         $this->expectException(ValidationException::class);
 
         (new FerryService($repository))->deleteSailing(1, 2);
+    }
+
+    public function test_schedule_changes_register_a_notification_after_commit(): void
+    {
+        DB::shouldReceive('transaction')->once()->andReturnUsing(fn ($callback) => $callback());
+        $notification = Mockery::mock(FerrySailingChangeNotificationService::class);
+        $notification->shouldReceive('queueAfterCommit')->once()->withArgs(function ($eventId, $sailingId, $old, $new, $note) {
+            $this->assertSame(1, $eventId);
+            $this->assertSame(2, $sailingId);
+            $this->assertSame('2030-06-01T10:00:00+00:00', $old['departs_at']);
+            $this->assertSame('2030-06-01T11:00:00+00:00', $new['departs_at']);
+            $this->assertNull($note);
+
+            return true;
+        });
+
+        $repository = $this->sailingRepository(
+            changed: ['departs_at' => '2030-06-01 11:00:00'],
+        );
+
+        (new FerryService($repository, $notification))->saveSailing(1, $this->sailingInput(), 2);
+    }
+
+    public function test_non_schedule_edits_do_not_register_notifications(): void
+    {
+        DB::shouldReceive('transaction')->once()->andReturnUsing(fn ($callback) => $callback());
+        $notification = Mockery::mock(FerrySailingChangeNotificationService::class);
+        $notification->shouldNotReceive('queueAfterCommit');
+
+        (new FerryService($this->sailingRepository(['description' => 'Corrected typo']), $notification))
+            ->saveSailing(1, $this->sailingInput(), 2);
+    }
+
+    public function test_notify_guests_false_suppresses_schedule_notifications(): void
+    {
+        DB::shouldReceive('transaction')->once()->andReturnUsing(fn ($callback) => $callback());
+        $notification = Mockery::mock(FerrySailingChangeNotificationService::class);
+        $notification->shouldNotReceive('queueAfterCommit');
+
+        (new FerryService($this->sailingRepository(['departs_at' => '2030-06-01 11:00:00']), $notification))
+            ->saveSailing(1, $this->sailingInput(), 2, false);
+    }
+
+    public function test_handler_removes_notification_options_before_saving_sailing(): void
+    {
+        $service = Mockery::mock(FerryService::class);
+        $service->shouldReceive('saveSailing')->once()->with(
+            1,
+            Mockery::on(fn ($data) => ! isset($data['notify_guests'], $data['change_note'])),
+            2,
+            false,
+            'Schedule updated',
+        )->andReturn([]);
+        $input = $this->sailingInput();
+        $input['arrives_at'] = null;
+
+        (new FerryHandler($service))->saveSailing(1, [
+            ...$input,
+            'notify_guests' => false,
+            'change_note' => ' Schedule updated ',
+        ], 2);
+    }
+
+    private function sailingRepository(array $changed = []): FerryRepositoryInterface
+    {
+        $pier = (object) [
+            'id' => 3, 'name' => 'Central Pier', 'colour' => '#123456', 'symbol' => 'circle',
+            'is_tbc' => false, 'short_description' => null, 'sort_order' => 0,
+        ];
+        $sailing = (object) [
+            'id' => 2, 'direction' => 'OUTBOUND', 'departs_at' => '2030-06-01 10:00:00',
+            'arrives_at' => '2030-06-01 11:00:00', 'departure_pier_id' => 3,
+            'arrival_label' => 'Island', 'boat_name' => 'Ferry', 'capacity' => 20,
+            'staff_hold' => 0, 'description' => 'Description', 'price' => 0,
+            'is_hidden' => false, 'sort_order' => 0,
+        ];
+        $updated = (object) [...(array) $sailing, ...$changed];
+
+        $repository = Mockery::mock(FerryRepositoryInterface::class);
+        $repository->shouldReceive('timezone')->once()->with(1)->andReturn('UTC');
+        $repository->shouldReceive('lockEvent')->once()->with(1);
+        $repository->shouldReceive('pier')->once()->with(1, 3, true)->andReturn($pier);
+        $repository->shouldReceive('sailing')->once()->with(1, 2, true)->andReturn($sailing);
+        $repository->shouldReceive('piersIncludingDeleted')->twice()->with(1)->andReturn(collect([$pier]));
+        $repository->shouldReceive('updateSailing')->once()->with(1, 2, $this->sailingInput())->andReturn($updated);
+        $repository->shouldReceive('bookingCounts')->once()->with(1)->andReturn(collect());
+
+        return $repository;
+    }
+
+    private function sailingInput(): array
+    {
+        return [
+            'direction' => 'OUTBOUND', 'departs_at' => '2030-06-01 10:00:00',
+            'arrives_at' => '2030-06-01 11:00:00', 'departure_pier_id' => 3,
+            'arrival_label' => 'Island', 'boat_name' => 'Ferry', 'capacity' => 20,
+            'staff_hold' => 0, 'description' => 'Description', 'price' => 0,
+            'is_hidden' => false, 'sort_order' => 0,
+        ];
     }
 }

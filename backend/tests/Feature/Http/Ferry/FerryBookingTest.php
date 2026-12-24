@@ -194,6 +194,48 @@ class FerryBookingTest extends TestCase
         $this->putJson($this->base()."/bookings/$booking/move", ['target_sailing_id' => $this->sailingId], $headers)->assertForbidden();
     }
 
+    public function test_public_attendee_ticket_includes_active_ferry_bookings_and_enabled_reminders_without_booking_price(): void
+    {
+        $booking = $this->booking('AWAITING_OFFLINE_PAYMENT', null, 'Alice');
+        $attendee = DB::table('attendees')->where('order_id', $booking['order'])->first();
+        $returnSailing = $this->sailing(direction: 'RETURN');
+        DB::table('attendee_ferry_bookings')->insert([
+            'event_id' => $this->eventId, 'order_id' => $booking['order'], 'attendee_id' => $attendee->id,
+            'direction' => 'RETURN', 'ferry_sailing_id' => $returnSailing,
+            'price' => 12, 'status' => 'CONFIRMED', 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        DB::table('event_community_rule_settings')->insert([
+            'event_id' => $this->eventId, 'is_enabled' => true, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        DB::table('event_community_rules')->insert([
+            [
+                'event_id' => $this->eventId, 'title' => 'Inactive', 'body' => 'Body',
+                'short_reminder' => 'Not shown', 'is_active' => false, 'sort_order' => 0,
+                'created_at' => now(), 'updated_at' => now(),
+            ],
+            [
+                'event_id' => $this->eventId, 'title' => 'Respect', 'body' => 'Body',
+                'short_reminder' => 'Be kind', 'is_active' => true, 'sort_order' => 1,
+                'created_at' => now(), 'updated_at' => now(),
+            ],
+        ]);
+
+        $this->getJson("/events/{$this->eventId}/attendees/{$attendee->short_id}")
+            ->assertOk()
+            ->assertJsonCount(2, 'data.ferry_bookings')
+            ->assertJsonPath('data.ferry_bookings.0.direction', 'OUTBOUND')
+            ->assertJsonPath('data.ferry_bookings.1.direction', 'RETURN')
+            ->assertJsonPath('data.ferry_bookings.0.departure_pier.name', 'Pier')
+            ->assertJsonMissingPath('data.ferry_bookings.0.price')
+            ->assertJsonPath('data.community_rule_reminders.0.short_reminder', 'Be kind')
+            ->assertJsonMissing(['short_reminder' => 'Not shown']);
+
+        DB::table('event_community_rule_settings')->where('event_id', $this->eventId)->update(['is_enabled' => false]);
+        $this->getJson("/events/{$this->eventId}/attendees/{$attendee->short_id}")
+            ->assertOk()
+            ->assertJsonCount(0, 'data.community_rule_reminders');
+    }
+
     private function sailing(int $capacity = 5, string $direction = 'OUTBOUND'): int
     {
         return DB::table('event_ferry_sailings')->insertGetId([

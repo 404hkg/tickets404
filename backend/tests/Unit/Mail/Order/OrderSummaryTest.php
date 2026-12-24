@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Mail\Order;
 
+use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
@@ -57,7 +58,10 @@ class OrderSummaryTest extends TestCase
         $mail = $this->mailFor([]);
 
         $this->assertStringContainsString('Your Order is Confirmed!', $mail->envelope()->subject);
-        $this->assertStringNotContainsString('Amount due', $mail->render());
+        $html = $mail->render();
+        $this->assertStringNotContainsString('Amount due', $html);
+        $this->assertStringNotContainsString('Outbound ferry', $html);
+        $this->assertStringNotContainsString('Community reminders', $html);
     }
 
     public function test_the_payment_reference_is_left_out_when_the_organizer_uses_their_own(): void
@@ -68,10 +72,37 @@ class OrderSummaryTest extends TestCase
         $this->assertStringNotContainsString('Payment reference', $html);
     }
 
+    public function test_order_summary_renders_ferry_bookings_and_community_reminders_for_attendees(): void
+    {
+        $attendee = (new AttendeeDomainObject)->setId(90)->setFirstName('Alice')->setLastName('Guest');
+        $html = $this->mailFor(
+            [],
+            attendees: [$attendee],
+            attendeeFerryBookings: [90 => [[
+                'direction' => 'OUTBOUND',
+                'departure_pier' => ['name' => 'Central Pier', 'is_tbc' => false],
+                'departs_at' => '2026-11-05T10:00:00+00:00',
+                'arrives_at' => null,
+                'arrival_label' => 'Island',
+                'boat_name' => 'Sea Star',
+            ]]],
+            communityRuleReminders: [['id' => 1, 'title' => 'Respect', 'short_reminder' => 'Be kind']],
+        )->render();
+
+        $this->assertStringContainsString('Alice Guest', $html);
+        $this->assertStringContainsString('Central Pier', $html);
+        $this->assertStringContainsString('Island', $html);
+        $this->assertStringContainsString('Sea Star', $html);
+        $this->assertStringContainsString('Be kind', $html);
+    }
+
     private function mailFor(
         array $orderOccurrences,
         OrderStatus $status = OrderStatus::COMPLETED,
         bool $orderReferenceEnabled = true,
+        array $attendees = [],
+        array $attendeeFerryBookings = [],
+        array $communityRuleReminders = [],
     ): OrderSummary {
         $event = (new EventDomainObject)
             ->setId(10)
@@ -89,6 +120,7 @@ class OrderSummaryTest extends TestCase
             ->setPublicId('ORD-1')
             ->setTotalGross(42.50)
             ->setStatus($status->name)
+            ->setAttendees(collect($attendees))
             ->setOrderItems(collect(array_map(
                 fn (EventOccurrenceDomainObject $occurrence) => (new OrderItemDomainObject)->setEventOccurrence($occurrence),
                 $orderOccurrences,
@@ -102,6 +134,8 @@ class OrderSummaryTest extends TestCase
                 ->setSupportEmail('support@example.com')
                 ->setOfflinePaymentOrderReferenceEnabled($orderReferenceEnabled),
             invoice: null,
+            attendeeFerryBookings: $attendeeFerryBookings,
+            communityRuleReminders: $communityRuleReminders,
         );
     }
 
