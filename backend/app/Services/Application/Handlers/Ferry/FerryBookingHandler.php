@@ -1,0 +1,52 @@
+<?php
+
+namespace HiEvents\Services\Application\Handlers\Ferry;
+
+use HiEvents\Repository\FerryBookingRepository;
+use HiEvents\Repository\Interfaces\FerryRepositoryInterface;
+use HiEvents\Services\Domain\Ferry\FerryService;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+
+class FerryBookingHandler
+{
+    public function __construct(
+        private readonly FerryBookingRepository $bookings,
+        private readonly FerryRepositoryInterface $ferries,
+        private readonly FerryService $service,
+    ) {}
+
+    public function bookings(int $eventId, int $sailingId, array $input, bool $includeOrderReference): Collection
+    {
+        $data = Validator::make($input, ['search' => ['nullable', 'string', 'max:255']])->validate();
+        $this->ferries->sailing($eventId, $sailingId);
+
+        return $this->bookings->bookings($eventId, $sailingId, $data['search'] ?? null, $includeOrderReference);
+    }
+
+    public function sailing(int $eventId, int $sailingId): array
+    {
+        return $this->service->sailing($eventId, $sailingId);
+    }
+
+    public function move(int $eventId, int $bookingId, array $input, bool $includeOrderReference): array
+    {
+        $data = Validator::make($input, [
+            'target_sailing_id' => ['required', 'integer', 'min:1'],
+            'allow_overbook' => ['sometimes', 'boolean'],
+        ])->validate();
+
+        $targetId = (int) $data['target_sailing_id'];
+
+        return DB::transaction(function () use ($eventId, $bookingId, $targetId, $data, $includeOrderReference) {
+            $sourceId = $this->bookings->move($eventId, $bookingId, $targetId, filter_var($data['allow_overbook'] ?? false, FILTER_VALIDATE_BOOLEAN));
+
+            return [
+                'booking' => $this->bookings->bookings($eventId, $targetId, null, $includeOrderReference, $bookingId)->first(),
+                'source_sailing' => $this->service->sailing($eventId, $sourceId),
+                'target_sailing' => $this->service->sailing($eventId, $targetId),
+            ];
+        });
+    }
+}

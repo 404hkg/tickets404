@@ -1,0 +1,113 @@
+<?php
+
+namespace HiEvents\Repository;
+
+use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+
+class FerryBookingRepository
+{
+    public function activeBookings(int $eventId): Builder
+    {
+        return DB::table('attendee_ferry_bookings')
+            ->join('orders', 'orders.id', '=', 'attendee_ferry_bookings.order_id')
+            ->where('attendee_ferry_bookings.event_id', $eventId)
+            ->whereIn('attendee_ferry_bookings.status', ['RESERVED', 'CONFIRMED'])
+            ->where(fn ($query) => $query->whereNull('orders.refund_status')->orWhere('orders.refund_status', '!=', 'REFUNDED'))
+            ->where(function ($query) {
+                $query->where(fn ($reserved) => $reserved->where('orders.status', 'RESERVED')->where('orders.reserved_until', '>', now()))
+                    ->orWhere('orders.status', 'AWAITING_OFFLINE_PAYMENT')
+                    ->orWhere(fn ($completed) => $completed->where('orders.status', 'COMPLETED')->whereIn('orders.payment_status', ['PAYMENT_RECEIVED', 'NO_PAYMENT_REQUIRED']));
+            });
+    }
+
+    public function counts(int $eventId): Collection
+    {
+        return $this->activeBookings($eventId)
+            ->select('attendee_ferry_bookings.ferry_sailing_id')
+            ->selectRaw('count(*) as aggregate')
+            ->groupBy('attendee_ferry_bookings.ferry_sailing_id')
+            ->pluck('aggregate', 'attendee_ferry_bookings.ferry_sailing_id');
+    }
+
+    public function count(int $eventId, int $sailingId): int
+    {
+        return $this->activeBookings($eventId)->where('attendee_ferry_bookings.ferry_sailing_id', $sailingId)->count();
+    }
+
+    public function bookings(int $eventId, int $sailingId, ?string $search, bool $includeOrderReference, ?int $bookingId = null): Collection
+    {
+        return $this->activeBookings($eventId)
+            ->join('attendees', 'attendees.id', '=', 'attendee_ferry_bookings.attendee_id')
+            ->leftJoin('products', 'products.id', '=', 'attendees.product_id')
+            ->where('attendee_ferry_bookings.ferry_sailing_id', $sailingId)
+            ->when($bookingId !== null, fn ($query) => $query->where('attendee_ferry_bookings.id', $bookingId))
+            ->when($search !== null && $search !== '', function ($query) use ($search, $includeOrderReference) {
+                $term = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search).'%';
+                $query->where(function ($match) use ($term, $includeOrderReference) {
+                    $match->whereRaw("LOWER(COALESCE(attendees.first_name, '') || ' ' || COALESCE(attendees.last_name, '')) LIKE ? ESCAPE '!'", [mb_strtolower($term)])
+                        ->orWhereRaw("LOWER(COALESCE(attendees.email, '')) LIKE ? ESCAPE '!'", [mb_strtolower($term)]);
+                    if ($includeOrderReference) {
+                        $match->orWhereRaw("LOWER(COALESCE(orders.short_id, '')) LIKE ? ESCAPE '!'", [mb_strtolower($term)]);
+                    }
+                });
+            })
+            ->orderBy('attendee_ferry_bookings.id')
+            ->get([
+                'attendee_ferry_bookings.id', 'attendee_ferry_bookings.attendee_id',
+                'attendee_ferry_bookings.ferry_sailing_id', 'attendee_ferry_bookings.direction',
+                'attendee_ferry_bookings.created_at', 'attendees.first_name', 'attendees.last_name',
+                'attendees.email', 'orders.short_id as order_short_id', 'orders.status as order_status',
+                'attendee_ferry_bookings.status as booking_status', 'products.title as ticket_name',
+            ])->map(fn ($row) => [
+                'id' => (int) $row->id,
+                'attendee_id' => (int) $row->attendee_id,
+                'ferry_sailing_id' => (int) $row->ferry_sailing_id,
+                'direction' => $row->direction,
+                'created_at' => $row->created_at,
+                'attendee_name' => trim(($row->first_name ?? '').' '.($row->last_name ?? '')),
+                'email' => $row->email,
+                'order_short_id' => $includeOrderReference ? $row->order_short_id : null,
+                'order_status' => $row->order_status,
+                'booking_status' => $row->booking_status,
+                'ticket_name' => $row->ticket_name,
+            ]);
+    }
+
+    public function move(int $eventId, int $bookingId, int $targetId, bool $allowOverbook): int
+    {
+        return DB::transaction(function () use ($eventId, $bookingId, $targetId, $allowOverbook) {
+            DB::table('events')->where('id', $eventId)->lockForUpdate()->first() ?? abort(404);
+            $sailingId = DB::table('attendee_ferry_bookings')->where('event_id', $eventId)->where('id', $bookingId)->value('ferry_sailing_id') ?? abort(404);
+            $sailingId = (int) $sailingId;
+            $ids = array_values(array_unique([$sailingId, $targetId]));
+            sort($ids);
+            $sailings = DB::table('event_ferry_sailings')->where('event_id', $eventId)
+                ->whereIn('id', $ids)->whereNull('deleted_at')->orderBy('id')->lockForUpdate()->get()->keyBy('id');
+            $source = $sailings->get($sailingId) ?? abort(404);
+            $target = $sailings->get($targetId);
+            if ($target === null) {
+                throw ValidationException::withMessages(['target_sailing_id' => __('validation.exists', ['attribute' => 'target sailing'])]);
+            }
+            $booking = DB::table('attendee_ferry_bookings')->where('event_id', $eventId)
+                ->where('ferry_sailing_id', $sailingId)->where('id', $bookingId)->lockForUpdate()->first() ?? abort(404);
+            if (! $this->activeBookings($eventId)->where('attendee_ferry_bookings.id', $bookingId)->exists()) {
+                throw ValidationException::withMessages(['booking_id' => __('validation.prohibited', ['attribute' => 'booking'])]);
+            }
+            if ($source->direction !== $target->direction || $booking->direction !== $target->direction) {
+                throw ValidationException::withMessages(['target_sailing_id' => __('validation.same', ['attribute' => 'target sailing direction', 'other' => 'booking direction'])]);
+            }
+            if ($sailingId === $targetId) {
+                return $sailingId;
+            }
+            if (! $allowOverbook && $this->count($eventId, $targetId) >= (int) $target->capacity - (int) $target->staff_hold) {
+                throw ValidationException::withMessages(['target_sailing_id' => __('The selected ferry sailing is full.')]);
+            }
+            DB::table('attendee_ferry_bookings')->where('id', $bookingId)->update(['ferry_sailing_id' => $targetId, 'updated_at' => now()]);
+
+            return $sailingId;
+        });
+    }
+}

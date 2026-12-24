@@ -11711,6 +11711,420 @@
         }
       }
     },
+    "/events/{eventId}/ferry/sailings/{sailingId}/bookings": {
+      "get": {
+        "operationId": "ferryBookingAction.index",
+        "summary": "Ferry Booking",
+        "tags": [
+          "Ferry"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "sailingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Search attendee name, email or permitted order reference.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "attendee_id": {
+                            "type": "integer"
+                          },
+                          "ferry_sailing_id": {
+                            "type": "integer"
+                          },
+                          "direction": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "attendee_name": {
+                            "type": "string"
+                          },
+                          "email": {
+                            "type": "string"
+                          },
+                          "order_short_id": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "order_status": {
+                            "type": "string"
+                          },
+                          "booking_status": {
+                            "type": "string"
+                          },
+                          "ticket_name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "attendee_id",
+                          "ferry_sailing_id",
+                          "direction",
+                          "created_at",
+                          "attendee_name",
+                          "email",
+                          "order_short_id",
+                          "order_status",
+                          "booking_status",
+                          "ticket_name"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "description": "The authenticated user is not allowed to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/ferry/sailings/{sailingId}/bookings/export": {
+      "get": {
+        "operationId": "ferryBookingAction.export",
+        "summary": "Ferry Booking",
+        "tags": [
+          "Ferry"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "sailingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Search attendee name, email or permitted order reference.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File download",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "description": "The authenticated user is not allowed to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/ferry/bookings/{bookingId}/move": {
+      "put": {
+        "operationId": "ferryBookingAction.move",
+        "summary": "Ferry Booking",
+        "tags": [
+          "Ferry"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "bookingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target_sailing_id": {
+                    "type": "integer"
+                  },
+                  "allow_overbook": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "target_sailing_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "booking": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "attendee_id": {
+                              "type": "integer"
+                            },
+                            "ferry_sailing_id": {
+                              "type": "integer"
+                            },
+                            "direction": {
+                              "type": "string"
+                            },
+                            "created_at": {
+                              "type": "string"
+                            },
+                            "attendee_name": {
+                              "type": "string"
+                            },
+                            "email": {
+                              "type": "string"
+                            },
+                            "order_short_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "order_status": {
+                              "type": "string"
+                            },
+                            "booking_status": {
+                              "type": "string"
+                            },
+                            "ticket_name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "attendee_id",
+                            "ferry_sailing_id",
+                            "direction",
+                            "created_at",
+                            "attendee_name",
+                            "email",
+                            "order_short_id",
+                            "order_status",
+                            "booking_status",
+                            "ticket_name"
+                          ]
+                        },
+                        "source_sailing": {
+                          "type": "array",
+                          "items": {}
+                        },
+                        "target_sailing": {
+                          "type": "array",
+                          "items": {}
+                        }
+                      },
+                      "required": [
+                        "booking",
+                        "source_sailing",
+                        "target_sailing"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "description": "The authenticated user is not allowed to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/events/{eventId}/ferry/sailings/{sailingId}": {
       "get": {
         "operationId": "ferrySailingAction.show",
@@ -16890,6 +17304,187 @@
                   },
                   "required": [
                     "message"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/public/events/{eventId}/order/{orderShortId}/checkout-requirements": {
+      "get": {
+        "operationId": "public.getCheckoutRequirementsActionPublic",
+        "summary": "Get Checkout Requirements (public)",
+        "tags": [
+          "Orders / Public"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "orderShortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "sailings": {
+                          "type": "string"
+                        },
+                        "community_rules": {
+                          "type": "object",
+                          "properties": {
+                            "settings": {
+                              "type": "object",
+                              "properties": {
+                                "is_enabled": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ]
+                                },
+                                "confirmation_phrase": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "I'll respect the island"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "rules_version": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "is_enabled",
+                                "confirmation_phrase",
+                                "rules_version"
+                              ]
+                            },
+                            "rules": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "title": {
+                                    "type": "string"
+                                  },
+                                  "body": {
+                                    "type": "string"
+                                  },
+                                  "short_reminder": {
+                                    "type": "string"
+                                  },
+                                  "is_group_only": {
+                                    "type": [
+                                      "object",
+                                      "null"
+                                    ]
+                                  },
+                                  "sort_order": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "title",
+                                  "body",
+                                  "short_reminder",
+                                  "is_group_only",
+                                  "sort_order"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "settings",
+                            "rules"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "sailings",
+                        "community_rules"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "errors"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "errors"
                   ]
                 }
               }
@@ -29893,7 +30488,51 @@
                     "null"
                   ],
                   "maxLength": 24
+                },
+                "ferry_sailings": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "OUTBOUND": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1
+                    },
+                    "RETURN": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1
+                    }
+                  }
                 }
+              }
+            }
+          },
+          "community_rules": {
+            "type": "object",
+            "properties": {
+              "agreed_rule_ids": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "confirmation_phrase": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 120
               }
             }
           }

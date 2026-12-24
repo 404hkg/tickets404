@@ -45,3 +45,19 @@ export const useFerry = (eventId: IdParam) => {
 
     return {piers, sailings, savePier, deletePier, reorderPiers, saveSailing, deleteSailing, copy};
 };
+
+export const useFerryBookings = (eventId: IdParam, sailingId: number) => useQuery({
+    queryKey: ["ferry", eventId, "bookings", sailingId],
+    queryFn: () => ferryClient.bookings(eventId, sailingId),
+    enabled: !!eventId && !!sailingId,
+});
+
+export const useMoveFerryBooking = (eventId: IdParam) => {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: ({bookingId, targetSailingId, allowOverbook}: {bookingId: number; targetSailingId: number; allowOverbook: boolean}) =>
+            ferryClient.moveBooking(eventId, bookingId, targetSailingId, allowOverbook),
+        onSuccess: () => queryClient.invalidateQueries({queryKey: ["ferry", eventId]}),
+        onError: () => queryClient.invalidateQueries({queryKey: ["ferry", eventId]}),
+    });
+};

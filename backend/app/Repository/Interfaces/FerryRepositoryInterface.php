@@ -34,5 +34,7 @@ interface FerryRepositoryInterface
 
     public function sailingHasActiveBookings(int $eventId, int $id): bool;
 
+    public function bookingCounts(int $eventId): Collection;
+
     public function timezone(int $eventId): string;
 }

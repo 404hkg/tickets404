@@ -1,0 +1,194 @@
+<?php
+
+namespace Tests\Feature\Http\Ferry;
+
+use HiEvents\DomainObjects\Enums\Role;
+use HiEvents\Models\User;
+use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
+use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
+use Tests\Concerns\ActsAsAccountUsers;
+use Tests\Feature\Support\InsertsRecurringEventRows;
+use Tests\TestCase;
+
+class FerryBookingTest extends TestCase
+{
+    use ActsAsAccountUsers;
+    use DatabaseTransactions;
+    use InsertsRecurringEventRows;
+
+    private string $token;
+
+    private int $pierId;
+
+    private int $sailingId;
+
+    private int $productId;
+
+    private int $priceId;
+
+    private int $occurrenceId;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->insertAccountAndOrganizer();
+        $this->eventId = $this->insertEvent();
+        $this->occurrenceId = $this->insertOccurrence();
+        $this->productId = $this->insertProduct();
+        $this->priceId = $this->insertPrice($this->productId, null);
+        $this->pierId = DB::table('event_ferry_piers')->insertGetId([
+            'event_id' => $this->eventId, 'name' => 'Pier', 'colour' => '#123456', 'symbol' => 'circle',
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $this->sailingId = $this->sailing();
+        $this->token = JWTAuth::claims(['account_id' => $this->accountId])->fromUser(User::find($this->userId));
+    }
+
+    public function test_counts_match_checkout_and_only_active_bookings_are_listed(): void
+    {
+        $this->booking('RESERVED', now()->addHour(), 'Alice');
+        $expired = $this->booking('RESERVED', now()->subMinute(), 'Expired');
+        $this->booking('AWAITING_OFFLINE_PAYMENT', null, 'Offline');
+        $this->booking('COMPLETED', null, 'Paid', 'PAYMENT_RECEIVED');
+        $this->booking('COMPLETED', null, 'Unpaid', 'AWAITING_PAYMENT');
+        $refunded = $this->booking('COMPLETED', null, 'Refunded', 'PAYMENT_RECEIVED');
+        DB::table('orders')->where('id', $refunded['order'])->update(['refund_status' => 'REFUNDED']);
+
+        $this->getJson($this->base().'/sailings', $this->headers())->assertOk()
+            ->assertJsonPath('data.0.booked_count', 3)
+            ->assertJsonPath('data.0.bookable_capacity', 4)
+            ->assertJsonPath('data.0.remaining_seats', 1);
+        $this->getJson($this->base()."/sailings/{$this->sailingId}/bookings?search=alice", $this->headers())
+            ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.attendee_name', 'Alice Example')
+            ->assertJsonMissingPath('data.0.price');
+        $requirements = app(FerryCheckoutService::class)->requirements($this->eventId);
+        $this->assertSame(1, $requirements['sailings']['OUTBOUND'][0]['remaining_seats']);
+        $this->assertSame('RELEASED', DB::table('attendee_ferry_bookings')->where('id', $expired['booking'])->value('status'));
+    }
+
+    public function test_export_search_and_formula_escaping(): void
+    {
+        $this->booking('RESERVED', now()->addHour(), 'Alice');
+        $this->booking('RESERVED', now()->addHour(), 'Bob');
+        DB::table('products')->where('id', $this->productId)->update(['title' => " \t=HYPERLINK(1)"]);
+
+        $response = $this->get($this->base()."/sailings/{$this->sailingId}/bookings/export?search=Alice", $this->headers());
+        $response->assertOk();
+        $csv = $response->streamedContent();
+        $this->assertStringContainsString('"Attendee Name",Email,"Order Short ID","Order Status","Booking Status","Ticket Name",Direction,Pier,"Departure Time","Boat Name","Booked At"', $csv);
+        $this->assertStringContainsString('ferry-outbound-', $response->headers->get('Content-Disposition'));
+        $this->assertStringContainsString("' \t=HYPERLINK(1)", $csv);
+        $this->assertStringContainsString('Alice', $csv);
+        $this->assertStringNotContainsString('Bob', $csv);
+    }
+
+    public function test_move_enforces_capacity_direction_scope_and_override(): void
+    {
+        $booking = $this->booking('RESERVED', now()->addHour(), 'Alice')['booking'];
+        $target = $this->sailing(capacity: 1);
+        $this->booking('RESERVED', now()->addHour(), 'Bob', sailingId: $target);
+        $url = $this->base()."/bookings/$booking/move";
+        $this->putJson($url, ['target_sailing_id' => $target], $this->headers())->assertUnprocessable();
+        $this->assertSame($this->sailingId, (int) DB::table('attendee_ferry_bookings')->where('id', $booking)->value('ferry_sailing_id'));
+        $wrongDirection = $this->sailing(direction: 'RETURN');
+        $this->putJson($url, ['target_sailing_id' => $wrongDirection, 'allow_overbook' => true], $this->headers())->assertUnprocessable();
+        $this->putJson($url, ['target_sailing_id' => 99999999], $this->headers())->assertUnprocessable();
+        $this->putJson($url, ['target_sailing_id' => $target, 'allow_overbook' => true], $this->headers())->assertOk()
+            ->assertJsonPath('data.booking.id', $booking)
+            ->assertJsonPath('data.source_sailing.booked_count', 0)
+            ->assertJsonPath('data.target_sailing.booked_count', 2);
+        $this->assertSame($target, (int) DB::table('attendee_ferry_bookings')->where('id', $booking)->value('ferry_sailing_id'));
+        $this->getJson($this->base()."/sailings/$target", $this->headers())->assertJsonPath('data.booked_count', 2)->assertJsonPath('data.remaining_seats', 0);
+    }
+
+    public function test_move_to_available_sailing_does_not_change_booking_price(): void
+    {
+        $booking = $this->booking('RESERVED', now()->addHour(), 'Alice')['booking'];
+        $target = $this->sailing();
+        DB::table('event_ferry_sailings')->where('id', $target)->update(['price' => 12]);
+        $this->putJson($this->base()."/bookings/$booking/move", ['target_sailing_id' => $target], $this->headers())
+            ->assertOk()->assertJsonPath('data.booking.ferry_sailing_id', $target)
+            ->assertJsonPath('data.target_sailing.booked_count', 1);
+        $this->assertEquals(0, DB::table('attendee_ferry_bookings')->where('id', $booking)->value('price'));
+    }
+
+    public function test_other_event_booking_and_sailing_are_not_accessible(): void
+    {
+        $booking = $this->booking('RESERVED', now()->addHour(), 'Alice')['booking'];
+        $otherEvent = $this->insertEvent();
+        $otherSailing = $this->sailing();
+        DB::table('event_ferry_sailings')->where('id', $otherSailing)->update(['event_id' => $otherEvent]);
+        $this->getJson($this->base()."/sailings/$otherSailing/bookings", $this->headers())->assertNotFound();
+        $this->putJson($this->base()."/bookings/$booking/move", ['target_sailing_id' => $otherSailing], $this->headers())->assertUnprocessable();
+        $this->assertSame($this->sailingId, (int) DB::table('attendee_ferry_bookings')->where('id', $booking)->value('ferry_sailing_id'));
+    }
+
+    public function test_financially_restricted_organizer_cannot_see_prices_or_order_keys(): void
+    {
+        $booking = $this->booking('RESERVED', now()->addHour(), 'Alice');
+        $reference = DB::table('orders')->where('id', $booking['order'])->value('short_id');
+        $target = $this->sailing();
+        $user = $this->addAccountUser($this->accountId, Role::ORGANIZER);
+        $this->setPermissionOverrides($user, $this->accountId, ['VIEW_FINANCIALS' => false]);
+        $headers = $this->headersFor($user, $this->accountId);
+
+        $this->getJson($this->base()."/sailings/{$this->sailingId}/bookings", $headers)->assertOk()
+            ->assertJsonPath('data.0.order_short_id', null)->assertJsonMissingPath('data.0.price');
+        $this->getJson($this->base()."/sailings/{$this->sailingId}/bookings?search=$reference", $headers)
+            ->assertOk()->assertJsonCount(0, 'data');
+        $csv = $this->get($this->base()."/sailings/{$this->sailingId}/bookings/export", $headers)->assertOk()->streamedContent();
+        $this->assertStringNotContainsString($reference, $csv);
+        $this->putJson($this->base()."/bookings/{$booking['booking']}/move", ['target_sailing_id' => $target], $headers)
+            ->assertOk()->assertJsonPath('data.booking.order_short_id', null)
+            ->assertJsonMissingPath('data.booking.price')->assertJsonMissingPath('data.source_sailing.price')
+            ->assertJsonMissingPath('data.target_sailing.price');
+    }
+
+    public function test_viewer_cannot_access_namelist_export_or_move(): void
+    {
+        $booking = $this->booking('RESERVED', now()->addHour(), 'Alice')['booking'];
+        $viewer = $this->addAccountUser($this->accountId, Role::VIEWER);
+        $headers = $this->headersFor($viewer, $this->accountId);
+        $this->getJson($this->base()."/sailings/{$this->sailingId}/bookings", $headers)->assertForbidden();
+        $this->getJson($this->base()."/sailings/{$this->sailingId}/bookings/export", $headers)->assertForbidden();
+        $this->putJson($this->base()."/bookings/$booking/move", ['target_sailing_id' => $this->sailingId], $headers)->assertForbidden();
+    }
+
+    private function sailing(int $capacity = 5, string $direction = 'OUTBOUND'): int
+    {
+        return DB::table('event_ferry_sailings')->insertGetId([
+            'event_id' => $this->eventId, 'direction' => $direction, 'departs_at' => now()->addDay(),
+            'departure_pier_id' => $this->pierId, 'arrival_label' => 'Island', 'capacity' => $capacity,
+            'staff_hold' => $capacity === 5 ? 1 : 0, 'price' => 0, 'is_hidden' => false,
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+    }
+
+    private function booking(string $status, ?\DateTimeInterface $until, string $name, string $payment = 'AWAITING_PAYMENT', ?int $sailingId = null): array
+    {
+        $order = $this->insertOrder($status, $until);
+        DB::table('orders')->where('id', $order)->update(['payment_status' => $payment]);
+        $this->insertAttendee($order, $this->productId, $this->priceId, $this->occurrenceId);
+        $attendee = DB::table('attendees')->where('order_id', $order)->first();
+        DB::table('attendees')->where('id', $attendee->id)->update(['first_name' => $name, 'last_name' => 'Example']);
+        $booking = DB::table('attendee_ferry_bookings')->insertGetId([
+            'event_id' => $this->eventId, 'order_id' => $order, 'attendee_id' => $attendee->id,
+            'direction' => 'OUTBOUND', 'ferry_sailing_id' => $sailingId ?? $this->sailingId,
+            'price' => 0, 'status' => 'RESERVED', 'created_at' => now(), 'updated_at' => now(),
+        ]);
+
+        return compact('order', 'booking');
+    }
+
+    private function base(): string
+    {
+        return "/events/{$this->eventId}/ferry";
+    }
+
+    private function headers(): array
+    {
+        return ['Authorization' => 'Bearer '.$this->token];
+    }
+}

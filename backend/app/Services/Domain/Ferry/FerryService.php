@@ -69,8 +69,9 @@ class FerryService
         $sailings = $this->repository->sailings($eventId);
         $piers = $this->repository->piersIncludingDeleted($eventId)->keyBy('id');
         $timezone = $this->repository->timezone($eventId);
+        $counts = $this->repository->bookingCounts($eventId);
 
-        return $sailings->map(fn ($sailing) => $this->sailingData($sailing, $piers->get($sailing->departure_pier_id), $timezone))->all();
+        return $sailings->map(fn ($sailing) => $this->sailingData($sailing, $piers->get($sailing->departure_pier_id), $timezone, (int) $counts->get($sailing->id, 0)))->all();
     }
 
     public function grouped(int $eventId): array
@@ -88,7 +89,7 @@ class FerryService
         $sailing = $this->repository->sailing($eventId, $sailingId);
         $pier = $this->repository->piersIncludingDeleted($eventId)->firstWhere('id', $sailing->departure_pier_id);
 
-        return $this->sailingData($sailing, $pier, $this->repository->timezone($eventId));
+        return $this->sailingData($sailing, $pier, $this->repository->timezone($eventId), (int) $this->repository->bookingCounts($eventId)->get($sailingId, 0));
     }
 
     public function saveSailing(int $eventId, array $data, ?int $sailingId = null): array
@@ -111,7 +112,7 @@ class FerryService
                 ? $this->repository->createSailing($eventId, $data)
                 : $this->repository->updateSailing($eventId, $sailingId, $data);
 
-            return $this->sailingData($sailing, $pier, $timezone);
+            return $this->sailingData($sailing, $pier, $timezone, (int) $this->repository->bookingCounts($eventId)->get($sailing->id, 0));
         });
     }
 
@@ -173,7 +174,7 @@ class FerryService
         ];
     }
 
-    private function sailingData(object $sailing, object $pier, string $timezone): array
+    private function sailingData(object $sailing, object $pier, string $timezone, int $booked): array
     {
         return [
             'id' => (int) $sailing->id, 'direction' => $sailing->direction,
@@ -183,6 +184,9 @@ class FerryService
             'arrival_label' => $sailing->arrival_label, 'boat_name' => $sailing->boat_name,
             'capacity' => (int) $sailing->capacity, 'staff_hold' => (int) $sailing->staff_hold,
             'seats_available' => (int) $sailing->capacity - (int) $sailing->staff_hold,
+            'bookable_capacity' => max(0, (int) $sailing->capacity - (int) $sailing->staff_hold),
+            'booked_count' => $booked,
+            'remaining_seats' => max(0, (int) $sailing->capacity - (int) $sailing->staff_hold - $booked),
             'description' => $sailing->description, 'price' => (float) $sailing->price,
             'is_hidden' => filter_var($sailing->is_hidden, FILTER_VALIDATE_BOOLEAN), 'sort_order' => (int) $sailing->sort_order,
         ];
