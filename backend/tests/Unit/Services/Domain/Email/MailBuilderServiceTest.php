@@ -16,6 +16,7 @@ use HiEvents\Services\Domain\Email\DTO\RenderedEmailTemplateDTO;
 use HiEvents\Services\Domain\Email\EmailTemplateService;
 use HiEvents\Services\Domain\Email\EmailTokenContextBuilder;
 use HiEvents\Services\Domain\Email\MailBuilderService;
+use HiEvents\Services\Domain\Ferry\FerryTicketDetailsService;
 use HiEvents\Services\Domain\Lineup\EmailLineupHighlightsService;
 use HiEvents\Services\Domain\Order\OfflinePaymentInstructionsRenderService;
 use Mockery as m;
@@ -50,6 +51,7 @@ class MailBuilderServiceTest extends TestCase
             app(EmailTokenContextBuilder::class),
             app(OfflinePaymentInstructionsRenderService::class),
             $highlights,
+            $this->ferryTicketDetails(),
         );
 
         $organizer = (new OrganizerDomainObject)->setId(1)->setName('Organizer')->setEmail('organizer@example.com');
@@ -76,6 +78,7 @@ class MailBuilderServiceTest extends TestCase
             app(EmailTokenContextBuilder::class),
             app(OfflinePaymentInstructionsRenderService::class),
             $this->lineupHighlights,
+            $this->ferryTicketDetails(),
         );
 
         $organizer = (new OrganizerDomainObject)
@@ -191,7 +194,17 @@ class MailBuilderServiceTest extends TestCase
             app(EmailTokenContextBuilder::class),
             app(OfflinePaymentInstructionsRenderService::class),
             $this->lineupHighlights,
+            $this->ferryTicketDetails(),
         );
+    }
+
+    private function ferryTicketDetails(): FerryTicketDetailsService
+    {
+        $service = m::mock(FerryTicketDetailsService::class);
+        $service->shouldReceive('forAttendees')->andReturn([]);
+        $service->shouldReceive('communityRuleReminders')->andReturn([]);
+
+        return $service;
     }
 
     private function ticketFixtures(): array

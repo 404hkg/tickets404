@@ -12,7 +12,7 @@ class FerryService
 {
     public function __construct(
         private readonly FerryRepositoryInterface $repository,
-        private readonly ?FerrySailingChangeNotificationService $sailingChangeNotificationService = null,
+        private readonly FerrySailingChangeNotificationService $sailingChangeNotificationService,
     ) {}
 
     public function piers(int $eventId): array
@@ -126,7 +126,7 @@ class FerryService
             $pier = $this->repository->piersIncludingDeleted($eventId)->firstWhere('id', $sailing->departure_pier_id);
 
             if ($notifyGuests && $previous !== null && $this->scheduleChanged($previous, $sailing)
-                && $this->sailingChangeNotificationService !== null) {
+            ) {
                 $this->sailingChangeNotificationService->queueAfterCommit(
                     eventId: $eventId,
                     sailingId: $sailingId,

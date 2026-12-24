@@ -15,7 +15,10 @@ class FerryServiceTest extends TestCase
 {
     public function test_shift_preserves_time_across_months_and_negative_offsets(): void
     {
-        $service = new FerryService(Mockery::mock(FerryRepositoryInterface::class));
+        $service = new FerryService(
+            Mockery::mock(FerryRepositoryInterface::class),
+            Mockery::mock(FerrySailingChangeNotificationService::class),
+        );
 
         $this->assertSame('2030-03-02 23:45:00', $service->shiftDate('2030-02-28 23:45:00', 2));
         $this->assertSame('2030-02-27 23:45:00', $service->shiftDate('2030-02-28 23:45:00', -1));
@@ -47,7 +50,7 @@ class FerryServiceTest extends TestCase
 
         $this->expectException(ValidationException::class);
 
-        (new FerryService($repository))->deleteSailing(1, 2);
+        (new FerryService($repository, Mockery::mock(FerrySailingChangeNotificationService::class)))->deleteSailing(1, 2);
     }
 
     public function test_schedule_changes_register_a_notification_after_commit(): void

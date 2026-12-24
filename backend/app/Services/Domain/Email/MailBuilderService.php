@@ -33,7 +33,7 @@ class MailBuilderService
         private readonly EmailTokenContextBuilder $tokenContextBuilder,
         private readonly OfflinePaymentInstructionsRenderService $offlinePaymentInstructionsRenderService,
         private readonly EmailLineupHighlightsService $lineupHighlightsService,
-        private readonly ?FerryTicketDetailsService $ferryTicketDetailsService = null,
+        private readonly FerryTicketDetailsService $ferryTicketDetailsService,
     ) {}
 
     public function buildAttendeeTicketMail(
@@ -154,10 +154,6 @@ class MailBuilderService
 
     private function ferryBookings(EventDomainObject $event, Collection $attendees): array
     {
-        if ($this->ferryTicketDetailsService === null) {
-            return [];
-        }
-
         return $this->ferryTicketDetailsService->forAttendees(
             $event->getId(),
             $attendees->map(fn (AttendeeDomainObject $attendee) => $attendee->getId())->all(),
@@ -166,7 +162,7 @@ class MailBuilderService
 
     private function communityRuleReminders(EventDomainObject $event): array
     {
-        return $this->ferryTicketDetailsService?->communityRuleReminders($event->getId()) ?? [];
+        return $this->ferryTicketDetailsService->communityRuleReminders($event->getId());
     }
 
     private function lineupHighlights(
