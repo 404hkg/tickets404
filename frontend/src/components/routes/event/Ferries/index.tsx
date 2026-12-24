@@ -22,6 +22,7 @@ import {Modal, ModalFooter} from "../../../common/Modal";
 import {PageBody} from "../../../common/PageBody";
 import {PageTitle} from "../../../common/PageTitle";
 import {RequirePermission, WriteAccess} from "../../../common/WriteAccess";
+import {BookingsModal} from "./BookingsModal";
 
 type FerryActions = ReturnType<typeof useFerry>;
 const symbols: Record<FerrySymbol, string> = {circle: "●", triangle: "▲", square: "■", diamond: "◆", star: "★"};
@@ -209,6 +210,7 @@ function FerryContent() {
     const [pierModal, setPierModal] = useState<FerryPier | "new" | null>(null);
     const [sailingModal, setSailingModal] = useState<{sailing: FerrySailing | null; direction: FerryDirection} | null>(null);
     const [copyOpen, setCopyOpen] = useState(false);
+    const [bookingsSailing, setBookingsSailing] = useState<FerrySailing | null>(null);
     const piers = [...(actions.piers.data ?? [])].sort((a, b) => a.sort_order - b.sort_order);
     const pierById = new Map(piers.map(pier => [pier.id, pier]));
 
@@ -265,7 +267,7 @@ function FerryContent() {
                             sailings.length === 0 ? <Text>{t`No sailings yet.`}</Text> :
                             <Table><Table.Tbody>{sailings.map(sailing => {
                                 const pier = pierById.get(sailing.departure_pier_id);
-                                const guests = sailing.seats_available;
+                                const guests = sailing.booked_count;
                                 const staff = sailing.staff_hold;
                                 const capacity = sailing.capacity;
                                 return <Table.Tr key={sailing.id}>
@@ -275,19 +277,23 @@ function FerryContent() {
                                         <Text size="sm">{sailing.arrival_label}{sailing.boat_name ? ` · ${sailing.boat_name}` : ""}</Text>
                                     </Table.Td>
                                     <Table.Td>
-                                        <Text size="sm">{t`Staff: ${staff} · Guest seats: ${guests} · Capacity: ${capacity}`}</Text>
-                                        <Progress.Root size="lg" aria-label={t`Staff hold and guest seats`}>
-                                            <Progress.Section value={sailing.staff_hold / sailing.capacity * 100} color="orange"/>
-                                            <Progress.Section value={guests / sailing.capacity * 100} color="blue"/>
+                                        <Text size="sm">{t`Booked`}: {guests} · {t`Staff hold`}: {staff} · {t`Capacity`}: {capacity}</Text>
+                                        <Text size="sm">{t`Bookable capacity`}: {sailing.bookable_capacity} · {t`Available`}: {sailing.remaining_seats}</Text>
+                                        <Progress.Root size="lg" aria-label={t`Sailing occupancy`}>
+                                            <Progress.Section value={capacity > 0 ? Math.min(staff / capacity * 100, 100) : 0} color="orange"/>
+                                            <Progress.Section value={capacity > 0 ? Math.min(guests / capacity * 100, Math.max(0, 100 - staff / capacity * 100)) : 0} color="blue"/>
                                         </Progress.Root>
                                     </Table.Td>
                                     <Table.Td>{can("VIEW_FINANCIALS") && sailing.price != null && (Number(sailing.price) === 0 ? t`Included` : `${event?.currency ?? ""} ${Number(sailing.price).toFixed(2)}`)} {sailing.is_hidden && <Badge>{t`Hidden`}</Badge>}</Table.Td>
-                                    <Table.Td><WriteAccess><Group justify="flex-end" gap="xs">
+                                    <Table.Td><Group justify="flex-end" gap="xs">
+                                        <Button variant="subtle" onClick={() => setBookingsSailing(sailing)}>{t`Ferry bookings`}</Button>
+                                        <WriteAccess>
                                         <ActionIcon variant="subtle" aria-label={t`Edit sailing`} onClick={() => setSailingModal({sailing, direction})}><IconPencil size={18}/></ActionIcon>
                                         <ActionIcon variant="subtle" color="red" aria-label={t`Delete sailing`} onClick={() => confirmationDialog(t`Delete this sailing?`, () => {
                                             actions.deleteSailing.mutate(sailing.id, {onError: () => showError(t`Could not delete the sailing.`)});
                                         }, {destructive: true})}><IconTrash size={18}/></ActionIcon>
-                                    </Group></WriteAccess></Table.Td>
+                                        </WriteAccess>
+                                    </Group></Table.Td>
                                 </Table.Tr>;
                             })}</Table.Tbody></Table>
                         )}
@@ -297,6 +303,7 @@ function FerryContent() {
             {pierModal && <PierModal pier={pierModal === "new" ? null : pierModal} actions={actions} onClose={() => setPierModal(null)}/>}
             {sailingModal && <SailingModal {...sailingModal} piers={piers} timezone={timezone} actions={actions} onClose={() => setSailingModal(null)}/>}
             {copyOpen && <CopyModal eventId={eventId} actions={actions} onClose={() => setCopyOpen(false)}/>}
+            {bookingsSailing && <BookingsModal eventId={eventId} sailing={bookingsSailing} sailings={actions.sailings.data ?? []} piers={piers} timezone={timezone} onClose={() => setBookingsSailing(null)}/>}
         </PageBody>
     );
 }

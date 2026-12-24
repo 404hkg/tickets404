@@ -3,6 +3,7 @@
 namespace HiEvents\Services\Domain\Ferry;
 
 use HiEvents\DomainObjects\OrderDomainObject;
+use HiEvents\Repository\FerryBookingRepository;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -11,9 +12,11 @@ class FerryCheckoutService
 {
     private const BOOKING_ACTIVE = ['RESERVED', 'CONFIRMED'];
 
+    public function __construct(private readonly FerryBookingRepository $bookings) {}
+
     public function requirements(int $eventId): array
     {
-        $this->releaseInactiveBookings();
+        $this->releaseInactiveBookings($eventId);
 
         $sailings = $this->visibleSailings($eventId);
         $grouped = ['OUTBOUND' => [], 'RETURN' => []];
@@ -27,7 +30,7 @@ class FerryCheckoutService
                 'boat_name' => $sailing->boat_name,
                 'capacity' => (int) $sailing->capacity,
                 'staff_hold' => (int) $sailing->staff_hold,
-                'remaining_seats' => $this->remainingSeats($sailing),
+                'remaining_seats' => $this->remainingSeats($eventId, $sailing),
                 'price' => (float) $sailing->price,
                 'description' => $sailing->description,
                 'departure_pier' => [
@@ -162,7 +165,7 @@ class FerryCheckoutService
             }
         }
 
-        $this->releaseInactiveBookings();
+        $this->releaseInactiveBookings($order->getEventId());
         foreach (['OUTBOUND', 'RETURN'] as $direction) {
             foreach ($selectedByDirection[$direction] as $selection) {
                 if ($selection['sailing_id'] === null) {
@@ -174,7 +177,7 @@ class FerryCheckoutService
                         'products' => __('Please select a sailing for each attendee.'),
                     ]);
                 }
-                if ($this->remainingSeats($sailing) < 1) {
+                if ($this->remainingSeats($order->getEventId(), $sailing) < 1) {
                     throw ValidationException::withMessages([
                         'products' => __('The selected ferry sailing is full.'),
                     ]);
@@ -199,7 +202,7 @@ class FerryCheckoutService
 
     public function assertCheckoutRequirementsMet(OrderDomainObject $order): void
     {
-        $this->releaseInactiveBookings();
+        $this->releaseInactiveBookings($order->getEventId());
         $requiredDirections = collect(['OUTBOUND', 'RETURN'])
             ->filter(fn ($direction) => $this->visibleSailings($order->getEventId(), $direction)->isNotEmpty());
         $settings = DB::table('event_community_rule_settings')->where('event_id', $order->getEventId())->first();
@@ -288,9 +291,10 @@ class FerryCheckoutService
         }
     }
 
-    public function releaseInactiveBookings(): void
+    public function releaseInactiveBookings(int $eventId): void
     {
         DB::table('attendee_ferry_bookings')
+            ->where('event_id', $eventId)
             ->whereIn('status', self::BOOKING_ACTIVE)
             ->whereIn('order_id', DB::table('orders')->select('id')->where(function ($query) {
                 $query->whereIn('status', ['CANCELLED', 'ABANDONED'])
@@ -394,28 +398,9 @@ class FerryCheckoutService
             ]);
     }
 
-    private function remainingSeats(object $sailing): int
+    private function remainingSeats(int $eventId, object $sailing): int
     {
-        $booked = DB::table('attendee_ferry_bookings')
-            ->join('orders', 'orders.id', '=', 'attendee_ferry_bookings.order_id')
-            ->where('attendee_ferry_bookings.ferry_sailing_id', $sailing->id)
-            ->whereIn('attendee_ferry_bookings.status', self::BOOKING_ACTIVE)
-            ->where(function ($query) {
-                $query->where(function ($reserved) {
-                    $reserved->where('orders.status', 'RESERVED')
-                        ->where('orders.reserved_until', '>', now());
-                })
-                    ->orWhere('orders.status', 'AWAITING_OFFLINE_PAYMENT')
-                    ->orWhere(function ($completed) {
-                        $completed->where('orders.status', 'COMPLETED')
-                            ->whereIn('orders.payment_status', ['PAYMENT_RECEIVED', 'NO_PAYMENT_REQUIRED'])
-                            ->where(function ($refund) {
-                                $refund->whereNull('orders.refund_status')
-                                    ->orWhere('orders.refund_status', '!=', 'REFUNDED');
-                            });
-                    });
-            })
-            ->count();
+        $booked = $this->bookings->count($eventId, (int) $sailing->id);
 
         return max(0, (int) $sailing->capacity - (int) $sailing->staff_hold - $booked);
     }

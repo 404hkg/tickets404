@@ -243,6 +243,7 @@ use HiEvents\Http\Actions\EventSettings\GetEventSettingsAction;
 use HiEvents\Http\Actions\EventSettings\GetPlatformFeePreviewAction;
 use HiEvents\Http\Actions\EventSettings\PartialEditEventSettingsAction;
 use HiEvents\Http\Actions\Ferry\CopyFerriesAction;
+use HiEvents\Http\Actions\Ferry\FerryBookingAction;
 use HiEvents\Http\Actions\Ferry\FerryPierAction;
 use HiEvents\Http\Actions\Ferry\FerrySailingAction;
 use HiEvents\Http\Actions\Images\CreateImageAction;
@@ -808,6 +809,9 @@ $router->middleware(['auth:api,sanctum'])->group(
         $router->delete('/events/{event_id}/ferry/piers/{pier_id}', [FerryPierAction::class, 'delete']);
         $router->get('/events/{event_id}/ferry/sailings', [FerrySailingAction::class, 'index']);
         $router->get('/events/{event_id}/ferry/sailings/grouped', [FerrySailingAction::class, 'grouped']);
+        $router->get('/events/{event_id}/ferry/sailings/{sailing_id}/bookings', [FerryBookingAction::class, 'index']);
+        $router->get('/events/{event_id}/ferry/sailings/{sailing_id}/bookings/export', [FerryBookingAction::class, 'export']);
+        $router->put('/events/{event_id}/ferry/bookings/{booking_id}/move', [FerryBookingAction::class, 'move']);
         $router->post('/events/{event_id}/ferry/sailings', [FerrySailingAction::class, 'create']);
         $router->get('/events/{event_id}/ferry/sailings/{sailing_id}', [FerrySailingAction::class, 'show']);
         $router->put('/events/{event_id}/ferry/sailings/{sailing_id}', [FerrySailingAction::class, 'update']);

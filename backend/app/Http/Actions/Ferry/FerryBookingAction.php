@@ -1,0 +1,85 @@
+<?php
+
+namespace HiEvents\Http\Actions\Ferry;
+
+use Carbon\Carbon;
+use Dedoc\Scramble\Attributes\BodyParameter;
+use Dedoc\Scramble\Attributes\QueryParameter;
+use HiEvents\DomainObjects\Enums\Permission;
+use HiEvents\DomainObjects\EventDomainObject;
+use HiEvents\Http\Actions\BaseAction;
+use HiEvents\Http\Attributes\RequiresPermission;
+use HiEvents\Resources\Ferry\FerrySailingResource;
+use HiEvents\Services\Application\Handlers\Ferry\FerryBookingHandler;
+use HiEvents\Services\Infrastructure\Export\SpreadsheetFormulaEscaper;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+
+#[RequiresPermission(Permission::EDIT)]
+class FerryBookingAction extends BaseAction
+{
+    public function __construct(
+        private readonly FerryBookingHandler $handler,
+        private readonly SpreadsheetFormulaEscaper $escaper,
+    ) {}
+
+    #[QueryParameter('search', description: 'Search attendee name, email or permitted order reference.', type: 'string')]
+    public function index(int $eventId, int $sailingId, Request $request): JsonResponse
+    {
+        $this->isActionAuthorized($eventId, EventDomainObject::class);
+
+        return $this->jsonResponse($this->handler->bookings($eventId, $sailingId, $request->query(), $this->canSeeOrderReference())->all(), wrapInData: true);
+    }
+
+    #[QueryParameter('search', description: 'Search attendee name, email or permitted order reference.', type: 'string')]
+    public function export(int $eventId, int $sailingId, Request $request): StreamedResponse
+    {
+        $this->isActionAuthorized($eventId, EventDomainObject::class);
+        $bookings = $this->handler->bookings($eventId, $sailingId, $request->query(), $this->canSeeOrderReference());
+        $sailing = $this->handler->sailing($eventId, $sailingId);
+        $filename = 'ferry-'.strtolower($sailing['direction']).'-'.Carbon::parse($sailing['departs_at'])->format('Y-m-d-Hi').'.csv';
+
+        return new StreamedResponse(function () use ($bookings, $sailing) {
+            $handle = fopen('php://output', 'w');
+            fputcsv($handle, ['Attendee Name', 'Email', 'Order Short ID', 'Order Status', 'Booking Status', 'Ticket Name', 'Direction', 'Pier', 'Departure Time', 'Boat Name', 'Booked At']);
+            foreach ($bookings as $booking) {
+                $booking = [
+                    $booking['attendee_name'], $booking['email'], $booking['order_short_id'], $booking['order_status'],
+                    $booking['booking_status'], $booking['ticket_name'], $booking['direction'], $sailing['departure_pier']['name'],
+                    $sailing['departs_at'], $sailing['boat_name'], $booking['created_at'],
+                ];
+                $row = array_map(function ($value) {
+                    if (is_string($value) && preg_match('/^[\x00-\x20\x7f]*[=+\-@]/', $value)) {
+                        return "'".$value;
+                    }
+
+                    return $this->escaper->escape($value);
+                }, $booking);
+                fputcsv($handle, $row);
+            }
+            fclose($handle);
+        }, 200, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+            'Cache-Control' => 'no-store',
+        ]);
+    }
+
+    #[BodyParameter('target_sailing_id', required: true, type: 'int')]
+    #[BodyParameter('allow_overbook', type: 'bool')]
+    public function move(int $eventId, int $bookingId, Request $request): JsonResponse
+    {
+        $this->isActionAuthorized($eventId, EventDomainObject::class);
+        $result = $this->handler->move($eventId, $bookingId, $request->all(), $this->canSeeOrderReference());
+        $result['source_sailing'] = (new FerrySailingResource($result['source_sailing']))->resolve();
+        $result['target_sailing'] = (new FerrySailingResource($result['target_sailing']))->resolve();
+
+        return $this->jsonResponse($result, wrapInData: true);
+    }
+
+    private function canSeeOrderReference(): bool
+    {
+        return ! $this->isWithheldFromCurrentUser(Permission::VIEW_FINANCIALS);
+    }
+}
