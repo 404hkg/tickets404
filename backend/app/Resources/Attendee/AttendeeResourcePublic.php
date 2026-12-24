@@ -6,6 +6,7 @@ use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\Resources\EventOccurrence\EventOccurrenceResourcePublic;
 use HiEvents\Resources\Product\ProductMinimalResourcePublic;
+use HiEvents\Services\Domain\Ferry\FerryTicketDetailsService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -35,6 +36,8 @@ class AttendeeResourcePublic extends JsonResource
             'short_id' => $this->getShortId(),
             'seat_uid' => $this->getSeatUid(),
             'seat_label' => $this->getSeatLabel(),
+            'ferry_bookings' => app(FerryTicketDetailsService::class)->forAttendee($this->getEventId(), $this->getId()),
+            'community_rule_reminders' => app(FerryTicketDetailsService::class)->communityRuleReminders($this->getEventId()),
             'product_id' => $this->getProductId(),
             'product_price_id' => $this->getProductPriceId(),
             'product' => $this->when((bool) $this->getProduct(), fn () => new ProductMinimalResourcePublic($this->getProduct())),

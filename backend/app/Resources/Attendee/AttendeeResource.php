@@ -9,6 +9,7 @@ use HiEvents\Resources\EventOccurrence\EventOccurrenceResource;
 use HiEvents\Resources\Order\OrderResource;
 use HiEvents\Resources\Product\ProductResource;
 use HiEvents\Resources\Question\QuestionAnswerViewResource;
+use HiEvents\Services\Domain\Ferry\FerryTicketDetailsService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -35,6 +36,8 @@ class AttendeeResource extends JsonResource
             'event_occurrence_id' => $this->getEventOccurrenceId(),
             'seat_uid' => $this->getSeatUid(),
             'seat_label' => $this->getSeatLabel(),
+            'ferry_bookings' => app(FerryTicketDetailsService::class)->forAttendee($this->getEventId(), $this->getId()),
+            'community_rule_reminders' => app(FerryTicketDetailsService::class)->communityRuleReminders($this->getEventId()),
             'locale' => $this->getLocale(),
             'notes' => $this->getNotes(),
             'event_occurrence' => $this->when(
