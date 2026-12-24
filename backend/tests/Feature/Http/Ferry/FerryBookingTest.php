@@ -84,6 +84,20 @@ class FerryBookingTest extends TestCase
         $this->assertStringNotContainsString('Bob', $csv);
     }
 
+    public function test_search_matches_full_and_partial_attendee_names(): void
+    {
+        $this->booking('RESERVED', now()->addHour(), 'Alice');
+        $this->booking('RESERVED', now()->addHour(), 'Bob');
+        $url = $this->base()."/sailings/{$this->sailingId}/bookings";
+
+        foreach (['alice', 'ALIce ExAmple', 'lice exa'] as $search) {
+            $this->getJson($url.'?search='.urlencode($search), $this->headers())
+                ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.attendee_name', 'Alice Example');
+        }
+        $this->getJson($url.'?search='.urlencode('Alice_Example'), $this->headers())
+            ->assertOk()->assertJsonCount(0, 'data');
+    }
+
     public function test_move_enforces_capacity_direction_scope_and_override(): void
     {
         $booking = $this->booking('RESERVED', now()->addHour(), 'Alice')['booking'];

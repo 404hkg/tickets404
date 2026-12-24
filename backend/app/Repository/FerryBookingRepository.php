@@ -46,8 +46,11 @@ class FerryBookingRepository
             ->when($bookingId !== null, fn ($query) => $query->where('attendee_ferry_bookings.id', $bookingId))
             ->when($search !== null && $search !== '', function ($query) use ($search, $includeOrderReference) {
                 $term = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search).'%';
-                $query->where(function ($match) use ($term, $includeOrderReference) {
-                    $match->whereRaw("LOWER(COALESCE(attendees.first_name, '') || ' ' || COALESCE(attendees.last_name, '')) LIKE ? ESCAPE '!'", [mb_strtolower($term)])
+                $name = in_array($query->getConnection()->getDriverName(), ['mysql', 'mariadb'], true)
+                    ? "CONCAT(COALESCE(attendees.first_name, ''), ' ', COALESCE(attendees.last_name, ''))"
+                    : "COALESCE(attendees.first_name, '') || ' ' || COALESCE(attendees.last_name, '')";
+                $query->where(function ($match) use ($term, $includeOrderReference, $name) {
+                    $match->whereRaw("LOWER($name) LIKE ? ESCAPE '!'", [mb_strtolower($term)])
                         ->orWhereRaw("LOWER(COALESCE(attendees.email, '')) LIKE ? ESCAPE '!'", [mb_strtolower($term)]);
                     if ($includeOrderReference) {
                         $match->orWhereRaw("LOWER(COALESCE(orders.short_id, '')) LIKE ? ESCAPE '!'", [mb_strtolower($term)]);
