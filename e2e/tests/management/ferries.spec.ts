@@ -57,12 +57,27 @@ test('an organizer manages an event ferry sailing', async ({ authedPage, api, ac
   await expect(sailing).toContainText('Bookable capacity: 40');
   await sailing.getByRole('button', { name: 'Edit sailing' }).click();
   const dialog = authedPage.getByRole('dialog');
+  await expect(dialog.getByLabel('Notify booked guests')).not.toBeChecked();
   await dialog.getByLabel('Staff hold').fill('15');
   await dialog.getByLabel('Hidden').check();
+  const uncheckedUpdate = authedPage.waitForRequest(request =>
+    request.method() === 'PUT' && /\/ferry\/sailings\/\d+$/.test(request.url()),
+  );
   await dialog.getByRole('button', { name: 'Save' }).click();
+  expect((await uncheckedUpdate).postDataJSON().notify_guests).toBe(false);
   await expect(dialog).toBeHidden();
   await expect(sailing).toContainText('Bookable capacity: 35');
   await expect(sailing).toContainText('Hidden');
+
+  await sailing.getByRole('button', { name: 'Edit sailing' }).click();
+  await expect(dialog.getByLabel('Notify booked guests')).not.toBeChecked();
+  await dialog.getByLabel('Notify booked guests').check();
+  const checkedUpdate = authedPage.waitForRequest(request =>
+    request.method() === 'PUT' && /\/ferry\/sailings\/\d+$/.test(request.url()),
+  );
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  expect((await checkedUpdate).postDataJSON().notify_guests).toBe(true);
+  await expect(dialog).toBeHidden();
 
   await sailing.getByRole('button', { name: 'Delete sailing' }).click();
   await authedPage.getByRole('dialog').getByRole('button', { name: 'Confirm' }).click();
@@ -81,6 +96,7 @@ test('an organizer manages an event ferry sailing', async ({ authedPage, api, ac
   await expect(sailing).toContainText(`Arriving at:`);
   await sailing.getByRole('button', { name: 'Edit sailing' }).click();
   await expect(returnDialog.getByLabel('Arrival pier')).toBeVisible();
+  await expect(returnDialog.getByLabel('Notify booked guests')).not.toBeChecked();
   await returnDialog.getByLabel('Departing from').clear();
   await returnDialog.getByRole('button', { name: 'Save' }).click();
   await expect(returnDialog).toBeHidden();

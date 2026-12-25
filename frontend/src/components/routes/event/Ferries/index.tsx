@@ -95,7 +95,7 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
             description: sailing?.description ?? "",
             price: Number(sailing?.price ?? 0),
             is_hidden: sailing?.is_hidden ?? false,
-            notify_guests: true,
+            notify_guests: false,
             sort_order: sailing?.sort_order ?? 0,
         },
         validate: {

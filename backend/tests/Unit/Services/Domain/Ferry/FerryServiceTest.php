@@ -71,7 +71,7 @@ class FerryServiceTest extends TestCase
             changed: ['departs_at' => '2030-06-01 11:00:00'],
         );
 
-        (new FerryService($repository, $notification))->saveSailing(1, $this->sailingInput(), 2);
+        (new FerryService($repository, $notification))->saveSailing(1, $this->sailingInput(), 2, true);
     }
 
     public function test_direction_changes_register_a_notification_after_commit(): void
@@ -87,7 +87,7 @@ class FerryServiceTest extends TestCase
 
         (new FerryService($this->sailingRepository(
             changed: ['direction' => 'RETURN'],
-        ), $notification))->saveSailing(1, $this->sailingInput(), 2);
+        ), $notification))->saveSailing(1, $this->sailingInput(), 2, true);
     }
 
     public function test_non_schedule_edits_do_not_register_notifications(): void
@@ -97,7 +97,7 @@ class FerryServiceTest extends TestCase
         $notification->shouldNotReceive('queueAfterCommit');
 
         (new FerryService($this->sailingRepository(['description' => 'Corrected typo']), $notification))
-            ->saveSailing(1, $this->sailingInput(), 2);
+            ->saveSailing(1, $this->sailingInput(), 2, true);
     }
 
     public function test_notify_guests_false_suppresses_schedule_notifications(): void
@@ -108,6 +108,28 @@ class FerryServiceTest extends TestCase
 
         (new FerryService($this->sailingRepository(['departs_at' => '2030-06-01 11:00:00']), $notification))
             ->saveSailing(1, $this->sailingInput(), 2, false);
+    }
+
+    public function test_omitting_notify_guests_suppresses_schedule_notifications(): void
+    {
+        DB::shouldReceive('transaction')->once()->andReturnUsing(fn ($callback) => $callback());
+        $notification = Mockery::mock(FerrySailingChangeNotificationService::class);
+        $notification->shouldNotReceive('queueAfterCommit');
+
+        (new FerryService($this->sailingRepository(['departs_at' => '2030-06-01 11:00:00']), $notification))
+            ->saveSailing(1, $this->sailingInput(), 2);
+    }
+
+    public function test_handler_defaults_notifications_to_false_and_preserves_explicit_opt_in(): void
+    {
+        $input = [...$this->sailingInput(), 'arrives_at' => null];
+        $service = Mockery::mock(FerryService::class);
+        $service->shouldReceive('saveSailing')->once()->with(1, $input, 2, false, null)->andReturn([]);
+        $service->shouldReceive('saveSailing')->once()->with(1, $input, 2, true, null)->andReturn([]);
+        $handler = new FerryHandler($service);
+
+        $handler->saveSailing(1, $input, 2);
+        $handler->saveSailing(1, [...$input, 'notify_guests' => true], 2);
     }
 
     public function test_handler_removes_notification_options_before_saving_sailing(): void
