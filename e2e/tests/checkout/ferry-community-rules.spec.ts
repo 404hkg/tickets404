@@ -208,7 +208,6 @@ test('selects ferries for each guest and agrees to rules before completing the o
     title: 'Look after your group', body: 'Tell your friends.', short_reminder: 'Tell your friends',
     is_group_only: true, is_active: true,
   });
-  await request.dispose();
 
   const checkout = new CheckoutPage(page);
   await checkout.gotoPublicEvent(event.eventId, event.slug);
@@ -249,8 +248,20 @@ test('selects ferries for each guest and agrees to rules before completing the o
   await page.getByLabel(/Type the confirmation phrase/).fill('incorrect');
   await expect(page.getByRole('button', {name: 'Complete Order'})).toBeDisabled();
   await page.getByLabel(/Type the confirmation phrase/).fill('  RESPECT THE ISLAND  ');
+  await expect(page.getByText('You agree for yourself, and you are responsible for sharing these rules with everyone in your group.')).toBeVisible();
+  await expect(page.getByLabel('I will')).not.toBeChecked();
+  await expect(page.getByRole('button', {name: 'Complete Order'})).toBeDisabled();
+  await page.getByLabel('I will').check();
+  await page.getByLabel(/Type the confirmation phrase/).fill('incorrect');
+  await expect(page.getByRole('button', {name: 'Complete Order'})).toBeDisabled();
+  await page.getByLabel(/Type the confirmation phrase/).fill('  RESPECT THE ISLAND  ');
   await expect(page.getByRole('button', {name: 'Complete Order'})).toBeEnabled();
 
+  const updatedSettings = await request.put(`events/${event.eventId}/community-rules/settings`, {
+    data: {is_enabled: true, confirmation_phrase: 'Protect the island'},
+  });
+  expect(updatedSettings.ok(), await updatedSettings.text()).toBeTruthy();
+  await request.dispose();
   await page.route(/\/public\/events\/\d+\/order\/[^/]+$/, route => route.fulfill({
     status: 422,
     json: {message: 'Validation failed', errors: {ferry_sailings: ['This sailing just filled up.']}},
@@ -260,8 +271,15 @@ test('selects ferries for each guest and agrees to rules before completing the o
   await refreshed;
   await expect(page.getByRole('alert')).toContainText('This sailing just filled up.');
   await page.getByRole('button', {name: 'Continue to community rules'}).click();
+  await expect(page.getByRole('button', {name: 'Next'})).toBeDisabled();
+  await page.getByLabel('I agree').check();
   await page.getByRole('button', {name: 'Next'}).click();
+  await page.getByLabel('I agree').check();
   await page.getByRole('button', {name: 'Next'}).click();
+  await expect(page.getByLabel('I will')).not.toBeChecked();
+  await page.getByLabel(/Type the confirmation phrase/).fill('PROTECT THE ISLAND');
+  await expect(page.getByRole('button', {name: 'Complete Order'})).toBeDisabled();
+  await page.getByLabel('I will').check();
 
   const completed = page.waitForRequest(request => request.method() === 'PUT' && /\/public\/events\/\d+\/order\/[^/]+$/.test(new URL(request.url()).pathname));
   await checkout.completeFreeOrder();
@@ -271,7 +289,7 @@ test('selects ferries for each guest and agrees to rules before completing the o
     {OUTBOUND: large.id, RETURN: back.id},
   ]);
   expect(payload.community_rules.agreed_rule_ids).toEqual([rule.id, groupRule.id]);
-  expect(payload.community_rules.confirmation_phrase.trim()).toBe('RESPECT THE ISLAND');
+  expect(payload.community_rules.confirmation_phrase.trim()).toBe('PROTECT THE ISLAND');
   expect(await page.getByText(`You're going to ${event.title}`).isVisible()).toBeTruthy();
 
   await authedPage.goto(`/manage/event/${event.eventId}/ferry`);
@@ -380,6 +398,10 @@ test('switches phrase modes and checks each applicable rule during checkout', as
   await page.getByLabel('I agree').check();
   await page.getByRole('button', {name: 'Next'}).click();
   await expect(page.getByLabel(/Type the confirmation phrase/)).toHaveCount(0);
+  await expect(page.getByLabel('I will')).not.toBeChecked();
+  await expect(page.getByRole('button', {name: 'Complete Order'})).toBeDisabled();
+  await page.getByLabel('I will').check();
+  await expect(page.getByRole('button', {name: 'Complete Order'})).toBeEnabled();
 
   const completed = page.waitForRequest(request => request.method() === 'PUT' && /\/public\/events\/\d+\/order\/[^/]+$/.test(new URL(request.url()).pathname));
   await checkout.completeFreeOrder();
