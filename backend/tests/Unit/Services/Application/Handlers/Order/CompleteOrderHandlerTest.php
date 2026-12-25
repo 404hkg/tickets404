@@ -33,8 +33,8 @@ use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderOrderDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderProductDataDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\OrderQuestionsDTO;
-use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
+use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Domain\Question\QuestionVisibilityService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
@@ -88,6 +88,8 @@ class CompleteOrderHandlerTest extends TestCase
 
     private QuestionRepositoryInterface|MockInterface $questionRepository;
 
+    private FerryCheckoutService|MockInterface $ferryCheckoutService;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -136,8 +138,9 @@ class CompleteOrderHandlerTest extends TestCase
         $this->questionRepository->shouldReceive('loadRelation')->andReturnSelf()->byDefault();
         $this->questionRepository->shouldReceive('findWhere')->andReturn(collect())->byDefault();
 
-        $ferryCheckoutService = Mockery::mock(FerryCheckoutService::class);
-        $ferryCheckoutService->shouldReceive('saveForAttendees')->byDefault();
+        $this->ferryCheckoutService = Mockery::mock(FerryCheckoutService::class);
+        $this->ferryCheckoutService->shouldReceive('saveForAttendees')->byDefault();
+        $this->ferryCheckoutService->shouldReceive('quote')->andReturn(0.0)->byDefault();
 
         $this->completeOrderHandler = new CompleteOrderHandler(
             $this->orderRepository,
@@ -156,7 +159,7 @@ class CompleteOrderHandlerTest extends TestCase
             new TransactionLockService(DB::getFacadeRoot()),
             $this->questionRepository,
             new QuestionVisibilityService,
-            $ferryCheckoutService,
+            $this->ferryCheckoutService,
         );
     }
 
@@ -470,6 +473,29 @@ class CompleteOrderHandlerTest extends TestCase
         $this->expectNotToPerformAssertions();
     }
 
+    public function test_free_tickets_with_paid_ferry_require_payment(): void
+    {
+        Event::fake();
+        $order = $this->createMockOrder()->setTotalGross(0)->setTotalBeforeAdditions(0);
+        $order->getOrderItems()->first()->setTotalGross(0)->setTotalBeforeAdditions(0);
+        $this->ferryCheckoutService->shouldReceive('quote')->once()->andReturn(7.5);
+        $this->orderRepository->shouldReceive('findByShortId')->andReturn($order);
+        $this->orderRepository->shouldReceive('loadRelation')->andReturnSelf();
+        $this->orderRepository->shouldReceive('updateFromArray')->once()->withArgs(
+            fn ($id, $attributes) => $attributes['total_gross'] === 7.5
+                && $attributes['status'] === OrderStatus::RESERVED->name
+                && $attributes['payment_status'] === 'AWAITING_PAYMENT'
+        )->andReturn($order);
+        $this->productPriceRepository->shouldReceive('findWhereIn')->andReturn(collect([$this->createMockProductPrice()]));
+        $this->attendeeRepository->shouldReceive('insert')->andReturnTrue();
+        $this->attendeeRepository->shouldReceive('findWhereIn')->andReturn(collect([$this->createMockAttendee()]));
+        $this->productQuantityUpdateService->shouldNotReceive('updateQuantitiesFromOrder');
+        $this->eventSettingsRepository->shouldReceive('findFirstWhere')->andReturn($this->createMockEventSetting());
+
+        $this->completeOrderHandler->handle('ABC123', $this->createMockCompleteOrderDTO());
+        $this->assertSame(7.5, $order->getTotalGross());
+    }
+
     public function test_handle_throws_exception_when_attendee_insert_fails(): void
     {
         $this->expectException(Exception::class);
@@ -529,6 +555,7 @@ class CompleteOrderHandlerTest extends TestCase
             ->setQuantity(1)
             ->setPrice(10)
             ->setTotalGross(10)
+            ->setTotalBeforeAdditions(10)
             ->setProductPriceId(2)
             ->setEventOccurrenceId(1);
 
@@ -674,6 +701,7 @@ class CompleteOrderHandlerTest extends TestCase
             ->setQuantity(1)
             ->setPrice(10)
             ->setTotalGross(10)
+            ->setTotalBeforeAdditions(10)
             ->setProductPriceId(1)
             ->setEventOccurrenceId(1);
     }

@@ -23,6 +23,7 @@ class CreatePaymentIntentActionPublic extends BaseAction
         }
 
         return $this->jsonResponse([
+            /** @var string */
             'client_secret' => $createIntent->clientSecret,
             'account_id' => $createIntent->accountId,
             'public_key' => $createIntent->publicKey,

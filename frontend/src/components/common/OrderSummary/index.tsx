@@ -48,6 +48,14 @@ export const OrderSummary = ({event, order, showFreeWhenZeroTotal = true}: Order
                         </div>
                     )
                 })}
+                {(order.ferry_total ?? 0) > 0 && (
+                    <div className={classes.itemRow}>
+                        <div className={classes.itemName}>{t`Ferry selections`}</div>
+                        <div className={classes.itemValue}>
+                            <Currency currency={event.currency} price={order.ferry_total!}/>
+                        </div>
+                    </div>
+                )}
                 <div className={classes.separator}/>
                 <div className={classes.itemRow}>
                     <div className={classes.itemName}><b className={classes.total}>{t`Subtotal`}</b></div>

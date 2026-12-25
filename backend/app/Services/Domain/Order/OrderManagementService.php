@@ -13,6 +13,7 @@ use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\DomainObjects\WidgetDomainObject;
 use HiEvents\Helper\IdHelper;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Tax\TaxAndFeeOrderRollupService;
 use Illuminate\Support\Collection;
 
@@ -21,6 +22,7 @@ class OrderManagementService
     public function __construct(
         private readonly OrderRepositoryInterface $orderRepository,
         private readonly TaxAndFeeOrderRollupService $taxAndFeeOrderRollupService,
+        private readonly FerryCheckoutService $ferryCheckoutService,
     ) {}
 
     public function deleteExistingOrders(int $eventId, string $sessionId): void
@@ -80,6 +82,9 @@ class OrderManagementService
             $totalFee += $item->getTotalServiceFee();
             $totalGross += $item->getTotalGross();
         }
+        $ferryTotal = $this->ferryCheckoutService->totalForOrder($order->getId());
+        $totalBeforeAdditions += $ferryTotal;
+        $totalGross += $ferryTotal;
 
         $rollup = $this->taxAndFeeOrderRollupService->rollup($orderItems);
 

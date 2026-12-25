@@ -1,5 +1,5 @@
 import {test, expect} from '../../fixtures';
-import {createLiveEventWithFreeTicket} from '../../api/factory';
+import {createLiveEventWithFreeTicket, createLiveEventWithPaidTicket, enableOfflinePayments} from '../../api/factory';
 import {CheckoutPage} from '../../pages/checkout.page';
 import {API_BASE_URL} from '../../utils/env';
 import {uniqueEmail} from '../../utils/unique';
@@ -32,6 +32,73 @@ test('defaults to shared ferry selection for one guest', async ({page, api, acco
   await expect(page.getByText('Guest 1', {exact: true})).toHaveCount(0);
   await page.getByRole('radio', {name: /Single boat/}).check();
   await expect(page.getByRole('button', {name: 'Complete Order'})).toBeEnabled();
+});
+
+test('reviews and changes ferry selections before payment', async ({page, api, account, playwright}) => {
+    const event = await createLiveEventWithFreeTicket(api, account.organizerId);
+    await enableOfflinePayments(api, event.eventId);
+    const request = await playwright.request.newContext({
+      baseURL: API_BASE_URL,
+      ignoreHTTPSErrors: true,
+      extraHTTPHeaders: {Authorization: ['Bearer', account.token].join(' '), Accept: 'application/json'},
+    });
+    const create = async (path: string, data: object) => {
+      const response = await request.post(`events/${event.eventId}/${path}`, {data});
+      expect(response.ok(), await response.text()).toBeTruthy();
+      return (await response.json()).data;
+    };
+    const pier = await create('ferry/piers', {name: 'North Pier', colour: '#123456', symbol: 'star', is_tbc: false});
+    for (const [boat, price] of [['First boat', 10], ['Second boat', 20]] as const) {
+      await create('ferry/sailings', {
+        direction: 'OUTBOUND', departs_at: '2030-07-01 10:00:00',
+        departure_pier_id: pier.id, arrival_label: 'Island', boat_name: boat, capacity: 3, staff_hold: 0, price,
+      });
+    }
+    await request.dispose();
+
+    const checkout = new CheckoutPage(page);
+    await checkout.gotoPublicEvent(event.eventId, event.slug);
+    await checkout.setFirstProductQuantity(1);
+    await checkout.continueToCheckout();
+    await checkout.fillOrderAndAttendees({firstName: 'Ferry', lastName: 'Buyer', email: uniqueEmail('ferry-edit')}, 1);
+    await page.getByRole('radio', {name: /First boat/}).check();
+    await checkout.continueToPayment();
+    await expect(page.getByTestId('inline-order-summary')).toContainText(/10[.,]00/);
+    await page.getByRole('link', {name: 'Change: Ferry selections'}).click();
+    await expect(page.getByRole('radio', {name: /First boat/})).toBeChecked();
+    await page.getByRole('radio', {name: /Second boat/}).check();
+    await checkout.continueToPayment();
+    await expect(page.getByTestId('inline-order-summary')).toContainText(/20[.,]00/);
+});
+
+test('allows changing an included ferry before paying for a ticket', async ({page, api, account, playwright}) => {
+    const event = await createLiveEventWithPaidTicket(api, account.organizerId);
+    await enableOfflinePayments(api, event.eventId);
+    const request = await playwright.request.newContext({
+      baseURL: API_BASE_URL,
+      ignoreHTTPSErrors: true,
+      extraHTTPHeaders: {Authorization: ['Bearer', account.token].join(' '), Accept: 'application/json'},
+    });
+    const create = async (path: string, data: object) => {
+      const response = await request.post(`events/${event.eventId}/${path}`, {data});
+      expect(response.ok(), await response.text()).toBeTruthy();
+      return (await response.json()).data;
+    };
+    const pier = await create('ferry/piers', {name: 'North Pier', colour: '#123456', symbol: 'star', is_tbc: false});
+    await create('ferry/sailings', {
+      direction: 'OUTBOUND', departs_at: '2030-07-01 10:00:00',
+      departure_pier_id: pier.id, arrival_label: 'Island', boat_name: 'Included boat', capacity: 3, staff_hold: 0, price: 0,
+    });
+    await request.dispose();
+
+    const checkout = new CheckoutPage(page);
+    await checkout.gotoPublicEvent(event.eventId, event.slug);
+    await checkout.setFirstProductQuantity(1);
+    await checkout.continueToCheckout();
+    await checkout.fillOrderAndAttendees({firstName: 'Ferry', lastName: 'Buyer', email: uniqueEmail('ferry-free')}, 1);
+    await page.getByRole('radio', {name: /Included boat/}).check();
+    await checkout.continueToPayment();
+    await expect(page.getByRole('link', {name: 'Change: Ferry selections'})).toBeVisible();
 });
 
 test('selects ferries for each guest and agrees to rules before completing the order', async ({page, api, account, playwright}) => {
@@ -76,7 +143,10 @@ test('selects ferries for each guest and agrees to rules before completing the o
   await checkout.fillOrderAndAttendees({firstName: 'Ferry', lastName: 'Buyer', email: uniqueEmail('ferry')}, 2);
   const sameBoats = page.getByLabel('Same boats for everyone in my group');
   await expect(sameBoats).toBeChecked();
-  await expect(page.getByRole('radio', {name: /Paid boat/}).first()).toBeDisabled();
+  await expect(page.getByRole('radio', {name: /Paid boat/})).toBeEnabled();
+  await page.getByRole('radio', {name: /Paid boat/}).check();
+  await expect(page.getByTestId('inline-order-summary')).toContainText('Ferry selections');
+  await expect(page.getByTestId('inline-order-summary')).toContainText(/20[.,]00/);
   await expect(page.getByRole('radio', {name: /Small boat/})).toBeDisabled();
   await page.getByRole('radio', {name: /Large boat/}).check();
   await page.getByRole('radio', {name: /Home boat/}).check();

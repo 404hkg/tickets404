@@ -43,6 +43,7 @@ use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderProductDataDTO
 use HiEvents\Services\Application\Handlers\Order\DTO\CreatedProductDataDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\OrderQuestionsDTO;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
+use HiEvents\Services\Domain\Ferry\FerryPaymentIntentCancellationService;
 use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Domain\Question\QuestionVisibilityService;
@@ -91,17 +92,35 @@ class CompleteOrderHandler
             'event_id' => $orderData->event_id,
         ]);
 
-        $updatedOrder = DB::transaction(function () use ($orderData, $orderShortId, $eventSettings) {
+        [$updatedOrder, $isResubmission] = DB::transaction(function () use ($orderData, $orderShortId, $eventSettings) {
             $orderDTO = $orderData->order;
 
             $this->transactionLockService->lockOrder($orderShortId);
 
             $order = $this->getOrder($orderShortId);
 
+            if ($order->getEventId() !== $orderData->event_id) {
+                throw new ResourceNotFoundException(__('Order not found'));
+            }
+
             $this->occurrenceStatusValidator->assertOrderOccurrencesArePurchasable($order);
 
             $this->seatedOrderCompletionGuard->assertSeatsHeld($order);
 
+            $isResubmission = $order->getEmail() !== null;
+            if ($isResubmission) {
+                if (! $this->ferryCheckoutService->hasBookings($order->getId())) {
+                    throw new ResourceConflictException(__('This order has already been processed'));
+                }
+            }
+
+            $ferryTotal = $this->ferryCheckoutService->quote($order, $orderData->products);
+            $previousFerryTotal = $isResubmission ? $this->ferryCheckoutService->totalForOrder($order->getId()) : 0;
+            $requiresIntentCancellation = $isResubmission && $ferryTotal !== $previousFerryTotal;
+            if ($ferryTotal !== 0.0 || $previousFerryTotal !== 0.0) {
+                $order->setTotalGross(round($order->getTotalGross() - $previousFerryTotal + $ferryTotal, 2));
+                $order->setTotalBeforeAdditions(round($order->getTotalBeforeAdditions() - $previousFerryTotal + $ferryTotal, 2));
+            }
             $updatedOrder = $this->updateOrder($order, $orderDTO);
 
             $questionsById = $this->questionVisibilityService->keyById(
@@ -119,24 +138,31 @@ class CompleteOrderHandler
                 $questionsById,
                 $orderAnswers,
                 $orderData->community_rules,
+                $isResubmission,
             );
 
             if ($orderData->order->questions) {
-                $this->createOrderQuestions($orderDTO->questions, $order, $questionsById, $orderAnswers);
+                $this->createOrderQuestions($orderDTO->questions, $order, $questionsById, $orderAnswers, $isResubmission);
+            }
+
+            if ($requiresIntentCancellation) {
+                app(FerryPaymentIntentCancellationService::class)->cancelForOrder($order->getId());
             }
 
             if (! $order->isPaymentRequired()) {
                 $this->productQuantityUpdateService->updateQuantitiesFromOrder($updatedOrder);
             }
 
-            return $updatedOrder;
+            return [$updatedOrder, $isResubmission];
         });
 
-        event(new OrderStatusChangedEvent(
-            order: $updatedOrder,
-            sendEmails: true,
-            createInvoice: $eventSettings->getEnableInvoicing(),
-        ));
+        if (! $isResubmission || $updatedOrder->isOrderCompleted()) {
+            event(new OrderStatusChangedEvent(
+                order: $updatedOrder,
+                sendEmails: true,
+                createInvoice: $eventSettings->getEnableInvoicing(),
+            ));
+        }
 
         if ($updatedOrder->isOrderCompleted()) {
             $this->domainEventDispatcherService->dispatch(
@@ -163,6 +189,7 @@ class CompleteOrderHandler
         Collection $questionsById,
         array $orderAnswers,
         ?array $communityRules,
+        bool $isResubmission,
     ): void {
         $inserts = [];
         $createdProductData = collect();
@@ -177,7 +204,10 @@ class CompleteOrderHandler
         $isPerOrderCollection = $eventSettings->getAttendeeDetailsCollectionMethod() === AttendeeDetailsCollectionMethod::PER_ORDER->name;
         $this->validateTicketProductsCount($order, $orderProducts);
 
-        $unassignedSeatClaims = $this->eventSeatMapLookup->existsForEvent($order->getEventId())
+        $existingAttendees = $isResubmission
+            ? DB::table('attendees')->where('order_id', $order->getId())->orderBy('id')->get()
+            : collect();
+        $unassignedSeatClaims = ! $isResubmission && $this->eventSeatMapLookup->existsForEvent($order->getEventId())
             ? $this->seatClaimService->claimsForOrder($order->getId())
             : collect();
         $orderHasSeatClaims = $unassignedSeatClaims->isNotEmpty();
@@ -196,6 +226,25 @@ class CompleteOrderHandler
                     productRequestData: $attendee,
                     shortId: null,
                 ));
+
+                continue;
+            }
+
+            if ($isResubmission) {
+                $key = $existingAttendees->search(fn ($existing) => (int) $existing->product_price_id === $attendee->product_price_id
+                    && ($attendee->seat_uid === null || $existing->seat_uid === $attendee->seat_uid));
+                if ($key === false) {
+                    throw new ResourceConflictException(__('The selected seats do not match the tickets in this order'));
+                }
+                $existing = $existingAttendees->pull($key);
+                DB::table('attendees')->where('id', $existing->id)->where('order_id', $order->getId())->update([
+                    'first_name' => $isPerOrderCollection ? $orderDTO->first_name : $attendee->first_name,
+                    'last_name' => $isPerOrderCollection ? $orderDTO->last_name : $attendee->last_name,
+                    'email' => $isPerOrderCollection ? $orderDTO->email : $attendee->email,
+                    'status' => $order->isPaymentRequired() ? AttendeeStatus::AWAITING_PAYMENT->name : AttendeeStatus::ACTIVE->name,
+                    'updated_at' => now(),
+                ]);
+                $createdProductData->push(new CreatedProductDataDTO(productRequestData: $attendee, shortId: $existing->short_id));
 
                 continue;
             }
@@ -236,11 +285,11 @@ class CompleteOrderHandler
             ));
         }
 
-        if ($unassignedSeatClaims->isNotEmpty()) {
+        if ($unassignedSeatClaims->isNotEmpty() || $existingAttendees->isNotEmpty()) {
             throw new ResourceConflictException(__('The selected seats do not match the tickets in this order'));
         }
 
-        if (! $this->attendeeRepository->insert($inserts)) {
+        if (! $isResubmission && ! $this->attendeeRepository->insert($inserts)) {
             throw new RuntimeException(__('Failed to create attendee'));
         }
 
@@ -256,6 +305,7 @@ class CompleteOrderHandler
             productPrices: $productsPrices,
             questionsById: $questionsById,
             orderAnswers: $orderAnswers,
+            isResubmission: $isResubmission,
         );
     }
 
@@ -304,8 +354,17 @@ class CompleteOrderHandler
         OrderDomainObject $order,
         Collection $questionsById,
         array $orderAnswers,
+        bool $isResubmission,
     ): void {
-        $questions->each(function (OrderQuestionsDTO $orderQuestionsDTO) use ($order, $questionsById, $orderAnswers) {
+        $questions->each(function (OrderQuestionsDTO $orderQuestionsDTO) use ($order, $questionsById, $orderAnswers, $isResubmission) {
+            if ($isResubmission) {
+                $this->questionAnswersRepository->deleteWhere([
+                    'order_id' => $order->getId(),
+                    'question_id' => $orderQuestionsDTO->question_id,
+                    'product_id' => null,
+                    'attendee_id' => null,
+                ]);
+            }
             $answer = $this->extractAnswer($orderQuestionsDTO->response);
             if ($answer === null) {
                 return;
@@ -334,6 +393,7 @@ class CompleteOrderHandler
         Collection $productPrices,
         Collection $questionsById,
         array $orderAnswers,
+        bool $isResubmission,
     ): void {
         $newAttendees = $this->attendeeRepository->findWhereIn(
             field: AttendeeDomainObjectAbstract::SHORT_ID,
@@ -358,6 +418,14 @@ class CompleteOrderHandler
             $attendeeAnswers = $this->answersByQuestionId($productRequestData->questions);
 
             foreach ($productRequestData->questions as $question) {
+                if ($isResubmission) {
+                    $this->questionAnswersRepository->deleteWhere([
+                        'order_id' => $order->getId(),
+                        'question_id' => $question->question_id,
+                        'product_id' => $productId,
+                        'attendee_id' => $insertedAttendee?->getId(),
+                    ]);
+                }
                 $answer = $this->extractAnswer($question->response);
                 if ($answer === null) {
                     continue;
@@ -412,10 +480,6 @@ class CompleteOrderHandler
      */
     private function validateOrder(OrderDomainObject $order): void
     {
-        if ($order->getEmail() !== null) {
-            throw new ResourceConflictException(__('This order has already been processed'));
-        }
-
         if (Carbon::createFromTimeString($order->getReservedUntil())->isPast()) {
             throw new ResourceConflictException(__('This order has expired'));
         }
@@ -461,10 +525,12 @@ class CompleteOrderHandler
             ->updateFromArray(
                 $order->getId(),
                 [
-                    OrderDomainObjectAbstract::ADDRESS => $orderDTO->address,
+                    OrderDomainObjectAbstract::ADDRESS => $orderDTO->address ?? $order->getAddress(),
                     OrderDomainObjectAbstract::FIRST_NAME => $orderDTO->first_name,
                     OrderDomainObjectAbstract::LAST_NAME => $orderDTO->last_name,
                     OrderDomainObjectAbstract::EMAIL => $orderDTO->email,
+                    OrderDomainObjectAbstract::TOTAL_GROSS => $order->getTotalGross(),
+                    OrderDomainObjectAbstract::TOTAL_BEFORE_ADDITIONS => $order->getTotalBeforeAdditions(),
                     OrderDomainObjectAbstract::PAYMENT_STATUS => $order->isPaymentRequired()
                         ? OrderPaymentStatus::AWAITING_PAYMENT->name
                         : OrderPaymentStatus::NO_PAYMENT_REQUIRED->name,

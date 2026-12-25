@@ -3,15 +3,17 @@ import {useCreateStripePaymentIntent} from "../../../../../../queries/useCreateS
 import {useEffect, useState} from "react";
 import {loadStripe, Stripe} from "@stripe/stripe-js";
 import {useGetEventPublic} from "../../../../../../queries/useGetEventPublic.ts";
+import {useGetOrderPublic} from "../../../../../../queries/useGetOrderPublic.ts";
 import {CheckoutContent} from "../../../../../layouts/Checkout/CheckoutContent";
 import {HomepageInfoMessage} from "../../../../../common/HomepageInfoMessage";
 import {t} from "@lingui/macro";
-import {eventHomepagePath} from "../../../../../../utilites/urlHelper.ts";
+import {eventCheckoutPath, eventHomepagePath} from "../../../../../../utilites/urlHelper.ts";
 import {LoadingMask} from "../../../../../common/LoadingMask";
 import {Elements} from "@stripe/react-stripe-js";
 import StripeCheckoutForm from "../../../../../forms/StripeCheckoutForm";
 import {Event} from "../../../../../../types.ts";
 import {validateThemeSettings} from "../../../../../../utilites/themeUtils.ts";
+import {isAxiosError} from "axios";
 
 interface StripePaymentMethodProps {
     enabled: boolean;
@@ -27,6 +29,7 @@ export const StripePaymentMethod = ({enabled, setSubmitHandler}: StripePaymentMe
     } = useCreateStripePaymentIntent(eventId, orderShortId);
     const [stripePromise, setStripePromise] = useState<Promise<Stripe | null>>();
     const {data: event} = useGetEventPublic(eventId);
+    const {data: order} = useGetOrderPublic(eventId, orderShortId, ['event']);
 
     useEffect(() => {
         if (!stripeData?.client_secret || !stripeData?.public_key) {
@@ -56,15 +59,18 @@ export const StripePaymentMethod = ({enabled, setSubmitHandler}: StripePaymentMe
     }
 
     if (stripePaymentIntentError && event) {
+        const isValidationError = isAxiosError(stripePaymentIntentError)
+            && stripePaymentIntentError.response?.status === 422 && !!order && !order.is_payment_link_payer;
         return (
             <CheckoutContent>
                 <HomepageInfoMessage
                     status="error"
-                    /* @ts-ignore */
-                    message={stripePaymentIntentError.response?.data?.message || t`Something went wrong`}
-                    subtitle={t`Please restart the checkout process.`}
-                    link={eventHomepagePath(event)}
-                    linkText={t`Return to Event`}
+                    message={(isAxiosError(stripePaymentIntentError) && stripePaymentIntentError.response?.data?.message) || t`Something went wrong`}
+                    subtitle={isValidationError ? t`Something went wrong. Please try again.` : t`Please restart the checkout process.`}
+                    link={isValidationError
+                        ? eventCheckoutPath(eventId, orderShortId, 'details') + '?edit_ferries=1'
+                        : eventHomepagePath(event)}
+                    linkText={isValidationError ? t`Ferry selections` : t`Return to Event`}
                 />
             </CheckoutContent>
         );
@@ -92,7 +98,7 @@ export const StripePaymentMethod = ({enabled, setSubmitHandler}: StripePaymentMe
                         },
                     },
                 }} stripe={stripePromise}>
-                    <StripeCheckoutForm setSubmitHandler={setSubmitHandler} />
+                    <StripeCheckoutForm setSubmitHandler={setSubmitHandler} clientSecret={stripeData.client_secret} />
                 </Elements>
             )}
         </>

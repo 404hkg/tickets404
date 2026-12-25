@@ -31,6 +31,7 @@ use HiEvents\Repository\Interfaces\AffiliateRepositoryInterface;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
 use HiEvents\Services\Domain\Order\OrderApplicationFeeService;
 use HiEvents\Services\Domain\Payment\Stripe\StripeRefundExpiredOrderService;
@@ -39,8 +40,10 @@ use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
 use HiEvents\Services\Infrastructure\DomainEvents\Enums\DomainEventType;
 use HiEvents\Services\Infrastructure\DomainEvents\Events\OrderEvent;
 use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
+use HiEvents\Values\MoneyValue;
 use Illuminate\Cache\Repository;
 use Illuminate\Database\DatabaseManager;
+use Illuminate\Validation\ValidationException;
 use Psr\Log\LoggerInterface;
 use Stripe\Exception\ApiErrorException;
 use Stripe\PaymentIntent;
@@ -64,6 +67,7 @@ class PaymentIntentSucceededHandler
         private readonly OccurrenceStatusValidator $occurrenceStatusValidator,
         private readonly SeatedOrderCompletionGuard $seatedOrderCompletionGuard,
         private readonly TransactionLockService $transactionLockService,
+        private readonly FerryCheckoutService $ferryCheckoutService,
     ) {}
 
     /**
@@ -156,6 +160,21 @@ class PaymentIntentSucceededHandler
             }
 
             $this->validatePaymentAndOrderStatus($stripePayment);
+
+            $order = $stripePayment->getOrder();
+            if ($this->ferryCheckoutService->hasBookings($order->getId())) {
+                try {
+                    $this->ferryCheckoutService->assertCheckoutRequirementsMet($order);
+                    if ($paymentIntent->amount_received !== MoneyValue::fromFloat($order->getTotalGross(), $order->getCurrency())->toMinorUnit()
+                        || strtolower($paymentIntent->currency) !== strtolower($order->getCurrency())) {
+                        throw ValidationException::withMessages(['order' => __('The payment amount has changed.')]);
+                    }
+                } catch (ValidationException) {
+                    $this->rejectForRefund($stripePayment, __('Payment was successful, but the ferry booking is no longer valid. Order: :id', [
+                        'id' => $order->getId(),
+                    ]));
+                }
+            }
 
             $this->updateStripePaymentInfo($paymentIntent, $stripePayment);
 

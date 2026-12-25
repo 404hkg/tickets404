@@ -153,6 +153,7 @@ export const AttendeeTicket = ({
                                     {booking.direction === 'OUTBOUND' && booking.arrival_label && <p>{t`Arriving at`}: {booking.arrival_label}</p>}
                                     <p className={classes.ferryTime}>
                                         {booking.direction === 'OUTBOUND' ? t`Outbound` : t`Return`} · {prettyDate(booking.departs_at, event.timezone, true)}
+                                        {booking.price != null && <> · {booking.price > 0 ? formatCurrency(booking.price, event.currency) : t`Included`}</>}
                                     </p>
                                     {(booking.arrives_at || booking.boat_name) && <p className={classes.ferryArrival}>
                                         {[booking.arrives_at && formatDateWithLocale(booking.arrives_at, 'timeOnly', event.timezone), booking.boat_name].filter(Boolean).join(' · ')}

@@ -67,6 +67,7 @@ class AttendeeTicketMailTest extends TestCase
             $this->organizer = new OrganizerDomainObject;
             $this->eventSettings = new EventSettingDomainObject;
             $this->renderedTemplate = null;
+            $this->ferryBookings = [['direction' => 'OUTBOUND']];
         }, $mail, AttendeeTicketMail::class)();
 
         $tickets = $mail->content()->with['tickets'];
@@ -75,6 +76,35 @@ class AttendeeTicketMailTest extends TestCase
         $this->assertCount(1, $tickets);
         $this->assertSame($attendee, $tickets[0]['attendee']);
         $this->assertSame($occurrence, $tickets[0]['occurrence']);
-        $this->assertSame([], $tickets[0]['ferryBookings']);
+        $this->assertSame([['direction' => 'OUTBOUND']], $tickets[0]['ferryBookings']);
+
+        Closure::bind(function (): void {
+            $this->ferryBookings = null;
+        }, $mail, AttendeeTicketMail::class)();
+        $this->assertSame([], $mail->content()->with['tickets'][0]['ferryBookings']);
+    }
+
+    public function test_content_assigns_ferry_bookings_to_grouped_tickets(): void
+    {
+        $event = (new EventDomainObject)
+            ->setId(1)
+            ->setEventOccurrences(collect());
+        $first = (new AttendeeDomainObject)->setId(5)->setShortId('a_first');
+        $second = (new AttendeeDomainObject)->setId(6)->setShortId('a_second');
+        $mail = new AttendeeTicketMail(
+            order: new OrderDomainObject,
+            attendee: $first,
+            event: $event,
+            eventSettings: new EventSettingDomainObject,
+            organizer: new OrganizerDomainObject,
+            attendees: collect([$first, $second]),
+            ferryBookings: [5 => [['direction' => 'OUTBOUND']]],
+        );
+
+        $tickets = $mail->content()->with['tickets'];
+
+        $this->assertCount(2, $tickets);
+        $this->assertSame([['direction' => 'OUTBOUND']], $tickets[0]['ferryBookings']);
+        $this->assertSame([], $tickets[1]['ferryBookings']);
     }
 }

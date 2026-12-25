@@ -2,7 +2,7 @@ import {useEffect, useState} from "react";
 import {PaymentElement, useElements, useStripe} from "@stripe/react-stripe-js";
 import {useNavigate, useParams} from "react-router";
 import * as stripeJs from "@stripe/stripe-js";
-import {Alert, Skeleton} from "@mantine/core";
+import {Alert, Anchor, Skeleton} from "@mantine/core";
 import {t} from "@lingui/macro";
 import classes from './StripeCheckoutForm.module.scss';
 import {LoadingMask} from "../../common/LoadingMask";
@@ -13,6 +13,8 @@ import {eventCheckoutPath, eventHomepagePath} from "../../../utilites/urlHelper.
 import {Event} from "../../../types.ts";
 import {getEmbedParentUrl} from "../../../utilites/iframeResize.ts";
 import {getCheckoutSessionIdentifier} from "../../../utilites/checkoutSession.ts";
+import {orderClientPublic} from "../../../api/order.client.ts";
+import {isAxiosError} from "axios";
 
 const buildReturnUrl = (eventId: string, orderShortId: string, sessionId: string | null): string => {
     const parentUrl = getEmbedParentUrl();
@@ -38,14 +40,16 @@ const buildReturnUrl = (eventId: string, orderShortId: string, sessionId: string
     return sessionId ? `${fallback}?session_identifier=${sessionId}` : fallback;
 };
 
-export default function StripeCheckoutForm({setSubmitHandler}: {
-    setSubmitHandler: (submitHandler: () => () => Promise<void>) => void
+export default function StripeCheckoutForm({setSubmitHandler, clientSecret}: {
+    setSubmitHandler: (submitHandler: () => () => Promise<void>) => void;
+    clientSecret: string;
 }) {
     const {eventId, orderShortId} = useParams();
     const stripe = useStripe();
     const elements = useElements();
     const navigate = useNavigate();
     const [message, setMessage] = useState<string | undefined>('');
+    const [canEditFerries, setCanEditFerries] = useState(false);
     const [isPaymentElementReady, setIsPaymentElementReady] = useState(false);
     const {data: order, isFetched: isOrderFetched} = useGetOrderPublic(eventId, orderShortId, ['event']);
     const event = order?.event;
@@ -56,6 +60,27 @@ export default function StripeCheckoutForm({setSubmitHandler}: {
         }
 
         const sessionId = getCheckoutSessionIdentifier(String(orderShortId));
+        setMessage('');
+        setCanEditFerries(false);
+        try {
+            const intent = await orderClientPublic.createStripePaymentIntent(Number(eventId), String(orderShortId));
+            if (intent.client_secret !== clientSecret) {
+                setMessage(t`Something went wrong. Please try again.`);
+                return;
+            }
+        } catch (error) {
+            if (isAxiosError(error)) {
+                const errors = error.response?.data?.errors;
+                const details = errors && Object.values(errors).flatMap(value =>
+                    Array.isArray(value) ? value.map(String) : [String(value)]
+                ).join(' ');
+                setMessage(details || error.response?.data?.message || t`Something went wrong. Please try again.`);
+                setCanEditFerries(error.response?.status === 422 && !order?.is_payment_link_payer);
+            } else {
+                setMessage(t`Something went wrong. Please try again.`);
+            }
+            return;
+        }
 
         const {error} = await stripe.confirmPayment({
             elements,
@@ -114,7 +139,7 @@ export default function StripeCheckoutForm({setSubmitHandler}: {
             setSubmitHandler(() => handleSubmit);
         }
 
-    }, [setSubmitHandler, stripe, elements]);
+    }, [setSubmitHandler, stripe, elements, clientSecret, eventId, orderShortId, order?.is_payment_link_payer]);
 
     if (!isOrderFetched || !order?.payment_status) {
         return (
@@ -169,7 +194,10 @@ export default function StripeCheckoutForm({setSubmitHandler}: {
                     <Alert mb={20} color={'red'}>{t`Your payment was unsuccessful. Please try again.`}</Alert>
                 )}
 
-                {message !== '' && <Alert mb={20}>{message}</Alert>}
+                {message !== '' && <Alert mb={20}>
+                    {message}
+                    {canEditFerries && <> <Anchor href={eventCheckoutPath(eventId, orderShortId, 'details') + '?edit_ferries=1'}>{t`Ferry selections`}</Anchor></>}
+                </Alert>}
                 <LoadingMask/>
                 <PaymentElement
                     className={isPaymentElementReady ? undefined : classes.stripeForElement}

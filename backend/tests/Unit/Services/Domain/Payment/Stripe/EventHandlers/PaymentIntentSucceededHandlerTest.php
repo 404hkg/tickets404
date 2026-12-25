@@ -19,6 +19,7 @@ use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventOccurrenceRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
 use HiEvents\Services\Domain\Order\OrderApplicationFeeService;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\NotCompletableOrderRefundDTO;
@@ -29,6 +30,7 @@ use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
 use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
 use Illuminate\Cache\Repository;
 use Illuminate\Database\DatabaseManager;
+use Illuminate\Validation\ValidationException;
 use Mockery;
 use Mockery\MockInterface;
 use Psr\Log\LoggerInterface;
@@ -107,6 +109,8 @@ class PaymentIntentSucceededHandlerTest extends TestCase
 
     private SeatedOrderCompletionGuard|MockInterface $seatedOrderCompletionGuard;
 
+    private FerryCheckoutService|MockInterface $ferryCheckoutService;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -137,6 +141,8 @@ class PaymentIntentSucceededHandlerTest extends TestCase
 
         $this->seatedOrderCompletionGuard = Mockery::mock(SeatedOrderCompletionGuard::class);
         $this->seatedOrderCompletionGuard->shouldReceive('assertSeatsHeld')->byDefault();
+        $this->ferryCheckoutService = Mockery::mock(FerryCheckoutService::class);
+        $this->ferryCheckoutService->shouldReceive('hasBookings')->andReturnFalse()->byDefault();
 
         $this->handler = new PaymentIntentSucceededHandler(
             $this->orderRepository,
@@ -154,7 +160,44 @@ class PaymentIntentSucceededHandlerTest extends TestCase
             new OccurrenceStatusValidator($this->occurrenceRepository),
             $this->seatedOrderCompletionGuard,
             new TransactionLockService($databaseManager),
+            $this->ferryCheckoutService,
         );
+    }
+
+    public function test_stale_ferry_payment_is_refunded_before_fulfilment(): void
+    {
+        $this->assertFerryPaymentRefunded(true);
+    }
+
+    public function test_ferry_payment_with_outdated_amount_is_refunded_before_fulfilment(): void
+    {
+        $this->assertFerryPaymentRefunded(false);
+    }
+
+    private function assertFerryPaymentRefunded(bool $stale): void
+    {
+        $order = (new OrderDomainObject)->setShortId('o_test')->setId(1)
+            ->setEventId(1)->setStatus(OrderStatus::RESERVED->name)
+            ->setPaymentStatus(OrderPaymentStatus::AWAITING_PAYMENT->name)
+            ->setReservedUntil(now()->addHour()->toDateTimeString())
+            ->setCurrency('EUR')->setTotalGross(20)->setOrderItems(collect());
+        $this->givenStripePaymentFor($order);
+        $this->ferryCheckoutService->shouldReceive('hasBookings')->with(1)->andReturnTrue();
+        $expectation = $this->ferryCheckoutService->shouldReceive('assertCheckoutRequirementsMet')->once()->with($order);
+        if ($stale) {
+            $expectation->andThrow(ValidationException::withMessages(['ferry_sailings' => 'Changed']));
+        }
+        $this->orderRepository->shouldNotReceive('updateFromArray');
+
+        try {
+            $this->handler->handleEvent(PaymentIntent::constructFrom([
+                'id' => 'pi_test', 'amount_received' => 1000, 'currency' => 'eur',
+            ]));
+            $this->fail('Expected refund');
+        } catch (CannotAcceptPaymentException) {
+        }
+
+        $this->assertSame([1], $this->refundLog->orderIds);
     }
 
     public function test_cancelled_order_is_refunded_and_not_revived(): void

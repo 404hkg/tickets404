@@ -1347,6 +1347,8 @@ export interface Attendee {
 
 export interface AttendeeFerryBooking {
     direction: 'OUTBOUND' | 'RETURN';
+    sailing_id?: number;
+    price?: number;
     departure_pier: {
         name: string;
         symbol: 'circle' | 'triangle' | 'square' | 'diamond' | 'star';
@@ -1464,6 +1466,8 @@ export interface Order {
     email: string | null;
     reserved_until: string;
     total_before_additions: number;
+    ferry_total?: number;
+    has_ferry_bookings?: boolean;
     total_tax: number;
     total_fee: number;
     total_gross: number;

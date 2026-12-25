@@ -3,12 +3,14 @@
 namespace HiEvents\Resources\Attendee;
 
 use HiEvents\DomainObjects\AttendeeDomainObject;
+use HiEvents\DomainObjects\Enums\Permission;
 use HiEvents\DomainObjects\Enums\QuestionBelongsTo;
 use HiEvents\Resources\CheckInList\AttendeeCheckInResource;
 use HiEvents\Resources\EventOccurrence\EventOccurrenceResource;
 use HiEvents\Resources\Order\OrderResource;
 use HiEvents\Resources\Product\ProductResource;
 use HiEvents\Resources\Question\QuestionAnswerViewResource;
+use HiEvents\Services\Domain\Auth\Access\AccountUserAccessService;
 use HiEvents\Services\Domain\Ferry\FerryTicketDetailsService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -36,6 +38,15 @@ class AttendeeResource extends JsonResource
 
     public function toArray(Request $request): array
     {
+        $ferryBookings = $this->ferryBookings ?? app(FerryTicketDetailsService::class)->forAttendee($this->getEventId(), $this->getId());
+        if (app(AccountUserAccessService::class)->isWithheldFromCurrentUser(Permission::VIEW_FINANCIALS)) {
+            $ferryBookings = array_map(function (array $booking) {
+                unset($booking['price']);
+
+                return $booking;
+            }, $ferryBookings);
+        }
+
         return [
             'id' => $this->getId(),
             'order_id' => $this->getOrderId(),
@@ -52,8 +63,8 @@ class AttendeeResource extends JsonResource
             'event_occurrence_id' => $this->getEventOccurrenceId(),
             'seat_uid' => $this->getSeatUid(),
             'seat_label' => $this->getSeatLabel(),
-            /** @var array<int, array{direction: 'OUTBOUND'|'RETURN', departure_pier: array{name: string, symbol: string, colour: string, is_tbc: bool}, departs_at: string, arrives_at: string|null, arrival_label: string|null, boat_name: string|null}> */
-            'ferry_bookings' => $this->ferryBookings ?? app(FerryTicketDetailsService::class)->forAttendee($this->getEventId(), $this->getId()),
+            /** @var array<int, array{direction: 'OUTBOUND'|'RETURN', sailing_id: int, price?: float, departure_pier: array{name: string, symbol: string, colour: string, is_tbc: bool}, departs_at: string, arrives_at: ?string, arrival_label: ?string, boat_name: ?string}> */
+            'ferry_bookings' => $ferryBookings,
             /** @var array<int, array{id: int, title: string, short_reminder: string}> */
             'community_rule_reminders' => $this->communityRuleReminders ?? app(FerryTicketDetailsService::class)->communityRuleReminders($this->getEventId()),
             'locale' => $this->getLocale(),

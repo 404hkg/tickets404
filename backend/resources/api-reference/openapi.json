@@ -16667,13 +16667,9 @@
                       "type": "string"
                     },
                     "account_id": {
-                      "anyOf": [
-                        {
-                          "type": "null"
-                        },
-                        {
-                          "type": "string"
-                        }
+                      "type": [
+                        "string",
+                        "null"
                       ]
                     },
                     "public_key": {
@@ -28824,6 +28820,12 @@
                         "RETURN"
                       ]
                     },
+                    "sailing_id": {
+                      "type": "integer"
+                    },
+                    "price": {
+                      "type": "number"
+                    },
                     "departure_pier": {
                       "type": "object",
                       "properties": {
@@ -28871,6 +28873,7 @@
                   },
                   "required": [
                     "direction",
+                    "sailing_id",
                     "departure_pier",
                     "departs_at",
                     "arrives_at",
@@ -29328,6 +29331,12 @@
                     "RETURN"
                   ]
                 },
+                "sailing_id": {
+                  "type": "integer"
+                },
+                "price": {
+                  "type": "number"
+                },
                 "departure_pier": {
                   "type": "object",
                   "properties": {
@@ -29375,6 +29384,7 @@
               },
               "required": [
                 "direction",
+                "sailing_id",
                 "departure_pier",
                 "departs_at",
                 "arrives_at",
@@ -29549,6 +29559,12 @@
                     "RETURN"
                   ]
                 },
+                "sailing_id": {
+                  "type": "integer"
+                },
+                "price": {
+                  "type": "number"
+                },
                 "departure_pier": {
                   "type": "object",
                   "properties": {
@@ -29596,6 +29612,8 @@
               },
               "required": [
                 "direction",
+                "sailing_id",
+                "price",
                 "departure_pier",
                 "departs_at",
                 "arrives_at",
@@ -35055,6 +35073,9 @@
           "total_gross": {
             "type": "number"
           },
+          "ferry_total": {
+            "type": "number"
+          },
           "total_tax": {
             "type": "number"
           },
@@ -35350,6 +35371,12 @@
           "total_gross": {
             "type": "number"
           },
+          "ferry_total": {
+            "type": "number"
+          },
+          "has_ferry_bookings": {
+            "type": "boolean"
+          },
           "total_fee": {
             "type": "number"
           },
@@ -35641,6 +35668,8 @@
           "total_before_additions",
           "total_tax",
           "total_gross",
+          "ferry_total",
+          "has_ferry_bookings",
           "total_fee",
           "status",
           "refund_status",

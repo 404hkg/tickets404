@@ -1,10 +1,10 @@
 import React, {useState} from "react";
-import {useNavigate, useParams} from "react-router";
+import {Link, useNavigate, useParams} from "react-router";
 import {CheckoutContent} from "../../../layouts/Checkout/CheckoutContent";
 import {CheckoutStepTitle} from "../../../layouts/Checkout/CheckoutStepTitle";
 import {StripePaymentMethod} from "./PaymentMethods/Stripe";
 import {OfflinePaymentMethod} from "./PaymentMethods/Offline";
-import {Button, Group, Text} from "@mantine/core";
+import {Anchor, Button, Group, Text} from "@mantine/core";
 import {IconBuildingBank, IconLock, IconWallet} from "@tabler/icons-react";
 import {formatCurrency} from "../../../../utilites/currency.ts";
 import {t, Trans} from "@lingui/macro";
@@ -50,6 +50,13 @@ const Payment = () => {
     const isStripeEnabled = checkoutEvent?.settings?.payment_providers?.includes('STRIPE');
     const isOfflineEnabled = checkoutEvent?.settings?.payment_providers?.includes('OFFLINE');
     const isPayingLater = activePaymentMethod === 'OFFLINE';
+    const canChangeFerries = order?.status === 'RESERVED' && !order.is_expired
+        && !isPaymentLinkPayer && !!order.has_ferry_bookings;
+    const ferryChangeLink = canChangeFerries && (
+        <Anchor component={Link} to={eventCheckoutPath(eventId, orderShortId, 'details') + '?edit_ferries=1'}>
+            {t`Change`}: {t`Ferry selections`}
+        </Anchor>
+    );
 
     React.useEffect(() => {
         if (isStripeEnabled) {
@@ -107,6 +114,7 @@ const Payment = () => {
                 <Card>
                     {t`No payment methods are currently available. Please contact the event organizer for assistance.`}
                 </Card>
+                {ferryChangeLink}
             </CheckoutContent>
         );
     }
@@ -129,6 +137,7 @@ const Payment = () => {
                 {(checkoutEvent && order) && (
                     <InlineOrderSummary event={checkoutEvent} order={order} defaultExpanded={isPaymentLinkPayer}/>
                 )}
+                {ferryChangeLink}
                 {(isStripeEnabled && isOfflineEnabled) && (
                     <div className={classes.paymentMethodSelector}>
                         <Text size="sm" c="dimmed" className={classes.paymentMethodLabel}>

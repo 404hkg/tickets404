@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {t} from "@lingui/macro";
-import {Button, TextInput} from "@mantine/core";
+import {Alert, Button, TextInput} from "@mantine/core";
 import {IconCircleCheck, IconSend} from "@tabler/icons-react";
 import {Event, Order} from "../../../../../types.ts";
 import {Card} from "../../../../common/Card";
@@ -12,11 +12,13 @@ import classes from "./ReportOfflinePayment.module.scss";
 export const ReportOfflinePayment = ({order, event}: { order: Order; event: Event }) => {
     const [note, setNote] = useState('');
     const [noteError, setNoteError] = useState<string | null>(null);
+    const [checkoutError, setCheckoutError] = useState<string | null>(null);
     const mutation = useReportOfflinePaymentPublic();
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         setNoteError(null);
+        setCheckoutError(null);
         mutation.mutate({
             eventId: event.id,
             orderShortId: order.short_id,
@@ -26,6 +28,14 @@ export const ReportOfflinePayment = ({order, event}: { order: Order; event: Even
                 const fieldError = error?.response?.data?.errors?.note?.[0];
                 if (fieldError) {
                     setNoteError(fieldError);
+                    return;
+                }
+                const errors = error?.response?.data?.errors;
+                const details = errors && Object.values(errors).flatMap(value =>
+                    Array.isArray(value) ? value.map(String) : [String(value)]
+                ).join(' ');
+                if (details) {
+                    setCheckoutError(details);
                     return;
                 }
                 showError(error?.response?.data?.message || t`We couldn't send your message. Please try again.`);
@@ -49,6 +59,7 @@ export const ReportOfflinePayment = ({order, event}: { order: Order; event: Even
                     </div>
                 ) : (
                     <form onSubmit={handleSubmit}>
+                        {checkoutError && <Alert color="red" role="alert" mb="md">{checkoutError}</Alert>}
                         <div className={classes.intro}>
                             {t`Once you've sent the payment, let the organizer know so they can look out for it. Your order stays unpaid until they confirm it.`}
                         </div>
