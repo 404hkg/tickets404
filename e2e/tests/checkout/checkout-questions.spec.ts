@@ -20,7 +20,7 @@ test.describe('checkout questions', () => {
 
     await page.getByRole('button', { name: 'Complete Order' }).click();
 
-    await expect(page.getByText('This field is required.')).toHaveCount(2);
+    await expect(page.getByRole('alert').getByText('This field is required.')).toHaveCount(2);
 
     await checkout.answerTextQuestion('How did you hear about us?', 'From a friend');
     await checkout.chooseRadioOption('Medium');
