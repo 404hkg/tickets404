@@ -59,7 +59,7 @@ abstract class EventFerrySailingDomainObjectAbstract extends AbstractDomainObjec
 
     protected ?string $arrives_at = null;
 
-    protected string $arrival_label;
+    protected ?string $arrival_label = null;
 
     protected ?string $boat_name = null;
 
@@ -176,14 +176,14 @@ abstract class EventFerrySailingDomainObjectAbstract extends AbstractDomainObjec
         return $this->arrives_at;
     }
 
-    public function setArrivalLabel(string $arrival_label): self
+    public function setArrivalLabel(?string $arrival_label): self
     {
         $this->arrival_label = $arrival_label;
 
         return $this;
     }
 
-    public function getArrivalLabel(): string
+    public function getArrivalLabel(): ?string
     {
         return $this->arrival_label;
     }

@@ -77,6 +77,11 @@ class AttendeeTicketMailTest extends TestCase
         $this->assertSame($attendee, $tickets[0]['attendee']);
         $this->assertSame($occurrence, $tickets[0]['occurrence']);
         $this->assertSame([['direction' => 'OUTBOUND']], $tickets[0]['ferryBookings']);
+
+        Closure::bind(function (): void {
+            $this->ferryBookings = null;
+        }, $mail, AttendeeTicketMail::class)();
+        $this->assertSame([], $mail->content()->with['tickets'][0]['ferryBookings']);
     }
 
     public function test_content_assigns_ferry_bookings_to_grouped_tickets(): void

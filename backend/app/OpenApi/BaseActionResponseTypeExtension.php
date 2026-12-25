@@ -28,6 +28,7 @@ use HiEvents\Resources\Attendee\AttendeeResource;
 use HiEvents\Resources\Attendee\AttendeeResourceCollection;
 use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Http\Resources\Json\ResourceResponse;
 use Illuminate\Support\Collection;

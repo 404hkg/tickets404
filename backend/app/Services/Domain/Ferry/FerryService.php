@@ -114,7 +114,11 @@ class FerryService
             try {
                 $pier = $this->repository->pier($eventId, (int) $data['departure_pier_id'], true);
             } catch (HttpException $exception) {
-                throw ValidationException::withMessages(['departure_pier_id' => __('validation.exists', ['attribute' => 'departure_pier_id'])]);
+                throw ValidationException::withMessages([
+                    'departure_pier_id' => __('validation.exists', [
+                        'attribute' => $data['direction'] === 'OUTBOUND' ? __('Departure pier') : __('Arrival pier'),
+                    ]),
+                ]);
             }
             $previous = $sailingId === null ? null : $this->repository->sailing($eventId, $sailingId, true);
             $previousPier = $previous === null
