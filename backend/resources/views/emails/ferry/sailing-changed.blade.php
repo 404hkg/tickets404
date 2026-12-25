@@ -43,4 +43,32 @@
 {{ $changeNote }}
 @endif
 
+@if($sailings !== null)
+## {{ __('Ferry sailings') }}
+@foreach($sailings as $sailing)
+**{{ $sailing['direction'] === 'OUTBOUND' ? __('Outbound ferry') : __('Return ferry') }}:**<br>
+@if($sailing['direction'] === 'RETURN' && filled($sailing['arrival_label']))
+**{{ __('Departing from') }}:** {{ $sailing['arrival_label'] }}<br>
+@endif
+**{{ $sailing['direction'] === 'OUTBOUND' ? __('Departure pier') : __('Arrival pier') }}:** {{ $sailing['departure_pier']['name'] }}@if($sailing['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
+@if($sailing['direction'] === 'OUTBOUND' && filled($sailing['arrival_label']))
+**{{ __('Arriving at') }}:** {{ $sailing['arrival_label'] }}<br>
+@endif
+**{{ __('Departure time') }}:** {{ $formatDateTime($sailing['departs_at']) }}<br>
+@if($sailing['arrives_at'])
+**{{ __('Arrival time') }}:** {{ $formatDateTime($sailing['arrives_at']) }}<br>
+@endif
+@if($sailing['boat_name'])
+**{{ __('Boat name') }}:** {{ $sailing['boat_name'] }}<br>
+@endif
+@endforeach
+@endif
+
+@if(!empty($reminders))
+## {{ __('Community reminders') }}
+@foreach($reminders as $rule)
+- {{ $rule['short_reminder'] }}
+@endforeach
+@endif
+
 </x-mail::message>

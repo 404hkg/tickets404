@@ -63,8 +63,8 @@ export const ferryClient = {
         (await api.get<GenericDataResponse<FerryBooking[]>>(`${base(eventId)}/sailings/${sailingId}/bookings`)).data.data,
     exportBookings: async (eventId: IdParam, sailingId: number) =>
         api.get<Blob>(`${base(eventId)}/sailings/${sailingId}/bookings/export`, {responseType: "blob"}),
-    moveBooking: async (eventId: IdParam, bookingId: number, targetSailingId: number, allowOverbook: boolean) =>
-        api.put(`${base(eventId)}/bookings/${bookingId}/move`, {target_sailing_id: targetSailingId, allow_overbook: allowOverbook}),
+    moveBooking: async (eventId: IdParam, bookingId: number, targetSailingId: number, allowOverbook: boolean, notifyGuest: boolean) =>
+        api.put(`${base(eventId)}/bookings/${bookingId}/move`, {target_sailing_id: targetSailingId, allow_overbook: allowOverbook, notify_guest: notifyGuest}),
     savePier: async (eventId: IdParam, pier: FerryPierInput, id?: number) =>
         id ? api.put(`${base(eventId)}/piers/${id}`, pier) : api.post(`${base(eventId)}/piers`, pier),
     deletePier: async (eventId: IdParam, id: number) =>

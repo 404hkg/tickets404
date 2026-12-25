@@ -68,6 +68,7 @@ class FerryBookingAction extends BaseAction
 
     #[BodyParameter('target_sailing_id', required: true, type: 'int')]
     #[BodyParameter('allow_overbook', type: 'bool')]
+    #[BodyParameter('notify_guest', description: 'Queue an updated ferry email after the move commits. Defaults to false.', type: 'bool')]
     public function move(int $eventId, int $bookingId, Request $request): JsonResponse
     {
         $this->isActionAuthorized($eventId, EventDomainObject::class);
