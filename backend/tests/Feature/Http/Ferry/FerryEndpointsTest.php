@@ -14,6 +14,30 @@ class FerryEndpointsTest extends TestCase
     use ActsAsAccountUsers;
     use DatabaseTransactions;
 
+    public function test_sailing_location_is_optional_and_can_be_cleared(): void
+    {
+        [$owner, $accountId] = $this->createAccountOwner();
+        $organizer = $this->createOrganizer($accountId, 'Organizer');
+        $event = $this->createEvent($accountId, $organizer);
+        $headers = $this->headersFor($owner, $accountId);
+        $pier = $this->postJson("/events/$event/ferry/piers", [
+            'name' => 'Pier', 'colour' => '#123456', 'symbol' => 'circle',
+        ], $headers)->assertCreated()->json('data.id');
+        $data = [
+            'direction' => 'RETURN', 'departs_at' => '2030-06-01T10:00:00+00:00',
+            'departure_pier_id' => $pier, 'capacity' => 20, 'staff_hold' => 0,
+        ];
+        $id = $this->postJson("/events/$event/ferry/sailings", $data, $headers)
+            ->assertCreated()->assertJsonPath('data.arrival_label', null)->json('data.id');
+        $this->putJson("/events/$event/ferry/sailings/$id", $data + ['arrival_label' => 'Island'], $headers)
+            ->assertOk()->assertJsonPath('data.arrival_label', 'Island');
+        $this->putJson("/events/$event/ferry/sailings/$id", $data + ['arrival_label' => '  '], $headers)
+            ->assertOk()->assertJsonPath('data.arrival_label', null);
+        $this->putJson("/events/$event/ferry/sailings/$id", $data + ['arrival_label' => null], $headers)
+            ->assertOk()->assertJsonPath('data.arrival_label', null);
+        $this->assertDatabaseHas('event_ferry_sailings', ['id' => $id, 'arrival_label' => null]);
+    }
+
     public function test_crud_grouping_validation_and_copy(): void
     {
         [$owner, $accountId] = $this->createAccountOwner();

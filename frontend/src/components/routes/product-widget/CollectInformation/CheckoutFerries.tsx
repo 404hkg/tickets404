@@ -80,14 +80,16 @@ export const CheckoutFerries = ({requirements, indices, selections, onChange, ti
                             disabled={disabled}
                             onChange={() => select(index, direction, sailing.id)}
                             label={<Stack gap={2}>
+                                {direction === 'RETURN' && sailing.arrival_label && <Text size="sm">{t`Departing from`}: {sailing.arrival_label}</Text>}
                                 <Text fw={600}>
+                                    {direction === 'OUTBOUND' ? t`Departing from` : t`Arriving at`}: {' '}
                                     <span style={{color: sailing.departure_pier.colour || undefined}}>{symbols[sailing.departure_pier.symbol ?? ''] ?? ''} </span>
                                     {sailing.departure_pier.name} {sailing.departure_pier.is_tbc && <Badge size="xs" variant="light">{t`TBC`}</Badge>}
                                 </Text>
+                                {direction === 'OUTBOUND' && sailing.arrival_label && <Text size="sm">{t`Arriving at`}: {sailing.arrival_label}</Text>}
                                 <Text size="sm">
                                     {formatDateWithLocale(sailing.departs_at, 'shortDateTime', timezone)}
                                     {sailing.arrives_at && ` – ${formatDateWithLocale(sailing.arrives_at, 'shortDateTime', timezone)}`}
-                                    {sailing.arrival_label && ` · ${sailing.arrival_label}`}
                                     {sailing.boat_name && ` · ${sailing.boat_name}`}
                                 </Text>
                                 {sailing.description && <Text size="sm">{sailing.description}</Text>}

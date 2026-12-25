@@ -67,6 +67,7 @@ class OrderResource extends BaseResource
                 ! is_null($this->getOrderItems()),
                 fn () => OrderItemResource::collection($this->getOrderItems())
             ),
+            /** @var array<int, AttendeeResource>|null */
             'attendees' => $this->when(
                 ! is_null($this->getAttendees()),
                 fn () => AttendeeResource::collection($this->getAttendees())

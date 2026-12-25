@@ -40,7 +40,7 @@ export class FerryPage {
     await dialog.getByLabel('Departure pier').click();
     await this.page.getByRole('option', { name: pier }).click();
     await dialog.getByLabel('Departure time').fill('2035-06-14T09:00');
-    await dialog.getByLabel('Arrival label').fill('Island');
+    await dialog.getByLabel('Arriving at').fill('Island');
     await dialog.getByLabel('Boat name').fill(boat);
     await dialog.getByLabel('Capacity').fill('50');
     await dialog.getByLabel('Staff hold').fill(staffHold);

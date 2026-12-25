@@ -41,6 +41,7 @@ test('an organizer manages an event ferry sailing', async ({ authedPage, api, ac
 
   const sailingDialog = await ferries.openOutboundSailing();
   await ferries.fillOutboundSailing(sailingDialog, editedPier, boat, '10');
+  await sailingDialog.getByLabel('Arriving at').clear();
   await sailingDialog.getByRole('button', { name: 'Save' }).click();
   await expect(sailingDialog).toBeHidden();
 
@@ -49,6 +50,8 @@ test('an organizer manages an event ferry sailing', async ({ authedPage, api, ac
   await expect(sailing).toContainText('Staff hold: 10');
   await expect(sailing).toContainText('Bookable capacity: 40');
   await expect(sailing).toContainText('Included');
+  await expect(sailing).toContainText(`Departing from:`);
+  await expect(sailing).not.toContainText('Arriving at:');
 
   await authedPage.reload();
   await expect(sailing).toContainText('Bookable capacity: 40');
@@ -61,6 +64,27 @@ test('an organizer manages an event ferry sailing', async ({ authedPage, api, ac
   await expect(sailing).toContainText('Bookable capacity: 35');
   await expect(sailing).toContainText('Hidden');
 
+  await sailing.getByRole('button', { name: 'Delete sailing' }).click();
+  await authedPage.getByRole('dialog').getByRole('button', { name: 'Confirm' }).click();
+  await expect(sailing).toHaveCount(0);
+
+  await authedPage.getByRole('button', { name: 'Add Sailing' }).nth(1).click();
+  const returnDialog = authedPage.getByRole('dialog');
+  await returnDialog.getByLabel('Arrival pier').click();
+  await authedPage.getByRole('option', { name: editedPier }).click();
+  await returnDialog.getByLabel('Departure time').fill('2035-06-14T12:00');
+  await returnDialog.getByLabel('Departing from').fill('Island');
+  await returnDialog.getByLabel('Boat name').fill(boat);
+  await returnDialog.getByRole('button', { name: 'Save' }).click();
+  await expect(returnDialog).toBeHidden();
+  await expect(sailing).toContainText('Departing from: Island');
+  await expect(sailing).toContainText(`Arriving at:`);
+  await sailing.getByRole('button', { name: 'Edit sailing' }).click();
+  await expect(returnDialog.getByLabel('Arrival pier')).toBeVisible();
+  await returnDialog.getByLabel('Departing from').clear();
+  await returnDialog.getByRole('button', { name: 'Save' }).click();
+  await expect(returnDialog).toBeHidden();
+  await expect(sailing).not.toContainText('Departing from:');
   await sailing.getByRole('button', { name: 'Delete sailing' }).click();
   await authedPage.getByRole('dialog').getByRole('button', { name: 'Confirm' }).click();
   await expect(sailing).toHaveCount(0);

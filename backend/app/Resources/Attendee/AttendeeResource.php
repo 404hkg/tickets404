@@ -52,7 +52,9 @@ class AttendeeResource extends JsonResource
             'event_occurrence_id' => $this->getEventOccurrenceId(),
             'seat_uid' => $this->getSeatUid(),
             'seat_label' => $this->getSeatLabel(),
+            /** @var array<int, array{direction: 'OUTBOUND'|'RETURN', departure_pier: array{name: string, symbol: string, colour: string, is_tbc: bool}, departs_at: string, arrives_at: string|null, arrival_label: string|null, boat_name: string|null}> */
             'ferry_bookings' => $this->ferryBookings ?? app(FerryTicketDetailsService::class)->forAttendee($this->getEventId(), $this->getId()),
+            /** @var array<int, array{id: int, title: string, short_reminder: string}> */
             'community_rule_reminders' => $this->communityRuleReminders ?? app(FerryTicketDetailsService::class)->communityRuleReminders($this->getEventId()),
             'locale' => $this->getLocale(),
             'notes' => $this->getNotes(),

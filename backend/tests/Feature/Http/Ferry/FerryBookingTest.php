@@ -223,7 +223,7 @@ class FerryBookingTest extends TestCase
             ],
         ]);
 
-        $this->getJson("/events/{$this->eventId}/attendees/{$attendee->short_id}")
+        $this->getJson("/public/events/{$this->eventId}/attendees/{$attendee->short_id}")
             ->assertOk()
             ->assertJsonCount(2, 'data.ferry_bookings')
             ->assertJsonPath('data.ferry_bookings.0.direction', 'OUTBOUND')
@@ -234,7 +234,7 @@ class FerryBookingTest extends TestCase
             ->assertJsonMissing(['short_reminder' => 'Not shown']);
 
         DB::table('event_community_rule_settings')->where('event_id', $this->eventId)->update(['is_enabled' => false]);
-        $this->getJson("/events/{$this->eventId}/attendees/{$attendee->short_id}")
+        $this->getJson("/public/events/{$this->eventId}/attendees/{$attendee->short_id}")
             ->assertOk()
             ->assertJsonCount(0, 'data.community_rule_reminders');
     }
