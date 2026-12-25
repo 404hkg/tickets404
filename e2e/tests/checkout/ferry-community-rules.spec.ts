@@ -102,7 +102,7 @@ test('allows changing an included ferry before paying for a ticket', async ({pag
     await expect(page.getByRole('link', {name: 'Change: Ferry selections'})).toBeVisible();
 });
 
-test('selects ferries for each guest and agrees to rules before completing the order', async ({page, api, account, playwright}) => {
+test('selects ferries for each guest and agrees to rules before completing the order', async ({page, authedPage, api, account, playwright}) => {
   const event = await createLiveEventWithFreeTicket(api, account.organizerId);
   const request = await playwright.request.newContext({
     baseURL: API_BASE_URL,
@@ -200,6 +200,47 @@ test('selects ferries for each guest and agrees to rules before completing the o
   expect(payload.community_rules.agreed_rule_ids).toEqual([rule.id, groupRule.id]);
   expect(payload.community_rules.confirmation_phrase.trim()).toBe('RESPECT THE ISLAND');
   expect(await page.getByText(`You're going to ${event.title}`).isVisible()).toBeTruthy();
+
+  await authedPage.goto(`/manage/event/${event.eventId}/ferry`);
+  const smallRow = authedPage.getByRole('row').filter({hasText: 'Small boat'});
+  await expect(smallRow).toContainText('Booked: 1');
+  await smallRow.getByRole('button', {name: 'Edit sailing'}).click();
+  const dialog = authedPage.getByRole('dialog');
+  const save = dialog.getByRole('button', {name: 'Save'});
+  await expect(dialog).toContainText('Booked: 1');
+  await expect(dialog).toContainText('Bookable capacity: 1');
+  await dialog.getByLabel('Staff hold').fill('1');
+  await expect(dialog.getByRole('alert')).toContainText('Overbooked by 1 seat(s): 1 already booked, only 0 bookable.');
+  await expect(save).toBeDisabled();
+  await dialog.getByLabel('Capacity').fill('2');
+  await expect(dialog.getByRole('alert')).toHaveCount(0);
+  await expect(save).toBeEnabled();
+  await dialog.getByLabel('Capacity').fill('1');
+  await expect(save).toBeDisabled();
+  await dialog.getByLabel('Staff hold').fill('0');
+  await expect(dialog.getByRole('alert')).toHaveCount(0);
+  await expect(save).toBeEnabled();
+  await dialog.getByLabel('Capacity').fill('2');
+  await dialog.getByLabel('Staff hold').fill('1');
+  await save.click();
+  await expect(dialog).toBeHidden();
+
+  const organizerRequest = await playwright.request.newContext({
+    baseURL: API_BASE_URL,
+    ignoreHTTPSErrors: true,
+    extraHTTPHeaders: {Authorization: ['Bearer', account.token].join(' '), Accept: 'application/json'},
+  });
+  const bookings = await organizerRequest.get(`events/${event.eventId}/ferry/sailings/${large.id}/bookings`);
+  expect(bookings.ok(), await bookings.text()).toBeTruthy();
+  const bookingId = (await bookings.json()).data[0].id;
+  const moved = await organizerRequest.put(`events/${event.eventId}/ferry/bookings/${bookingId}/move`, {
+    data: {target_sailing_id: small.id, allow_overbook: true},
+  });
+  expect(moved.ok(), await moved.text()).toBeTruthy();
+  await organizerRequest.dispose();
+  await authedPage.reload();
+  await expect(smallRow).toContainText('Overbooked');
+  await expect(smallRow.getByLabel('Sailing occupancy')).toHaveCount(0);
 });
 
 test('switches phrase modes and checks each applicable rule during checkout', async ({page, authedPage, api, account, playwright}) => {
