@@ -150,7 +150,7 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
 
     private function attendeeFerryBookings(AttendeeDomainObject $attendee): array
     {
-        if ($this->attendees === null) {
+        if (($this->attendees ?? null) === null) {
             return $this->ferryBookings ?? [];
         }
 

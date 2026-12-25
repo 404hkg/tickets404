@@ -152,6 +152,27 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertStringNotContainsString('Community reminders', $html);
     }
 
+    public function test_grouped_mail_assigns_ferry_bookings_to_each_ticket(): void
+    {
+        $first = $this->attendee(101, 'a_first', $this->firstDate);
+        $second = $this->attendee(102, 'a_second', $this->secondDate);
+        $bookings = [['direction' => 'OUTBOUND']];
+        $mail = new AttendeeTicketMail(
+            order: $this->order,
+            attendee: $first,
+            event: $this->event,
+            eventSettings: $this->settings,
+            organizer: $this->organizer,
+            attendees: collect([$first, $second]),
+            ferryBookings: [101 => $bookings],
+        );
+
+        $tickets = $mail->content()->with['tickets'];
+
+        $this->assertSame($bookings, $tickets[0]['ferryBookings']);
+        $this->assertSame([], $tickets[1]['ferryBookings']);
+    }
+
     public function test_ticket_mail_renders_return_pier_without_a_blank_departure(): void
     {
         $mail = new AttendeeTicketMail(

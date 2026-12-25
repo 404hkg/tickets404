@@ -75,5 +75,6 @@ class AttendeeTicketMailTest extends TestCase
         $this->assertCount(1, $tickets);
         $this->assertSame($attendee, $tickets[0]['attendee']);
         $this->assertSame($occurrence, $tickets[0]['occurrence']);
+        $this->assertSame([], $tickets[0]['ferryBookings']);
     }
 }
