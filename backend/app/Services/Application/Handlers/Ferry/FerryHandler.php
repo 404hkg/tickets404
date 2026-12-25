@@ -89,7 +89,7 @@ class FerryHandler
             $data['arrival_label'] = $label === '' ? null : $label;
         }
 
-        $notifyGuests = (bool) ($data['notify_guests'] ?? true);
+        $notifyGuests = (bool) ($data['notify_guests'] ?? false);
         $changeNote = isset($data['change_note']) ? trim($data['change_note']) : null;
         unset($data['notify_guests'], $data['change_note']);
 

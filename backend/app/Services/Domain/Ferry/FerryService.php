@@ -99,7 +99,7 @@ class FerryService
         int $eventId,
         array $data,
         ?int $sailingId = null,
-        bool $notifyGuests = true,
+        bool $notifyGuests = false,
         ?string $changeNote = null,
     ): array {
         $timezone = $this->repository->timezone($eventId);
