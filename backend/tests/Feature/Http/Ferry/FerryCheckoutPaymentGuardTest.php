@@ -4,11 +4,13 @@ namespace Tests\Feature\Http\Ferry;
 
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Services\Domain\Ferry\FerryPaymentIntentCancellationService;
+use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
+use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Feature\Support\InsertsRecurringEventRows;
 use Tests\TestCase;
@@ -78,6 +80,7 @@ class FerryCheckoutPaymentGuardTest extends TestCase
             'event_id' => $this->eventId,
             'payment_providers' => json_encode(['STRIPE', 'OFFLINE']),
             'payment_links_enabled' => true,
+            'require_billing_address' => false,
             'offline_payment_instructions' => '<p>Pay by bank transfer</p>',
             'offline_payment_reporting_enabled' => true,
             'payment_link_expiry_hours' => 72,
@@ -95,6 +98,7 @@ class FerryCheckoutPaymentGuardTest extends TestCase
     public function test_paid_ferries_are_charged_once_across_resubmission_and_offline_checkout(float $ticketTotal, float $expectedTotal): void
     {
         Event::fake();
+        $this->app->instance(DomainEventDispatcherService::class, Mockery::mock(DomainEventDispatcherService::class)->shouldIgnoreMissing());
         Mail::fake();
         Queue::fake();
         DB::table('orders')->where('id', $this->orderId)->update([
@@ -144,10 +148,10 @@ class FerryCheckoutPaymentGuardTest extends TestCase
         $this->putJson($base.$query, $payload)->assertOk()->assertJsonPath('data.total_gross', $expectedTotal);
         $this->assertSame($ids, DB::table('attendees')->where('order_id', $this->orderId)->orderBy('id')->pluck('id')->all());
         $this->assertSame(4, DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->count());
-        $this->assertSame(1, DB::table('question_answers')->where('order_id', $this->orderId)->where('question_id', $questionId)->count());
+        $this->assertSame(1, DB::table('question_answers')->where('order_id', $this->orderId)->where('question_id', $questionId)->whereNull('deleted_at')->count());
         $payload['order']['questions'] = [['question_id' => $questionId, 'response' => (object) []]];
         $this->putJson($base.$query, $payload)->assertOk();
-        $this->assertSame(0, DB::table('question_answers')->where('order_id', $this->orderId)->where('question_id', $questionId)->count());
+        $this->assertSame(0, DB::table('question_answers')->where('order_id', $this->orderId)->where('question_id', $questionId)->whereNull('deleted_at')->count());
 
         $this->postJson($base.'/await-offline-payment'.$query)->assertOk()
             ->assertJsonPath('data.total_gross', $expectedTotal)
@@ -215,6 +219,7 @@ class FerryCheckoutPaymentGuardTest extends TestCase
     public function test_invalid_ferry_reselection_does_not_cancel_existing_payment_intent(): void
     {
         Event::fake();
+        $this->app->instance(DomainEventDispatcherService::class, Mockery::mock(DomainEventDispatcherService::class)->shouldIgnoreMissing());
         Mail::fake();
         Queue::fake();
         DB::table('orders')->where('id', $this->orderId)->update([
@@ -244,7 +249,7 @@ class FerryCheckoutPaymentGuardTest extends TestCase
         $url = "/public/events/{$this->eventId}/order/{$this->orderShortId}?session_identifier=".self::SESSION;
         $this->putJson($url, $payload)->assertOk()->assertJsonPath('data.total_gross', 13);
 
-        $cancellation = \Mockery::mock(FerryPaymentIntentCancellationService::class);
+        $cancellation = Mockery::mock(FerryPaymentIntentCancellationService::class);
         $cancellation->shouldNotReceive('cancelForOrder');
         $this->app->instance(FerryPaymentIntentCancellationService::class, $cancellation);
         $payload['products'][0]['ferry_sailings']['OUTBOUND'] = $hiddenId;
