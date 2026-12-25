@@ -878,7 +878,10 @@
                   "type": "object",
                   "properties": {
                     "data": {
-                      "$ref": "#/components/schemas/AttendeeResourceCollection"
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AttendeeResource"
+                      }
                     },
                     "links": {
                       "type": "object",
@@ -28830,16 +28833,10 @@
                           "type": "string"
                         },
                         "symbol": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
+                          "type": "string"
                         },
                         "colour": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
+                          "type": "string"
                         },
                         "is_tbc": {
                           "type": "boolean"
@@ -28897,10 +28894,7 @@
                       "type": "string"
                     },
                     "short_reminder": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -29350,16 +29344,10 @@
                       "type": "string"
                     },
                     "symbol": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": "string"
                     },
                     "colour": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": "string"
                     },
                     "is_tbc": {
                       "type": "boolean"
@@ -29417,10 +29405,7 @@
                   "type": "string"
                 },
                 "short_reminder": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [
@@ -29518,13 +29503,6 @@
         ],
         "title": "AttendeeResource"
       },
-      "AttendeeResourceCollection": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/AttendeeResource"
-        },
-        "title": "AttendeeResourceCollection"
-      },
       "AttendeeResourcePublic": {
         "type": "object",
         "properties": {
@@ -29594,16 +29572,10 @@
                       "type": "string"
                     },
                     "symbol": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": "string"
                     },
                     "colour": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": "string"
                     },
                     "is_tbc": {
                       "type": "boolean"
@@ -29662,10 +29634,7 @@
                   "type": "string"
                 },
                 "short_reminder": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [

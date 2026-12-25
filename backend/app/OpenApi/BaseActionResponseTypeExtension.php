@@ -20,12 +20,10 @@ use Dedoc\Scramble\Support\Type\Reference\StaticMethodCallReferenceType;
 use Dedoc\Scramble\Support\Type\StringType;
 use Dedoc\Scramble\Support\Type\Type;
 use Dedoc\Scramble\Support\Type\Union;
-use Dedoc\Scramble\Support\Type\UnknownType;
 use Dedoc\Scramble\Support\TypeManagers\ResourceCollectionTypeManager;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\ResponseCodes;
 use HiEvents\Resources\Attendee\AttendeeResource;
-use HiEvents\Resources\Attendee\AttendeeResourceCollection;
 use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -140,11 +138,7 @@ class BaseActionResponseTypeExtension implements MethodReturnTypeExtension
             || $dataType->isInstanceOf(Paginator::class);
 
         if ($isCollectionLike && $resourceClass === AttendeeResource::class) {
-            return new Generic(AttendeeResourceCollection::class, [
-                $dataType,
-                new UnknownType,
-                new Generic(AttendeeResource::class),
-            ]);
+            return new Generic(AnonymousResourceCollection::class, [$dataType, new ArrayType, new ObjectType($resourceClass)]);
         }
 
         $reference = $isCollectionLike
