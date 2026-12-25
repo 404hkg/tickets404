@@ -121,6 +121,17 @@ class FerryService
                 ]);
             }
             $previous = $sailingId === null ? null : $this->repository->sailing($eventId, $sailingId, true);
+            $counts = $this->repository->bookingCounts($eventId);
+            $booked = $sailingId === null ? 0 : (int) $counts->get($sailingId, 0);
+            $bookable = (int) $data['capacity'] - (int) $data['staff_hold'];
+            if ($bookable < $booked) {
+                throw ValidationException::withMessages([
+                    'capacity' => __('This sailing already has :booked booked seats. Capacity minus staff hold must be at least :booked (currently :bookable). Move guests first or adjust capacity or staff hold.', [
+                        'booked' => $booked,
+                        'bookable' => $bookable,
+                    ]),
+                ]);
+            }
             $previousPier = $previous === null
                 ? null
                 : $this->repository->piersIncludingDeleted($eventId)->firstWhere('id', $previous->departure_pier_id);
@@ -140,7 +151,7 @@ class FerryService
                 );
             }
 
-            return $this->sailingData($sailing, $pier, $timezone, (int) $this->repository->bookingCounts($eventId)->get($sailing->id, 0));
+            return $this->sailingData($sailing, $pier, $timezone, $booked);
         });
     }
 
