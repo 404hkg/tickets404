@@ -1,4 +1,4 @@
-import {useMutation} from "@tanstack/react-query";
+import {useMutation, useQueryClient} from "@tanstack/react-query";
 import {FinaliseOrderPayload, orderClientPublic} from "../../../../api/order.client.ts";
 import {useNavigate, useParams, useSearchParams} from "react-router";
 import {
@@ -15,11 +15,11 @@ import {IconArrowRight, IconCheck, IconCircleCheck, IconCircleX, IconClock} from
 import {t, Trans} from "@lingui/macro";
 import {useForm} from "@mantine/form";
 import {notifications} from "@mantine/notifications";
-import {useGetOrderPublic} from "../../../../queries/useGetOrderPublic.ts";
+import {GET_ORDER_PUBLIC_QUERY_KEY, useGetOrderPublic} from "../../../../queries/useGetOrderPublic.ts";
 import {useGetEventPublic} from "../../../../queries/useGetEventPublic.ts";
 import {useGetEventQuestionsPublic} from "../../../../queries/useGetEventQuestionsPublic.ts";
 import {CheckoutOrderQuestions, CheckoutProductQuestions, LockedFields} from "../../../common/CheckoutQuestion";
-import {Event, IdParam, Question} from "../../../../types.ts";
+import {Event, IdParam, Order, Question} from "../../../../types.ts";
 import {useEffect, useState} from "react";
 import {InputGroup} from "../../../common/InputGroup";
 import {Card} from "../../../common/Card";
@@ -58,12 +58,15 @@ interface IneligibleAnswer {
 export const CollectInformation = () => {
     const {eventId, orderShortId} = useParams();
     const navigate = useNavigate();
+    const queryClient = useQueryClient();
     const [searchParams] = useSearchParams();
     const isFromWaitlist = searchParams.get('waitlist') === 'true';
+    const editingFerries = searchParams.get('edit_ferries') === '1';
     const {prefill, lock} = useCheckoutPrefill();
     const isLocked = (field: keyof CheckoutPrefill) => lock && prefill[field] !== undefined;
     const {
         isFetched: isOrderFetched,
+        isFetching: isOrderFetching,
         data: order,
         data: {order_items: orderItems} = {},
         isError: isOrderError,
@@ -98,7 +101,8 @@ export const CollectInformation = () => {
     const [checkoutErrors, setCheckoutErrors] = useState<string[]>([]);
     const requirementsQuery = useGetCheckoutRequirements(
         eventId, orderShortId,
-        order?.status === 'RESERVED' && !order.is_expired && order.payment_status !== 'AWAITING_PAYMENT',
+        order?.status === 'RESERVED' && !order.is_expired
+            && (order.payment_status !== 'AWAITING_PAYMENT' || editingFerries),
     );
     const requirements = requirementsQuery.data;
 
@@ -186,6 +190,20 @@ export const CollectInformation = () => {
     const ferryValid = !!requirements && ferrySelectionsValid(requirements, ticketIndices, ferrySelections);
     const hasFerries = !!requirements && ticketIndices.length > 0
         && (requirements.sailings.OUTBOUND.length > 0 || requirements.sailings.RETURN.length > 0);
+    const selectedFerryTotal = ticketIndices.reduce((total, index) => {
+        return total + (['OUTBOUND', 'RETURN'] as const).reduce((sum, direction) => {
+            const sailing = requirements?.sailings[direction].find(item => item.id === ferrySelections[index]?.[direction]);
+            return sum + Math.round((sailing?.price ?? 0) * 100);
+        }, 0);
+    }, 0) / 100;
+    const ferryDelta = selectedFerryTotal - (order?.ferry_total ?? 0);
+    const previewOrder = order && {
+        ...order,
+        ferry_total: selectedFerryTotal,
+        total_before_additions: order.total_before_additions + ferryDelta,
+        total_gross: order.total_gross + ferryDelta,
+        is_payment_required: order.total_gross + ferryDelta > 0,
+    };
 
     const areOrderDetailsComplete = () => {
         const {first_name, last_name, email} = form.values.order;
@@ -253,7 +271,14 @@ export const CollectInformation = () => {
         mutationFn: (orderData: FinaliseOrderPayload) => orderClientPublic.finaliseOrder(Number(eventId), String(orderShortId), orderData),
 
         onSuccess: (data) => {
-            const nextPage = order?.is_payment_required ? 'payment' : 'summary';
+            queryClient.setQueriesData<Order>({queryKey: [GET_ORDER_PUBLIC_QUERY_KEY, eventId, orderShortId]}, current =>
+                current ? {...current, ...data.data, event: data.data.event ?? current.event} : data.data
+            );
+            void queryClient.invalidateQueries({
+                queryKey: [GET_ORDER_PUBLIC_QUERY_KEY, eventId, orderShortId],
+                refetchType: 'none',
+            });
+            const nextPage = data.data.is_payment_required ? 'payment' : 'summary';
             if (nextPage === 'summary') {
                 trackEvent(AnalyticsEvents.PURCHASE_COMPLETED_FREE);
             }
@@ -383,12 +408,27 @@ export const CollectInformation = () => {
                 || confirmationPhrase.trim().toLocaleLowerCase() !== requirements.community_rules.settings.confirmation_phrase.trim().toLocaleLowerCase()) return;
         }
         setCheckoutErrors([]);
+        const answeredQuestions = (entries: any[] | undefined) =>
+            entries?.filter(entry => entry.response && Object.keys(entry.response).length > 0) ?? [];
+        const {questions: orderQuestionValues, ...orderValues} = values.order;
+        const editOrderQuestions = answeredQuestions(orderQuestionValues);
         mutation.mutate({
             ...values,
-            products: values.products.map((product: any, index: number) => ({
-                ...product,
-                ...(ticketIndices.includes(index) && hasFerries ? {ferry_sailings: ferrySelections[index]} : {}),
-            })),
+            ...(editingFerries ? {order: {
+                ...orderValues,
+                ...(editOrderQuestions.length > 0 ? {questions: editOrderQuestions} : {}),
+            }} : {}),
+            products: values.products.map((product: any, index: number) => {
+                const {questions: productQuestions, ...productValues} = product;
+                const editProductQuestions = answeredQuestions(productQuestions);
+                return {
+                    ...(editingFerries ? {
+                        ...productValues,
+                        ...(editProductQuestions.length > 0 ? {questions: editProductQuestions} : {}),
+                    } : product),
+                    ...(ticketIndices.includes(index) && hasFerries ? {ferry_sailings: ferrySelections[index]} : {}),
+                };
+            }),
             ...(requirements.community_rules.settings.is_enabled ? {
                 community_rules: {
                     agreed_rule_ids: [...new Set(agreedRuleIds)],
@@ -399,11 +439,14 @@ export const CollectInformation = () => {
     };
 
     useEffect(() => {
-        if (isEventFetched && isOrderFetched && isQuestionsFetched && productQuestions && orderQuestions) {
+        if (isEventFetched && isOrderFetched && !isOrderFetching && isQuestionsFetched && productQuestions && orderQuestions) {
             const builtProducts = createProductsAndQuestions(createProductIdToQuestionMap());
             const formOrderQuestions = createFormOrderQuestions();
 
             const orderPrefill = {
+                ...(editingFerries && order?.first_name && {first_name: order.first_name}),
+                ...(editingFerries && order?.last_name && {last_name: order.last_name}),
+                ...(editingFerries && order?.email && {email: order.email, email_confirmation: order.email}),
                 ...(prefill.first_name !== undefined && {first_name: prefill.first_name}),
                 ...(prefill.last_name !== undefined && {last_name: prefill.last_name}),
                 ...(prefill.email !== undefined && {email: prefill.email, email_confirmation: prefill.email}),
@@ -415,11 +458,29 @@ export const CollectInformation = () => {
                     .map(product => product!.id)
             );
 
-            const prefilledProducts = builtProducts.map((product: any) =>
-                (!isPerOrderCollection && ticketProductIds.has(product.product_id))
-                    ? {...product, ...orderPrefill}
-                    : product
-            );
+            const existingAttendees = editingFerries ? [...(order?.attendees ?? [])]
+                .sort((a, b) => Number(a.id) - Number(b.id)) : [];
+            const existingSelections: FerrySelections = {};
+            const prefilledProducts = builtProducts.map((product: any, index: number) => {
+                if (!ticketProductIds.has(product.product_id)) return product;
+
+                const attendeeIndex = existingAttendees.findIndex(attendee =>
+                    String(attendee.product_price_id) === String(product.product_price_id)
+                    && (!product.seat_uid || attendee.seat_uid === product.seat_uid)
+                );
+                const attendee = attendeeIndex < 0 ? undefined : existingAttendees.splice(attendeeIndex, 1)[0];
+                if (attendee) {
+                    existingSelections[index] = Object.fromEntries(
+                        (attendee.ferry_bookings ?? [])
+                            .filter(booking => booking.sailing_id != null)
+                            .map(booking => [booking.direction, booking.sailing_id])
+                    );
+                    return {...product, first_name: attendee.first_name, last_name: attendee.last_name,
+                        email: attendee.email ?? '', email_confirmation: attendee.email ?? ''};
+                }
+                return !isPerOrderCollection ? {...product, ...orderPrefill} : product;
+            });
+            if (editingFerries) setFerrySelections(existingSelections);
 
             form.setValues({
                 ...form.values,
@@ -427,17 +488,19 @@ export const CollectInformation = () => {
                 order: {
                     ...form.values.order,
                     ...orderPrefill,
+                    ...(editingFerries && order?.address && {address: order.address}),
                     questions: formOrderQuestions,
                 },
             });
         }
-    }, [isEventFetched, isOrderFetched, isQuestionsFetched]);
+    }, [isEventFetched, isOrderFetched, isOrderFetching, isQuestionsFetched]);
 
     useEffect(() => {
-        if (order?.status === 'RESERVED' && order.payment_link_created_at && !order.is_expired) {
+        if (order?.status === 'RESERVED' && order.payment_link_created_at && !order.is_expired
+            && (!editingFerries || order.is_payment_link_payer)) {
             navigate(eventCheckoutPath(eventId, order.short_id, 'payment'), {replace: true});
         }
-    }, [order?.status, order?.payment_link_created_at]);
+    }, [order?.status, order?.payment_link_created_at, order?.is_payment_link_payer, editingFerries]);
 
     useEffect(() => {
         if ((order && event) && order?.is_expired && getEmbedMode() !== 'modal') {
@@ -460,7 +523,7 @@ export const CollectInformation = () => {
         />;
     }
 
-    if (order?.payment_status === 'AWAITING_PAYMENT') {
+    if (order?.payment_status === 'AWAITING_PAYMENT' && !editingFerries) {
         return <HomepageInfoMessage
             status="awaiting_payment"
             message={t`Waiting for payment`}
@@ -546,7 +609,7 @@ export const CollectInformation = () => {
             <CheckoutContent>
                 <CheckoutStepTitle
                     title={t`Details`}
-                    subtitle={order?.is_payment_required
+                    subtitle={previewOrder?.is_payment_required
                         ? t`Next: payment`
                         : t`Next: review your order`}
                 />
@@ -567,8 +630,8 @@ export const CollectInformation = () => {
                     </div>
                 )}
 
-                {(event && order) && (
-                    <InlineOrderSummary event={event} order={order} defaultExpanded={true}/>
+                {(event && previewOrder) && (
+                    <InlineOrderSummary event={event} order={previewOrder} defaultExpanded={true}/>
                 )}
 
                 <h2 className={classes.sectionHeading}>
@@ -915,11 +978,11 @@ export const CollectInformation = () => {
                             || (ruleStep >= applicableRules.length && applicableRules.length > 0
                                 && confirmationPhrase.trim().toLocaleLowerCase() !== requirements.community_rules.settings.confirmation_phrase.trim().toLocaleLowerCase())}
                         type="submit"
-                        rightSection={order?.is_payment_required ? <IconArrowRight size={18}/> : undefined}
-                        leftSection={!order?.is_payment_required ? <IconCheck size={18}/> : undefined}
+                        rightSection={previewOrder?.is_payment_required ? <IconArrowRight size={18}/> : undefined}
+                        leftSection={!previewOrder?.is_payment_required ? <IconCheck size={18}/> : undefined}
                     >
                         {applicableRules.length > 0 && ruleStep < 0 ? t`Continue to community rules`
-                            : order?.is_payment_required ? t`Continue to Payment` : t`Complete Order`}
+                            : previewOrder?.is_payment_required ? t`Continue to Payment` : t`Complete Order`}
                     </Button>
                     {ineligibleAnswer && (
                         <div className={classes.ineligibleHint} data-testid="checkout-ineligible-hint">

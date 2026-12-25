@@ -2,14 +2,17 @@
 
 namespace Tests\Feature\Http\Ferry;
 
-use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\Enums\ProductType;
+use HiEvents\DomainObjects\OrderDomainObject;
+use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\Status\OrderStatus;
+use HiEvents\Repository\FerryBookingRepository;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderProductDataDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\CreatedProductDataDTO;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Ferry\FerryService;
+use HiEvents\Services\Domain\Ferry\FerryTicketDetailsService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -49,7 +52,7 @@ class FerryCheckoutTest extends TestCase
         $this->sailingId = $this->createSailing(capacity: 3);
     }
 
-    public function test_missing_and_paid_ferry_sailings_are_rejected(): void
+    public function test_missing_ferry_sailings_are_rejected(): void
     {
         try {
             $this->saveRequirements([]);
@@ -58,16 +61,33 @@ class FerryCheckoutTest extends TestCase
             $this->assertArrayHasKey('products', $exception->errors());
         }
 
-        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 5]);
-        try {
-            $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
-            $this->fail('Expected paid sailing validation');
-        } catch (ValidationException $exception) {
-            $this->assertSame(
-                'Paid ferry sailings are not supported in checkout yet',
-                $exception->errors()['products'][0],
-            );
-        }
+    }
+
+    public function test_paid_bookings_are_snapshotted_and_resubmission_replaces_the_reservation(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 5.25, 'capacity' => 1]);
+        DB::table('orders')->where('id', $this->orderId)->update(['total_gross' => 5.25]);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+
+        $bookings = DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->get();
+        $this->assertCount(1, $bookings);
+        $this->assertEquals(5.25, $bookings->first()->price);
+        $this->assertSame(5.25, app(FerryCheckoutService::class)->totalForOrder($this->orderId));
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 12]);
+        $details = app(FerryTicketDetailsService::class)->forAttendee($this->eventId, $this->attendeeId);
+        $this->assertSame($this->sailingId, $details[0]['sailing_id']);
+        $this->assertSame(5.25, $details[0]['price']);
+    }
+
+    public function test_requirements_include_the_current_orders_seats_when_reviewing(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['capacity' => 1]);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+
+        $service = app(FerryCheckoutService::class);
+        $this->assertSame(0, $service->requirements($this->eventId)['sailings']['OUTBOUND'][0]['remaining_seats']);
+        $this->assertSame(1, $service->requirements($this->eventId, $this->orderId)['sailings']['OUTBOUND'][0]['remaining_seats']);
     }
 
     public function test_full_sailing_is_rejected_and_offline_orders_hold_seats(): void
@@ -116,16 +136,54 @@ class FerryCheckoutTest extends TestCase
             'updated_at' => now(),
         ]);
         DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 5]);
+        DB::table('orders')->where('id', $this->orderId)->update(['total_gross' => 5]);
 
         try {
             app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
             $this->fail('Expected paid sailing validation');
         } catch (ValidationException $exception) {
             $this->assertSame(
-                'Paid ferry sailings are not supported in checkout yet',
+                'Ferry prices have changed. Please review your ferry selections.',
                 $exception->errors()['ferry_sailings'][0],
             );
         }
+    }
+
+    public function test_offline_order_requires_review_when_sailing_price_changes(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 5]);
+        DB::table('orders')->where('id', $this->orderId)->update(['total_gross' => 5]);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        DB::table('orders')->where('id', $this->orderId)->update(['status' => OrderStatus::AWAITING_OFFLINE_PAYMENT->name]);
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 10]);
+
+        $this->assertSame(5.0, app(FerryCheckoutService::class)->totalForOrder($this->orderId));
+        $this->expectException(ValidationException::class);
+        app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
+    }
+
+    public function test_manually_moved_booking_keeps_its_snapshot_without_stale_price_failure(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 5]);
+        DB::table('orders')->where('id', $this->orderId)->update(['total_gross' => 5]);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        $targetId = $this->createSailing(capacity: 3);
+        DB::table('event_ferry_sailings')->where('id', $targetId)->update(['price' => 12]);
+        $bookingId = DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->value('id');
+
+        app(FerryBookingRepository::class)->move($this->eventId, $bookingId, $targetId, false);
+
+        app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
+        $this->assertSame(5.0, app(FerryCheckoutService::class)->totalForOrder($this->orderId));
+        DB::table('orders')->where('id', $this->orderId)->update(['email' => 'buyer@example.test']);
+        $order = app(OrderRepositoryInterface::class)->loadRelation(OrderItemDomainObject::class)->findById($this->orderId);
+        $this->assertSame(5.0, app(FerryCheckoutService::class)->quote($order, collect([
+            new CompleteOrderProductDataDTO(product_price_id: $this->priceId, ferry_sailings: ['OUTBOUND' => $targetId]),
+        ])));
+        $this->saveRequirements(['OUTBOUND' => $targetId]);
+        $booking = DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->first();
+        $this->assertEquals(5, $booking->price);
+        $this->assertTrue(filter_var($booking->price_fixed, FILTER_VALIDATE_BOOLEAN));
     }
 
     public function test_group_only_rules_and_confirmation_phrase_are_required_for_group_orders(): void

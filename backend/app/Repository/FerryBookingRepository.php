@@ -113,7 +113,11 @@ class FerryBookingRepository
             if (! $allowOverbook && $this->count($eventId, $targetId) >= (int) $target->capacity - (int) $target->staff_hold) {
                 throw ValidationException::withMessages(['target_sailing_id' => __('The selected ferry sailing is full.')]);
             }
-            DB::table('attendee_ferry_bookings')->where('id', $bookingId)->update(['ferry_sailing_id' => $targetId, 'updated_at' => now()]);
+            DB::table('attendee_ferry_bookings')->where('id', $bookingId)->update([
+                'ferry_sailing_id' => $targetId,
+                'price_fixed' => true,
+                'updated_at' => now(),
+            ]);
 
             return $sailingId;
         });

@@ -22,6 +22,7 @@ test.describe('offline payment checkout', () => {
     await checkout.fillFirstAttendee(buyer);
     await checkout.continueToPayment();
 
+    await expect(page.getByRole('link', { name: 'Change: Ferry selections' })).toBeHidden();
     await expect(page.getByTestId('pay-later-steps')).toBeVisible();
     await expect(page.getByText(OFFLINE_PAYMENT_INSTRUCTIONS)).toBeHidden();
     await expect(page.getByTestId('offline-payment-button')).toHaveText('Place order');

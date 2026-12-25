@@ -11,6 +11,7 @@ use HiEvents\Resources\Attendee\AttendeeResourcePublic;
 use HiEvents\Resources\BaseResource;
 use HiEvents\Resources\Event\EventResourcePublic;
 use HiEvents\Resources\Order\Invoice\InvoiceResourcePublic;
+use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use Illuminate\Http\Request;
 
 /**
@@ -27,6 +28,10 @@ class OrderResourcePublic extends BaseResource
             'total_before_additions' => $this->getTotalBeforeAdditions(),
             'total_tax' => $this->getTotalTax(),
             'total_gross' => $this->getTotalGross(),
+            /** @var float */
+            'ferry_total' => app(FerryCheckoutService::class)->totalForOrder($this->getId()),
+            /** @var bool */
+            'has_ferry_bookings' => app(FerryCheckoutService::class)->hasActiveBookings($this->getId()),
             'total_fee' => $this->getTotalFee(),
             /** @var 'RESERVED'|'CANCELLED'|'COMPLETED'|'AWAITING_OFFLINE_PAYMENT'|'ABANDONED' */
             'status' => $this->getStatus(),
@@ -74,6 +79,7 @@ class OrderResourcePublic extends BaseResource
                     fn ($orderItem) => new OrderItemResourcePublic($orderItem, $includePostCheckoutData),
                 )
             ),
+            /** @var array<int, AttendeeResourcePublic> */
             'attendees' => $this->when(
                 ! is_null($this->getAttendees()),
                 fn () => AttendeeResourcePublic::collection($this->getAttendees(), $includePostCheckoutData),

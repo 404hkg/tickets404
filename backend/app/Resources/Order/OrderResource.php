@@ -8,6 +8,7 @@ use HiEvents\Resources\Attendee\AttendeeResource;
 use HiEvents\Resources\BaseResource;
 use HiEvents\Resources\Order\Invoice\InvoiceResource;
 use HiEvents\Resources\Question\QuestionAnswerViewResource;
+use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use Illuminate\Http\Request;
 
 /**
@@ -25,6 +26,8 @@ class OrderResource extends BaseResource
             $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn () => [
                 'total_before_additions' => $this->getTotalBeforeAdditions(),
                 'total_gross' => $this->getTotalGross(),
+                /** @var float */
+                'ferry_total' => app(FerryCheckoutService::class)->totalForOrder($this->getId()),
                 'total_tax' => $this->getTotalTax(),
                 'total_fee' => $this->getTotalFee(),
                 'total_refunded' => $this->getTotalRefunded(),
@@ -67,6 +70,7 @@ class OrderResource extends BaseResource
                 ! is_null($this->getOrderItems()),
                 fn () => OrderItemResource::collection($this->getOrderItems())
             ),
+            /** @var array<int, AttendeeResource>|null */
             'attendees' => $this->when(
                 ! is_null($this->getAttendees()),
                 fn () => AttendeeResource::collection($this->getAttendees())

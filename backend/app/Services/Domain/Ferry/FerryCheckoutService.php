@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Domain\Ferry;
 
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\Repository\FerryBookingRepository;
 use Illuminate\Support\Collection;
@@ -14,7 +15,7 @@ class FerryCheckoutService
 
     public function __construct(private readonly FerryBookingRepository $bookings) {}
 
-    public function requirements(int $eventId): array
+    public function requirements(int $eventId, ?int $orderId = null): array
     {
         $this->releaseInactiveBookings($eventId);
 
@@ -30,7 +31,10 @@ class FerryCheckoutService
                 'boat_name' => $sailing->boat_name,
                 'capacity' => (int) $sailing->capacity,
                 'staff_hold' => (int) $sailing->staff_hold,
-                'remaining_seats' => $this->remainingSeats($eventId, $sailing),
+                'remaining_seats' => $this->remainingSeats($eventId, $sailing) + ($orderId === null ? 0 : $this->bookings->activeBookings($eventId)
+                    ->where('attendee_ferry_bookings.order_id', $orderId)
+                    ->where('attendee_ferry_bookings.ferry_sailing_id', $sailing->id)
+                    ->count()),
                 'price' => (float) $sailing->price,
                 'description' => $sailing->description,
                 'departure_pier' => [
@@ -71,6 +75,54 @@ class FerryCheckoutService
                     ->all(),
             ],
         ];
+    }
+
+    public function quote(OrderDomainObject $order, Collection $products): float
+    {
+        DB::table('events')->where('id', $order->getEventId())->lockForUpdate()->first() ?? abort(404);
+        $ticketPriceIds = $order->getOrderItems()
+            ->filter(fn ($item) => $item->getProductType() === ProductType::TICKET->name)
+            ->map(fn ($item) => $item->getProductPriceId())->all();
+        $existingAttendees = $order->getEmail() === null
+            ? collect()
+            : DB::table('attendees')->where('order_id', $order->getId())->orderBy('id')->get();
+        $existingBookings = $order->getEmail() === null
+            ? collect()
+            : DB::table('attendee_ferry_bookings')->where('order_id', $order->getId())
+                ->whereIn('status', self::BOOKING_ACTIVE)->get()
+                ->keyBy(fn ($booking) => $booking->attendee_id.':'.$booking->direction);
+        $selections = collect();
+        foreach ($products as $product) {
+            if (! in_array($product->product_price_id, $ticketPriceIds, true)) {
+                continue;
+            }
+            $key = $existingAttendees->search(fn ($attendee) => (int) $attendee->product_price_id === $product->product_price_id
+                && ($product->seat_uid === null || $attendee->seat_uid === $product->seat_uid));
+            $attendee = $key === false ? null : $existingAttendees->pull($key);
+            foreach (['OUTBOUND', 'RETURN'] as $direction) {
+                $id = $product->ferry_sailings[$direction] ?? null;
+                if ($id === null) {
+                    continue;
+                }
+                $selections->push([
+                    'sailing_id' => (int) $id,
+                    'booking' => $attendee === null ? null : $existingBookings->get($attendee->id.':'.$direction),
+                ]);
+            }
+        }
+        $ids = $selections->pluck('sailing_id')->unique();
+        $prices = DB::table('event_ferry_sailings')->where('event_id', $order->getEventId())
+            ->whereIn('id', $ids)->whereNull('deleted_at')->pluck('price', 'id');
+
+        return round($selections->sum(function ($selection) use ($prices) {
+            $booking = $selection['booking'];
+            if ($booking && filter_var($booking->price_fixed, FILTER_VALIDATE_BOOLEAN)
+                && (int) $booking->ferry_sailing_id === $selection['sailing_id']) {
+                return (float) $booking->price;
+            }
+
+            return (float) ($prices[$selection['sailing_id']] ?? 0);
+        }), 2);
     }
 
     public function saveForAttendees(OrderDomainObject $order, Collection $createdProductData, ?array $communityRules): void
@@ -157,15 +209,11 @@ class FerryCheckoutService
             ]);
         }
 
-        foreach ($lockedSailings as $sailing) {
-            if ((float) $sailing->price > 0) {
-                throw ValidationException::withMessages([
-                    'products' => __('Paid ferry sailings are not supported in checkout yet'),
-                ]);
-            }
-        }
-
         $this->releaseInactiveBookings($order->getEventId());
+        $existingBookings = DB::table('attendee_ferry_bookings')->where('order_id', $order->getId())
+            ->whereIn('status', self::BOOKING_ACTIVE)->get()
+            ->keyBy(fn ($booking) => $booking->attendee_id.':'.$booking->direction);
+        DB::table('attendee_ferry_bookings')->where('order_id', $order->getId())->delete();
         foreach (['OUTBOUND', 'RETURN'] as $direction) {
             foreach ($selectedByDirection[$direction] as $selection) {
                 if ($selection['sailing_id'] === null) {
@@ -182,13 +230,17 @@ class FerryCheckoutService
                         'products' => __('The selected ferry sailing is full.'),
                     ]);
                 }
+                $previous = $existingBookings->get($selection['attendee']->id.':'.$direction);
+                $fixedPrice = $previous && filter_var($previous->price_fixed, FILTER_VALIDATE_BOOLEAN)
+                    && (int) $previous->ferry_sailing_id === (int) $sailing->id;
                 DB::table('attendee_ferry_bookings')->insert([
                     'event_id' => $order->getEventId(),
                     'order_id' => $order->getId(),
                     'attendee_id' => $selection['attendee']->id,
                     'direction' => $direction,
                     'ferry_sailing_id' => $sailing->id,
-                    'price' => $sailing->price,
+                    'price' => $fixedPrice ? $previous->price : $sailing->price,
+                    'price_fixed' => (bool) $fixedPrice,
                     'status' => 'RESERVED',
                     'created_at' => now(),
                     'updated_at' => now(),
@@ -202,9 +254,13 @@ class FerryCheckoutService
 
     public function assertCheckoutRequirementsMet(OrderDomainObject $order): void
     {
+        DB::table('events')->where('id', $order->getEventId())->lockForUpdate()->first() ?? abort(404);
         $this->releaseInactiveBookings($order->getEventId());
         $requiredDirections = collect(['OUTBOUND', 'RETURN'])
             ->filter(fn ($direction) => $this->visibleSailings($order->getEventId(), $direction)->isNotEmpty());
+        $bookingDirections = DB::table('attendee_ferry_bookings')->where('order_id', $order->getId())
+            ->whereIn('status', self::BOOKING_ACTIVE)->distinct()->pluck('direction');
+        $requiredDirections = $requiredDirections->merge($bookingDirections)->unique()->values();
         $settings = DB::table('event_community_rule_settings')->where('event_id', $order->getEventId())->first();
         $rulesEnabled = filter_var($settings?->is_enabled ?? false, FILTER_VALIDATE_BOOLEAN);
         if ($requiredDirections->isEmpty() && ! $rulesEnabled) {
@@ -214,7 +270,7 @@ class FerryCheckoutService
         $attendees = DB::table('attendees')->where('order_id', $order->getId())->get(['id']);
         if ($attendees->isEmpty()) {
             throw ValidationException::withMessages([
-                'order' => __('Attendees must be provided before checkout can continue.'),
+                'order' => $this->checkoutError($order, __('Attendees must be provided before checkout can continue.')),
             ]);
         }
 
@@ -249,11 +305,17 @@ class FerryCheckoutService
                 ->distinct()
                 ->get([
                     'attendee_ferry_bookings.attendee_id',
-                    'event_ferry_sailings.price',
+                    'event_ferry_sailings.price as current_price',
+                    'attendee_ferry_bookings.price',
+                    'attendee_ferry_bookings.price_fixed',
                 ]);
-            if ($activeBookings->contains(fn ($booking) => (float) $booking->price > 0)) {
+            if (($order->isOrderReserved() || $order->isOrderAwaitingOfflinePayment())
+                && $activeBookings->contains(fn ($booking) => ! filter_var($booking->price_fixed, FILTER_VALIDATE_BOOLEAN)
+                && (float) $booking->price !== (float) $booking->current_price)) {
                 throw ValidationException::withMessages([
-                    'ferry_sailings' => __('Paid ferry sailings are not supported in checkout yet'),
+                    'ferry_sailings' => $order->isOrderAwaitingOfflinePayment()
+                        ? __('Ferry prices have changed. Please contact the event organizer to resolve this.')
+                        : __('Ferry prices have changed. Please review your ferry selections.'),
                 ]);
             }
             $bookedAttendees = $activeBookings->pluck('attendee_id')->map(fn ($id) => (int) $id)->all();
@@ -262,7 +324,16 @@ class FerryCheckoutService
             sort($expectedAttendees);
             if ($bookedAttendees !== $expectedAttendees) {
                 throw ValidationException::withMessages([
-                    'ferry_sailings' => __('Every attendee must have an active ferry booking for each required direction.'),
+                    'ferry_sailings' => $this->checkoutError($order, __('Every attendee must have an active ferry booking for each required direction.')),
+                ]);
+            }
+        }
+
+        if ($bookingDirections->isNotEmpty()) {
+            $itemTotal = (float) DB::table('order_items')->where('order_id', $order->getId())->sum('total_gross');
+            if (round($itemTotal + $this->totalForOrder($order->getId()), 2) !== round($order->getTotalGross(), 2)) {
+                throw ValidationException::withMessages([
+                    'ferry_sailings' => $this->checkoutError($order, __('The payment amount has changed. Please review your order.')),
                 ]);
             }
         }
@@ -286,9 +357,35 @@ class FerryCheckoutService
             || mb_strtolower(trim($agreement->confirmation_phrase)) !== mb_strtolower(trim($settings->confirmation_phrase))
         ) {
             throw ValidationException::withMessages([
-                'community_rules' => __('Please acknowledge all required community rules and enter the confirmation phrase.'),
+                'community_rules' => $this->checkoutError($order, __('Please acknowledge all required community rules and enter the confirmation phrase.')),
             ]);
         }
+    }
+
+    private function checkoutError(OrderDomainObject $order, string $message): string
+    {
+        return $order->isOrderAwaitingOfflinePayment()
+            ? __('Please contact the event organizer to resolve this order.')
+            : $message;
+    }
+
+    public function totalForOrder(int $orderId): float
+    {
+        return (float) DB::table('attendee_ferry_bookings')
+            ->where('order_id', $orderId)
+            ->whereIn('status', self::BOOKING_ACTIVE)
+            ->sum('price');
+    }
+
+    public function hasBookings(int $orderId): bool
+    {
+        return DB::table('attendee_ferry_bookings')->where('order_id', $orderId)->exists();
+    }
+
+    public function hasActiveBookings(int $orderId): bool
+    {
+        return DB::table('attendee_ferry_bookings')->where('order_id', $orderId)
+            ->whereIn('status', self::BOOKING_ACTIVE)->exists();
     }
 
     public function releaseInactiveBookings(int $eventId): void

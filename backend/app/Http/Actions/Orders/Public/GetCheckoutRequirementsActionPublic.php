@@ -35,6 +35,6 @@ class GetCheckoutRequirementsActionPublic extends BaseAction
             );
         }
 
-        return $this->jsonResponse($this->ferryCheckoutService->requirements($eventId), wrapInData: true);
+        return $this->jsonResponse($this->ferryCheckoutService->requirements($eventId, $order->getId()), wrapInData: true);
     }
 }

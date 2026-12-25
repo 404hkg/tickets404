@@ -8,6 +8,7 @@ use HiEvents\Services\Domain\Order\OrderApplicationFeeCalculationService;
 use HiEvents\Services\Domain\Payment\Stripe\StripePaymentIntentCreationService;
 use Illuminate\Config\Repository;
 use Illuminate\Database\DatabaseManager;
+use Illuminate\Validation\ValidationException;
 use Mockery;
 use Psr\Log\NullLogger;
 use Stripe\PaymentIntent;
@@ -44,12 +45,50 @@ class StripePaymentIntentRetrievalTest extends TestCase
         );
     }
 
-    private function clientReturning(string $status): StripeClient
+    public function test_refuses_existing_intent_with_an_outdated_amount(): void
+    {
+        $this->expectException(ValidationException::class);
+        $this->service()->retrievePaymentIntentClientSecretWithClient(
+            $this->clientReturning(PaymentIntent::STATUS_REQUIRES_PAYMENT_METHOD),
+            'pi_1',
+            null,
+            2000,
+            'USD',
+        );
+    }
+
+    public function test_a_cancelled_reselection_intent_can_be_replaced_after_a_rollback(): void
+    {
+        $this->assertNull($this->service()->retrievePaymentIntentClientSecretWithClient(
+            $this->clientReturning(PaymentIntent::STATUS_CANCELED, 'requested_by_customer'),
+            'pi_1',
+            null,
+            2000,
+            'USD',
+            true,
+        ));
+    }
+
+    public function test_other_cancelled_intents_cannot_be_replaced(): void
+    {
+        $this->expectException(CreatePaymentIntentFailedException::class);
+        $this->service()->retrievePaymentIntentClientSecretWithClient(
+            $this->clientReturning(PaymentIntent::STATUS_CANCELED, 'abandoned'),
+            'pi_1',
+            null,
+            2000,
+            'USD',
+            true,
+        );
+    }
+
+    private function clientReturning(string $status, ?string $cancellationReason = null): StripeClient
     {
         $paymentIntents = Mockery::mock(PaymentIntentService::class);
         $paymentIntents->shouldReceive('retrieve')->andReturn(PaymentIntent::constructFrom([
             'id' => 'pi_1',
             'status' => $status,
+            'cancellation_reason' => $cancellationReason,
             'client_secret' => 'pi_1_secret',
         ]));
 

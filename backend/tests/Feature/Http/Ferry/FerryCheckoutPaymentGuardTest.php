@@ -3,8 +3,13 @@
 namespace Tests\Feature\Http\Ferry;
 
 use HiEvents\DomainObjects\Status\OrderStatus;
+use HiEvents\Services\Domain\Ferry\FerryPaymentIntentCancellationService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Queue;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Feature\Support\InsertsRecurringEventRows;
 use Tests\TestCase;
 
@@ -19,6 +24,12 @@ class FerryCheckoutPaymentGuardTest extends TestCase
 
     private int $sailingId;
 
+    private int $orderId;
+
+    private int $productId;
+
+    private int $priceId;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -29,6 +40,9 @@ class FerryCheckoutPaymentGuardTest extends TestCase
         $productId = $this->insertProduct();
         $priceId = $this->insertPrice($productId, null);
         $orderId = $this->insertOrder(OrderStatus::RESERVED->name, now()->addMinutes(15));
+        $this->productId = $productId;
+        $this->priceId = $priceId;
+        $this->orderId = $orderId;
         DB::table('orders')->where('id', $orderId)->update([
             'session_id' => self::SESSION,
             'first_name' => 'Buyer',
@@ -72,6 +86,75 @@ class FerryCheckoutPaymentGuardTest extends TestCase
         ]);
     }
 
+    public static function ticketTotals(): array
+    {
+        return ['free tickets' => [0.0, 9.5], 'discounted tickets' => [7.0, 16.5]];
+    }
+
+    #[DataProvider('ticketTotals')]
+    public function test_paid_ferries_are_charged_once_across_resubmission_and_offline_checkout(float $ticketTotal, float $expectedTotal): void
+    {
+        Event::fake();
+        Mail::fake();
+        Queue::fake();
+        DB::table('orders')->where('id', $this->orderId)->update([
+            'first_name' => null, 'last_name' => null, 'email' => null,
+            'total_before_additions' => $ticketTotal, 'total_gross' => $ticketTotal,
+        ]);
+        DB::table('order_items')->where('order_id', $this->orderId)->update([
+            'quantity' => 2, 'price' => 10, 'total_before_additions' => $ticketTotal, 'total_gross' => $ticketTotal,
+        ]);
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 3.25]);
+        $source = DB::table('event_ferry_sailings')->where('id', $this->sailingId)->first();
+        $returnId = DB::table('event_ferry_sailings')->insertGetId([
+            'event_id' => $this->eventId, 'direction' => 'RETURN', 'departs_at' => now()->addDays(2),
+            'departure_pier_id' => $source->departure_pier_id, 'arrival_label' => 'Mainland',
+            'capacity' => 10, 'staff_hold' => 0, 'price' => 1.50, 'is_hidden' => false,
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $questionId = DB::table('questions')->insertGetId([
+            'event_id' => $this->eventId, 'title' => 'Accessibility notes', 'type' => 'SINGLE_LINE_TEXT',
+            'belongs_to' => 'ORDER', 'required' => false, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $attendee = [
+            'product_id' => $this->productId, 'product_price_id' => $this->priceId,
+            'first_name' => 'Buyer', 'last_name' => 'Example', 'email' => 'buyer@example.test',
+            'email_confirmation' => 'buyer@example.test',
+            'ferry_sailings' => ['OUTBOUND' => $this->sailingId, 'RETURN' => $returnId],
+        ];
+        $payload = [
+            'order' => [
+                'first_name' => 'Buyer', 'last_name' => 'Example', 'email' => 'buyer@example.test',
+                'email_confirmation' => 'buyer@example.test',
+                'questions' => [['question_id' => $questionId, 'response' => ['answer' => 'Original']]],
+            ],
+            'products' => [$attendee, $attendee],
+        ];
+        $base = "/public/events/{$this->eventId}/order/{$this->orderShortId}";
+        $query = '?session_identifier='.self::SESSION;
+
+        $this->putJson($base.$query, $payload)->assertOk()
+            ->assertJsonPath('data.total_gross', $expectedTotal)
+            ->assertJsonPath('data.ferry_total', 9.5)
+            ->assertJsonPath('data.is_payment_required', true)
+            ->assertJsonPath('data.status', 'RESERVED');
+        $ids = DB::table('attendees')->where('order_id', $this->orderId)->orderBy('id')->pluck('id')->all();
+        $this->assertCount(2, $ids);
+        unset($payload['order']['questions']);
+        $this->putJson($base.$query, $payload)->assertOk()->assertJsonPath('data.total_gross', $expectedTotal);
+        $this->assertSame($ids, DB::table('attendees')->where('order_id', $this->orderId)->orderBy('id')->pluck('id')->all());
+        $this->assertSame(4, DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->count());
+        $this->assertSame(1, DB::table('question_answers')->where('order_id', $this->orderId)->where('question_id', $questionId)->count());
+        $payload['order']['questions'] = [['question_id' => $questionId, 'response' => (object) []]];
+        $this->putJson($base.$query, $payload)->assertOk();
+        $this->assertSame(0, DB::table('question_answers')->where('order_id', $this->orderId)->where('question_id', $questionId)->count());
+
+        $this->postJson($base.'/await-offline-payment'.$query)->assertOk()
+            ->assertJsonPath('data.total_gross', $expectedTotal)
+            ->assertJsonPath('data.ferry_total', 9.5)
+            ->assertJsonPath('data.status', 'AWAITING_OFFLINE_PAYMENT');
+    }
+
     public function test_all_public_payment_entry_points_reject_orders_without_required_ferry_bookings(): void
     {
         $base = "/public/events/{$this->eventId}/order/{$this->orderShortId}";
@@ -87,6 +170,87 @@ class FerryCheckoutPaymentGuardTest extends TestCase
             'payment_provider' => 'OFFLINE',
         ]);
         $this->postJson($base.'/report-offline-payment'.$query)->assertUnprocessable();
+    }
+
+    public function test_offline_payment_reporting_rejects_stale_sailing_price(): void
+    {
+        $item = DB::table('order_items')->where('order_id', $this->orderId)->first();
+        $this->insertAttendee($this->orderId, $this->productId, $this->priceId, $item->event_occurrence_id);
+        $attendeeId = DB::table('attendees')->where('order_id', $this->orderId)->value('id');
+        DB::table('attendee_ferry_bookings')->insert([
+            'event_id' => $this->eventId, 'order_id' => $this->orderId,
+            'attendee_id' => $attendeeId, 'direction' => 'OUTBOUND', 'ferry_sailing_id' => $this->sailingId,
+            'price' => 0, 'status' => 'RESERVED', 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        DB::table('orders')->where('id', $this->orderId)->update([
+            'status' => OrderStatus::AWAITING_OFFLINE_PAYMENT->name,
+            'payment_status' => 'AWAITING_OFFLINE_PAYMENT', 'payment_provider' => 'OFFLINE',
+        ]);
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 5]);
+
+        $this->postJson("/public/events/{$this->eventId}/order/{$this->orderShortId}/report-offline-payment?session_identifier=".self::SESSION)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('ferry_sailings')
+            ->assertJsonPath('errors.ferry_sailings.0', 'Ferry prices have changed. Please contact the event organizer to resolve this.');
+        $this->assertNull(DB::table('orders')->where('id', $this->orderId)->value('offline_payment_reported_at'));
+    }
+
+    public function test_stripe_preflight_rejects_stale_sailing_price(): void
+    {
+        $item = DB::table('order_items')->where('order_id', $this->orderId)->first();
+        $this->insertAttendee($this->orderId, $this->productId, $this->priceId, $item->event_occurrence_id);
+        $attendeeId = DB::table('attendees')->where('order_id', $this->orderId)->value('id');
+        DB::table('attendee_ferry_bookings')->insert([
+            'event_id' => $this->eventId, 'order_id' => $this->orderId,
+            'attendee_id' => $attendeeId, 'direction' => 'OUTBOUND', 'ferry_sailing_id' => $this->sailingId,
+            'price' => 0, 'status' => 'RESERVED', 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 5]);
+
+        $this->postJson("/public/events/{$this->eventId}/order/{$this->orderShortId}/stripe/payment_intent?session_identifier=".self::SESSION)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('ferry_sailings');
+    }
+
+    public function test_invalid_ferry_reselection_does_not_cancel_existing_payment_intent(): void
+    {
+        Event::fake();
+        Mail::fake();
+        Queue::fake();
+        DB::table('orders')->where('id', $this->orderId)->update([
+            'first_name' => null, 'last_name' => null, 'email' => null, 'total_before_additions' => 10,
+        ]);
+        DB::table('order_items')->where('order_id', $this->orderId)->update(['total_gross' => 10]);
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 3]);
+        $source = DB::table('event_ferry_sailings')->where('id', $this->sailingId)->first();
+        $hiddenId = DB::table('event_ferry_sailings')->insertGetId([
+            'event_id' => $this->eventId, 'direction' => 'OUTBOUND', 'departs_at' => now()->addDays(1),
+            'departure_pier_id' => $source->departure_pier_id, 'arrival_label' => 'Island',
+            'capacity' => 10, 'staff_hold' => 0, 'price' => 10, 'is_hidden' => true,
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $payload = [
+            'order' => [
+                'first_name' => 'Buyer', 'last_name' => 'Example', 'email' => 'buyer@example.test',
+                'email_confirmation' => 'buyer@example.test',
+            ],
+            'products' => [[
+                'product_id' => $this->productId, 'product_price_id' => $this->priceId,
+                'first_name' => 'Buyer', 'last_name' => 'Example', 'email' => 'buyer@example.test',
+                'email_confirmation' => 'buyer@example.test',
+                'ferry_sailings' => ['OUTBOUND' => $this->sailingId],
+            ]],
+        ];
+        $url = "/public/events/{$this->eventId}/order/{$this->orderShortId}?session_identifier=".self::SESSION;
+        $this->putJson($url, $payload)->assertOk()->assertJsonPath('data.total_gross', 13);
+
+        $cancellation = \Mockery::mock(FerryPaymentIntentCancellationService::class);
+        $cancellation->shouldNotReceive('cancelForOrder');
+        $this->app->instance(FerryPaymentIntentCancellationService::class, $cancellation);
+        $payload['products'][0]['ferry_sailings']['OUTBOUND'] = $hiddenId;
+        $this->putJson($url, $payload)->assertUnprocessable();
+        $this->assertEquals(13, DB::table('orders')->where('id', $this->orderId)->value('total_gross'));
+        $this->assertSame($this->sailingId, DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->value('ferry_sailing_id'));
     }
 
     public function test_checkout_requirements_are_scoped_and_include_pier_metadata_and_remaining_seats(): void

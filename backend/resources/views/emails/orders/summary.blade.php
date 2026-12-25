@@ -79,6 +79,9 @@
 → {{ $booking['arrival_label'] }}
 @if($booking['arrives_at']) ({{ Carbon::parse($booking['arrives_at'])->setTimezone($event->getTimezone())->format('g:i A') }})@endif
 @if($booking['boat_name']) · {{ $booking['boat_name'] }}@endif<br>
+@if(isset($booking['price']))
+{{ Currency::format($booking['price'], $event->getCurrency()) }}<br>
+@endif
 @endforeach
 </p>
 @endif

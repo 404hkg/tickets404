@@ -22,14 +22,16 @@ use HiEvents\Repository\Interfaces\AccountRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use HiEvents\Repository\Interfaces\StripePaymentsRepositoryInterface;
-use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
+use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\CreatePaymentIntentRequestDTO;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\CreatePaymentIntentResponseDTO;
 use HiEvents\Services\Domain\Payment\Stripe\StripePaymentIntentCreationService;
+use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
 use HiEvents\Services\Infrastructure\Stripe\StripeClientFactory;
 use HiEvents\Services\Infrastructure\Stripe\StripeConfigurationService;
 use HiEvents\Values\MoneyValue;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Stripe\Exception\ApiErrorException;
 use Throwable;
@@ -46,6 +48,7 @@ readonly class CreatePaymentIntentHandler
         private StripeClientFactory $stripeClientFactory,
         private StripeConfigurationService $stripeConfigurationService,
         private FerryCheckoutService $ferryCheckoutService,
+        private TransactionLockService $transactionLockService,
     ) {}
 
     /**
@@ -58,6 +61,15 @@ readonly class CreatePaymentIntentHandler
      * @throws Throwable
      */
     public function handle(string $orderShortId): CreatePaymentIntentResponseDTO
+    {
+        return DB::transaction(function () use ($orderShortId) {
+            $this->transactionLockService->lockOrder($orderShortId);
+
+            return $this->handleLocked($orderShortId);
+        });
+    }
+
+    private function handleLocked(string $orderShortId): CreatePaymentIntentResponseDTO
     {
         $order = $this->orderRepository
             ->loadRelation(new Relationship(OrderItemDomainObject::class))
@@ -100,17 +112,27 @@ readonly class CreatePaymentIntentHandler
         $publicKey = $this->stripeConfigurationService->getPublicKey($stripePlatform);
 
         if ($order->getStripePayment() !== null) {
-            return new CreatePaymentIntentResponseDTO(
-                paymentIntentId: $order->getStripePayment()->getPaymentIntentId(),
-                clientSecret: $this->stripePaymentService->retrievePaymentIntentClientSecretWithClient(
-                    $stripeClient,
-                    $order->getStripePayment()->getPaymentIntentId(),
-                    $stripeAccountId
-                ),
-                accountId: $stripeAccountId,
-                stripePlatform: $stripePlatform,
-                publicKey: $publicKey,
+            $existingPayment = $order->getStripePayment();
+            $existingPlatform = $existingPayment->getStripePlatformEnum() ?? $stripePlatform;
+            $existingAccountId = $existingPayment->getConnectedAccountId();
+            $clientSecret = $this->stripePaymentService->retrievePaymentIntentClientSecretWithClient(
+                $this->stripeClientFactory->createForPlatform($existingPlatform),
+                $existingPayment->getPaymentIntentId(),
+                $existingAccountId,
+                MoneyValue::fromFloat($order->getTotalGross(), $order->getCurrency())->toMinorUnit(),
+                $order->getCurrency(),
+                $this->ferryCheckoutService->hasBookings($order->getId()),
             );
+            if ($clientSecret !== null) {
+                return new CreatePaymentIntentResponseDTO(
+                    paymentIntentId: $existingPayment->getPaymentIntentId(),
+                    clientSecret: $clientSecret,
+                    accountId: $existingAccountId,
+                    stripePlatform: $existingPlatform,
+                    publicKey: $this->stripeConfigurationService->getPublicKey($existingPlatform),
+                );
+            }
+            $this->stripePaymentsRepository->deleteById($existingPayment->getId());
         }
 
         $description = __(':item_count item(s) for event: :event_name (Order :order_short_id)', [

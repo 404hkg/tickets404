@@ -1,4 +1,4 @@
-@php use Carbon\Carbon; use HiEvents\Helper\DateHelper; @endphp
+@php use Carbon\Carbon; use HiEvents\Helper\Currency; use HiEvents\Helper\DateHelper; @endphp
 @php /** @var \HiEvents\DomainObjects\EventDomainObject $event */ @endphp
 @php /** @var \HiEvents\DomainObjects\EventSettingDomainObject $eventSettings */ @endphp
 @php /** @var \HiEvents\DomainObjects\OrganizerDomainObject $organizer */ @endphp
@@ -82,6 +82,9 @@
 → {{ $booking['arrival_label'] }}
 @if($booking['arrives_at']) ({{ Carbon::parse($booking['arrives_at'])->setTimezone($tz)->format('g:i A') }})@endif
 @if($booking['boat_name']) · {{ $booking['boat_name'] }}@endif<br>
+@if(isset($booking['price']))
+{{ Currency::format($booking['price'], $event->getCurrency()) }}<br>
+@endif
 @endforeach
 </div>
 @endif

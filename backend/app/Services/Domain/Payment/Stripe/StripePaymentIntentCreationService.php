@@ -11,6 +11,7 @@ use HiEvents\Services\Domain\Payment\Stripe\DTOs\CreatePaymentIntentRequestDTO;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\CreatePaymentIntentResponseDTO;
 use Illuminate\Config\Repository;
 use Illuminate\Database\DatabaseManager;
+use Illuminate\Validation\ValidationException;
 use Psr\Log\LoggerInterface;
 use Stripe\Exception\ApiErrorException;
 use Stripe\PaymentIntent;
@@ -34,7 +35,10 @@ class StripePaymentIntentCreationService
         StripeClient $stripeClient,
         string $paymentIntentId,
         ?string $accountId = null,
-    ): string {
+        ?int $expectedAmount = null,
+        ?string $expectedCurrency = null,
+        bool $allowReselectionCancellation = false,
+    ): ?string {
         try {
             $paymentIntent = $stripeClient->paymentIntents->retrieve(
                 id: $paymentIntentId,
@@ -52,9 +56,20 @@ class StripePaymentIntentCreationService
         }
 
         if ($paymentIntent->status === PaymentIntent::STATUS_CANCELED) {
+            if ($allowReselectionCancellation && $paymentIntent->cancellation_reason === 'requested_by_customer') {
+                return null;
+            }
+
             throw new CreatePaymentIntentFailedException(
                 __('This payment was cancelled after too many failed attempts. Please start a new order.')
             );
+        }
+
+        if ($expectedAmount !== null && ($paymentIntent->amount !== $expectedAmount
+            || strtolower($paymentIntent->currency) !== strtolower($expectedCurrency))) {
+            throw ValidationException::withMessages([
+                'order' => __('The payment amount has changed. Please review your order.'),
+            ]);
         }
 
         return $paymentIntent->client_secret;

@@ -135,6 +135,14 @@ export const InlineOrderSummary = ({
                             </div>
                             );
                         })}
+                        {(order.ferry_total ?? 0) > 0 && (
+                            <div className={classes.lineItem}>
+                                <span className={classes.lineItemName}>{t`Ferry selections`}</span>
+                                <span className={classes.lineItemPrice}>
+                                    {formatCurrency(order.ferry_total!, order.currency)}
+                                </span>
+                            </div>
+                        )}
                     </div>
 
                     {order.promo_code && totalDiscount > 0 && (

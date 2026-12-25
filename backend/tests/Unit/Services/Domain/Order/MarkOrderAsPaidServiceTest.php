@@ -19,6 +19,7 @@ use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\InvoiceRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Mail\SendOrderDetailsService;
 use HiEvents\Services\Domain\Order\MarkOrderAsPaidService;
 use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
@@ -26,8 +27,10 @@ use HiEvents\Services\Domain\Order\OfflineApplicationFeeRecordService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
 use HiEvents\Services\Infrastructure\DomainEvents\Enums\DomainEventType;
 use HiEvents\Services\Infrastructure\DomainEvents\Events\OrderEvent;
+use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
 use Illuminate\Database\DatabaseManager;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Validation\ValidationException;
 use Mockery;
 use Mockery\MockInterface;
 use Tests\TestCase;
@@ -58,6 +61,8 @@ class MarkOrderAsPaidServiceTest extends TestCase
 
     private OccurrenceStatusValidator|MockInterface $occurrenceStatusValidator;
 
+    private FerryCheckoutService|MockInterface $ferryCheckoutService;
+
     private MarkOrderAsPaidService $service;
 
     protected function setUp(): void
@@ -77,6 +82,9 @@ class MarkOrderAsPaidServiceTest extends TestCase
 
         $databaseManager = Mockery::mock(DatabaseManager::class);
         $databaseManager->shouldReceive('transaction')->andReturnUsing(fn (callable $callback) => $callback());
+        $databaseManager->shouldReceive('statement');
+        $this->ferryCheckoutService = Mockery::mock(FerryCheckoutService::class);
+        $this->ferryCheckoutService->shouldReceive('hasBookings')->andReturnFalse()->byDefault();
 
         $this->orderRepository->shouldReceive('loadRelation')->andReturnSelf();
         $this->eventRepository->shouldReceive('loadRelation')->andReturnSelf();
@@ -92,7 +100,23 @@ class MarkOrderAsPaidServiceTest extends TestCase
             $this->offlineApplicationFeeRecordService,
             $this->sendOrderDetailsService,
             $this->occurrenceStatusValidator,
+            $this->ferryCheckoutService,
+            new TransactionLockService($databaseManager),
         );
+    }
+
+    public function test_stale_ferry_booking_cannot_be_marked_paid(): void
+    {
+        $this->givenOrderAwaitingOfflinePayment(expectOccurrenceValidation: false);
+        $this->givenEventWithoutOrganizerConfiguration(expectsFeeRecord: false);
+        $this->ferryCheckoutService->shouldReceive('hasBookings')->with(self::ORDER_ID)->andReturnTrue();
+        $this->ferryCheckoutService->shouldReceive('assertCheckoutRequirementsMet')->once()->andThrow(
+            ValidationException::withMessages(['ferry_sailings' => 'Changed'])
+        );
+        $this->orderRepository->shouldNotReceive('updateFromArray');
+
+        $this->expectException(ValidationException::class);
+        $this->service->markOrderAsPaid(self::ORDER_ID, self::EVENT_ID);
     }
 
     public function test_marking_an_awaiting_offline_order_as_paid_completes_it_and_fires_the_completion_event(): void
@@ -243,9 +267,11 @@ class MarkOrderAsPaidServiceTest extends TestCase
         bool $occurrencePurchasable = true,
         ?InvoiceDomainObject $pendingInvoice = null,
         ?InvoiceDomainObject $completedInvoice = null,
+        bool $expectOccurrenceValidation = true,
     ): void {
         $pending = (new OrderDomainObject)
             ->setId(self::ORDER_ID)
+            ->setShortId('ord_test')
             ->setEventId(self::EVENT_ID)
             ->setStatus($status->name)
             ->setTotalGross($totalGross)
@@ -253,7 +279,7 @@ class MarkOrderAsPaidServiceTest extends TestCase
             ->setInvoices($pendingInvoice ? collect([$pendingInvoice]) : null);
 
         $this->orderRepository->shouldReceive('findFirstWhere')
-            ->once()
+            ->twice()
             ->with([
                 OrderDomainObjectAbstract::ID => self::ORDER_ID,
                 OrderDomainObjectAbstract::EVENT_ID => self::EVENT_ID,
@@ -261,6 +287,10 @@ class MarkOrderAsPaidServiceTest extends TestCase
             ->andReturn($pending);
 
         if ($status !== OrderStatus::AWAITING_OFFLINE_PAYMENT) {
+            return;
+        }
+
+        if (! $expectOccurrenceValidation) {
             return;
         }
 

@@ -24,10 +24,12 @@ use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\InvoiceRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Mail\SendOrderDetailsService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
 use HiEvents\Services\Infrastructure\DomainEvents\Enums\DomainEventType;
 use HiEvents\Services\Infrastructure\DomainEvents\Events\OrderEvent;
+use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
 use Illuminate\Database\DatabaseManager;
 use Throwable;
 
@@ -44,6 +46,8 @@ class MarkOrderAsPaidService
         private readonly OfflineApplicationFeeRecordService $offlineApplicationFeeRecordService,
         private readonly SendOrderDetailsService $sendOrderDetailsService,
         private readonly OccurrenceStatusValidator $occurrenceStatusValidator,
+        private readonly FerryCheckoutService $ferryCheckoutService,
+        private readonly TransactionLockService $transactionLockService,
     ) {}
 
     /**
@@ -55,6 +59,15 @@ class MarkOrderAsPaidService
     ): OrderDomainObject {
         return $this->databaseManager->transaction(function () use ($orderId, $eventId) {
             /** @var OrderDomainObject $order */
+            $order = $this->orderRepository
+                ->loadRelation(OrderItemDomainObject::class)
+                ->loadRelation(AttendeeDomainObject::class)
+                ->findFirstWhere([
+                    OrderDomainObjectAbstract::ID => $orderId,
+                    OrderDomainObjectAbstract::EVENT_ID => $eventId,
+                ]);
+
+            $this->transactionLockService->lockOrder($order->getShortId());
             $order = $this->orderRepository
                 ->loadRelation(OrderItemDomainObject::class)
                 ->loadRelation(AttendeeDomainObject::class)
@@ -78,6 +91,10 @@ class MarkOrderAsPaidService
 
             if ($order->getStatus() !== OrderStatus::AWAITING_OFFLINE_PAYMENT->name) {
                 throw new ResourceConflictException(__('Order is not awaiting offline payment'));
+            }
+
+            if ($this->ferryCheckoutService->hasBookings($order->getId())) {
+                $this->ferryCheckoutService->assertCheckoutRequirementsMet($order);
             }
 
             $this->occurrenceStatusValidator->assertOrderOccurrencesArePurchasable($order);

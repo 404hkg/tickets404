@@ -33,6 +33,8 @@ class FerryTicketDetailsService
             ->get([
                 'attendee_ferry_bookings.attendee_id',
                 'attendee_ferry_bookings.direction',
+                'attendee_ferry_bookings.ferry_sailing_id',
+                'attendee_ferry_bookings.price',
                 'event_ferry_sailings.departs_at',
                 'event_ferry_sailings.arrives_at',
                 'event_ferry_sailings.arrival_label',
@@ -45,6 +47,8 @@ class FerryTicketDetailsService
             ->groupBy('attendee_id')
             ->map(fn ($bookings) => $bookings->map(fn ($booking) => [
                 'direction' => $booking->direction,
+                'sailing_id' => (int) $booking->ferry_sailing_id,
+                'price' => (float) $booking->price,
                 'departure_pier' => [
                     'name' => $booking->pier_name,
                     'symbol' => $booking->pier_symbol,

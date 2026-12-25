@@ -150,6 +150,7 @@ export const AttendeeTicket = ({
                                     </div>
                                     <p className={classes.ferryTime}>
                                         {booking.direction === 'OUTBOUND' ? t`Outbound` : t`Return`} · {prettyDate(booking.departs_at, event.timezone, true)}
+                                        {booking.price != null && <> · {booking.price > 0 ? formatCurrency(booking.price, event.currency) : t`Included`}</>}
                                     </p>
                                     <p className={classes.ferryArrival}>
                                         {booking.arrival_label}

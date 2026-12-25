@@ -20,7 +20,7 @@ export const ferrySelectionsValid = (
     return indices.every(index => {
         const sailing = sailings.find(item => item.id === selections[index]?.[direction]);
         const selectedCount = indices.filter(i => selections[i]?.[direction] === sailing?.id).length;
-        return !!sailing && sailing.price === 0 && selectedCount <= sailing.remaining_seats;
+        return !!sailing && selectedCount <= sailing.remaining_seats;
     });
 });
 
@@ -41,7 +41,7 @@ export const CheckoutFerries = ({requirements, indices, selections, onChange, ti
         const shared: FerrySelections[number] = {};
         directions.forEach(direction => {
             const sailing = requirements.sailings[direction].find(item => item.id === first[direction]);
-            if (sailing && sailing.price === 0 && sailing.remaining_seats >= indices.length) {
+            if (sailing && sailing.remaining_seats >= indices.length) {
                 shared[direction] = sailing.id;
             }
         });
@@ -72,7 +72,7 @@ export const CheckoutFerries = ({requirements, indices, selections, onChange, ti
                     const others = sameBoats ? 0 : indices.filter(i => i !== index && selections[i]?.[direction] === sailing.id).length;
                     const needed = sameBoats ? indices.length : 1;
                     const full = sailing.remaining_seats <= 0;
-                    const disabled = full || sailing.price > 0 || others + needed > sailing.remaining_seats;
+                    const disabled = full || others + needed > sailing.remaining_seats;
                     return <Card key={sailing.id} withBorder padding="sm">
                         <Radio
                             name={`ferry-${index}-${direction}`}
@@ -93,9 +93,7 @@ export const CheckoutFerries = ({requirements, indices, selections, onChange, ti
                                 {sailing.description && <Text size="sm">{sailing.description}</Text>}
                                 <Text size="sm">
                                     {full ? t`Full` : t`${sailing.remaining_seats} seats remaining`}
-                                    {' · '}{sailing.price > 0
-                                        ? `${formatCurrency(sailing.price, currency)} · ${t`Paid sailings are not supported in checkout yet`}`
-                                        : t`Included`}
+                                    {' · '}{sailing.price > 0 ? formatCurrency(sailing.price, currency) : t`Included`}
                                 </Text>
                             </Stack>}
                         />
