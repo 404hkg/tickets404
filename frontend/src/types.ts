@@ -1355,7 +1355,7 @@ export interface AttendeeFerryBooking {
     };
     departs_at: string;
     arrives_at: string | null;
-    arrival_label: string;
+    arrival_label: string | null;
     boat_name: string | null;
 }
 

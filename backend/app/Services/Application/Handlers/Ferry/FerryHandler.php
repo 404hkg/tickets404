@@ -72,7 +72,7 @@ class FerryHandler
             'departs_at' => ['required', 'date'],
             'arrives_at' => ['nullable', 'date', 'after_or_equal:departs_at'],
             'departure_pier_id' => ['required', 'integer'],
-            'arrival_label' => ['required', 'string'],
+            'arrival_label' => ['nullable', 'string'],
             'boat_name' => ['nullable', 'string', 'max:255'],
             'capacity' => ['required', 'integer', 'between:1,500'],
             'staff_hold' => ['required', 'integer', 'min:0', 'lte:capacity'],
@@ -83,6 +83,11 @@ class FerryHandler
             'notify_guests' => ['sometimes', 'boolean'],
             'change_note' => ['nullable', 'string', 'max:500'],
         ])->validate();
+
+        if (array_key_exists('arrival_label', $data)) {
+            $label = trim($data['arrival_label'] ?? '');
+            $data['arrival_label'] = $label === '' ? null : $label;
+        }
 
         $notifyGuests = (bool) ($data['notify_guests'] ?? true);
         $changeNote = isset($data['change_note']) ? trim($data['change_note']) : null;
