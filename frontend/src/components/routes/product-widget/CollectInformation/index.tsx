@@ -99,6 +99,7 @@ export const CollectInformation = () => {
     const [agreedRuleIds, setAgreedRuleIds] = useState<number[]>([]);
     const [confirmationPhrase, setConfirmationPhrase] = useState('');
     const [ruleConfirmationPhrases, setRuleConfirmationPhrases] = useState<Record<number, string>>({});
+    const [willShareRules, setWillShareRules] = useState(false);
     const [checkoutErrors, setCheckoutErrors] = useState<string[]>([]);
     const requirementsQuery = useGetCheckoutRequirements(
         eventId, orderShortId,
@@ -200,7 +201,8 @@ export const CollectInformation = () => {
         setAgreedRuleIds([]);
         setConfirmationPhrase('');
         setRuleConfirmationPhrases({});
-    }, [rulesKey]);
+        setWillShareRules(false);
+    }, [rulesKey, eventId, orderShortId]);
     const ferryValid = !!requirements && ferrySelectionsValid(requirements, ticketIndices, ferrySelections);
     const hasFerries = !!requirements && ticketIndices.length > 0
         && (requirements.sailings.OUTBOUND.length > 0 || requirements.sailings.RETURN.length > 0);
@@ -419,7 +421,8 @@ export const CollectInformation = () => {
             }
             if (ruleStep < applicableRules.length
                 || applicableRules.some(rule => !ruleAgreed(rule))
-                || (!perRuleMode && !singlePhraseValid())) return;
+                || (!perRuleMode && !singlePhraseValid())
+                || !willShareRules) return;
         }
         setCheckoutErrors([]);
         const answeredQuestions = (entries: any[] | undefined) =>
@@ -981,7 +984,13 @@ export const CollectInformation = () => {
                         <Button type="button" mt="md" disabled={!ruleAgreed(applicableRules[ruleStep])}
                                 onClick={() => setRuleStep(ruleStep + 1)}>{t`Next`}</Button>
                     </> : <>
-                        <Text>{t`You agree for yourself and are responsible for informing everyone in your group.`}</Text>
+                        <Text>{t`You agree for yourself, and you are responsible for sharing these rules with everyone in your group.`}</Text>
+                        <Checkbox
+                            mt="md"
+                            label={t`I will`}
+                            checked={willShareRules}
+                            onChange={event => setWillShareRules(event.currentTarget.checked)}
+                        />
                         {!perRuleMode && <TextInput
                             mt="md"
                             label={t`Type the confirmation phrase: ${requirements.community_rules.settings.confirmation_phrase}`}
@@ -997,8 +1006,8 @@ export const CollectInformation = () => {
                         loading={mutation.isPending}
                         disabled={!!ineligibleAnswer || !ferryValid || (ruleStep >= 0 && ruleStep < applicableRules.length)
                             || (ruleStep >= applicableRules.length && applicableRules.length > 0
-                                && (perRuleMode ? applicableRules.some(rule => !ruleAgreed(rule))
-                                    : !singlePhraseValid()))}
+                                && (!willShareRules || applicableRules.some(rule => !ruleAgreed(rule))
+                                    || (!perRuleMode && !singlePhraseValid())))}
                         type="submit"
                         rightSection={previewOrder?.is_payment_required ? <IconArrowRight size={18}/> : undefined}
                         leftSection={!previewOrder?.is_payment_required ? <IconCheck size={18}/> : undefined}
