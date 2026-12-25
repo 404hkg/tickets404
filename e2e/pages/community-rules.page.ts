@@ -38,6 +38,19 @@ export class CommunityRulesPage {
     await expect(this.page.getByText(`Rules version: ${data.rules_version}`, { exact: true })).toBeVisible();
   }
 
+  async setPhraseMode(mode: 'One phrase for all rules' | 'Different phrase per rule'): Promise<void> {
+    await this.page.getByLabel('Confirmation phrase mode').click();
+    await this.page.getByRole('option', { name: mode }).click();
+    const [response] = await Promise.all([
+      this.page.waitForResponse(response =>
+        response.request().method() === 'PUT' &&
+        new URL(response.url()).pathname.endsWith('/community-rules/settings'),
+      ),
+      this.page.getByRole('button', { name: 'Save settings' }).click(),
+    ]);
+    expect(response.ok(), await response.text()).toBeTruthy();
+  }
+
   async addRule(title: string, body: string, reminder: string): Promise<void> {
     await this.page.getByRole('button', { name: 'Add rule' }).click();
     const dialog = this.page.getByRole('dialog');

@@ -79,6 +79,8 @@ class CompleteOrderValidator extends BaseValidator
             'community_rules.agreed_rule_ids' => ['nullable', 'array'],
             'community_rules.agreed_rule_ids.*' => ['integer', 'min:1'],
             'community_rules.confirmation_phrase' => ['nullable', 'string', 'max:120'],
+            'community_rules.rule_confirmation_phrases' => ['nullable', 'array'],
+            'community_rules.rule_confirmation_phrases.*' => ['string', 'max:120'],
             ...$addressRules,
         ];
     }

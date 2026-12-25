@@ -9,6 +9,7 @@ import {
 } from "../types.ts";
 import {api} from "./client.ts";
 import {queryParamsHelper} from "../utilites/queryParamsHelper.ts";
+import {CommunityRulePhraseMode} from "./communityRules.client.ts";
 
 export interface OrderDetails {
     first_name: string,
@@ -29,6 +30,7 @@ export interface FinaliseOrderPayload {
     community_rules?: {
         agreed_rule_ids: number[],
         confirmation_phrase: string,
+        rule_confirmation_phrases?: Record<number, string>,
     },
 }
 
@@ -58,8 +60,8 @@ export interface CheckoutSailing {
 export interface CheckoutRequirements {
     sailings: Record<FerryDirection, CheckoutSailing[]>;
     community_rules: {
-        settings: {is_enabled: boolean; confirmation_phrase: string; rules_version: number};
-        rules: {id: number; title: string; body: string; short_reminder: string | null; is_group_only: boolean; sort_order: number}[];
+        settings: {is_enabled: boolean; confirmation_phrase: string; phrase_mode?: CommunityRulePhraseMode; rules_version: number};
+        rules: {id: number; title: string; body: string; short_reminder: string | null; confirmation_phrase?: string | null; is_group_only: boolean; sort_order: number}[];
     };
 }
 

@@ -98,6 +98,7 @@ export const CollectInformation = () => {
     const [ruleStep, setRuleStep] = useState(-1);
     const [agreedRuleIds, setAgreedRuleIds] = useState<number[]>([]);
     const [confirmationPhrase, setConfirmationPhrase] = useState('');
+    const [ruleConfirmationPhrases, setRuleConfirmationPhrases] = useState<Record<number, string>>({});
     const [checkoutErrors, setCheckoutErrors] = useState<string[]>([]);
     const requirementsQuery = useGetCheckoutRequirements(
         eventId, orderShortId,
@@ -181,11 +182,19 @@ export const CollectInformation = () => {
     const applicableRules = requirements?.community_rules.settings.is_enabled
         ? requirements.community_rules.rules.filter(rule => !rule.is_group_only || totalTicketAttendees >= 2)
         : [];
+    const perRuleMode = requirements?.community_rules.settings.phrase_mode === 'PER_RULE';
+    const phraseMatches = (actual: string, expected: string) => actual.trim().toLowerCase() === expected.trim().toLowerCase();
+    const singlePhraseValid = () => confirmationPhrase.trim().toLocaleLowerCase()
+        === requirements?.community_rules.settings.confirmation_phrase.trim().toLocaleLowerCase();
+    const rulePhraseValid = (rule: typeof applicableRules[number]) => rule.is_group_only
+        || !rule.confirmation_phrase?.trim()
+        || phraseMatches(ruleConfirmationPhrases[rule.id] ?? '', rule.confirmation_phrase);
     const rulesKey = JSON.stringify([requirements?.community_rules.settings, applicableRules]);
     useEffect(() => {
         setRuleStep(-1);
         setAgreedRuleIds([]);
         setConfirmationPhrase('');
+        setRuleConfirmationPhrases({});
     }, [rulesKey]);
     const ferryValid = !!requirements && ferrySelectionsValid(requirements, ticketIndices, ferrySelections);
     const hasFerries = !!requirements && ticketIndices.length > 0
@@ -405,7 +414,8 @@ export const CollectInformation = () => {
             }
             if (ruleStep < applicableRules.length
                 || applicableRules.some(rule => !agreedRuleIds.includes(rule.id))
-                || confirmationPhrase.trim().toLocaleLowerCase() !== requirements.community_rules.settings.confirmation_phrase.trim().toLocaleLowerCase()) return;
+                || (perRuleMode ? applicableRules.some(rule => !rulePhraseValid(rule))
+                    : !singlePhraseValid())) return;
         }
         setCheckoutErrors([]);
         const answeredQuestions = (entries: any[] | undefined) =>
@@ -432,7 +442,8 @@ export const CollectInformation = () => {
             ...(requirements.community_rules.settings.is_enabled ? {
                 community_rules: {
                     agreed_rule_ids: [...new Set(agreedRuleIds)],
-                    confirmation_phrase: applicableRules.length ? confirmationPhrase : requirements.community_rules.settings.confirmation_phrase,
+                    confirmation_phrase: perRuleMode ? '' : applicableRules.length ? confirmationPhrase : requirements.community_rules.settings.confirmation_phrase,
+                    ...(perRuleMode ? {rule_confirmation_phrases: ruleConfirmationPhrases} : {}),
                 },
             } : {}),
         });
@@ -957,16 +968,23 @@ export const CollectInformation = () => {
                                     : agreedRuleIds.filter(ruleId => ruleId !== id));
                             }}
                         />
-                        <Button type="button" mt="md" disabled={!agreedRuleIds.includes(applicableRules[ruleStep].id)}
+                        {perRuleMode && !applicableRules[ruleStep].is_group_only && !!applicableRules[ruleStep].confirmation_phrase?.trim() && <TextInput
+                            mt="md"
+                            label={t`Type the confirmation phrase: ${applicableRules[ruleStep].confirmation_phrase}`}
+                            value={ruleConfirmationPhrases[applicableRules[ruleStep].id] ?? ''}
+                            onChange={event => setRuleConfirmationPhrases({...ruleConfirmationPhrases, [applicableRules[ruleStep].id]: event.currentTarget.value})}
+                        />}
+                        <Button type="button" mt="md" disabled={!agreedRuleIds.includes(applicableRules[ruleStep].id)
+                            || (perRuleMode && !rulePhraseValid(applicableRules[ruleStep]))}
                                 onClick={() => setRuleStep(ruleStep + 1)}>{t`Next`}</Button>
                     </> : <>
                         <Text>{t`You agree for yourself and are responsible for informing everyone in your group.`}</Text>
-                        <TextInput
+                        {!perRuleMode && <TextInput
                             mt="md"
                             label={t`Type the confirmation phrase: ${requirements.community_rules.settings.confirmation_phrase}`}
                             value={confirmationPhrase}
                             onChange={event => setConfirmationPhrase(event.currentTarget.value)}
-                        />
+                        />}
                     </>}
                 </Card>}
 
@@ -976,7 +994,8 @@ export const CollectInformation = () => {
                         loading={mutation.isPending}
                         disabled={!!ineligibleAnswer || !ferryValid || (ruleStep >= 0 && ruleStep < applicableRules.length)
                             || (ruleStep >= applicableRules.length && applicableRules.length > 0
-                                && confirmationPhrase.trim().toLocaleLowerCase() !== requirements.community_rules.settings.confirmation_phrase.trim().toLocaleLowerCase())}
+                                && (perRuleMode ? applicableRules.some(rule => !rulePhraseValid(rule))
+                                    : !singlePhraseValid()))}
                         type="submit"
                         rightSection={previewOrder?.is_payment_required ? <IconArrowRight size={18}/> : undefined}
                         leftSection={!previewOrder?.is_payment_required ? <IconCheck size={18}/> : undefined}

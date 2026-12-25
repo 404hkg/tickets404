@@ -24,6 +24,7 @@ class CommunityRulesEndpointsTest extends TestCase
 
         $this->getJson($base, $headers)->assertOk()
             ->assertJsonPath('data.settings.rules_version', 1)
+            ->assertJsonPath('data.settings.phrase_mode', 'SINGLE')
             ->assertJsonPath('data.settings.confirmation_phrase', "I'll respect the island")
             ->assertJsonPath('data.rules', []);
         $first = $this->postJson($base, $rule, $headers)->assertCreated()
@@ -53,6 +54,60 @@ class CommunityRulesEndpointsTest extends TestCase
         $this->postJson($base, [...$rule, 'short_reminder' => str_repeat('x', 161)], $headers)->assertUnprocessable();
         $this->postJson($base, [...$rule, 'body' => '<script>alert(1)</script>'], $headers)->assertUnprocessable();
         $this->putJson("$base/settings", ['is_enabled' => true, 'confirmation_phrase' => str_repeat('x', 121)], $headers)->assertUnprocessable();
+    }
+
+    public function test_per_rule_mode_validates_changes_and_clears_group_phrases(): void
+    {
+        [$owner, $accountId] = $this->createAccountOwner();
+        $organizer = $this->createOrganizer($accountId, 'Organizer');
+        $event = $this->createEvent($accountId, $organizer, 'Event');
+        $headers = $this->headersFor($owner, $accountId);
+        $base = "/events/$event/community-rules";
+        $rule = ['title' => 'Rule', 'body' => 'Body', 'short_reminder' => 'Reminder'];
+        $settings = ['is_enabled' => true, 'confirmation_phrase' => 'Agreed', 'phrase_mode' => 'PER_RULE'];
+
+        $id = $this->postJson($base, $rule, $headers)->assertCreated()->assertJsonPath('data.confirmation_phrase', null)->json('data.id');
+        $this->putJson("$base/settings", $settings, $headers)->assertUnprocessable()->assertJsonValidationErrors('confirmation_phrase');
+        $this->putJson("$base/$id", [...$rule, 'confirmation_phrase' => '  I agree  '], $headers)
+            ->assertOk()->assertJsonPath('data.confirmation_phrase', 'I agree')->assertJsonPath('data.version', 2);
+        $this->putJson("$base/settings", $settings, $headers)->assertOk()
+            ->assertJsonPath('data.phrase_mode', 'PER_RULE')->assertJsonPath('data.rules_version', 4);
+        $this->putJson("$base/settings", $settings, $headers)->assertOk()->assertJsonPath('data.rules_version', 4);
+        $this->postJson($base, $rule, $headers)->assertUnprocessable()->assertJsonValidationErrors('confirmation_phrase');
+        $this->putJson("$base/$id", [...$rule, 'confirmation_phrase' => '  '], $headers)
+            ->assertUnprocessable()->assertJsonValidationErrors('confirmation_phrase');
+        $this->putJson("$base/$id", [...$rule, 'is_group_only' => true], $headers)
+            ->assertOk()->assertJsonPath('data.confirmation_phrase', null)->assertJsonPath('data.version', 3);
+        $this->putJson("$base/$id", [...$rule, 'is_group_only' => false], $headers)
+            ->assertUnprocessable()->assertJsonValidationErrors('confirmation_phrase');
+        $this->putJson("$base/$id", [...$rule, 'is_group_only' => false, 'is_active' => false], $headers)->assertOk();
+        $this->putJson("$base/$id", [...$rule, 'is_active' => true], $headers)
+            ->assertUnprocessable()->assertJsonValidationErrors('confirmation_phrase');
+        $this->postJson($base, [...$rule, 'is_group_only' => true, 'confirmation_phrase' => 'ignored'], $headers)
+            ->assertCreated()->assertJsonPath('data.confirmation_phrase', null);
+        $this->putJson("$base/settings", [...$settings, 'phrase_mode' => 'INVALID'], $headers)->assertUnprocessable();
+        $this->postJson($base, [...$rule, 'confirmation_phrase' => str_repeat('x', 121)], $headers)->assertUnprocessable();
+        $this->getJson($base, $headers)->assertJsonPath('data.rules.0.is_active', false);
+    }
+
+    public function test_copy_preserves_per_rule_phrases_and_destination_versions(): void
+    {
+        [$owner, $accountId] = $this->createAccountOwner();
+        $organizer = $this->createOrganizer($accountId, 'Organizer');
+        $source = $this->createEvent($accountId, $organizer, 'Source');
+        $target = $this->createEvent($accountId, $organizer, 'Target');
+        $headers = $this->headersFor($owner, $accountId);
+        $src = "/events/$source/community-rules";
+        $dst = "/events/$target/community-rules";
+        $rule = ['title' => 'Rule', 'body' => 'Body', 'short_reminder' => 'Reminder', 'confirmation_phrase' => 'Yes'];
+
+        $this->postJson($src, $rule, $headers)->assertCreated();
+        $this->putJson("$src/settings", ['is_enabled' => true, 'confirmation_phrase' => 'Global', 'phrase_mode' => 'PER_RULE'], $headers)->assertOk();
+        $this->postJson($dst, $rule, $headers)->assertCreated();
+        $this->postJson("$dst/copy", ['source_event_id' => $source], $headers)->assertNoContent();
+        $this->getJson($dst, $headers)->assertJsonPath('data.settings.phrase_mode', 'PER_RULE')
+            ->assertJsonPath('data.settings.rules_version', 3)->assertJsonPath('data.rules.0.version', 3)
+            ->assertJsonPath('data.rules.0.confirmation_phrase', 'Yes');
     }
 
     public function test_copy_replaces_destination_and_respects_both_event_authorizations(): void

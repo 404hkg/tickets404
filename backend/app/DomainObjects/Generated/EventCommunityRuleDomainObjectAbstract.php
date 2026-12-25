@@ -22,6 +22,7 @@ abstract class EventCommunityRuleDomainObjectAbstract extends \HiEvents\DomainOb
     final public const CREATED_AT = 'created_at';
     final public const UPDATED_AT = 'updated_at';
     final public const DELETED_AT = 'deleted_at';
+    final public const CONFIRMATION_PHRASE = 'confirmation_phrase';
 
     protected int $id;
     protected int $event_id;
@@ -35,6 +36,7 @@ abstract class EventCommunityRuleDomainObjectAbstract extends \HiEvents\DomainOb
     protected ?string $created_at = null;
     protected ?string $updated_at = null;
     protected ?string $deleted_at = null;
+    protected ?string $confirmation_phrase = null;
 
     public function toArray(): array
     {
@@ -51,6 +53,7 @@ abstract class EventCommunityRuleDomainObjectAbstract extends \HiEvents\DomainOb
                     'created_at' => $this->created_at ?? null,
                     'updated_at' => $this->updated_at ?? null,
                     'deleted_at' => $this->deleted_at ?? null,
+                    'confirmation_phrase' => $this->confirmation_phrase ?? null,
                 ];
     }
 
@@ -184,5 +187,16 @@ abstract class EventCommunityRuleDomainObjectAbstract extends \HiEvents\DomainOb
     public function getDeletedAt(): ?string
     {
         return $this->deleted_at;
+    }
+
+    public function setConfirmationPhrase(?string $confirmation_phrase): self
+    {
+        $this->confirmation_phrase = $confirmation_phrase;
+        return $this;
+    }
+
+    public function getConfirmationPhrase(): ?string
+    {
+        return $this->confirmation_phrase;
     }
 }

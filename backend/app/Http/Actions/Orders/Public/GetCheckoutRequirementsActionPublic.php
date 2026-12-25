@@ -2,6 +2,7 @@
 
 namespace HiEvents\Http\Actions\Orders\Public;
 
+use Dedoc\Scramble\Attributes\Response as ApiResponse;
 use HiEvents\DomainObjects\Generated\OrderDomainObjectAbstract;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
@@ -18,6 +19,7 @@ class GetCheckoutRequirementsActionPublic extends BaseAction
         private readonly FerryCheckoutService $ferryCheckoutService,
     ) {}
 
+    #[ApiResponse(type: "array{data: array{sailings: array{OUTBOUND: list<array{id: int, direction: string, departs_at: string, arrives_at: ?string, arrival_label: ?string, boat_name: ?string, capacity: int, staff_hold: int, remaining_seats: int, price: float, description: ?string, departure_pier: array{name: string, colour: string, symbol: string, is_tbc: bool, short_description: ?string}}>, RETURN: list<array{id: int, direction: string, departs_at: string, arrives_at: ?string, arrival_label: ?string, boat_name: ?string, capacity: int, staff_hold: int, remaining_seats: int, price: float, description: ?string, departure_pier: array{name: string, colour: string, symbol: string, is_tbc: bool, short_description: ?string}}>}, community_rules: array{settings: array{is_enabled: bool, confirmation_phrase: string, phrase_mode: 'SINGLE'|'PER_RULE', rules_version: int}, rules: list<array{id: int, title: string, body: string, short_reminder: string, is_group_only: bool, confirmation_phrase: ?string, sort_order: int}>}}}")]
     public function __invoke(int $eventId, string $orderShortId): JsonResponse
     {
         $order = $this->orderRepository->findFirstWhere([
