@@ -93,6 +93,35 @@ class FerryBookingTest extends TestCase
         $this->assertStringNotContainsString('Bob', $csv);
     }
 
+    public function test_sailing_edits_cannot_reduce_bookable_capacity_below_active_bookings(): void
+    {
+        $this->booking('RESERVED', now()->addHour(), 'Alice');
+        $this->booking('AWAITING_OFFLINE_PAYMENT', null, 'Bob');
+        $this->booking('RESERVED', now()->subMinute(), 'Expired');
+        $url = $this->base()."/sailings/{$this->sailingId}";
+        $data = [
+            'direction' => 'OUTBOUND', 'departs_at' => '2030-06-01T10:00:00+00:00',
+            'departure_pier_id' => $this->pierId, 'arrival_label' => 'Island',
+            'capacity' => 5, 'staff_hold' => 1,
+        ];
+
+        foreach ([['capacity' => 2], ['staff_hold' => 4]] as $change) {
+            $response = $this->putJson($url, array_replace($data, $change), $this->headers())
+                ->assertUnprocessable()->assertJsonValidationErrors('capacity');
+            $this->assertStringContainsString('2 booked seats', $response->json('errors.capacity.0'));
+            $this->assertDatabaseHas('event_ferry_sailings', [
+                'id' => $this->sailingId, 'capacity' => 5, 'staff_hold' => 1,
+            ]);
+        }
+
+        $this->putJson($url, array_replace($data, ['capacity' => 3]), $this->headers())
+            ->assertOk()->assertJsonPath('data.booked_count', 2)
+            ->assertJsonPath('data.bookable_capacity', 2);
+        $this->assertDatabaseHas('event_ferry_sailings', [
+            'id' => $this->sailingId, 'capacity' => 3, 'staff_hold' => 1,
+        ]);
+    }
+
     public function test_search_matches_full_and_partial_attendee_names(): void
     {
         $this->booking('RESERVED', now()->addHour(), 'Alice');

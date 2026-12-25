@@ -109,10 +109,16 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
         },
     });
     const timeInZone = (value: string) => dayjs.tz(value, timezone).format();
+    const booked = sailing?.booked_count ?? 0;
+    const bookable = String(form.values.capacity).trim() === "" || String(form.values.staff_hold).trim() === ""
+        ? null : Number(form.values.capacity) - Number(form.values.staff_hold);
+    const overbooked = bookable !== null && bookable < booked;
+    const over = bookable === null ? 0 : booked - bookable;
 
     return (
         <Modal opened onClose={onClose} heading={sailing ? t`Edit Sailing` : t`Add Sailing`} size="lg">
             <form onSubmit={form.onSubmit(async values => {
+                if (overbooked) return;
                 try {
                     const {price, ...otherValues} = values;
                     await actions.saveSailing.mutateAsync({
@@ -147,6 +153,8 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
                 <TextInput label={t`Boat name`} {...form.getInputProps("boat_name")}/>
                 <NumberInput label={t`Capacity`} required min={1} max={500} allowDecimal={false} {...form.getInputProps("capacity")}/>
                 <NumberInput label={t`Staff hold`} required min={0} max={Number(form.values.capacity)} allowDecimal={false} {...form.getInputProps("staff_hold")}/>
+                {sailing && <Text size="sm">{t`Booked`}: {booked} · {t`Bookable capacity`}: {bookable ?? "–"}</Text>}
+                {overbooked && <Alert color="red" role="alert">{t`Overbooked by ${over} seat(s): ${booked} already booked, only ${bookable} bookable.`}</Alert>}
                 <Textarea label={t`Description`} {...form.getInputProps("description")}/>
                 {canEditPrice && <NumberInput label={t`Price`} required min={0} decimalScale={2} {...form.getInputProps("price")}/>}
                 <NumberInput label={t`Sort order`} min={0} allowDecimal={false} {...form.getInputProps("sort_order")}/>
@@ -154,7 +162,7 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
                 {sailing && <Checkbox label={t`Notify booked guests`} {...form.getInputProps("notify_guests", {type: "checkbox"})}/>}
                 <ModalFooter>
                     <Button variant="default" onClick={onClose}>{t`Cancel`}</Button>
-                    <Button type="submit" loading={actions.saveSailing.isPending}>{t`Save`}</Button>
+                    <Button type="submit" disabled={overbooked} loading={actions.saveSailing.isPending}>{t`Save`}</Button>
                 </ModalFooter>
             </form>
         </Modal>
@@ -282,10 +290,10 @@ function FerryContent() {
                                     <Table.Td>
                                         <Text size="sm">{t`Booked`}: {guests} · {t`Staff hold`}: {staff} · {t`Capacity`}: {capacity}</Text>
                                         <Text size="sm">{t`Bookable capacity`}: {sailing.bookable_capacity} · {t`Available`}: {sailing.remaining_seats}</Text>
-                                        <Progress.Root size="lg" aria-label={t`Sailing occupancy`}>
+                                        {guests > sailing.bookable_capacity ? <Badge color="red">{t`Overbooked`}</Badge> : <Progress.Root size="lg" aria-label={t`Sailing occupancy`}>
                                             <Progress.Section value={capacity > 0 ? Math.min(staff / capacity * 100, 100) : 0} color="orange"/>
                                             <Progress.Section value={capacity > 0 ? Math.min(guests / capacity * 100, Math.max(0, 100 - staff / capacity * 100)) : 0} color="blue"/>
-                                        </Progress.Root>
+                                        </Progress.Root>}
                                     </Table.Td>
                                     <Table.Td>{can("VIEW_FINANCIALS") && sailing.price != null && (Number(sailing.price) === 0 ? t`Included` : `${event?.currency ?? ""} ${Number(sailing.price).toFixed(2)}`)} {sailing.is_hidden && <Badge>{t`Hidden`}</Badge>}</Table.Td>
                                     <Table.Td><Group justify="flex-end" gap="xs">
