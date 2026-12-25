@@ -380,7 +380,9 @@ export async function runKitchenSinkCheckout(
   }
 
   await checkoutRoot.getByRole('button', { name: 'Continue to Payment' }).click();
-  await expect(checkoutRoot.getByText('This field is required.')).toHaveCount(2);
+  await expect(checkoutRoot.getByLabel(/^How did you hear about us/).locator('../..')
+    .getByText('This field is required.')).toBeVisible();
+  await expect(standardSection.getByText('This field is required.')).toBeVisible();
 
   await checkout.answerTextQuestion('How did you hear about us?', 'Kitchen sink e2e');
   await checkout.chooseRadioOption('Medium');
