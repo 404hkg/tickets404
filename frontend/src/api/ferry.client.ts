@@ -36,7 +36,7 @@ export interface FerrySailing {
     remaining_seats: number;
 }
 
-export type FerrySailingInput = Omit<FerrySailing, "id" | "seats_available" | "price" | "booked_count" | "bookable_capacity" | "remaining_seats"> & {price?: number};
+export type FerrySailingInput = Omit<FerrySailing, "id" | "seats_available" | "price" | "booked_count" | "bookable_capacity" | "remaining_seats"> & {price?: number; notify_guests?: boolean};
 
 export interface FerryBooking {
     id: number;

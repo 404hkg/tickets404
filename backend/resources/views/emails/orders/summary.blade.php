@@ -87,7 +87,7 @@
 
 @if($communityRuleReminders !== [])
 <p>
-## {{ __('Community reminders') }}
+<strong>{{ __('Community reminders') }}</strong><br>
 @foreach($communityRuleReminders as $rule)
 • {{ $rule['short_reminder'] }}<br>
 @endforeach
