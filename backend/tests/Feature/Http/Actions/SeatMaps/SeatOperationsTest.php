@@ -182,7 +182,8 @@ class SeatOperationsTest extends TestCase
         $attendeeId = $this->createSeatedAttendee(self::SEAT)->json('data.id');
         $this->createSeatedAttendee(self::OTHER_PREMIUM_SEAT);
 
-        $this->getJson("/events/{$this->eventId}/attendees?query=A-10", $this->authHeaders())
+        $query = http_build_query(['query' => 'Stalls · A-10']);
+        $this->getJson("/events/{$this->eventId}/attendees?$query", $this->authHeaders())
             ->assertStatus(ResponseCodes::HTTP_OK)
             ->assertJsonCount(1, 'data')
             ->assertJsonPath('data.0.id', $attendeeId);
