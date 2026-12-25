@@ -54,6 +54,7 @@ export function BookingsModal({eventId, sailing, sailings, piers, timezone, onCl
     const [selected, setSelected] = useState<FerryBooking | null>(null);
     const [target, setTarget] = useState<string | null>(null);
     const [allowOverbook, setAllowOverbook] = useState(false);
+    const [notifyGuest, setNotifyGuest] = useState(true);
     const [exporting, setExporting] = useState(false);
     const needle = search.trim().toLocaleLowerCase();
     const rows = (bookings.data ?? []).filter(booking =>
@@ -81,6 +82,7 @@ export function BookingsModal({eventId, sailing, sailings, piers, timezone, onCl
         setSelected(null);
         setTarget(null);
         setAllowOverbook(false);
+        setNotifyGuest(true);
     };
 
     return <Modal opened onClose={onClose} heading={t`Ferry bookings`} size="xl">
@@ -121,7 +123,7 @@ export function BookingsModal({eventId, sailing, sailings, piers, timezone, onCl
                 event.preventDefault();
                 if (!targetSailing || (targetSailing.remaining_seats <= 0 && !allowOverbook)) return;
                 try {
-                    await move.mutateAsync({bookingId: selected.id, targetSailingId: Number(target), allowOverbook});
+                    await move.mutateAsync({bookingId: selected.id, targetSailingId: Number(target), allowOverbook, notifyGuest});
                     showSuccess(t`Booking moved`);
                     resetMove();
                 } catch {
@@ -140,6 +142,7 @@ export function BookingsModal({eventId, sailing, sailings, piers, timezone, onCl
                     <Text>{t`Remaining seats`}: {targetSailing.remaining_seats}</Text>
                     <Checkbox label={t`Allow overbooking`} checked={allowOverbook} onChange={event => setAllowOverbook(event.currentTarget.checked)}/>
                 </Alert>}
+                <Checkbox label={t`Resend updated email to guest`} checked={notifyGuest} onChange={event => setNotifyGuest(event.currentTarget.checked)}/>
                 <ModalFooter>
                     <Button type="button" variant="default" onClick={resetMove}>{t`Cancel`}</Button>
                     <Button type="submit" disabled={!targetSailing || (targetSailing.remaining_seats <= 0 && !allowOverbook)} loading={move.isPending}>{t`Move booking`}</Button>

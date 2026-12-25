@@ -1,8 +1,69 @@
 import { test, expect } from '../../fixtures';
-import { createDraftEvent } from '../../api/factory';
+import { createDraftEvent, createLiveEventWithFreeTicket } from '../../api/factory';
+import { CheckoutPage } from '../../pages/checkout.page';
 import { FerryPage } from '../../pages/ferry.page';
 import { API_BASE_URL } from '../../utils/env';
-import { uniqueName } from '../../utils/unique';
+import { uniqueEmail, uniqueName } from '../../utils/unique';
+
+test('moving a guest defaults to sending updated ferry details', async ({ page, authedPage, api, account, playwright }) => {
+  const event = await createLiveEventWithFreeTicket(api, account.organizerId);
+  const request = await playwright.request.newContext({
+    baseURL: API_BASE_URL,
+    ignoreHTTPSErrors: true,
+    extraHTTPHeaders: { Authorization: ['Bearer', account.token].join(' '), Accept: 'application/json' },
+  });
+  const create = async (path: string, data: object) => {
+    const response = await request.post(`events/${event.eventId}/${path}`, { data });
+    expect(response.ok(), await response.text()).toBeTruthy();
+    return (await response.json()).data;
+  };
+  const pier = await create('ferry/piers', { name: 'North Pier', colour: '#123456', symbol: 'star' });
+  for (const boat of ['First boat', 'Second boat']) {
+    await create('ferry/sailings', {
+      direction: 'OUTBOUND', departs_at: '2035-07-01 10:00:00', departure_pier_id: pier.id,
+      arrival_label: 'Island', boat_name: boat, capacity: 5, staff_hold: 0,
+    });
+  }
+  await request.dispose();
+
+  const checkout = new CheckoutPage(page);
+  await checkout.gotoPublicEvent(event.eventId, event.slug);
+  await checkout.setFirstProductQuantity(1);
+  await checkout.continueToCheckout();
+  await checkout.fillOrderAndAttendees({ firstName: 'Ferry', lastName: 'Guest', email: uniqueEmail('move-ferry') }, 1);
+  await page.getByRole('radio', { name: /First boat/ }).check();
+  await checkout.completeFreeOrder();
+
+  const ferries = new FerryPage(authedPage);
+  await ferries.goto(event.eventId);
+  await ferries.row('First boat').getByRole('button', { name: 'Ferry bookings' }).click();
+  const dialog = authedPage.getByRole('dialog');
+  await dialog.getByRole('button', { name: 'Move booking' }).click();
+  const notify = dialog.getByLabel('Resend updated email to guest');
+  await expect(notify).toBeChecked();
+  await notify.uncheck();
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await dialog.getByRole('button', { name: 'Move booking' }).click();
+  await expect(notify).toBeChecked();
+  await notify.uncheck();
+  await dialog.getByLabel('Target sailing').click();
+  await authedPage.getByRole('option').first().click();
+  const uncheckedMove = authedPage.waitForRequest(req => req.method() === 'PUT' && /\/ferry\/bookings\/\d+\/move$/.test(req.url()));
+  await dialog.locator('form').getByRole('button', { name: 'Move booking' }).click();
+  expect((await uncheckedMove).postDataJSON().notify_guest).toBe(false);
+  await expect(notify).toHaveCount(0);
+  await dialog.getByRole('button', { name: 'Close' }).click();
+
+  await ferries.row('Second boat').getByRole('button', { name: 'Ferry bookings' }).click();
+  await dialog.getByRole('button', { name: 'Move booking' }).click();
+  await expect(notify).toBeChecked();
+  await dialog.getByLabel('Target sailing').click();
+  await authedPage.getByRole('option').first().click();
+  const checkedMove = authedPage.waitForRequest(req => req.method() === 'PUT' && /\/ferry\/bookings\/\d+\/move$/.test(req.url()));
+  await dialog.locator('form').getByRole('button', { name: 'Move booking' }).click();
+  expect((await checkedMove).postDataJSON().notify_guest).toBe(true);
+  await expect(notify).toHaveCount(0);
+});
 
 test('an organizer manages an event ferry sailing', async ({ authedPage, api, account }) => {
   const event = await createDraftEvent(api, account.organizerId);

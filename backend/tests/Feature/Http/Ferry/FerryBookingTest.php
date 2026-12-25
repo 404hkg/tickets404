@@ -3,10 +3,12 @@
 namespace Tests\Feature\Http\Ferry;
 
 use HiEvents\DomainObjects\Enums\Role;
+use HiEvents\Mail\Ferry\FerrySailingChangedMail;
 use HiEvents\Models\User;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 use Tests\Concerns\ActsAsAccountUsers;
 use Tests\Feature\Support\InsertsRecurringEventRows;
@@ -133,6 +135,76 @@ class FerryBookingTest extends TestCase
             ->assertOk()->assertJsonPath('data.booking.ferry_sailing_id', $target)
             ->assertJsonPath('data.target_sailing.booked_count', 1);
         $this->assertEquals(0, DB::table('attendee_ferry_bookings')->where('id', $booking)->value('price'));
+    }
+
+    public function test_move_notification_is_queued_after_commit_with_both_sailings_and_reminders(): void
+    {
+        Mail::fake();
+        $booking = $this->booking('RESERVED', now()->addHour(), 'Alice');
+        $attendeeId = DB::table('attendees')->where('order_id', $booking['order'])->value('id');
+        DB::table('attendees')->where('id', $attendeeId)->update(['email' => 'guest@example.com']);
+        $target = $this->sailing();
+        DB::table('event_ferry_sailings')->where('id', $target)->update(['boat_name' => 'New boat', 'arrival_label' => 'New island']);
+        $return = $this->sailing(direction: 'RETURN');
+        DB::table('event_ferry_sailings')->where('id', $return)->update(['boat_name' => 'Return boat']);
+        DB::table('attendee_ferry_bookings')->insert([
+            'event_id' => $this->eventId, 'order_id' => $booking['order'], 'attendee_id' => $attendeeId,
+            'direction' => 'RETURN', 'ferry_sailing_id' => $return, 'price' => 0, 'status' => 'RESERVED',
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+        DB::table('event_community_rule_settings')->insert([
+            'event_id' => $this->eventId, 'is_enabled' => true, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        DB::table('event_community_rules')->insert([
+            'event_id' => $this->eventId, 'title' => 'Respect', 'body' => 'Body',
+            'short_reminder' => 'Be kind', 'is_active' => true, 'sort_order' => 0,
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+
+        $this->putJson($this->base()."/bookings/{$booking['booking']}/move", [
+            'target_sailing_id' => $target, 'notify_guest' => true,
+        ], $this->headers())->assertOk();
+
+        Mail::assertQueued(FerrySailingChangedMail::class, 1);
+        Mail::assertQueued(FerrySailingChangedMail::class, function ($mail) use ($target, $return) {
+            $content = $mail->content()->with;
+            $html = $mail->render();
+
+            return $mail->hasTo('guest@example.com')
+                && $content['oldSailing']['id'] === $this->sailingId
+                && $content['newSailing']['id'] === $target
+                && array_column($content['sailings'], 'sailing_id') === [$target, $return]
+                && str_contains($html, 'New boat')
+                && str_contains($html, 'New island')
+                && str_contains($html, 'Return boat')
+                && str_contains($html, 'Be kind');
+        });
+    }
+
+    public function test_move_notification_falls_back_to_buyer_email(): void
+    {
+        Mail::fake();
+        $booking = $this->booking('RESERVED', now()->addHour(), 'Alice');
+        DB::table('attendees')->where('order_id', $booking['order'])->update(['email' => null]);
+        DB::table('orders')->where('id', $booking['order'])->update(['email' => 'buyer@example.com']);
+        $this->putJson($this->base()."/bookings/{$booking['booking']}/move", [
+            'target_sailing_id' => $this->sailing(), 'notify_guest' => true,
+        ], $this->headers())->assertOk();
+        Mail::assertQueued(FerrySailingChangedMail::class, fn ($mail) => $mail->hasTo('buyer@example.com'));
+    }
+
+    public function test_move_notification_is_not_queued_when_disabled_omitted_or_move_fails(): void
+    {
+        Mail::fake();
+        $booking = $this->booking('RESERVED', now()->addHour(), 'Alice')['booking'];
+        $target = $this->sailing();
+        $url = $this->base()."/bookings/$booking/move";
+        $this->putJson($url, ['target_sailing_id' => $target, 'notify_guest' => false], $this->headers())->assertOk();
+        $this->putJson($url, ['target_sailing_id' => $this->sailingId], $this->headers())->assertOk();
+        $full = $this->sailing(capacity: 1);
+        $this->booking('RESERVED', now()->addHour(), 'Bob', sailingId: $full);
+        $this->putJson($url, ['target_sailing_id' => $full, 'notify_guest' => true], $this->headers())->assertUnprocessable();
+        Mail::assertNothingOutgoing();
     }
 
     public function test_other_event_booking_and_sailing_are_not_accessible(): void

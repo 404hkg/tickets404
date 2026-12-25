@@ -55,8 +55,8 @@ export const useFerryBookings = (eventId: IdParam, sailingId: number) => useQuer
 export const useMoveFerryBooking = (eventId: IdParam) => {
     const queryClient = useQueryClient();
     return useMutation({
-        mutationFn: ({bookingId, targetSailingId, allowOverbook}: {bookingId: number; targetSailingId: number; allowOverbook: boolean}) =>
-            ferryClient.moveBooking(eventId, bookingId, targetSailingId, allowOverbook),
+        mutationFn: ({bookingId, targetSailingId, allowOverbook, notifyGuest}: {bookingId: number; targetSailingId: number; allowOverbook: boolean; notifyGuest: boolean}) =>
+            ferryClient.moveBooking(eventId, bookingId, targetSailingId, allowOverbook, notifyGuest),
         onSuccess: () => queryClient.invalidateQueries({queryKey: ["ferry", eventId]}),
         onError: () => queryClient.invalidateQueries({queryKey: ["ferry", eventId]}),
     });

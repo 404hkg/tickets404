@@ -4,6 +4,7 @@ namespace HiEvents\Services\Application\Handlers\Ferry;
 
 use HiEvents\Repository\FerryBookingRepository;
 use HiEvents\Repository\Interfaces\FerryRepositoryInterface;
+use HiEvents\Services\Domain\Ferry\FerrySailingChangeNotificationService;
 use HiEvents\Services\Domain\Ferry\FerryService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -15,6 +16,7 @@ class FerryBookingHandler
         private readonly FerryBookingRepository $bookings,
         private readonly FerryRepositoryInterface $ferries,
         private readonly FerryService $service,
+        private readonly FerrySailingChangeNotificationService $notifications,
     ) {}
 
     public function bookings(int $eventId, int $sailingId, array $input, bool $includeOrderReference): Collection
@@ -35,6 +37,7 @@ class FerryBookingHandler
         $data = Validator::make($input, [
             'target_sailing_id' => ['required', 'integer', 'min:1'],
             'allow_overbook' => ['sometimes', 'boolean'],
+            'notify_guest' => ['sometimes', 'boolean'],
         ])->validate();
 
         $targetId = (int) $data['target_sailing_id'];
@@ -42,10 +45,16 @@ class FerryBookingHandler
         return DB::transaction(function () use ($eventId, $bookingId, $targetId, $data, $includeOrderReference) {
             $sourceId = $this->bookings->move($eventId, $bookingId, $targetId, filter_var($data['allow_overbook'] ?? false, FILTER_VALIDATE_BOOLEAN));
 
+            $source = $this->service->sailing($eventId, $sourceId);
+            $target = $this->service->sailing($eventId, $targetId);
+            if ($sourceId !== $targetId && filter_var($data['notify_guest'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
+                $this->notifications->queueMovedGuestAfterCommit($eventId, $bookingId, $source, $target);
+            }
+
             return [
                 'booking' => $this->bookings->bookings($eventId, $targetId, null, $includeOrderReference, $bookingId)->first(),
-                'source_sailing' => $this->service->sailing($eventId, $sourceId),
-                'target_sailing' => $this->service->sailing($eventId, $targetId),
+                'source_sailing' => $source,
+                'target_sailing' => $target,
             ];
         });
     }
