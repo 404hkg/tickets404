@@ -20,7 +20,9 @@ test.describe('checkout questions', () => {
 
     await page.getByRole('button', { name: 'Complete Order' }).click();
 
-    await expect(page.getByText('This field is required.')).toHaveCount(2);
+    await expect(page.getByLabel(/^How did you hear about us/)).toHaveAttribute('aria-invalid', 'true');
+    const ticketSection = page.locator('[class*="ticketSection"]').filter({ has: page.getByRole('radio', { name: 'Medium' }) });
+    await expect(ticketSection.getByText('This field is required.')).toBeVisible();
 
     await checkout.answerTextQuestion('How did you hear about us?', 'From a friend');
     await checkout.chooseRadioOption('Medium');
