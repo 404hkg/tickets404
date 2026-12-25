@@ -96,6 +96,23 @@ class OrderSummaryTest extends TestCase
         $this->assertStringContainsString('Be kind', $html);
     }
 
+    public function test_order_summary_renders_return_pier_without_a_blank_departure(): void
+    {
+        $attendee = (new AttendeeDomainObject)->setId(90)->setFirstName('Alice')->setLastName('Guest');
+        $html = $this->mailFor([], attendees: [$attendee], attendeeFerryBookings: [90 => [[
+            'direction' => 'RETURN',
+            'departure_pier' => ['name' => 'Central Pier', 'is_tbc' => false],
+            'departs_at' => '2026-11-05T10:00:00+00:00',
+            'arrives_at' => null,
+            'arrival_label' => null,
+            'boat_name' => null,
+        ]]])->render();
+
+        $this->assertStringContainsString('Arriving at: Central Pier', $html);
+        $this->assertStringNotContainsString('Departing from', $html);
+        $this->assertStringNotContainsString('· ·', $html);
+    }
+
     private function mailFor(
         array $orderOccurrences,
         OrderStatus $status = OrderStatus::COMPLETED,

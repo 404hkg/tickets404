@@ -68,7 +68,13 @@ export function BookingsModal({eventId, sailing, sailings, piers, timezone, onCl
         const pier = piers.find(candidate => candidate.id === item.departure_pier_id);
         return {
             value: String(item.id),
-            label: `${pier ? `${symbols[pier.symbol]} ${pier.name}` : t`Unknown pier`} · ${prettyDate(item.departs_at, timezone)} · ${item.arrival_label} · ${t`Remaining seats`}: ${item.remaining_seats}`,
+            label: [
+                item.direction === "RETURN" && item.arrival_label ? `${t`Departing from`}: ${item.arrival_label}` : null,
+                `${item.direction === "OUTBOUND" ? t`Departing from` : t`Arriving at`}: ${pier ? `${symbols[pier.symbol]} ${pier.name}` : t`Unknown pier`}`,
+                item.direction === "OUTBOUND" && item.arrival_label ? `${t`Arriving at`}: ${item.arrival_label}` : null,
+                prettyDate(item.departs_at, timezone),
+                `${t`Remaining seats`}: ${item.remaining_seats}`,
+            ].filter(Boolean).join(" · "),
         };
     });
     const resetMove = () => {

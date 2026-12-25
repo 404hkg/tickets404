@@ -17,6 +17,23 @@ use Tests\TestCase;
 
 class FerrySailingChangeNotificationServiceTest extends TestCase
 {
+    public function test_change_mail_omits_blank_locations_for_both_directions(): void
+    {
+        $event = (new EventDomainObject)->setId(10)->setTitle('Island Event')->setTimezone('UTC');
+        $sailing = [
+            'direction' => 'OUTBOUND', 'departs_at' => '2030-06-01T10:00:00+00:00',
+            'arrives_at' => null, 'departure_pier' => ['name' => 'Central', 'is_tbc' => false],
+            'arrival_label' => null, 'boat_name' => null,
+        ];
+        $return = array_replace($sailing, ['direction' => 'RETURN', 'arrival_label' => '']);
+        $html = (new FerrySailingChangedMail($event, null, $sailing, $return))->render();
+
+        $this->assertStringContainsString('Departure pier', $html);
+        $this->assertStringContainsString('Arrival pier', $html);
+        $this->assertStringNotContainsString('Arriving at', $html);
+        $this->assertStringNotContainsString('Departing from', $html);
+    }
+
     public function test_it_queues_mail_for_distinct_recipients_after_commit(): void
     {
         Mail::fake();
@@ -43,6 +60,7 @@ class FerrySailingChangeNotificationServiceTest extends TestCase
         DB::shouldReceive('afterCommit')->once()->andReturnUsing(fn ($callback) => $callback());
 
         $old = [
+            'direction' => 'OUTBOUND',
             'departs_at' => '2030-06-01T10:00:00+01:00',
             'arrives_at' => '2030-06-01T11:00:00+01:00',
             'departure_pier' => ['name' => 'Old Pier', 'is_tbc' => false],
@@ -50,6 +68,7 @@ class FerrySailingChangeNotificationServiceTest extends TestCase
             'boat_name' => 'Old boat',
         ];
         $new = [
+            'direction' => 'RETURN',
             'departs_at' => '2030-06-01T11:00:00+01:00',
             'arrives_at' => '2030-06-01T12:00:00+01:00',
             'departure_pier' => ['name' => 'New Pier', 'is_tbc' => false],
@@ -67,6 +86,10 @@ class FerrySailingChangeNotificationServiceTest extends TestCase
             && str_contains($mail->render(), 'New Pier')
             && str_contains($mail->render(), 'Old arrival')
             && str_contains($mail->render(), 'New arrival')
+            && str_contains($mail->render(), 'Departure pier')
+            && str_contains($mail->render(), 'Arrival pier')
+            && str_contains($mail->render(), 'Arriving at')
+            && str_contains($mail->render(), 'Departing from')
             && str_contains($mail->render(), 'Old boat')
             && str_contains($mail->render(), 'New boat')
             && str_contains($mail->render(), 'Updated timetable'));

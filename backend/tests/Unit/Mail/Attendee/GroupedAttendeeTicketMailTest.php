@@ -152,6 +152,30 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertStringNotContainsString('Community reminders', $html);
     }
 
+    public function test_ticket_mail_renders_return_pier_without_a_blank_departure(): void
+    {
+        $mail = new AttendeeTicketMail(
+            order: $this->order,
+            attendee: $this->attendee(101, 'a_first', $this->firstDate),
+            event: $this->event,
+            eventSettings: $this->settings,
+            organizer: $this->organizer,
+            ferryBookings: [[
+                'direction' => 'RETURN',
+                'departure_pier' => ['name' => 'Central Pier', 'symbol' => 'circle', 'colour' => '#123456', 'is_tbc' => false],
+                'departs_at' => '2026-11-05T10:00:00+00:00',
+                'arrives_at' => null,
+                'arrival_label' => null,
+                'boat_name' => null,
+            ]],
+        );
+        $html = $mail->render();
+
+        $this->assertStringContainsString('Arriving at: Central Pier', $html);
+        $this->assertStringNotContainsString('Departing from', $html);
+        $this->assertStringNotContainsString('· ·', $html);
+    }
+
     public function test_calendar_has_one_entry_per_distinct_date(): void
     {
         $mail = $this->mail(collect([

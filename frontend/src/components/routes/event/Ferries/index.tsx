@@ -99,10 +99,9 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
             sort_order: sailing?.sort_order ?? 0,
         },
         validate: {
-            departure_pier_id: value => value ? null : t`Choose a departure pier`,
+            departure_pier_id: value => value ? null : t`Required`,
             departs_at: value => value ? null : t`Enter a departure time`,
             arrives_at: (value, values) => value && value < values.departs_at ? t`Arrival must not be before departure` : null,
-            arrival_label: value => value.trim() ? null : t`Enter an arrival label`,
             capacity: value => Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= 500 ? null : t`Capacity must be between 1 and 500`,
             staff_hold: (value, values) => Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= Number(values.capacity) ? null : t`Staff hold must be between 0 and capacity`,
             price: value => !canEditPrice || (String(value).trim() !== "" && Number(value) >= 0) ? null : t`Enter a valid price`,
@@ -123,7 +122,7 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
                             departure_pier_id: Number(values.departure_pier_id),
                             departs_at: timeInZone(values.departs_at),
                             arrives_at: values.arrives_at ? timeInZone(values.arrives_at) : null,
-                            arrival_label: values.arrival_label.trim(),
+                            arrival_label: values.arrival_label.trim() || null,
                             boat_name: values.boat_name.trim() || null,
                             description: values.description.trim() || null,
                             capacity: Number(values.capacity),
@@ -141,10 +140,10 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
                 <Select label={t`Direction`} required allowDeselect={false}
                     data={[{value: "OUTBOUND", label: t`Getting there`}, {value: "RETURN", label: t`Getting back`}]}
                     {...form.getInputProps("direction")}/>
-                <Select label={t`Departure pier`} required searchable data={piers.map(pier => ({value: String(pier.id), label: pier.name}))} {...form.getInputProps("departure_pier_id")}/>
+                <Select label={form.values.direction === "OUTBOUND" ? t`Departure pier` : t`Arrival pier`} required searchable data={piers.map(pier => ({value: String(pier.id), label: pier.name}))} {...form.getInputProps("departure_pier_id")}/>
                 <TextInput type="datetime-local" label={t`Departure time`} description={timezone} required {...form.getInputProps("departs_at")}/>
                 <TextInput type="datetime-local" label={t`Arrival time`} description={timezone} {...form.getInputProps("arrives_at")}/>
-                <TextInput label={t`Arrival label`} required {...form.getInputProps("arrival_label")}/>
+                <TextInput label={form.values.direction === "OUTBOUND" ? t`Arriving at` : t`Departing from`} {...form.getInputProps("arrival_label")}/>
                 <TextInput label={t`Boat name`} {...form.getInputProps("boat_name")}/>
                 <NumberInput label={t`Capacity`} required min={1} max={500} allowDecimal={false} {...form.getInputProps("capacity")}/>
                 <NumberInput label={t`Staff hold`} required min={0} max={Number(form.values.capacity)} allowDecimal={false} {...form.getInputProps("staff_hold")}/>
@@ -274,9 +273,11 @@ function FerryContent() {
                                 const capacity = sailing.capacity;
                                 return <Table.Tr key={sailing.id}>
                                     <Table.Td>
-                                        {pier ? <><Text component="span" c={pier.colour}>{symbols[pier.symbol]}</Text> {pier.name} {pier.is_tbc && <Badge>{t`TBC`}</Badge>}</> : t`Unknown pier`}
+                                        {sailing.direction === "RETURN" && sailing.arrival_label && <Text size="sm">{t`Departing from`}: {sailing.arrival_label}</Text>}
+                                        {sailing.direction === "OUTBOUND" ? t`Departing from` : t`Arriving at`}: {pier ? <><Text component="span" c={pier.colour}>{symbols[pier.symbol]}</Text> {pier.name} {pier.is_tbc && <Badge>{t`TBC`}</Badge>}</> : t`Unknown pier`}
+                                        {sailing.direction === "OUTBOUND" && sailing.arrival_label && <Text size="sm">{t`Arriving at`}: {sailing.arrival_label}</Text>}
                                         <Text size="sm">{prettyDate(sailing.departs_at, timezone)}{sailing.arrives_at ? ` – ${prettyDate(sailing.arrives_at, timezone)}` : ""}</Text>
-                                        <Text size="sm">{sailing.arrival_label}{sailing.boat_name ? ` · ${sailing.boat_name}` : ""}</Text>
+                                        {sailing.boat_name && <Text size="sm">{sailing.boat_name}</Text>}
                                     </Table.Td>
                                     <Table.Td>
                                         <Text size="sm">{t`Booked`}: {guests} · {t`Staff hold`}: {staff} · {t`Capacity`}: {capacity}</Text>
