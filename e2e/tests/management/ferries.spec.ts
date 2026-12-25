@@ -46,19 +46,19 @@ test('an organizer manages an event ferry sailing', async ({ authedPage, api, ac
 
   await expect(sailing).toContainText(editedPier);
   await expect(sailing).toContainText('TBC');
-  await expect(sailing).toContainText('Staff: 10');
-  await expect(sailing).toContainText('Guest seats: 40');
+  await expect(sailing).toContainText('Staff hold: 10');
+  await expect(sailing).toContainText('Bookable capacity: 40');
   await expect(sailing).toContainText('Included');
 
   await authedPage.reload();
-  await expect(sailing).toContainText('Guest seats: 40');
+  await expect(sailing).toContainText('Bookable capacity: 40');
   await sailing.getByRole('button', { name: 'Edit sailing' }).click();
   const dialog = authedPage.getByRole('dialog');
   await dialog.getByLabel('Staff hold').fill('15');
   await dialog.getByLabel('Hidden').check();
   await dialog.getByRole('button', { name: 'Save' }).click();
   await expect(dialog).toBeHidden();
-  await expect(sailing).toContainText('Guest seats: 35');
+  await expect(sailing).toContainText('Bookable capacity: 35');
   await expect(sailing).toContainText('Hidden');
 
   await sailing.getByRole('button', { name: 'Delete sailing' }).click();

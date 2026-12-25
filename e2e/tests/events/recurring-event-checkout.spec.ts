@@ -41,7 +41,7 @@ test.describe('recurring event checkout', () => {
     await checkout.completeFreeOrder();
 
     await expect(page.getByText(`You're going to ${event.title}`)).toBeVisible();
-    await expect(page.getByText(new RegExp(`${month} ${day}\\b`)).first()).toBeVisible();
+    await expect(page.getByText('Event Date', { exact: true }).locator('..')).toContainText(new RegExp(`${month} ${day}\\b`));
   });
 
   test('a buyer navigates months beyond the embedded window and completes an order', async ({ page, api, account }) => {
@@ -71,7 +71,7 @@ test.describe('recurring event checkout', () => {
     await checkout.completeFreeOrder();
 
     await expect(page.getByText(`You're going to ${event.title}`)).toBeVisible();
-    await expect(page.getByText(new RegExp(`${month} ${day}\\b`)).first()).toBeVisible();
+    await expect(page.getByText('Event Date', { exact: true }).locator('..')).toContainText(new RegExp(`${month} ${day}\\b`));
   });
 
   test('a deep link to a far-out occurrence selects it in the date strip and anchors the calendar on its month', async ({ page, api, account }) => {
