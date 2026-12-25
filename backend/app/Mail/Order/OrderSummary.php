@@ -29,6 +29,10 @@ class OrderSummary extends BaseMail implements ContainsEventContent
 
     private ?EmailLineupHighlightsDTO $lineup = null;
 
+    private ?array $attendeeFerryBookings = null;
+
+    private ?array $communityRuleReminders = null;
+
     public function __construct(
         private readonly OrderDomainObject $order,
         private readonly EventDomainObject $event,
@@ -37,9 +41,13 @@ class OrderSummary extends BaseMail implements ContainsEventContent
         private readonly ?InvoiceDomainObject $invoice,
         ?RenderedEmailTemplateDTO $renderedTemplate = null,
         ?EmailLineupHighlightsDTO $lineup = null,
+        ?array $attendeeFerryBookings = null,
+        ?array $communityRuleReminders = null,
     ) {
         $this->renderedTemplate = $renderedTemplate;
         $this->lineup = $lineup;
+        $this->attendeeFerryBookings = $attendeeFerryBookings;
+        $this->communityRuleReminders = $communityRuleReminders;
 
         parent::__construct();
     }
@@ -83,6 +91,13 @@ class OrderSummary extends BaseMail implements ContainsEventContent
                 'organizer' => $this->organizer,
                 'occurrence' => $this->order->getSingleEventOccurrence(),
                 'lineup' => $this->lineup,
+                'attendees' => ($this->order->getAttendees() ?? collect())
+                    ->map(fn ($attendee) => [
+                        'attendee' => $attendee,
+                        'ferryBookings' => $this->attendeeFerryBookings[$attendee->getId()] ?? [],
+                    ])
+                    ->all(),
+                'communityRuleReminders' => $this->communityRuleReminders ?? [],
                 'orderUrl' => sprintf(
                     Url::getFrontEndUrlFromConfig(Url::ORDER_SUMMARY),
                     $this->event->getId(),

@@ -108,6 +108,50 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertSame(1, substr_count($mail->render(), '/product/10/a_first'));
     }
 
+    public function test_ticket_mail_renders_ferry_booking_and_community_reminders(): void
+    {
+        $mail = new AttendeeTicketMail(
+            order: $this->order,
+            attendee: $this->attendee(101, 'a_first', $this->firstDate),
+            event: $this->event,
+            eventSettings: $this->settings,
+            organizer: $this->organizer,
+            ferryBookings: [[
+                'direction' => 'OUTBOUND',
+                'departure_pier' => ['name' => 'Central Pier', 'symbol' => 'circle', 'colour' => '#123456', 'is_tbc' => true],
+                'departs_at' => '2026-11-05T10:00:00+00:00',
+                'arrives_at' => '2026-11-05T11:00:00+00:00',
+                'arrival_label' => 'Island',
+                'boat_name' => 'Sea Star',
+            ]],
+            communityRuleReminders: [['id' => 1, 'title' => 'Respect', 'short_reminder' => 'Be kind']],
+        );
+
+        $html = $mail->render();
+
+        $this->assertStringContainsString('Central Pier', $html);
+        $this->assertStringContainsString('TBC', $html);
+        $this->assertStringContainsString('Island', $html);
+        $this->assertStringContainsString('Sea Star', $html);
+        $this->assertStringContainsString('Be kind', $html);
+    }
+
+    public function test_ticket_mail_omits_empty_ferry_and_community_sections(): void
+    {
+        $mail = new AttendeeTicketMail(
+            order: $this->order,
+            attendee: $this->attendee(101, 'a_first', $this->firstDate),
+            event: $this->event,
+            eventSettings: $this->settings,
+            organizer: $this->organizer,
+        );
+
+        $html = $mail->render();
+
+        $this->assertStringNotContainsString('Ferry sailings', $html);
+        $this->assertStringNotContainsString('Community reminders', $html);
+    }
+
     public function test_calendar_has_one_entry_per_distinct_date(): void
     {
         $mail = $this->mail(collect([

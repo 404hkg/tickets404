@@ -95,6 +95,7 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
             description: sailing?.description ?? "",
             price: Number(sailing?.price ?? 0),
             is_hidden: sailing?.is_hidden ?? false,
+            notify_guests: true,
             sort_order: sailing?.sort_order ?? 0,
         },
         validate: {
@@ -151,6 +152,7 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
                 {canEditPrice && <NumberInput label={t`Price`} required min={0} decimalScale={2} {...form.getInputProps("price")}/>}
                 <NumberInput label={t`Sort order`} min={0} allowDecimal={false} {...form.getInputProps("sort_order")}/>
                 <Checkbox label={t`Hidden`} {...form.getInputProps("is_hidden", {type: "checkbox"})}/>
+                {sailing && <Checkbox label={t`Notify booked guests`} {...form.getInputProps("notify_guests", {type: "checkbox"})}/>}
                 <ModalFooter>
                     <Button variant="default" onClick={onClose}>{t`Cancel`}</Button>
                     <Button type="submit" loading={actions.saveSailing.isPending}>{t`Save`}</Button>

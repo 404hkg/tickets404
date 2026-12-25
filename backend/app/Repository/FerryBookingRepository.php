@@ -15,6 +15,11 @@ class FerryBookingRepository
             ->join('orders', 'orders.id', '=', 'attendee_ferry_bookings.order_id')
             ->where('attendee_ferry_bookings.event_id', $eventId)
             ->whereIn('attendee_ferry_bookings.status', ['RESERVED', 'CONFIRMED'])
+            ->whereNotExists(fn ($query) => $query
+                ->selectRaw('1')
+                ->from('attendees')
+                ->whereColumn('attendees.id', 'attendee_ferry_bookings.attendee_id')
+                ->where('attendees.status', 'CANCELLED'))
             ->where(fn ($query) => $query->whereNull('orders.refund_status')->orWhere('orders.refund_status', '!=', 'REFUNDED'))
             ->where(function ($query) {
                 $query->where(fn ($reserved) => $reserved->where('orders.status', 'RESERVED')->where('orders.reserved_until', '>', now()))

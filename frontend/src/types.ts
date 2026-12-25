@@ -1341,6 +1341,28 @@ export interface Attendee {
     check_in?: AttendeeCheckIn;
     is_checked_in?: boolean;
     check_ins?: AttendeeCheckIn[];
+    ferry_bookings?: AttendeeFerryBooking[];
+    community_rule_reminders?: AttendeeCommunityRuleReminder[];
+}
+
+export interface AttendeeFerryBooking {
+    direction: 'OUTBOUND' | 'RETURN';
+    departure_pier: {
+        name: string;
+        symbol: 'circle' | 'triangle' | 'square' | 'diamond' | 'star';
+        colour: string;
+        is_tbc: boolean;
+    };
+    departs_at: string;
+    arrives_at: string | null;
+    arrival_label: string;
+    boat_name: string | null;
+}
+
+export interface AttendeeCommunityRuleReminder {
+    id: number;
+    title: string;
+    short_reminder: string;
 }
 
 export type PublicCheckIn = Pick<AttendeeCheckIn, 'id' | 'short_id' | 'order_id' | 'attendee_id' | 'check_in_list_id' | 'product_id' | 'event_id'>;

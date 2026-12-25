@@ -17,6 +17,7 @@ use HiEvents\Mail\Attendee\AttendeeTicketMail;
 use HiEvents\Mail\Occurrence\OccurrenceCancellationMail;
 use HiEvents\Mail\Order\OrderSummary;
 use HiEvents\Services\Domain\Email\DTO\RenderedEmailTemplateDTO;
+use HiEvents\Services\Domain\Ferry\FerryTicketDetailsService;
 use HiEvents\Services\Domain\Lineup\DTO\EmailLineupHighlightsDTO;
 use HiEvents\Services\Domain\Lineup\EmailLineupHighlightsService;
 use HiEvents\Services\Domain\Order\OfflinePaymentInstructionsRenderService;
@@ -32,6 +33,7 @@ class MailBuilderService
         private readonly EmailTokenContextBuilder $tokenContextBuilder,
         private readonly OfflinePaymentInstructionsRenderService $offlinePaymentInstructionsRenderService,
         private readonly EmailLineupHighlightsService $lineupHighlightsService,
+        private readonly FerryTicketDetailsService $ferryTicketDetailsService,
     ) {}
 
     public function buildAttendeeTicketMail(
@@ -42,6 +44,8 @@ class MailBuilderService
         OrganizerDomainObject $organizer,
         ?EventOccurrenceDomainObject $occurrence = null,
     ): AttendeeTicketMail {
+        $attendees = collect([$attendee]);
+
         return $this->makeAttendeeTicketMail(
             $this->getAttendeeTicketTemplate($event, $organizer),
             $attendee,
@@ -50,6 +54,8 @@ class MailBuilderService
             $eventSettings,
             $organizer,
             $occurrence,
+            $this->ferryBookings($event, $attendees)[$attendee->getId()] ?? [],
+            $this->communityRuleReminders($event),
         );
     }
 
@@ -72,6 +78,8 @@ class MailBuilderService
             ->values();
 
         $template = $this->getAttendeeTicketTemplate($event, $organizer);
+        $ferryBookings = $this->ferryBookings($event, $attendees);
+        $communityRuleReminders = $this->communityRuleReminders($event);
 
         if ($template !== null || $attendees->count() === 1) {
             return $attendees
@@ -83,6 +91,8 @@ class MailBuilderService
                     $eventSettings,
                     $organizer,
                     $attendee->getEventOccurrence(),
+                    $ferryBookings[$attendee->getId()] ?? [],
+                    $communityRuleReminders,
                 ))
                 ->all();
         }
@@ -96,6 +106,8 @@ class MailBuilderService
                 organizer: $organizer,
                 occurrence: $attendees->first()->getEventOccurrence(),
                 attendees: $attendees,
+                ferryBookings: $ferryBookings,
+                communityRuleReminders: $communityRuleReminders,
                 lineup: $this->lineupHighlights(
                     $event,
                     $eventSettings,
@@ -119,6 +131,9 @@ class MailBuilderService
             $eventSettings,
             $organizer,
         );
+        $attendees = $order->getAttendees() ?? collect();
+        $ferryBookings = $this->ferryBookings($event, $attendees);
+        $communityRuleReminders = $this->communityRuleReminders($event);
 
         if (! $renderedTemplate) {
             $this->offlinePaymentInstructionsRenderService->render($order, $event, $organizer, $eventSettings);
@@ -132,7 +147,22 @@ class MailBuilderService
             invoice: $invoice,
             renderedTemplate: $renderedTemplate,
             lineup: $renderedTemplate ? null : $this->lineupHighlights($event, $eventSettings, $order->getSingleEventOccurrence(), $order->getLocale()),
+            attendeeFerryBookings: $ferryBookings,
+            communityRuleReminders: $communityRuleReminders,
         );
+    }
+
+    private function ferryBookings(EventDomainObject $event, Collection $attendees): array
+    {
+        return $this->ferryTicketDetailsService->forAttendees(
+            $event->getId(),
+            $attendees->map(fn (AttendeeDomainObject $attendee) => $attendee->getId())->all(),
+        );
+    }
+
+    private function communityRuleReminders(EventDomainObject $event): array
+    {
+        return $this->ferryTicketDetailsService->communityRuleReminders($event->getId());
     }
 
     private function lineupHighlights(
@@ -162,6 +192,8 @@ class MailBuilderService
         EventSettingDomainObject $eventSettings,
         OrganizerDomainObject $organizer,
         ?EventOccurrenceDomainObject $occurrence,
+        array $ferryBookings = [],
+        array $communityRuleReminders = [],
     ): AttendeeTicketMail {
         return new AttendeeTicketMail(
             order: $order,
@@ -179,6 +211,8 @@ class MailBuilderService
                 $occurrence,
             ),
             occurrence: $occurrence,
+            ferryBookings: $ferryBookings,
+            communityRuleReminders: $communityRuleReminders,
             lineup: $template === null ? $this->lineupHighlights($event, $eventSettings, $occurrence, $attendee->getLocale()) : null,
         );
     }

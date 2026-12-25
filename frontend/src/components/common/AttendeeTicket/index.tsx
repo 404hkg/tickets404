@@ -2,7 +2,7 @@ import {getAttendeeProductPrice, getAttendeeProductTitle} from "../../../utilite
 import {Button, CopyButton} from "@mantine/core";
 import {formatCurrency} from "../../../utilites/currency.ts";
 import {t} from "@lingui/macro";
-import {prettyDate} from "../../../utilites/dates.ts";
+import {formatDateWithLocale, prettyDate} from "../../../utilites/dates.ts";
 import QRCode from "react-qr-code";
 import {IconCopy, IconPrinter, IconLock, IconX} from "@tabler/icons-react";
 import {Attendee, Event, EventOccurrence, LocationType, Product} from "../../../types.ts";
@@ -133,11 +133,48 @@ export const AttendeeTicket = ({
                                 <TicketField label={t`Seat`} value={attendee.seat_label} emphasis/>
                             )}
 
+                            {attendee.ferry_bookings?.map(booking => (
+                                <div key={booking.direction} className={classes.ferryBooking}>
+                                    <div className={classes.ferryHeading}>
+                                        <span
+                                            className={classes.ferryPier}
+                                            style={{color: booking.departure_pier.colour, borderColor: booking.departure_pier.colour}}
+                                        >
+                                            {booking.departure_pier.symbol === 'circle' ? '●' :
+                                                booking.departure_pier.symbol === 'triangle' ? '▲' :
+                                                    booking.departure_pier.symbol === 'square' ? '■' :
+                                                        booking.departure_pier.symbol === 'diamond' ? '◆' : '★'}
+                                            {' '}{booking.departure_pier.name}
+                                        </span>
+                                        {booking.departure_pier.is_tbc && <span className={classes.ferryTbc}>{t`TBC`}</span>}
+                                    </div>
+                                    <p className={classes.ferryTime}>
+                                        {booking.direction === 'OUTBOUND' ? t`Outbound` : t`Return`} · {prettyDate(booking.departs_at, event.timezone, true)}
+                                    </p>
+                                    <p className={classes.ferryArrival}>
+                                        {booking.arrival_label}
+                                        {booking.arrives_at && ` · ${formatDateWithLocale(booking.arrives_at, 'timeOnly', event.timezone)}`}
+                                        {booking.boat_name && ` · ${booking.boat_name}`}
+                                    </p>
+                                </div>
+                            ))}
+
                             <TicketField
                                 label={t`Price`}
                                 value={productPrice > 0 ? formatCurrency(productPrice, event?.currency) : t`Free`}
                             />
                         </dl>
+
+                        {attendee.community_rule_reminders?.length ? (
+                            <section className={classes.communityReminders}>
+                                <h3>{t`Community reminders`}</h3>
+                                <ul>
+                                    {attendee.community_rule_reminders.map(rule => (
+                                        <li key={rule.id}>{rule.short_reminder}</li>
+                                    ))}
+                                </ul>
+                            </section>
+                        ) : null}
 
                         {footerText && <p className={classes.note}>{footerText}</p>}
                     </div>

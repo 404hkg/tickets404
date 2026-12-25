@@ -9,6 +9,7 @@ use HiEvents\Resources\EventOccurrence\EventOccurrenceResource;
 use HiEvents\Resources\Order\OrderResource;
 use HiEvents\Resources\Product\ProductResource;
 use HiEvents\Resources\Question\QuestionAnswerViewResource;
+use HiEvents\Services\Domain\Ferry\FerryTicketDetailsService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -17,6 +18,22 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class AttendeeResource extends JsonResource
 {
+    private ?array $ferryBookings;
+
+    private ?array $communityRuleReminders;
+
+    public function __construct($resource, ?array $ferryBookings = null, ?array $communityRuleReminders = null)
+    {
+        parent::__construct($resource);
+        $this->ferryBookings = $ferryBookings;
+        $this->communityRuleReminders = $communityRuleReminders;
+    }
+
+    public static function collection($resource): AttendeeResourceCollection
+    {
+        return new AttendeeResourceCollection($resource, self::class);
+    }
+
     public function toArray(Request $request): array
     {
         return [
@@ -35,6 +52,8 @@ class AttendeeResource extends JsonResource
             'event_occurrence_id' => $this->getEventOccurrenceId(),
             'seat_uid' => $this->getSeatUid(),
             'seat_label' => $this->getSeatLabel(),
+            'ferry_bookings' => $this->ferryBookings ?? app(FerryTicketDetailsService::class)->forAttendee($this->getEventId(), $this->getId()),
+            'community_rule_reminders' => $this->communityRuleReminders ?? app(FerryTicketDetailsService::class)->communityRuleReminders($this->getEventId()),
             'locale' => $this->getLocale(),
             'notes' => $this->getNotes(),
             'event_occurrence' => $this->when(
