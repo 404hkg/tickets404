@@ -32,7 +32,7 @@ export const CheckoutFerries = ({requirements, indices, selections, onChange, ti
     timezone: string;
     currency: string;
 }) => {
-    const [sameBoats, setSameBoats] = useState(false);
+    const [sameBoats, setSameBoats] = useState(true);
 
     const setSame = (checked: boolean) => {
         setSameBoats(checked);
@@ -60,7 +60,7 @@ export const CheckoutFerries = ({requirements, indices, selections, onChange, ti
     return <Stack mt="lg">
         <Text fw={700} size="lg">{t`Ferry selections`}</Text>
         {indices.length > 1 && <Switch
-            label={t`Use the same boats for everyone`}
+            label={t`Same boats for everyone in my group`}
             checked={sameBoats}
             onChange={event => setSame(event.currentTarget.checked)}
         />}
