@@ -83,6 +83,25 @@ class IntegrationApiReferenceTest extends TestCase
         );
     }
 
+    public function test_attendee_ticket_and_collection_schemas_match_their_responses(): void
+    {
+        $reference = self::committedReference();
+        $schemas = $reference['components']['schemas'];
+
+        foreach (['AttendeeResource', 'AttendeeResourcePublic'] as $name) {
+            $properties = $schemas[$name]['properties'];
+            $this->assertSame('array', $properties['ferry_bookings']['type']);
+            $this->assertSame('object', $properties['ferry_bookings']['items']['type']);
+            $this->assertSame('array', $properties['community_rule_reminders']['type']);
+            $this->assertSame('string', $properties['community_rule_reminders']['items']['properties']['short_reminder']['type']);
+        }
+
+        $this->assertSame('#/components/schemas/AttendeeResourcePublic', $schemas['OrderResourcePublic']['properties']['attendees']['items']['$ref']);
+        $response = $reference['paths']['/events/{eventId}/attendees']['get']['responses']['200']['content']['application/json']['schema']['properties'];
+        $this->assertArrayHasKey('meta', $response);
+        $this->assertSame('#/components/schemas/AttendeeResource', $response['data']['items']['$ref']);
+    }
+
     public function test_every_operation_has_a_unique_operation_id(): void
     {
         $operationIds = array_column(self::operations(), 'operationId');

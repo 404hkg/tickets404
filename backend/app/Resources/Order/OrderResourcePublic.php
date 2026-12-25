@@ -74,6 +74,7 @@ class OrderResourcePublic extends BaseResource
                     fn ($orderItem) => new OrderItemResourcePublic($orderItem, $includePostCheckoutData),
                 )
             ),
+            /** @var array<int, AttendeeResourcePublic> */
             'attendees' => $this->when(
                 ! is_null($this->getAttendees()),
                 fn () => AttendeeResourcePublic::collection($this->getAttendees(), $includePostCheckoutData),

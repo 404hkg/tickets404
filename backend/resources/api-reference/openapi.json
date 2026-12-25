@@ -28812,6 +28812,95 @@
                   "null"
                 ]
               },
+              "ferry_bookings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "OUTBOUND",
+                        "RETURN"
+                      ]
+                    },
+                    "departure_pier": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "symbol": {
+                          "type": "string"
+                        },
+                        "colour": {
+                          "type": "string"
+                        },
+                        "is_tbc": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "symbol",
+                        "colour",
+                        "is_tbc"
+                      ]
+                    },
+                    "departs_at": {
+                      "type": "string"
+                    },
+                    "arrives_at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "arrival_label": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "boat_name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "direction",
+                    "departure_pier",
+                    "departs_at",
+                    "arrives_at",
+                    "arrival_label",
+                    "boat_name"
+                  ]
+                }
+              },
+              "community_rule_reminders": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "short_reminder": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "short_reminder"
+                  ]
+                }
+              },
               "locale": {
                 "type": "string"
               },
@@ -28891,6 +28980,8 @@
               "event_occurrence_id",
               "seat_uid",
               "seat_label",
+              "ferry_bookings",
+              "community_rule_reminders",
               "locale",
               "notes",
               "created_at",
@@ -29225,6 +29316,95 @@
               "null"
             ]
           },
+          "ferry_bookings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "OUTBOUND",
+                    "RETURN"
+                  ]
+                },
+                "departure_pier": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "type": "string"
+                    },
+                    "colour": {
+                      "type": "string"
+                    },
+                    "is_tbc": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "symbol",
+                    "colour",
+                    "is_tbc"
+                  ]
+                },
+                "departs_at": {
+                  "type": "string"
+                },
+                "arrives_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "arrival_label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "boat_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "direction",
+                "departure_pier",
+                "departs_at",
+                "arrives_at",
+                "arrival_label",
+                "boat_name"
+              ]
+            }
+          },
+          "community_rule_reminders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "short_reminder": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "short_reminder"
+              ]
+            }
+          },
           "locale": {
             "type": "string"
           },
@@ -29304,6 +29484,8 @@
           "event_occurrence_id",
           "seat_uid",
           "seat_label",
+          "ferry_bookings",
+          "community_rule_reminders",
           "locale",
           "notes",
           "created_at",
@@ -29355,6 +29537,95 @@
               "null"
             ]
           },
+          "ferry_bookings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "OUTBOUND",
+                    "RETURN"
+                  ]
+                },
+                "departure_pier": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "type": "string"
+                    },
+                    "colour": {
+                      "type": "string"
+                    },
+                    "is_tbc": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "symbol",
+                    "colour",
+                    "is_tbc"
+                  ]
+                },
+                "departs_at": {
+                  "type": "string"
+                },
+                "arrives_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "arrival_label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "boat_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "direction",
+                "departure_pier",
+                "departs_at",
+                "arrives_at",
+                "arrival_label",
+                "boat_name"
+              ]
+            }
+          },
+          "community_rule_reminders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "short_reminder": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "short_reminder"
+              ]
+            }
+          },
           "product_id": {
             "type": "integer"
           },
@@ -29404,6 +29675,8 @@
           "short_id",
           "seat_uid",
           "seat_label",
+          "ferry_bookings",
+          "community_rule_reminders",
           "product_id",
           "product_price_id",
           "event_occurrence_id",
