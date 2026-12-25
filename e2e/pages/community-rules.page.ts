@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 export class CommunityRulesPage {
   constructor(private readonly page: Page) {}
@@ -26,7 +26,16 @@ export class CommunityRulesPage {
     }
 
     await this.page.getByLabel('Confirmation phrase').fill(phrase);
-    await this.page.getByRole('button', { name: 'Save settings' }).click();
+    const [response] = await Promise.all([
+      this.page.waitForResponse(response =>
+        response.request().method() === 'PUT' &&
+        new URL(response.url()).pathname.endsWith('/community-rules/settings'),
+      ),
+      this.page.getByRole('button', { name: 'Save settings' }).click(),
+    ]);
+    expect(response.ok()).toBeTruthy();
+    const { data } = await response.json();
+    await expect(this.page.getByText(`Rules version: ${data.rules_version}`, { exact: true })).toBeVisible();
   }
 
   async addRule(title: string, body: string, reminder: string): Promise<void> {
