@@ -84,6 +84,7 @@ test.describe('reserved seating checkout', () => {
 
     await picker.continueToDetails();
 
+    await page.getByLabel('Add individual names/emails for my group').check();
     await expect(page.getByText('Premium Seat · Stalls · A-10')).toBeVisible();
     await expect(page.getByText('Premium Seat · Stalls · A-11')).toBeVisible();
     await expect(page.getByTestId('inline-order-summary')).toContainText('Stalls · A-10, Stalls · A-11');
