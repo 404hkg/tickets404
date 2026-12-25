@@ -17,6 +17,7 @@ abstract class EventCommunityRuleSettingDomainObjectAbstract extends \HiEvents\D
     final public const RULES_VERSION = 'rules_version';
     final public const CREATED_AT = 'created_at';
     final public const UPDATED_AT = 'updated_at';
+    final public const PHRASE_MODE = 'phrase_mode';
 
     protected int $id;
     protected int $event_id;
@@ -25,6 +26,7 @@ abstract class EventCommunityRuleSettingDomainObjectAbstract extends \HiEvents\D
     protected int $rules_version = 1;
     protected ?string $created_at = null;
     protected ?string $updated_at = null;
+    protected string $phrase_mode = 'SINGLE';
 
     public function toArray(): array
     {
@@ -36,6 +38,7 @@ abstract class EventCommunityRuleSettingDomainObjectAbstract extends \HiEvents\D
                     'rules_version' => $this->rules_version ?? null,
                     'created_at' => $this->created_at ?? null,
                     'updated_at' => $this->updated_at ?? null,
+                    'phrase_mode' => $this->phrase_mode ?? null,
                 ];
     }
 
@@ -114,5 +117,16 @@ abstract class EventCommunityRuleSettingDomainObjectAbstract extends \HiEvents\D
     public function getUpdatedAt(): ?string
     {
         return $this->updated_at;
+    }
+
+    public function setPhraseMode(string $phrase_mode): self
+    {
+        $this->phrase_mode = $phrase_mode;
+        return $this;
+    }
+
+    public function getPhraseMode(): string
+    {
+        return $this->phrase_mode;
     }
 }

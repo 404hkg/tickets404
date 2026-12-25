@@ -296,10 +296,86 @@ class FerryCheckoutTest extends TestCase
 
         $agreement = DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->first();
         $this->assertSame([$ruleId], json_decode($agreement->agreed_rule_ids, true));
+        $this->assertNull($agreement->rule_confirmation_phrases);
 
         DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->update([
             'agreed_rule_ids' => json_encode([$ruleId, $ruleId]),
         ]);
+        app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
+    }
+
+    public function test_per_rule_phrases_are_saved_and_rechecked_before_payment(): void
+    {
+        DB::table('event_community_rule_settings')->insert([
+            'event_id' => $this->eventId,
+            'is_enabled' => true,
+            'confirmation_phrase' => 'Global',
+            'phrase_mode' => 'PER_RULE',
+            'rules_version' => 3,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        $ruleId = $this->insertCommunityRule('Respect everyone');
+        $checkboxId = $this->insertCommunityRule(null);
+        $requirements = app(FerryCheckoutService::class)->requirements($this->eventId);
+        $this->assertSame('PER_RULE', $requirements['community_rules']['settings']['phrase_mode']);
+        $this->assertSame('Respect everyone', $requirements['community_rules']['rules'][0]['confirmation_phrase']);
+
+        try {
+            $this->saveRequirements(['OUTBOUND' => $this->sailingId], [
+                'agreed_rule_ids' => [$ruleId, $checkboxId],
+                'rule_confirmation_phrases' => [$ruleId => 'wrong'],
+            ]);
+            $this->fail('Expected confirmation phrase validation');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('community_rules', $exception->errors());
+        }
+
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId], [
+            'agreed_rule_ids' => [$ruleId, $checkboxId],
+            'confirmation_phrase' => 'Ignored global phrase',
+            'rule_confirmation_phrases' => [$ruleId => '  RESPECT everyone  '],
+        ]);
+        $agreement = DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->first();
+        $this->assertSame('', $agreement->confirmation_phrase);
+        $this->assertSame([$ruleId => 'RESPECT everyone'], json_decode($agreement->rule_confirmation_phrases, true));
+        app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
+
+        DB::table('event_community_rules')->where('id', $ruleId)->update(['confirmation_phrase' => 'Changed']);
+        try {
+            app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
+            $this->fail('Expected stale confirmation phrase validation');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('community_rules', $exception->errors());
+        }
+    }
+
+    public function test_group_only_rule_is_checkbox_only_in_per_rule_mode(): void
+    {
+        DB::table('event_community_rule_settings')->insert([
+            'event_id' => $this->eventId, 'is_enabled' => true, 'confirmation_phrase' => 'Global',
+            'phrase_mode' => 'PER_RULE', 'rules_version' => 1, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $ruleId = $this->insertCommunityRule('Ignored', true);
+        $requirements = app(FerryCheckoutService::class)->requirements($this->eventId);
+        $this->assertNull($requirements['community_rules']['rules'][0]['confirmation_phrase']);
+        $this->insertAttendee($this->orderId, $this->productId, $this->priceId, $this->occurrenceId);
+        $created = DB::table('attendees')->where('order_id', $this->orderId)->get(['short_id'])
+            ->map(fn ($attendee) => new CreatedProductDataDTO(
+                productRequestData: new CompleteOrderProductDataDTO(
+                    product_price_id: $this->priceId,
+                    ferry_sailings: ['OUTBOUND' => $this->sailingId],
+                ),
+                shortId: $attendee->short_id,
+            ));
+
+        DB::transaction(fn () => app(FerryCheckoutService::class)->saveForAttendees(
+            $this->order(), $created, ['agreed_rule_ids' => [$ruleId]],
+        ));
+        app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
+
+        DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->update(['agreed_rule_ids' => '[]']);
+        $this->expectException(ValidationException::class);
         app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
     }
 
@@ -345,6 +421,23 @@ class FerryCheckoutTest extends TestCase
     private function order(): OrderDomainObject
     {
         return app(OrderRepositoryInterface::class)->findById($this->orderId);
+    }
+
+    private function insertCommunityRule(?string $phrase, bool $groupOnly = false): int
+    {
+        return DB::table('event_community_rules')->insertGetId([
+            'event_id' => $this->eventId,
+            'title' => 'Rule',
+            'body' => 'Be kind',
+            'short_reminder' => 'Be kind',
+            'confirmation_phrase' => $phrase,
+            'is_group_only' => $groupOnly,
+            'is_active' => true,
+            'sort_order' => 0,
+            'version' => 1,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
     }
 
     private function createSailing(int $capacity): int

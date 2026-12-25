@@ -25,6 +25,7 @@ class CommunityRulesHandler
         $data = Validator::make($input, [
             'is_enabled' => ['required', 'boolean'],
             'confirmation_phrase' => ['required', 'string', 'max:120'],
+            'phrase_mode' => ['sometimes', 'string', 'in:SINGLE,PER_RULE'],
         ])->validate();
 
         return $this->service->saveSettings($eventId, $data);
@@ -32,6 +33,9 @@ class CommunityRulesHandler
 
     public function saveRule(int $eventId, array $input, ?int $ruleId = null): array
     {
+        if (isset($input['confirmation_phrase']) && is_string($input['confirmation_phrase'])) {
+            $input['confirmation_phrase'] = trim($input['confirmation_phrase']);
+        }
         $data = Validator::make($input, [
             'title' => ['required', 'string', 'max:120'],
             'body' => ['required', 'string'],
@@ -39,6 +43,7 @@ class CommunityRulesHandler
             'is_group_only' => ['sometimes', 'boolean'],
             'is_active' => ['sometimes', 'boolean'],
             'sort_order' => ['sometimes', 'integer', 'min:0'],
+            'confirmation_phrase' => ['sometimes', 'nullable', 'string', 'max:120'],
         ])->validate();
         $data['body'] = $this->purifier->purify($data['body']);
         if (trim(html_entity_decode(strip_tags($data['body']), ENT_QUOTES | ENT_HTML5, 'UTF-8'), " \t\n\r\0\x0B\xC2\xA0") === '') {

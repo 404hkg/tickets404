@@ -22,8 +22,8 @@ function SettingsForm({settings, actions}: {settings: CommunityRuleSettings; act
     const handleError = useFormErrorResponseHandler();
     const rulesVersion = settings.rules_version;
     const form = useForm({
-        initialValues: {is_enabled: settings.is_enabled, confirmation_phrase: settings.confirmation_phrase ?? ""},
-        validate: {confirmation_phrase: value => value.trim() ? null : t`Required`},
+        initialValues: {is_enabled: settings.is_enabled, confirmation_phrase: settings.confirmation_phrase ?? "", phrase_mode: settings.phrase_mode ?? "SINGLE"},
+        validate: {confirmation_phrase: (value, values) => values.phrase_mode !== "SINGLE" || value.trim() ? null : t`Required`},
     });
 
     return <form onSubmit={form.onSubmit(async values => {
@@ -36,20 +36,26 @@ function SettingsForm({settings, actions}: {settings: CommunityRuleSettings; act
     })}>
         <Stack>
             <Switch label={t`Enable community rules`} {...form.getInputProps("is_enabled", {type: "checkbox"})}/>
-            <TextInput label={t`Confirmation phrase`} required maxLength={120} {...form.getInputProps("confirmation_phrase")}/>
+            <Select label={t`Confirmation phrase mode`} data={[
+                {value: "SINGLE", label: t`One phrase for all rules`},
+                {value: "PER_RULE", label: t`Different phrase per rule`},
+            ]} allowDeselect={false} {...form.getInputProps("phrase_mode")}/>
+            {form.values.phrase_mode === "SINGLE" && <TextInput label={t`Confirmation phrase`} required maxLength={120} {...form.getInputProps("confirmation_phrase")}/>}
+            {form.values.phrase_mode === "PER_RULE" && form.errors.confirmation_phrase && <Alert color="red">{form.errors.confirmation_phrase}</Alert>}
             <Text size="sm">{t`Rules version: ${rulesVersion}`}</Text>
             <Group><Button type="submit" loading={actions.saveSettings.isPending}>{t`Save settings`}</Button></Group>
         </Stack>
     </form>;
 }
 
-function RuleModal({rule, actions, onClose}: {rule: CommunityRule | null; actions: Actions; onClose: () => void}) {
+function RuleModal({rule, settings, actions, onClose}: {rule: CommunityRule | null; settings: CommunityRuleSettings; actions: Actions; onClose: () => void}) {
     const handleError = useFormErrorResponseHandler();
     const form = useForm({
         initialValues: {
             title: rule?.title ?? "",
             body: rule?.body ?? "",
             short_reminder: rule?.short_reminder ?? "",
+            confirmation_phrase: rule?.confirmation_phrase ?? "",
             is_group_only: rule?.is_group_only ?? false,
             is_active: rule?.is_active ?? true,
         },
@@ -57,6 +63,7 @@ function RuleModal({rule, actions, onClose}: {rule: CommunityRule | null; action
             title: value => value.trim() ? null : t`Required`,
             body: value => value.trim() ? null : t`Required`,
             short_reminder: value => value.trim() ? null : t`Required`,
+            confirmation_phrase: (value, values) => !values.is_active || values.is_group_only || settings.phrase_mode !== "PER_RULE" || value.trim() ? null : t`Required`,
         },
     });
 
@@ -65,7 +72,8 @@ function RuleModal({rule, actions, onClose}: {rule: CommunityRule | null; action
             try {
                 await actions.saveRule.mutateAsync({
                     id: rule?.id,
-                    rule: {...values, title: values.title.trim(), body: values.body.trim(), short_reminder: values.short_reminder.trim()},
+                    rule: {...values, title: values.title.trim(), body: values.body.trim(), short_reminder: values.short_reminder.trim(),
+                        confirmation_phrase: values.is_group_only ? null : values.confirmation_phrase.trim() || null},
                 });
                 showSuccess(t`Rules saved`);
                 onClose();
@@ -77,6 +85,9 @@ function RuleModal({rule, actions, onClose}: {rule: CommunityRule | null; action
             <Textarea label={t`Body`} required {...form.getInputProps("body")}/>
             <TextInput label={t`Short reminder`} required maxLength={160} {...form.getInputProps("short_reminder")}/>
             <Checkbox label={t`Group only`} {...form.getInputProps("is_group_only", {type: "checkbox"})}/>
+            {form.values.is_group_only
+                ? <Text size="sm">{t`Group rules only require clicking I agree.`}</Text>
+                : <TextInput label={t`Confirmation phrase`} required={form.values.is_active && settings.phrase_mode === "PER_RULE"} maxLength={120} {...form.getInputProps("confirmation_phrase")}/>}
             <Checkbox label={t`Active`} {...form.getInputProps("is_active", {type: "checkbox"})}/>
             <ModalFooter>
                 <Button variant="default" onClick={onClose}>{t`Cancel`}</Button>
@@ -149,6 +160,7 @@ function CommunityRulesContent() {
     const toggleRule = async (rule: CommunityRule, field: "is_active" | "is_group_only", checked: boolean) => {
         const input: CommunityRuleInput = {
             title: rule.title, body: rule.body, short_reminder: rule.short_reminder,
+            confirmation_phrase: field === "is_group_only" && checked ? null : rule.confirmation_phrase ?? null,
             is_active: rule.is_active, is_group_only: rule.is_group_only, [field]: checked,
         };
         try {
@@ -163,7 +175,7 @@ function CommunityRulesContent() {
         {actions.rules.isError && <Alert color="red">{t`Could not load community rules. Please try again.`}</Alert>}
         {actions.rules.isLoading && <Text>{t`Loading...`}</Text>}
         {settings && <Stack gap="xl">
-            <WriteAccess><SettingsForm key={`${settings.is_enabled}:${settings.confirmation_phrase}`} settings={settings} actions={actions}/></WriteAccess>
+            <WriteAccess><SettingsForm key={`${settings.is_enabled}:${settings.confirmation_phrase}:${settings.phrase_mode}`} settings={settings} actions={actions}/></WriteAccess>
             <Group justify="space-between">
                 <Title order={2}>{t`Community Rules`}</Title>
                 <Group>
@@ -173,7 +185,9 @@ function CommunityRulesContent() {
             </Group>
             {rules.length === 0 ? <Text>{t`No rules yet.`}</Text> : <Table><Table.Tbody>{rules.map((rule, index) =>
                 <Table.Tr key={rule.id}>
-                    <Table.Td><Text fw={600}>{rule.title}</Text><Text size="sm">{rule.body}</Text><Text size="sm">{rule.short_reminder}</Text></Table.Td>
+                    <Table.Td><Text fw={600}>{rule.title}</Text><Text size="sm">{rule.body}</Text><Text size="sm">{rule.short_reminder}</Text>
+                        {rule.is_group_only ? <Text size="sm">{t`Group rules only require clicking I agree.`}</Text>
+                            : rule.confirmation_phrase && <Text size="sm">{t`Confirmation phrase`}: {rule.confirmation_phrase}</Text>}</Table.Td>
                     <Table.Td><WriteAccess><Switch label={t`Active`} checked={rule.is_active} disabled={busy} onChange={event => toggleRule(rule, "is_active", event.currentTarget.checked)}/></WriteAccess></Table.Td>
                     <Table.Td><WriteAccess><Switch label={t`Group only`} checked={rule.is_group_only} disabled={busy} onChange={event => toggleRule(rule, "is_group_only", event.currentTarget.checked)}/></WriteAccess></Table.Td>
                     <Table.Td><WriteAccess><Group justify="flex-end" gap="xs">
@@ -187,7 +201,7 @@ function CommunityRulesContent() {
                 </Table.Tr>
             )}</Table.Tbody></Table>}
         </Stack>}
-        {ruleModal && <RuleModal rule={ruleModal === "new" ? null : ruleModal} actions={actions} onClose={() => setRuleModal(null)}/>}
+        {ruleModal && settings && <RuleModal rule={ruleModal === "new" ? null : ruleModal} settings={settings} actions={actions} onClose={() => setRuleModal(null)}/>}
         {copyOpen && <CopyModal eventId={eventId} actions={actions} onClose={() => setCopyOpen(false)}/>}
     </PageBody>;
 }

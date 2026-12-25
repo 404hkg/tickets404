@@ -4227,6 +4227,13 @@
                             "confirmation_phrase": {
                               "type": "string"
                             },
+                            "phrase_mode": {
+                              "type": "string",
+                              "enum": [
+                                "SINGLE",
+                                "PER_RULE"
+                              ]
+                            },
                             "rules_version": {
                               "type": "integer"
                             }
@@ -4234,6 +4241,7 @@
                           "required": [
                             "is_enabled",
                             "confirmation_phrase",
+                            "phrase_mode",
                             "rules_version"
                           ]
                         },
@@ -4254,6 +4262,12 @@
                               "short_reminder": {
                                 "type": "string"
                               },
+                              "confirmation_phrase": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
                               "is_group_only": {
                                 "type": "boolean"
                               },
@@ -4272,6 +4286,7 @@
                               "title",
                               "body",
                               "short_reminder",
+                              "confirmation_phrase",
                               "is_group_only",
                               "is_active",
                               "sort_order",
@@ -4366,6 +4381,12 @@
                   "short_reminder": {
                     "type": "string"
                   },
+                  "confirmation_phrase": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
                   "is_group_only": {
                     "type": "boolean"
                   },
@@ -4408,6 +4429,12 @@
                         "short_reminder": {
                           "type": "string"
                         },
+                        "confirmation_phrase": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
                         "is_group_only": {
                           "type": "boolean"
                         },
@@ -4426,6 +4453,7 @@
                         "title",
                         "body",
                         "short_reminder",
+                        "confirmation_phrase",
                         "is_group_only",
                         "is_active",
                         "sort_order",
@@ -4511,6 +4539,10 @@
                   },
                   "confirmation_phrase": {
                     "type": "string"
+                  },
+                  "phrase_mode": {
+                    "type": "string",
+                    "description": "SINGLE or PER_RULE"
                   }
                 },
                 "required": [
@@ -4538,6 +4570,13 @@
                         "confirmation_phrase": {
                           "type": "string"
                         },
+                        "phrase_mode": {
+                          "type": "string",
+                          "enum": [
+                            "SINGLE",
+                            "PER_RULE"
+                          ]
+                        },
                         "rules_version": {
                           "type": "integer"
                         }
@@ -4545,6 +4584,7 @@
                       "required": [
                         "is_enabled",
                         "confirmation_phrase",
+                        "phrase_mode",
                         "rules_version"
                       ]
                     }
@@ -4807,6 +4847,12 @@
                   "short_reminder": {
                     "type": "string"
                   },
+                  "confirmation_phrase": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
                   "is_group_only": {
                     "type": "boolean"
                   },
@@ -4849,6 +4895,12 @@
                         "short_reminder": {
                           "type": "string"
                         },
+                        "confirmation_phrase": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
                         "is_group_only": {
                           "type": "boolean"
                         },
@@ -4867,6 +4919,7 @@
                         "title",
                         "body",
                         "short_reminder",
+                        "confirmation_phrase",
                         "is_group_only",
                         "is_active",
                         "sort_order",
@@ -17346,7 +17399,207 @@
                       "type": "object",
                       "properties": {
                         "sailings": {
-                          "type": "string"
+                          "type": "object",
+                          "properties": {
+                            "OUTBOUND": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "direction": {
+                                    "type": "string"
+                                  },
+                                  "departs_at": {
+                                    "type": "string"
+                                  },
+                                  "arrives_at": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "arrival_label": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "boat_name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "capacity": {
+                                    "type": "integer"
+                                  },
+                                  "staff_hold": {
+                                    "type": "integer"
+                                  },
+                                  "remaining_seats": {
+                                    "type": "integer"
+                                  },
+                                  "price": {
+                                    "type": "number"
+                                  },
+                                  "description": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "departure_pier": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "colour": {
+                                        "type": "string"
+                                      },
+                                      "symbol": {
+                                        "type": "string"
+                                      },
+                                      "is_tbc": {
+                                        "type": "boolean"
+                                      },
+                                      "short_description": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "colour",
+                                      "symbol",
+                                      "is_tbc",
+                                      "short_description"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "direction",
+                                  "departs_at",
+                                  "arrives_at",
+                                  "arrival_label",
+                                  "boat_name",
+                                  "capacity",
+                                  "staff_hold",
+                                  "remaining_seats",
+                                  "price",
+                                  "description",
+                                  "departure_pier"
+                                ]
+                              }
+                            },
+                            "RETURN": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "direction": {
+                                    "type": "string"
+                                  },
+                                  "departs_at": {
+                                    "type": "string"
+                                  },
+                                  "arrives_at": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "arrival_label": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "boat_name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "capacity": {
+                                    "type": "integer"
+                                  },
+                                  "staff_hold": {
+                                    "type": "integer"
+                                  },
+                                  "remaining_seats": {
+                                    "type": "integer"
+                                  },
+                                  "price": {
+                                    "type": "number"
+                                  },
+                                  "description": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "departure_pier": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "colour": {
+                                        "type": "string"
+                                      },
+                                      "symbol": {
+                                        "type": "string"
+                                      },
+                                      "is_tbc": {
+                                        "type": "boolean"
+                                      },
+                                      "short_description": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "colour",
+                                      "symbol",
+                                      "is_tbc",
+                                      "short_description"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "direction",
+                                  "departs_at",
+                                  "arrives_at",
+                                  "arrival_label",
+                                  "boat_name",
+                                  "capacity",
+                                  "staff_hold",
+                                  "remaining_seats",
+                                  "price",
+                                  "description",
+                                  "departure_pier"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "OUTBOUND",
+                            "RETURN"
+                          ]
                         },
                         "community_rules": {
                           "type": "object",
@@ -17355,22 +17608,16 @@
                               "type": "object",
                               "properties": {
                                 "is_enabled": {
-                                  "type": [
-                                    "object",
-                                    "null"
-                                  ]
+                                  "type": "boolean"
                                 },
                                 "confirmation_phrase": {
-                                  "anyOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "type": "string",
-                                      "enum": [
-                                        "I'll respect the island"
-                                      ]
-                                    }
+                                  "type": "string"
+                                },
+                                "phrase_mode": {
+                                  "type": "string",
+                                  "enum": [
+                                    "SINGLE",
+                                    "PER_RULE"
                                   ]
                                 },
                                 "rules_version": {
@@ -17380,6 +17627,7 @@
                               "required": [
                                 "is_enabled",
                                 "confirmation_phrase",
+                                "phrase_mode",
                                 "rules_version"
                               ]
                             },
@@ -17401,8 +17649,11 @@
                                     "type": "string"
                                   },
                                   "is_group_only": {
+                                    "type": "boolean"
+                                  },
+                                  "confirmation_phrase": {
                                     "type": [
-                                      "object",
+                                      "string",
                                       "null"
                                     ]
                                   },
@@ -17416,6 +17667,7 @@
                                   "body",
                                   "short_reminder",
                                   "is_group_only",
+                                  "confirmation_phrase",
                                   "sort_order"
                                 ]
                               }
@@ -30824,6 +31076,16 @@
                   "null"
                 ],
                 "maxLength": 120
+              },
+              "rule_confirmation_phrases": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
               }
             }
           }

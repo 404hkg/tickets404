@@ -5,6 +5,7 @@ namespace HiEvents\Services\Domain\Ferry;
 use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\Repository\FerryBookingRepository;
+use HiEvents\Services\Domain\CommunityRules\CommunityRuleAgreementVerifier;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -13,7 +14,10 @@ class FerryCheckoutService
 {
     private const BOOKING_ACTIVE = ['RESERVED', 'CONFIRMED'];
 
-    public function __construct(private readonly FerryBookingRepository $bookings) {}
+    public function __construct(
+        private readonly FerryBookingRepository $bookings,
+        private readonly CommunityRuleAgreementVerifier $agreementVerifier,
+    ) {}
 
     public function requirements(int $eventId, ?int $orderId = null): array
     {
@@ -55,6 +59,7 @@ class FerryCheckoutService
                 'settings' => [
                     'is_enabled' => filter_var($settings->is_enabled ?? false, FILTER_VALIDATE_BOOLEAN),
                     'confirmation_phrase' => $settings->confirmation_phrase ?? "I'll respect the island",
+                    'phrase_mode' => $settings->phrase_mode ?? 'SINGLE',
                     'rules_version' => (int) ($settings->rules_version ?? 1),
                 ],
                 'rules' => DB::table('event_community_rules')
@@ -63,13 +68,14 @@ class FerryCheckoutService
                     ->where('is_active', true)
                     ->orderBy('sort_order')
                     ->orderBy('id')
-                    ->get(['id', 'title', 'body', 'short_reminder', 'is_group_only', 'sort_order'])
+                    ->get(['id', 'title', 'body', 'short_reminder', 'is_group_only', 'sort_order', 'confirmation_phrase'])
                     ->map(fn ($rule) => [
                         'id' => (int) $rule->id,
                         'title' => $rule->title,
                         'body' => $rule->body,
                         'short_reminder' => $rule->short_reminder,
                         'is_group_only' => filter_var($rule->is_group_only, FILTER_VALIDATE_BOOLEAN),
+                        'confirmation_phrase' => filter_var($rule->is_group_only, FILTER_VALIDATE_BOOLEAN) ? null : $rule->confirmation_phrase,
                         'sort_order' => (int) $rule->sort_order,
                     ])
                     ->all(),
@@ -342,19 +348,18 @@ class FerryCheckoutService
             return;
         }
         $agreement = DB::table('order_community_rule_agreements')->where('order_id', $order->getId())->first();
-        $requiredRuleIds = $this->applicableRuleIds($order->getEventId(), $attendees->count());
+        $rules = $this->applicableRules($order->getEventId(), $attendees->count());
         $agreedRuleIds = $agreement
             ? array_values(array_unique(json_decode((string) $agreement->agreed_rule_ids, true) ?? []))
             : [];
-        $agreedRuleIds = array_map('intval', $agreedRuleIds);
-        sort($requiredRuleIds);
-        sort($agreedRuleIds);
+        $rulePhrases = $agreement ? json_decode((string) ($agreement->rule_confirmation_phrases ?? ''), true) : null;
 
         if (
             ! $agreement
             || (int) $agreement->rules_version !== (int) $settings->rules_version
-            || $requiredRuleIds !== $agreedRuleIds
-            || mb_strtolower(trim($agreement->confirmation_phrase)) !== mb_strtolower(trim($settings->confirmation_phrase))
+            || ! $this->agreementVerifier->matches(
+                $settings, $rules, $agreedRuleIds, $agreement->confirmation_phrase, is_array($rulePhrases) ? $rulePhrases : [],
+            )
         ) {
             throw ValidationException::withMessages([
                 'community_rules' => $this->checkoutError($order, __('Please acknowledge all required community rules and enter the confirmation phrase.')),
@@ -416,21 +421,29 @@ class FerryCheckoutService
         if (! filter_var($settings?->is_enabled ?? false, FILTER_VALIDATE_BOOLEAN)) {
             return;
         }
-        $phrase = trim((string) ($input['confirmation_phrase'] ?? ''));
+        $phrase = ($settings->phrase_mode ?? 'SINGLE') === 'PER_RULE'
+            ? ''
+            : trim((string) ($input['confirmation_phrase'] ?? ''));
         $ruleIds = array_values(array_unique(array_map('intval', $input['agreed_rule_ids'] ?? [])));
-        $requiredRuleIds = $this->applicableRuleIds($order->getEventId(), $attendeeCount);
-        $sortedRuleIds = $ruleIds;
-        sort($sortedRuleIds);
-        $sortedRequiredRuleIds = $requiredRuleIds;
-        sort($sortedRequiredRuleIds);
+        $rules = $this->applicableRules($order->getEventId(), $attendeeCount);
+        $submittedPhrases = $input['rule_confirmation_phrases'] ?? [];
 
-        if (
-            $sortedRuleIds !== $sortedRequiredRuleIds
-            || mb_strtolower($phrase) !== mb_strtolower(trim($settings->confirmation_phrase))
-        ) {
+        if (! $this->agreementVerifier->matches($settings, $rules, $ruleIds, $phrase, $submittedPhrases)) {
             throw ValidationException::withMessages([
                 'community_rules' => __('Please acknowledge all required community rules and enter the confirmation phrase.'),
             ]);
+        }
+
+        $rulePhrases = [];
+        if (($settings->phrase_mode ?? 'SINGLE') === 'PER_RULE') {
+            foreach ($rules as $rule) {
+                if (! filter_var($rule->is_group_only, FILTER_VALIDATE_BOOLEAN)
+                    && is_string($rule->confirmation_phrase)
+                    && trim($rule->confirmation_phrase) !== ''
+                    && isset($submittedPhrases[$rule->id])) {
+                    $rulePhrases[$rule->id] = trim($submittedPhrases[$rule->id]);
+                }
+            }
         }
 
         DB::table('order_community_rule_agreements')->updateOrInsert(
@@ -439,6 +452,9 @@ class FerryCheckoutService
                 'event_id' => $order->getEventId(),
                 'rules_version' => $settings->rules_version,
                 'confirmation_phrase' => $phrase,
+                'rule_confirmation_phrases' => ($settings->phrase_mode ?? 'SINGLE') === 'PER_RULE'
+                    ? json_encode((object) $rulePhrases)
+                    : null,
                 'is_group_order' => $attendeeCount >= 2,
                 'agreed_rule_ids' => json_encode($ruleIds),
                 'accepted_at' => now(),
@@ -450,7 +466,7 @@ class FerryCheckoutService
         );
     }
 
-    private function applicableRuleIds(int $eventId, int $attendeeCount): array
+    private function applicableRules(int $eventId, int $attendeeCount): Collection
     {
         return DB::table('event_community_rules')
             ->where('event_id', $eventId)
@@ -459,9 +475,7 @@ class FerryCheckoutService
             ->when($attendeeCount < 2, fn ($query) => $query->where('is_group_only', false))
             ->orderBy('sort_order')
             ->orderBy('id')
-            ->pluck('id')
-            ->map(fn ($id) => (int) $id)
-            ->all();
+            ->get(['id', 'is_group_only', 'confirmation_phrase']);
     }
 
     private function visibleSailings(int $eventId, ?string $direction = null): Collection

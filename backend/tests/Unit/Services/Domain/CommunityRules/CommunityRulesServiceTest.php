@@ -17,16 +17,16 @@ class CommunityRulesServiceTest extends TestCase
         $repository = Mockery::mock(CommunityRulesRepositoryInterface::class);
         $repository->shouldReceive('lockEvent')->once()->with(2)->ordered();
         $repository->shouldReceive('lockEvent')->once()->with(9)->ordered();
-        $repository->shouldReceive('settings')->with(9)->andReturn((object) ['is_enabled' => true, 'confirmation_phrase' => 'Yes', 'rules_version' => 100]);
+        $repository->shouldReceive('settings')->with(9)->andReturn((object) ['is_enabled' => true, 'confirmation_phrase' => 'Yes', 'phrase_mode' => 'PER_RULE', 'rules_version' => 100]);
         $repository->shouldReceive('settings')->with(2)->andReturn((object) ['is_enabled' => false, 'confirmation_phrase' => 'No', 'rules_version' => 7]);
         $repository->shouldReceive('rules')->with(9)->andReturn(collect([(object) [
             'id' => 12, 'title' => 'Title', 'body' => 'Body', 'short_reminder' => 'Reminder',
-            'is_group_only' => false, 'is_active' => true, 'sort_order' => 0, 'version' => 3,
+            'is_group_only' => false, 'is_active' => true, 'confirmation_phrase' => 'Agree', 'sort_order' => 0, 'version' => 3,
         ]]));
         $repository->shouldReceive('rules')->with(2)->andReturn(collect([(object) ['version' => 10]]));
         $repository->shouldReceive('deleteRules')->once()->with(2);
-        $repository->shouldReceive('createRule')->once()->with(2, Mockery::on(fn ($data) => $data['version'] === 11 && ! isset($data['id'])))->andReturn((object) []);
-        $repository->shouldReceive('saveSettings')->once()->with(2, ['is_enabled' => true, 'confirmation_phrase' => 'Yes', 'rules_version' => 8])->andReturn((object) []);
+        $repository->shouldReceive('createRule')->once()->with(2, Mockery::on(fn ($data) => $data['version'] === 11 && $data['confirmation_phrase'] === 'Agree' && ! isset($data['id'])))->andReturn((object) []);
+        $repository->shouldReceive('saveSettings')->once()->with(2, ['is_enabled' => true, 'confirmation_phrase' => 'Yes', 'phrase_mode' => 'PER_RULE', 'rules_version' => 8])->andReturn((object) []);
 
         (new CommunityRulesService($repository))->copy(9, 2);
     }
@@ -36,5 +36,32 @@ class CommunityRulesServiceTest extends TestCase
         $repository = Mockery::mock(CommunityRulesRepositoryInterface::class);
         $this->expectException(ValidationException::class);
         (new CommunityRulesService($repository))->copy(1, 1);
+    }
+
+    public function test_per_rule_settings_reject_active_non_group_rule_without_phrase(): void
+    {
+        DB::shouldReceive('transaction')->once()->andReturnUsing(fn ($callback) => $callback());
+        $repository = Mockery::mock(CommunityRulesRepositoryInterface::class);
+        $repository->shouldReceive('lockEvent')->once()->with(1);
+        $repository->shouldReceive('settings')->once()->with(1)->andReturn(null);
+        $repository->shouldReceive('rules')->once()->with(1)->andReturn(collect([(object) [
+            'id' => 1, 'title' => 'Title', 'body' => 'Body', 'short_reminder' => 'Reminder',
+            'is_group_only' => false, 'is_active' => true, 'sort_order' => 0, 'version' => 1,
+        ]]));
+        $this->expectException(ValidationException::class);
+        (new CommunityRulesService($repository))->saveSettings(1, [
+            'is_enabled' => true, 'confirmation_phrase' => 'Yes', 'phrase_mode' => 'PER_RULE',
+        ]);
+    }
+
+    public function test_per_rule_creation_rejects_missing_phrase(): void
+    {
+        DB::shouldReceive('transaction')->once()->andReturnUsing(fn ($callback) => $callback());
+        $repository = Mockery::mock(CommunityRulesRepositoryInterface::class);
+        $repository->shouldReceive('lockEvent')->once()->with(1);
+        $repository->shouldReceive('rules')->once()->with(1)->andReturn(collect());
+        $repository->shouldReceive('settings')->once()->with(1)->andReturn((object) ['is_enabled' => true, 'phrase_mode' => 'PER_RULE']);
+        $this->expectException(ValidationException::class);
+        (new CommunityRulesService($repository))->saveRule(1, ['title' => 'Title', 'body' => 'Body', 'short_reminder' => 'Reminder']);
     }
 }

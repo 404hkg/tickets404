@@ -17,13 +17,13 @@ use Illuminate\Support\Facades\Validator;
 #[RequiresPermission(Permission::EDIT)]
 class CommunityRulesAction extends BaseAction
 {
-    private const RULE_RESPONSE = 'array{data: array{id: int, title: string, body: string, short_reminder: string, is_group_only: bool, is_active: bool, sort_order: int, version: int}}';
+    private const RULE_RESPONSE = 'array{data: array{id: int, title: string, body: string, short_reminder: string, confirmation_phrase: string|null, is_group_only: bool, is_active: bool, sort_order: int, version: int}}';
 
-    private const SETTINGS_RESPONSE = 'array{data: array{is_enabled: bool, confirmation_phrase: string, rules_version: int}}';
+    private const SETTINGS_RESPONSE = 'array{data: array{is_enabled: bool, confirmation_phrase: string, phrase_mode: "SINGLE"|"PER_RULE", rules_version: int}}';
 
     public function __construct(private readonly CommunityRulesHandler $handler) {}
 
-    #[ApiResponse(type: 'array{data: array{settings: array{is_enabled: bool, confirmation_phrase: string, rules_version: int}, rules: list<array{id: int, title: string, body: string, short_reminder: string, is_group_only: bool, is_active: bool, sort_order: int, version: int}>}}')]
+    #[ApiResponse(type: 'array{data: array{settings: array{is_enabled: bool, confirmation_phrase: string, phrase_mode: "SINGLE"|"PER_RULE", rules_version: int}, rules: list<array{id: int, title: string, body: string, short_reminder: string, confirmation_phrase: string|null, is_group_only: bool, is_active: bool, sort_order: int, version: int}>}}')]
     public function index(int $eventId): JsonResponse
     {
         $this->isActionAuthorized($eventId, EventDomainObject::class);
@@ -33,6 +33,7 @@ class CommunityRulesAction extends BaseAction
 
     #[BodyParameter('is_enabled', required: true, type: 'bool')]
     #[BodyParameter('confirmation_phrase', required: true, type: 'string')]
+    #[BodyParameter('phrase_mode', description: 'SINGLE or PER_RULE', type: 'string')]
     #[ApiResponse(type: self::SETTINGS_RESPONSE)]
     public function settings(int $eventId, Request $request): JsonResponse
     {
@@ -44,6 +45,7 @@ class CommunityRulesAction extends BaseAction
     #[BodyParameter('title', required: true, type: 'string')]
     #[BodyParameter('body', required: true, type: 'string')]
     #[BodyParameter('short_reminder', required: true, type: 'string')]
+    #[BodyParameter('confirmation_phrase', type: 'string|null')]
     #[BodyParameter('is_group_only', type: 'bool')]
     #[BodyParameter('is_active', type: 'bool')]
     #[BodyParameter('sort_order', type: 'int')]
@@ -58,6 +60,7 @@ class CommunityRulesAction extends BaseAction
     #[BodyParameter('title', required: true, type: 'string')]
     #[BodyParameter('body', required: true, type: 'string')]
     #[BodyParameter('short_reminder', required: true, type: 'string')]
+    #[BodyParameter('confirmation_phrase', type: 'string|null')]
     #[BodyParameter('is_group_only', type: 'bool')]
     #[BodyParameter('is_active', type: 'bool')]
     #[BodyParameter('sort_order', type: 'int')]

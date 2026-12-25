@@ -176,6 +176,68 @@ class FerryCheckoutPaymentGuardTest extends TestCase
         $this->postJson($base.'/report-offline-payment'.$query)->assertUnprocessable();
     }
 
+    public function test_per_rule_phrases_are_validated_at_checkout_and_all_payment_entry_points(): void
+    {
+        Event::fake();
+        $this->app->instance(DomainEventDispatcherService::class, Mockery::mock(DomainEventDispatcherService::class)->shouldIgnoreMissing());
+        Mail::fake();
+        Queue::fake();
+        DB::table('orders')->where('id', $this->orderId)->update([
+            'first_name' => null, 'last_name' => null, 'email' => null, 'total_before_additions' => 10,
+        ]);
+        DB::table('order_items')->where('order_id', $this->orderId)->update(['total_gross' => 10]);
+        DB::table('event_community_rule_settings')->insert([
+            'event_id' => $this->eventId, 'is_enabled' => true, 'confirmation_phrase' => 'Global',
+            'phrase_mode' => 'PER_RULE', 'rules_version' => 1, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $ruleId = DB::table('event_community_rules')->insertGetId([
+            'event_id' => $this->eventId, 'title' => 'Rule', 'body' => 'Be kind', 'short_reminder' => 'Be kind',
+            'confirmation_phrase' => 'Respect everyone', 'is_group_only' => false, 'is_active' => true,
+            'sort_order' => 0, 'version' => 1, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $payload = [
+            'order' => [
+                'first_name' => 'Buyer', 'last_name' => 'Example', 'email' => 'buyer@example.test',
+                'email_confirmation' => 'buyer@example.test',
+            ],
+            'products' => [[
+                'product_id' => $this->productId, 'product_price_id' => $this->priceId,
+                'first_name' => 'Buyer', 'last_name' => 'Example', 'email' => 'buyer@example.test',
+                'email_confirmation' => 'buyer@example.test', 'ferry_sailings' => ['OUTBOUND' => $this->sailingId],
+            ]],
+            'community_rules' => ['agreed_rule_ids' => [$ruleId], 'rule_confirmation_phrases' => [$ruleId => ['invalid']]],
+        ];
+        $base = "/public/events/{$this->eventId}/order/{$this->orderShortId}";
+        $query = '?session_identifier='.self::SESSION;
+        $this->putJson($base.$query, $payload)->assertUnprocessable()
+            ->assertJsonValidationErrors("community_rules.rule_confirmation_phrases.$ruleId");
+        $payload['community_rules']['rule_confirmation_phrases'] = null;
+        $this->putJson($base.$query, $payload)->assertUnprocessable()->assertJsonValidationErrors('community_rules');
+        $payload['community_rules']['rule_confirmation_phrases'] = [$ruleId => '  RESPECT EVERYONE  '];
+        $this->putJson($base.$query, $payload)->assertOk();
+        $this->assertSame('', DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->value('confirmation_phrase'));
+
+        foreach (['{}', json_encode((object) [$ruleId => 'Wrong'])] as $phrases) {
+            DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->update([
+                'rule_confirmation_phrases' => $phrases,
+            ]);
+            foreach (['/stripe/payment_intent', '/payment-link', '/await-offline-payment'] as $path) {
+                $this->postJson($base.$path.$query)->assertUnprocessable()->assertJsonValidationErrors('community_rules');
+            }
+        }
+
+        DB::table('orders')->where('id', $this->orderId)->update([
+            'status' => OrderStatus::AWAITING_OFFLINE_PAYMENT->name,
+            'payment_status' => 'AWAITING_OFFLINE_PAYMENT', 'payment_provider' => 'OFFLINE',
+        ]);
+        foreach (['{}', json_encode((object) [$ruleId => 'Wrong'])] as $phrases) {
+            DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->update([
+                'rule_confirmation_phrases' => $phrases,
+            ]);
+            $this->postJson($base.'/report-offline-payment'.$query)->assertUnprocessable()->assertJsonValidationErrors('community_rules');
+        }
+    }
+
     public function test_offline_payment_reporting_rejects_stale_sailing_price(): void
     {
         $item = DB::table('order_items')->where('order_id', $this->orderId)->first();

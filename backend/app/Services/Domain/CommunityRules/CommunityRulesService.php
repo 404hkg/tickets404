@@ -24,6 +24,11 @@ class CommunityRulesService
             $this->repository->lockEvent($eventId);
             $settings = $this->settingsData($this->repository->settings($eventId));
             $next = [...$settings, ...$data, 'is_enabled' => (bool) $data['is_enabled']];
+            if ($next['phrase_mode'] === 'PER_RULE') {
+                foreach ($this->repository->rules($eventId) as $rule) {
+                    $this->validateRulePhrase($this->ruleData($rule));
+                }
+            }
             if ($next !== $settings) {
                 $next['rules_version']++;
                 $this->repository->saveSettings($eventId, $next);
@@ -41,10 +46,19 @@ class CommunityRulesService
                 $rules = $this->repository->rules($eventId);
                 $data = [
                     'is_group_only' => false, 'is_active' => true,
+                    'confirmation_phrase' => null,
                     'sort_order' => $rules->isEmpty() ? 0 : (int) $rules->max('sort_order') + 1,
                     ...$data,
                     'version' => 1,
                 ];
+                $data['is_group_only'] = (bool) $data['is_group_only'];
+                $data['is_active'] = (bool) $data['is_active'];
+                if ($data['is_group_only']) {
+                    $data['confirmation_phrase'] = null;
+                }
+                if ($this->settingsData($this->repository->settings($eventId))['phrase_mode'] === 'PER_RULE') {
+                    $this->validateRulePhrase($data);
+                }
                 $rule = $this->repository->createRule($eventId, $data);
                 $this->bumpVersion($eventId);
 
@@ -57,6 +71,12 @@ class CommunityRulesService
                 $next[$field] = (bool) $next[$field];
             }
             $next['sort_order'] = (int) $next['sort_order'];
+            if ($next['is_group_only']) {
+                $next['confirmation_phrase'] = null;
+            }
+            if ($this->settingsData($this->repository->settings($eventId))['phrase_mode'] === 'PER_RULE') {
+                $this->validateRulePhrase($next);
+            }
             if ($next !== $current) {
                 unset($next['id']);
                 $next['version']++;
@@ -130,6 +150,7 @@ class CommunityRulesService
             $this->repository->saveSettings($targetId, [
                 'is_enabled' => $sourceSettings['is_enabled'],
                 'confirmation_phrase' => $sourceSettings['confirmation_phrase'],
+                'phrase_mode' => $sourceSettings['phrase_mode'],
                 'rules_version' => $targetSettings['rules_version'] + 1,
             ]);
         });
@@ -147,6 +168,7 @@ class CommunityRulesService
         return [
             'is_enabled' => $settings ? filter_var($settings->is_enabled, FILTER_VALIDATE_BOOLEAN) : false,
             'confirmation_phrase' => $settings->confirmation_phrase ?? "I'll respect the island",
+            'phrase_mode' => $settings->phrase_mode ?? 'SINGLE',
             'rules_version' => (int) ($settings->rules_version ?? 1),
         ];
     }
@@ -156,9 +178,19 @@ class CommunityRulesService
         return [
             'id' => (int) $rule->id, 'title' => $rule->title, 'body' => $rule->body,
             'short_reminder' => $rule->short_reminder,
+            'confirmation_phrase' => $rule->confirmation_phrase ?? null,
             'is_group_only' => filter_var($rule->is_group_only, FILTER_VALIDATE_BOOLEAN),
             'is_active' => filter_var($rule->is_active, FILTER_VALIDATE_BOOLEAN),
             'sort_order' => (int) $rule->sort_order, 'version' => (int) $rule->version,
         ];
+    }
+
+    private function validateRulePhrase(array $rule): void
+    {
+        if ($rule['is_active'] && ! $rule['is_group_only'] && trim($rule['confirmation_phrase'] ?? '') === '') {
+            throw ValidationException::withMessages([
+                'confirmation_phrase' => __('validation.required', ['attribute' => isset($rule['id']) ? 'rules.'.$rule['id'].'.confirmation_phrase' : 'confirmation_phrase']),
+            ]);
+        }
     }
 }

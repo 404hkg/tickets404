@@ -1,11 +1,14 @@
 import {api} from "./client";
 import {GenericDataResponse, IdParam} from "../types";
 
+export type CommunityRulePhraseMode = "SINGLE" | "PER_RULE";
+
 export interface CommunityRule {
     id: number;
     title: string;
     body: string;
     short_reminder: string;
+    confirmation_phrase: string | null;
     is_group_only: boolean;
     is_active: boolean;
     sort_order: number;
@@ -15,11 +18,12 @@ export interface CommunityRule {
 export interface CommunityRuleSettings {
     is_enabled: boolean;
     confirmation_phrase: string;
+    phrase_mode: CommunityRulePhraseMode;
     rules_version: number;
 }
 
-export type CommunityRuleInput = Pick<CommunityRule, "title" | "body" | "short_reminder" | "is_group_only" | "is_active">;
-export type CommunityRuleSettingsInput = Pick<CommunityRuleSettings, "is_enabled"> & {confirmation_phrase: string};
+export type CommunityRuleInput = Pick<CommunityRule, "title" | "body" | "short_reminder" | "confirmation_phrase" | "is_group_only" | "is_active">;
+export type CommunityRuleSettingsInput = Pick<CommunityRuleSettings, "is_enabled" | "confirmation_phrase" | "phrase_mode">;
 
 const base = (eventId: IdParam) => `events/${eventId}/community-rules`;
 
