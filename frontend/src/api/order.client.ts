@@ -23,6 +23,7 @@ export interface AttendeeDetails extends OrderDetails {
 
 export interface FinaliseOrderPayload {
     order: OrderDetails,
+    individual_attendee_details?: boolean,
     products: (AttendeeDetails & {
         product_price_id: number | string,
         ferry_sailings?: Partial<Record<FerryDirection, number | null>>,

@@ -97,7 +97,8 @@ class ProductQuestionRule extends BaseQuestionRule
                 $this->getProductIdFromProductPriceId((int) $productRequestData['product_price_id'])
             );
 
-            if ($productDomainObject->getProductType() === ProductType::TICKET->name && ! $this->skipBasicAttendeeValidation) {
+            if ($productDomainObject->getProductType() === ProductType::TICKET->name
+                && (! $this->skipBasicAttendeeValidation || in_array($this->data['individual_attendee_details'] ?? false, [true, 1, '1'], true))) {
                 $validationMessages = [
                     ...$validationMessages,
                     ...$this->validateBasicTicketFields($productRequestData, $productIndex),

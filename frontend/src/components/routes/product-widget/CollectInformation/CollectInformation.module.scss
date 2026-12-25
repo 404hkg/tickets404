@@ -62,15 +62,15 @@ $transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   border-top: 1px solid var(--checkout-border, #F3F4F6);
 }
 
-.copyDetailsMultiple {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.copyLabel {
-  flex-shrink: 0;
+.ferryGuestHeader {
+  font-family: $font-display;
+  font-size: 1.125rem;
+  font-weight: 700;
+  padding: 12px 16px;
+  border: 1px solid var(--checkout-accent-muted, var(--mantine-color-gray-3));
+  border-left: 4px solid var(--checkout-accent, var(--mantine-primary-color-filled));
+  border-radius: $radius-sm;
+  background: var(--checkout-accent-soft, var(--mantine-color-gray-0));
   color: var(--checkout-text-primary, #111827);
 }
 

@@ -18,6 +18,7 @@ class CompleteOrderRequest extends BaseRequest
                 'order.last_name' => ['required', 'string', 'max:40', new PersonNameRule],
                 'order.email' => ['required', 'email'],
                 'order.email_confirmation' => ['required', 'email', 'same:order.email'],
+                'individual_attendee_details' => ['sometimes', 'boolean'],
                 'order.questions' => ['array'],
                 'order.address' => ['array'],
                 'order.address.address_line_1' => ['nullable', 'string', 'max:255'],

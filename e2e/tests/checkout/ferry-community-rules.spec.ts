@@ -1,9 +1,82 @@
 import {test, expect} from '../../fixtures';
-import {createLiveEventWithFreeTicket, createLiveEventWithPaidTicket, enableOfflinePayments} from '../../api/factory';
+import {createLiveEventWithFreeTicket, createLiveEventWithPaidTicket, enableOfflinePayments, setAttendeeDetailsCollection} from '../../api/factory';
 import {CheckoutPage} from '../../pages/checkout.page';
 import {CommunityRulesPage} from '../../pages/community-rules.page';
 import {API_BASE_URL} from '../../utils/env';
 import {uniqueEmail} from '../../utils/unique';
+
+for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
+  for (const mode of ['buyer', 'names', 'emails'] as const) {
+    test(`group checkout uses ${mode} details with ${collection} collection`, async ({page, api, account, playwright}) => {
+      const event = await createLiveEventWithFreeTicket(api, account.organizerId);
+      await setAttendeeDetailsCollection(api, event.eventId, collection);
+      await api.createQuestion(event.eventId, {
+        title: 'Meal preference', type: 'SINGLE_LINE_TEXT', belongs_to: 'PRODUCT',
+        product_ids: [event.productId], required: true, is_hidden: false,
+      });
+      const request = await playwright.request.newContext({
+        baseURL: API_BASE_URL,
+        ignoreHTTPSErrors: true,
+        extraHTTPHeaders: {Authorization: ['Bearer', account.token].join(' '), Accept: 'application/json'},
+      });
+      const create = async (path: string, data: object) => {
+        const response = await request.post(`events/${event.eventId}/${path}`, {data});
+        expect(response.ok(), await response.text()).toBeTruthy();
+        return (await response.json()).data;
+      };
+      const pier = await create('ferry/piers', {name: 'North Pier', colour: '#123456', symbol: 'star'});
+      const sailing = await create('ferry/sailings', {
+        direction: 'OUTBOUND', departs_at: '2030-07-01 10:00:00', departure_pier_id: pier.id,
+        arrival_label: 'Island', boat_name: 'Group boat', capacity: 2, staff_hold: 0, price: 0,
+      });
+      const buyerEmail = uniqueEmail('group-buyer');
+      const guestEmails = [uniqueEmail('group-alex'), uniqueEmail('group-sam')];
+      const checkout = new CheckoutPage(page);
+      await checkout.gotoPublicEvent(event.eventId, event.slug);
+      await checkout.setFirstProductQuantity(2);
+      await checkout.continueToCheckout();
+      await checkout.fillOrderDetails({firstName: 'Ferry', lastName: 'Buyer', email: buyerEmail});
+      const individual = page.getByLabel('Add individual names/emails for my group');
+      await expect(individual).not.toBeChecked();
+      await expect(page.getByLabel(/^First Name/)).toHaveCount(1);
+      if (mode !== 'buyer') {
+        await individual.check();
+        for (const [index, [first, last]] of [['Alex', 'Chan'], ['Sam', 'Lee']].entries()) {
+          await page.getByLabel(/^First Name/).nth(index + 1).fill(first);
+          await page.getByLabel(/^Last Name/).nth(index + 1).fill(last);
+          if (mode === 'emails') {
+            await page.getByLabel(/^Email Address/).nth(index + 1).fill(guestEmails[index]);
+            await page.getByLabel(/^Confirm Email Address/).nth(index + 1).fill(guestEmails[index]);
+          }
+        }
+      }
+      await page.getByLabel(/^Meal preference/).nth(0).fill('Vegetarian');
+      await page.getByLabel(/^Meal preference/).nth(1).fill('Vegan');
+      await page.getByLabel('Same boats for everyone in my group').uncheck();
+      for (const label of mode === 'buyer' ? ['Guest 1', 'Guest 2'] : ['Alex Chan', 'Sam Lee']) {
+        await expect(page.getByText(label, {exact: true})).toBeVisible();
+      }
+      await page.getByRole('radio', {name: /Group boat/}).nth(0).check();
+      await page.getByRole('radio', {name: /Group boat/}).nth(1).check();
+      const completed = page.waitForRequest(request => request.method() === 'PUT' && /\/public\/events\/\d+\/order\/[^/]+$/.test(new URL(request.url()).pathname));
+      await checkout.completeFreeOrder();
+      const payload = (await completed).postDataJSON();
+      expect(payload.products.map((product: {questions: {response: {answer: string}}[]}) => product.questions[0].response.answer))
+        .toEqual(['Vegetarian', 'Vegan']);
+      const response = await request.get(`events/${event.eventId}/ferry/sailings/${sailing.id}/bookings`);
+      expect(response.ok(), await response.text()).toBeTruthy();
+      const bookings = (await response.json()).data;
+      expect(bookings.map((booking: {attendee_name: string; email: string}) => [booking.attendee_name, booking.email]))
+        .toEqual(mode === 'buyer'
+          ? [['Ferry Buyer', buyerEmail], ['Ferry Buyer', buyerEmail]]
+          : [['Alex Chan', mode === 'emails' ? guestEmails[0] : buyerEmail], ['Sam Lee', mode === 'emails' ? guestEmails[1] : buyerEmail]]);
+      const csv = await request.get(`events/${event.eventId}/ferry/sailings/${sailing.id}/bookings/export`);
+      expect(csv.ok()).toBeTruthy();
+      expect(await csv.text()).toContain(mode === 'buyer' ? buyerEmail : 'Alex Chan');
+      await request.dispose();
+    });
+  }
+}
 
 test('defaults to shared ferry selection for one guest', async ({page, api, account, playwright}) => {
   const event = await createLiveEventWithFreeTicket(api, account.organizerId);
@@ -141,7 +214,7 @@ test('selects ferries for each guest and agrees to rules before completing the o
   await checkout.gotoPublicEvent(event.eventId, event.slug);
   await checkout.setFirstProductQuantity(2);
   await checkout.continueToCheckout();
-  await checkout.fillOrderAndAttendees({firstName: 'Ferry', lastName: 'Buyer', email: uniqueEmail('ferry')}, 2);
+  await checkout.fillOrderDetails({firstName: 'Ferry', lastName: 'Buyer', email: uniqueEmail('ferry')});
   const sameBoats = page.getByLabel('Same boats for everyone in my group');
   await expect(sameBoats).toBeChecked();
   await expect(page.getByRole('radio', {name: /Paid boat/})).toBeEnabled();
@@ -241,7 +314,7 @@ test('switches phrase modes and checks each applicable rule during checkout', as
   await checkout.gotoPublicEvent(event.eventId, event.slug);
   await checkout.setFirstProductQuantity(2);
   await checkout.continueToCheckout();
-  await checkout.fillOrderAndAttendees({firstName: 'Ferry', lastName: 'Buyer', email: uniqueEmail('rule-phrases')}, 2);
+  await checkout.fillOrderDetails({firstName: 'Ferry', lastName: 'Buyer', email: uniqueEmail('rule-phrases')});
   await page.getByRole('button', {name: 'Continue to community rules'}).click();
 
   await expect(page.getByText('Leave no trace', {exact: true})).toBeVisible();

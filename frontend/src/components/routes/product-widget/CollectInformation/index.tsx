@@ -5,8 +5,8 @@ import {
     Button,
     Checkbox,
     NativeSelect,
-    SegmentedControl,
     Skeleton,
+    Switch,
     Text,
     TextInput,
     Tooltip
@@ -92,8 +92,8 @@ export const CollectInformation = () => {
     const products = productCategories?.flatMap(category => category.products);
     const requireBillingAddress = event?.settings?.require_billing_address;
     const isPerOrderCollection = event?.settings?.attendee_details_collection_method === 'PER_ORDER';
-    const allowCopyToAllAttendees = event?.settings?.allow_copy_details_to_all_attendees ?? true;
     const [copyOption, setCopyOption] = useState<'none' | 'first' | 'all'>('none');
+    const [individualDetails, setIndividualDetails] = useState(false);
     const [ferrySelections, setFerrySelections] = useState<FerrySelections>({});
     const [ruleStep, setRuleStep] = useState(-1);
     const [agreedRuleIds, setAgreedRuleIds] = useState<number[]>([]);
@@ -148,6 +148,7 @@ export const CollectInformation = () => {
                 email_confirmation: (value, values, path) => {
                     const index = parseInt(path.split('.')[1]);
                     const product = values.products[index];
+                    if (getTicketAttendeeIndices().length > 1 && !individualDetails) return null;
                     if (product && product.email !== value) {
                         return t`Email addresses do not match`;
                     }
@@ -435,14 +436,23 @@ export const CollectInformation = () => {
             products: values.products.map((product: any, index: number) => {
                 const {questions: productQuestions, ...productValues} = product;
                 const editProductQuestions = answeredQuestions(productQuestions);
+                const useGroupDefaults = ticketIndices.length > 1 && ticketIndices.includes(index);
+                const contact = useGroupDefaults ? {
+                    first_name: (individualDetails && product.first_name.trim()) || values.order.first_name,
+                    last_name: (individualDetails && product.last_name.trim()) || values.order.last_name,
+                    email: (individualDetails && product.email.trim()) || values.order.email,
+                    email_confirmation: (individualDetails && product.email.trim()) ? product.email_confirmation : values.order.email,
+                } : {};
                 return {
                     ...(editingFerries ? {
                         ...productValues,
                         ...(editProductQuestions.length > 0 ? {questions: editProductQuestions} : {}),
                     } : product),
+                    ...contact,
                     ...(ticketIndices.includes(index) && hasFerries ? {ferry_sailings: ferrySelections[index]} : {}),
                 };
             }),
+            ...(ticketIndices.length > 1 && individualDetails ? {individual_attendee_details: true} : {}),
             ...(requirements.community_rules.settings.is_enabled ? {
                 community_rules: {
                     agreed_rule_ids: [...new Set(agreedRuleIds)],
@@ -495,7 +505,12 @@ export const CollectInformation = () => {
                 }
                 return !isPerOrderCollection ? {...product, ...orderPrefill} : product;
             });
-            if (editingFerries) setFerrySelections(existingSelections);
+            if (editingFerries) {
+                setFerrySelections(existingSelections);
+                setIndividualDetails(prefilledProducts.some((product: any) => ticketProductIds.has(product.product_id) && (
+                    product.first_name !== order?.first_name || product.last_name !== order?.last_name || product.email !== order?.email
+                )));
+            }
 
             form.setValues({
                 ...form.values,
@@ -661,14 +676,14 @@ export const CollectInformation = () => {
                         <TextInput
                             withAsterisk
                             label={t`First Name`}
-                            placeholder={t`First name`}
+                            placeholder={totalTicketAttendees > 1 ? form.values.order.first_name || t`First name` : t`First name`}
                             disabled={isLocked('first_name')}
                             {...form.getInputProps("order.first_name")}
                         />
                         <TextInput
                             withAsterisk
                             label={t`Last Name`}
-                            placeholder={t`Last Name`}
+                            placeholder={totalTicketAttendees > 1 ? form.values.order.last_name || t`Last Name` : t`Last Name`}
                             disabled={isLocked('last_name')}
                             {...form.getInputProps("order.last_name")}
                         />
@@ -679,7 +694,7 @@ export const CollectInformation = () => {
                             withAsterisk
                             type={"email"}
                             label={t`Email Address`}
-                            placeholder={t`Email Address`}
+                            placeholder={totalTicketAttendees > 1 ? form.values.order.email || t`Email Address` : t`Email Address`}
                             disabled={isLocked('email')}
                             rightSection={isEmailValid(form.values.order.email) ? <EmailCheckIcon/> : null}
                             {...form.getInputProps("order.email")}
@@ -688,16 +703,27 @@ export const CollectInformation = () => {
                             withAsterisk
                             type={"email"}
                             label={t`Confirm Email Address`}
-                            placeholder={t`Confirm Email Address`}
+                            placeholder={totalTicketAttendees > 1 ? form.values.order.email || t`Confirm Email Address` : t`Confirm Email Address`}
                             disabled={isLocked('email')}
                             rightSection={isEmailValid(form.values.order.email_confirmation) ? <EmailCheckIcon/> : null}
                             {...form.getInputProps("order.email_confirmation")}
                         />
                     </InputGroup>
 
-                    {orderRequiresAttendeeDetails && !isPerOrderCollection && totalTicketAttendees > 0 && !lock && (
+                    {orderRequiresAttendeeDetails && totalTicketAttendees > 1 && (
                         <div className={classes.copyDetailsSection}>
-                            {totalTicketAttendees === 1 ? (
+                            <Switch
+                                label={t`Add individual names/emails for my group`}
+                                checked={individualDetails}
+                                onChange={event => {
+                                    setIndividualDetails(event.currentTarget.checked);
+                                    form.clearErrors();
+                                }}
+                            />
+                        </div>
+                    )}
+                    {orderRequiresAttendeeDetails && !isPerOrderCollection && totalTicketAttendees === 1 && !lock && (
+                        <div className={classes.copyDetailsSection}>
                                 <Tooltip
                                     label={t`Fill in your details above first`}
                                     disabled={areOrderDetailsComplete()}
@@ -714,29 +740,6 @@ export const CollectInformation = () => {
                                         />
                                     </div>
                                 </Tooltip>
-                            ) : (
-                                <div className={classes.copyDetailsMultiple}>
-                                    <Text size="sm" c="dimmed"
-                                          className={classes.copyLabel}>{t`Copy my details to:`}</Text>
-                                    <Tooltip
-                                        label={t`Fill in your details above first`}
-                                        disabled={areOrderDetailsComplete()}
-                                        withArrow
-                                    >
-                                        <SegmentedControl
-                                            size="xs"
-                                            value={copyOption}
-                                            onChange={handleCopyOptionChange}
-                                            disabled={!areOrderDetailsComplete()}
-                                            data={[
-                                                {label: t`None`, value: 'none'},
-                                                {label: t`First attendee`, value: 'first'},
-                                                ...(allowCopyToAllAttendees ? [{label: t`All attendees`, value: 'all'}] : []),
-                                            ]}
-                                        />
-                                    </Tooltip>
-                                </div>
-                            )}
                         </div>
                     )}
 
@@ -806,7 +809,8 @@ export const CollectInformation = () => {
 
                 {orderItems?.map(orderItem => {
                     const product = products?.find(product => product!.id === orderItem.product_id);
-                    const productRequiresDetails = product?.product_type === 'TICKET' && !isPerOrderCollection;
+                    const productRequiresDetails = product?.product_type === 'TICKET'
+                        && (totalTicketAttendees > 1 ? individualDetails : !isPerOrderCollection);
                     const productHasQuestions = productQuestions?.some(question => question.product_ids?.includes(orderItem.product_id));
 
                     if (!product) {
@@ -874,14 +878,14 @@ export const CollectInformation = () => {
                                                 <>
                                                     <InputGroup>
                                                         <TextInput
-                                                            withAsterisk
+                                                            withAsterisk={totalTicketAttendees === 1}
                                                             label={t`First Name`}
                                                             placeholder={t`First name`}
                                                             disabled={isLocked('first_name')}
                                                             {...form.getInputProps(`products.${currentProductIndex}.first_name`)}
                                                         />
                                                         <TextInput
-                                                            withAsterisk
+                                                            withAsterisk={totalTicketAttendees === 1}
                                                             label={t`Last Name`}
                                                             placeholder={t`Last Name`}
                                                             disabled={isLocked('last_name')}
@@ -891,7 +895,7 @@ export const CollectInformation = () => {
 
                                                     <InputGroup>
                                                         <TextInput
-                                                            withAsterisk
+                                                            withAsterisk={totalTicketAttendees === 1}
                                                             type={"email"}
                                                             label={t`Email Address`}
                                                             placeholder={t`Email Address`}
@@ -901,7 +905,7 @@ export const CollectInformation = () => {
                                                             {...form.getInputProps(`products.${currentProductIndex}.email`)}
                                                         />
                                                         <TextInput
-                                                            withAsterisk
+                                                            withAsterisk={totalTicketAttendees === 1}
                                                             type={"email"}
                                                             label={t`Confirm Email Address`}
                                                             placeholder={t`Confirm Email Address`}
@@ -942,6 +946,14 @@ export const CollectInformation = () => {
                 {hasFerries && <CheckoutFerries
                     requirements={requirements}
                     indices={ticketIndices}
+                    names={individualDetails && ticketIndices.some(index => {
+                        const attendee = form.values.products[index];
+                        return attendee && (attendee.first_name.trim() || attendee.last_name.trim())
+                            && (attendee.first_name !== form.values.order.first_name || attendee.last_name !== form.values.order.last_name);
+                    }) ? Object.fromEntries(ticketIndices.map(index => {
+                        const attendee = form.values.products[index];
+                        return [index, `${attendee?.first_name.trim() || form.values.order.first_name} ${attendee?.last_name.trim() || form.values.order.last_name}`.trim()];
+                    })) : {}}
                     selections={ferrySelections}
                     timezone={event?.timezone || 'UTC'}
                     currency={event?.currency || 'USD'}
