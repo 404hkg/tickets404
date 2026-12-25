@@ -9,6 +9,7 @@ use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\FerryBookingRepository;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Services\Domain\Ferry\FerrySailingChangeNotificationService;
+use HiEvents\Services\Domain\Ferry\FerryTicketDetailsService;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -17,6 +18,33 @@ use Tests\TestCase;
 
 class FerrySailingChangeNotificationServiceTest extends TestCase
 {
+    public function test_moved_guest_mail_is_queued_only_after_commit(): void
+    {
+        Mail::fake();
+        $recipient = (object) ['id' => 4, 'email' => 'guest@example.com', 'order_email' => 'buyer@example.com', 'locale' => 'en'];
+        $bookingRepository = Mockery::mock(FerryBookingRepository::class);
+        $bookingRepository->shouldReceive('notificationRecipient')->once()->with(10, 5)->andReturn($recipient);
+        $details = Mockery::mock(FerryTicketDetailsService::class);
+        $details->shouldReceive('forAttendee')->once()->with(10, 4)->andReturn([['direction' => 'OUTBOUND']]);
+        $details->shouldReceive('communityRuleReminders')->once()->with(10)->andReturn([]);
+        $event = (new EventDomainObject)->setId(10)->setTitle('Island Event')->setTimezone('UTC');
+        $eventRepository = Mockery::mock(EventRepositoryInterface::class);
+        $eventRepository->shouldReceive('loadRelation')->once()->with(Mockery::type(Relationship::class))->andReturnSelf();
+        $eventRepository->shouldReceive('findById')->once()->with(10)->andReturn($event);
+        $callback = null;
+        DB::shouldReceive('afterCommit')->once()->andReturnUsing(function ($registered) use (&$callback) {
+            $callback = $registered;
+        });
+
+        (new FerrySailingChangeNotificationService($bookingRepository, $eventRepository, $details))
+            ->queueMovedGuestAfterCommit(10, 5, ['id' => 1], ['id' => 2]);
+        Mail::assertNothingOutgoing();
+        $callback();
+        Mail::assertQueued(FerrySailingChangedMail::class, 1);
+        Mail::assertQueued(FerrySailingChangedMail::class, fn ($mail) => $mail->hasTo('guest@example.com')
+            && $mail->content()->with['newSailing']['id'] === 2);
+    }
+
     public function test_change_mail_omits_blank_locations_for_both_directions(): void
     {
         $event = (new EventDomainObject)->setId(10)->setTitle('Island Event')->setTimezone('UTC');
@@ -75,7 +103,7 @@ class FerrySailingChangeNotificationServiceTest extends TestCase
             'arrival_label' => 'New arrival',
             'boat_name' => 'New boat',
         ];
-        (new FerrySailingChangeNotificationService($bookingRepository, $eventRepository))
+        (new FerrySailingChangeNotificationService($bookingRepository, $eventRepository, Mockery::mock(FerryTicketDetailsService::class)))
             ->queueAfterCommit(10, 8, $old, $new, 'Updated timetable');
 
         Mail::assertQueued(FerrySailingChangedMail::class, 2);

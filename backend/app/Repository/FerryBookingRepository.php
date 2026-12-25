@@ -9,6 +9,14 @@ use Illuminate\Validation\ValidationException;
 
 class FerryBookingRepository
 {
+    public function notificationRecipient(int $eventId, int $bookingId): ?object
+    {
+        return $this->activeBookings($eventId)
+            ->join('attendees', 'attendees.id', '=', 'attendee_ferry_bookings.attendee_id')
+            ->where('attendee_ferry_bookings.id', $bookingId)
+            ->first(['attendees.id', 'attendees.email', 'attendees.locale', 'orders.email as order_email']);
+    }
+
     public function activeBookings(int $eventId): Builder
     {
         return DB::table('attendee_ferry_bookings')
