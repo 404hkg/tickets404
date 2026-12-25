@@ -205,7 +205,7 @@ class FerryCheckoutPaymentGuardTest extends TestCase
                 'first_name' => 'Buyer', 'last_name' => 'Example', 'email' => 'buyer@example.test',
                 'email_confirmation' => 'buyer@example.test', 'ferry_sailings' => ['OUTBOUND' => $this->sailingId],
             ]],
-            'community_rules' => ['agreed_rule_ids' => [$ruleId], 'rule_confirmation_phrases' => [$ruleId => ['invalid']]],
+            'community_rules' => ['agreed_rule_ids' => [], 'rule_confirmation_phrases' => [$ruleId => ['invalid']]],
         ];
         $base = "/public/events/{$this->eventId}/order/{$this->orderShortId}";
         $query = '?session_identifier='.self::SESSION;
@@ -216,6 +216,7 @@ class FerryCheckoutPaymentGuardTest extends TestCase
         $payload['community_rules']['rule_confirmation_phrases'] = [$ruleId => '  RESPECT EVERYONE  '];
         $this->putJson($base.$query, $payload)->assertOk();
         $this->assertSame('', DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->value('confirmation_phrase'));
+        $this->assertSame([$ruleId], json_decode(DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->value('agreed_rule_ids'), true));
 
         foreach (['{}', json_encode((object) [$ruleId => 'Wrong'])] as $phrases) {
             DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->update([

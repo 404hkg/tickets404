@@ -186,9 +186,14 @@ export const CollectInformation = () => {
     const phraseMatches = (actual: string, expected: string) => actual.trim().toLowerCase() === expected.trim().toLowerCase();
     const singlePhraseValid = () => confirmationPhrase.trim().toLocaleLowerCase()
         === requirements?.community_rules.settings.confirmation_phrase.trim().toLocaleLowerCase();
+    const ruleRequiresPhrase = (rule: typeof applicableRules[number]) => perRuleMode
+        && !rule.is_group_only && !!rule.confirmation_phrase?.trim();
     const rulePhraseValid = (rule: typeof applicableRules[number]) => rule.is_group_only
         || !rule.confirmation_phrase?.trim()
         || phraseMatches(ruleConfirmationPhrases[rule.id] ?? '', rule.confirmation_phrase);
+    const ruleAgreed = (rule: typeof applicableRules[number]) => ruleRequiresPhrase(rule)
+        ? rulePhraseValid(rule)
+        : agreedRuleIds.includes(rule.id);
     const rulesKey = JSON.stringify([requirements?.community_rules.settings, applicableRules]);
     useEffect(() => {
         setRuleStep(-1);
@@ -413,9 +418,8 @@ export const CollectInformation = () => {
                 return;
             }
             if (ruleStep < applicableRules.length
-                || applicableRules.some(rule => !agreedRuleIds.includes(rule.id))
-                || (perRuleMode ? applicableRules.some(rule => !rulePhraseValid(rule))
-                    : !singlePhraseValid())) return;
+                || applicableRules.some(rule => !ruleAgreed(rule))
+                || (!perRuleMode && !singlePhraseValid())) return;
         }
         setCheckoutErrors([]);
         const answeredQuestions = (entries: any[] | undefined) =>
@@ -957,7 +961,7 @@ export const CollectInformation = () => {
                         <Text size="sm">{t`${ruleStep + 1} of ${applicableRules.length}`}</Text>
                         <Text fw={700} size="lg">{applicableRules[ruleStep].title}</Text>
                         <Text style={{whiteSpace: 'pre-wrap'}}>{applicableRules[ruleStep].body}</Text>
-                        <Checkbox
+                        {!ruleRequiresPhrase(applicableRules[ruleStep]) && <Checkbox
                             mt="md"
                             label={t`I agree`}
                             checked={agreedRuleIds.includes(applicableRules[ruleStep].id)}
@@ -967,15 +971,14 @@ export const CollectInformation = () => {
                                     ? [...new Set([...agreedRuleIds, id])]
                                     : agreedRuleIds.filter(ruleId => ruleId !== id));
                             }}
-                        />
-                        {perRuleMode && !applicableRules[ruleStep].is_group_only && !!applicableRules[ruleStep].confirmation_phrase?.trim() && <TextInput
+                        />}
+                        {ruleRequiresPhrase(applicableRules[ruleStep]) && <TextInput
                             mt="md"
                             label={t`Type the confirmation phrase: ${applicableRules[ruleStep].confirmation_phrase}`}
                             value={ruleConfirmationPhrases[applicableRules[ruleStep].id] ?? ''}
                             onChange={event => setRuleConfirmationPhrases({...ruleConfirmationPhrases, [applicableRules[ruleStep].id]: event.currentTarget.value})}
                         />}
-                        <Button type="button" mt="md" disabled={!agreedRuleIds.includes(applicableRules[ruleStep].id)
-                            || (perRuleMode && !rulePhraseValid(applicableRules[ruleStep]))}
+                        <Button type="button" mt="md" disabled={!ruleAgreed(applicableRules[ruleStep])}
                                 onClick={() => setRuleStep(ruleStep + 1)}>{t`Next`}</Button>
                     </> : <>
                         <Text>{t`You agree for yourself and are responsible for informing everyone in your group.`}</Text>
@@ -994,7 +997,7 @@ export const CollectInformation = () => {
                         loading={mutation.isPending}
                         disabled={!!ineligibleAnswer || !ferryValid || (ruleStep >= 0 && ruleStep < applicableRules.length)
                             || (ruleStep >= applicableRules.length && applicableRules.length > 0
-                                && (perRuleMode ? applicableRules.some(rule => !rulePhraseValid(rule))
+                                && (perRuleMode ? applicableRules.some(rule => !ruleAgreed(rule))
                                     : !singlePhraseValid()))}
                         type="submit"
                         rightSection={previewOrder?.is_payment_required ? <IconArrowRight size={18}/> : undefined}
