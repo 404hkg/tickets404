@@ -139,6 +139,7 @@ class CompleteOrderHandler
                 $orderAnswers,
                 $orderData->community_rules,
                 $isResubmission,
+                $orderData->individual_attendee_details,
             );
 
             if ($orderData->order->questions) {
@@ -190,6 +191,7 @@ class CompleteOrderHandler
         array $orderAnswers,
         ?array $communityRules,
         bool $isResubmission,
+        bool $individualAttendeeDetails,
     ): void {
         $inserts = [];
         $createdProductData = collect();
@@ -201,7 +203,8 @@ class CompleteOrderHandler
 
         $this->validateProductPriceIdsMatchOrder($order, $productsPrices);
 
-        $isPerOrderCollection = $eventSettings->getAttendeeDetailsCollectionMethod() === AttendeeDetailsCollectionMethod::PER_ORDER->name;
+        $isPerOrderCollection = ! $individualAttendeeDetails
+            && $eventSettings->getAttendeeDetailsCollectionMethod() === AttendeeDetailsCollectionMethod::PER_ORDER->name;
         $this->validateTicketProductsCount($order, $orderProducts);
 
         $existingAttendees = $isResubmission

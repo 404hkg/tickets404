@@ -117,10 +117,18 @@ export class CheckoutPage {
   }
 
   async fillAttendee(position: number, details: BuyerDetails): Promise<void> {
+    const individual = this.surface.getByLabel('Add individual names/emails for my group');
+    if (await individual.count() && !await individual.isChecked()) {
+      await individual.check();
+    }
     await this.fillContact(position, details);
   }
 
   async fillOrderAndAttendees(details: BuyerDetails, attendeeCount: number): Promise<void> {
+    const individual = this.surface.getByLabel('Add individual names/emails for my group');
+    if (await individual.count() && !await individual.isChecked()) {
+      await individual.check();
+    }
     await expect(this.surface.getByLabel(/^First Name/)).toHaveCount(attendeeCount + 1);
     for (let index = 0; index <= attendeeCount; index++) {
       await this.fillContact(index, details);

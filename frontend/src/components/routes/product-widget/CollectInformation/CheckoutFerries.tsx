@@ -4,6 +4,7 @@ import {useState} from "react";
 import {CheckoutRequirements, FerryDirection} from "../../../../api/order.client.ts";
 import {formatDateWithLocale} from "../../../../utilites/dates.ts";
 import {formatCurrency} from "../../../../utilites/currency.ts";
+import classes from "./CollectInformation.module.scss";
 
 export type FerrySelections = Record<number, Partial<Record<FerryDirection, number>>>;
 
@@ -24,9 +25,10 @@ export const ferrySelectionsValid = (
     });
 });
 
-export const CheckoutFerries = ({requirements, indices, selections, onChange, timezone, currency}: {
+export const CheckoutFerries = ({requirements, indices, names, selections, onChange, timezone, currency}: {
     requirements: CheckoutRequirements;
     indices: number[];
+    names: Record<number, string>;
     selections: FerrySelections;
     onChange: (selections: FerrySelections) => void;
     timezone: string;
@@ -65,7 +67,7 @@ export const CheckoutFerries = ({requirements, indices, selections, onChange, ti
             onChange={event => setSame(event.currentTarget.checked)}
         />}
         {(sameBoats ? indices.slice(0, 1) : indices).map((index, guestIndex) => <Stack key={index} gap="sm">
-            {!sameBoats && <Text fw={600}>{t`Guest ${guestIndex + 1}`}</Text>}
+            {!sameBoats && <Text className={classes.ferryGuestHeader}>{names[index] || t`Guest ${guestIndex + 1}`}</Text>}
             {directions.map(direction => requirements.sailings[direction].length > 0 && <Stack key={direction} gap="xs">
                 <Text fw={600}>{direction === 'OUTBOUND' ? t`Getting there` : t`Getting back`}</Text>
                 {requirements.sailings[direction].map(sailing => {

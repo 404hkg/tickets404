@@ -70,7 +70,10 @@ test.describe('price bands', () => {
     await picker.continueToDetails();
     await expect(page.getByTestId('inline-order-summary')).toContainText(money(premiumPrice + BASE_PRICE));
 
-    const cardLabels = await page.getByText(/^Premium Seat · Stalls · /).allInnerTexts();
+    await page.getByLabel('Add individual names/emails for my group').check();
+    const cards = page.getByText(/^Premium Seat · Stalls · /);
+    await expect(cards).toHaveCount(2);
+    const cardLabels = await cards.allInnerTexts();
     expect([...cardLabels].sort()).toEqual([`Premium Seat · ${PREMIUM_LABEL}`, `Premium Seat · ${STANDARD_LABEL}`]);
     const email = uniqueEmail('bands');
     await checkout.fillOrderDetails({firstName: 'Order', lastName: 'Owner', email});

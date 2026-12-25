@@ -17,5 +17,6 @@ class CompleteOrderDTO extends BaseDTO
         public Collection $products,
         public int $event_id,
         public ?array $community_rules = null,
+        public bool $individual_attendee_details = false,
     ) {}
 }
