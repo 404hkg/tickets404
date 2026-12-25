@@ -323,7 +323,7 @@ class FerryCheckoutTest extends TestCase
 
         try {
             $this->saveRequirements(['OUTBOUND' => $this->sailingId], [
-                'agreed_rule_ids' => [$ruleId, $checkboxId],
+                'agreed_rule_ids' => [$checkboxId],
                 'rule_confirmation_phrases' => [$ruleId => 'wrong'],
             ]);
             $this->fail('Expected confirmation phrase validation');
@@ -331,13 +331,26 @@ class FerryCheckoutTest extends TestCase
             $this->assertArrayHasKey('community_rules', $exception->errors());
         }
 
+        try {
+            $this->saveRequirements(['OUTBOUND' => $this->sailingId], [
+                'agreed_rule_ids' => [],
+                'rule_confirmation_phrases' => [$ruleId => 'Respect everyone'],
+            ]);
+            $this->fail('Expected checkbox agreement validation');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('community_rules', $exception->errors());
+        }
+
         $this->saveRequirements(['OUTBOUND' => $this->sailingId], [
-            'agreed_rule_ids' => [$ruleId, $checkboxId],
+            'agreed_rule_ids' => [$checkboxId],
             'confirmation_phrase' => 'Ignored global phrase',
             'rule_confirmation_phrases' => [$ruleId => '  RESPECT everyone  '],
         ]);
         $agreement = DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->first();
         $this->assertSame('', $agreement->confirmation_phrase);
+        $this->assertEqualsCanonicalizing([$ruleId, $checkboxId], json_decode($agreement->agreed_rule_ids, true));
+        $this->assertSame(3, (int) $agreement->rules_version);
+        $this->assertNotNull($agreement->accepted_at);
         $this->assertSame([$ruleId => 'RESPECT everyone'], json_decode($agreement->rule_confirmation_phrases, true));
         app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
 

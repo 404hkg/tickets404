@@ -168,10 +168,15 @@ test('selects ferries for each guest and agrees to rules before completing the o
   await page.getByLabel('I agree').check();
   await page.getByRole('button', {name: 'Next'}).click();
   await expect(page.getByText('Look after your group', {exact: true})).toBeVisible();
+  await expect(page.getByRole('button', {name: 'Next'})).toBeDisabled();
   await page.getByLabel('I agree').check();
   await page.getByRole('button', {name: 'Next'}).click();
+  await expect(page.getByLabel('I agree')).toHaveCount(0);
+  await expect(page.getByRole('button', {name: 'Complete Order'})).toBeDisabled();
+  await page.getByLabel(/Type the confirmation phrase/).fill('incorrect');
   await expect(page.getByRole('button', {name: 'Complete Order'})).toBeDisabled();
   await page.getByLabel(/Type the confirmation phrase/).fill('  RESPECT THE ISLAND  ');
+  await expect(page.getByRole('button', {name: 'Complete Order'})).toBeEnabled();
 
   await page.route(/\/public\/events\/\d+\/order\/[^/]+$/, route => route.fulfill({
     status: 422,
@@ -240,21 +245,24 @@ test('switches phrase modes and checks each applicable rule during checkout', as
   await page.getByRole('button', {name: 'Continue to community rules'}).click();
 
   await expect(page.getByText('Leave no trace', {exact: true})).toBeVisible();
-  await page.getByLabel('I agree').check();
+  await expect(page.getByLabel('I agree')).toHaveCount(0);
   await expect(page.getByRole('button', {name: 'Next'})).toBeDisabled();
   await page.getByLabel(/Type the confirmation phrase/).fill('incorrect');
   await expect(page.getByRole('button', {name: 'Next'})).toBeDisabled();
   await page.getByLabel(/Type the confirmation phrase/).fill('  KEEP IT CLEAN  ');
+  await expect(page.getByRole('button', {name: 'Next'})).toBeEnabled();
   await page.getByRole('button', {name: 'Next'}).click();
 
   await expect(page.getByText('Protect wildlife', {exact: true})).toBeVisible();
-  await page.getByLabel('I agree').check();
+  await expect(page.getByLabel('I agree')).toHaveCount(0);
   await expect(page.getByRole('button', {name: 'Next'})).toBeDisabled();
   await page.getByLabel(/Type the confirmation phrase/).fill('  GIVE THEM SPACE  ');
+  await expect(page.getByRole('button', {name: 'Next'})).toBeEnabled();
   await page.getByRole('button', {name: 'Next'}).click();
 
   await expect(page.getByText('Look after your group', {exact: true})).toBeVisible();
   await expect(page.getByLabel(/Type the confirmation phrase/)).toHaveCount(0);
+  await expect(page.getByRole('button', {name: 'Next'})).toBeDisabled();
   await page.getByLabel('I agree').check();
   await page.getByRole('button', {name: 'Next'}).click();
   await expect(page.getByLabel(/Type the confirmation phrase/)).toHaveCount(0);
@@ -262,7 +270,7 @@ test('switches phrase modes and checks each applicable rule during checkout', as
   const completed = page.waitForRequest(request => request.method() === 'PUT' && /\/public\/events\/\d+\/order\/[^/]+$/.test(new URL(request.url()).pathname));
   await checkout.completeFreeOrder();
   const payload = (await completed).postDataJSON().community_rules;
-  expect(payload.agreed_rule_ids).toEqual([first.id, second.id, group.id]);
+  expect(payload.agreed_rule_ids).toEqual([group.id]);
   expect(payload.rule_confirmation_phrases[first.id].trim()).toBe('KEEP IT CLEAN');
   expect(payload.rule_confirmation_phrases[second.id].trim()).toBe('GIVE THEM SPACE');
   expect(payload.rule_confirmation_phrases[group.id]).toBeUndefined();

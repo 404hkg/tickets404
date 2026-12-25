@@ -428,6 +428,17 @@ class FerryCheckoutService
         $rules = $this->applicableRules($order->getEventId(), $attendeeCount);
         $submittedPhrases = $input['rule_confirmation_phrases'] ?? [];
 
+        if (($settings->phrase_mode ?? 'SINGLE') === 'PER_RULE') {
+            foreach ($rules as $rule) {
+                if (! filter_var($rule->is_group_only, FILTER_VALIDATE_BOOLEAN)
+                    && is_string($rule->confirmation_phrase)
+                    && trim($rule->confirmation_phrase) !== '') {
+                    $ruleIds[] = (int) $rule->id;
+                }
+            }
+            $ruleIds = array_values(array_unique($ruleIds));
+        }
+
         if (! $this->agreementVerifier->matches($settings, $rules, $ruleIds, $phrase, $submittedPhrases)) {
             throw ValidationException::withMessages([
                 'community_rules' => __('Please acknowledge all required community rules and enter the confirmation phrase.'),
