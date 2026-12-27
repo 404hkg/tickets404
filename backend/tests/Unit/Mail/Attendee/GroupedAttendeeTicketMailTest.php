@@ -2,6 +2,8 @@
 
 namespace Tests\Unit\Mail\Attendee;
 
+use DOMDocument;
+use DOMXPath;
 use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
@@ -10,6 +12,8 @@ use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\Status\OrderStatus;
+use HiEvents\Helper\Currency;
+use HiEvents\Helper\Url;
 use HiEvents\Mail\Attendee\AttendeeTicketMail;
 use Illuminate\Support\Collection;
 use Tests\TestCase;
@@ -56,6 +60,7 @@ class GroupedAttendeeTicketMailTest extends TestCase
             ->setId(10)
             ->setAccountId(1)
             ->setTitle('Jazz Nights')
+            ->setCurrency('HKD')
             ->setTimezone('UTC')
             ->setEventOccurrences(collect([$this->firstDate, $this->secondDate]));
 
@@ -65,21 +70,58 @@ class GroupedAttendeeTicketMailTest extends TestCase
             ->setStatus(OrderStatus::COMPLETED->name);
     }
 
-    public function test_grouped_mail_lists_every_ticket_with_its_own_date_and_link(): void
+    public function test_complete_grouped_mail_has_one_order_button_and_one_card_per_ticket(): void
     {
         $attendees = collect([
             $this->attendee(101, 'a_first', $this->firstDate),
             $this->attendee(102, 'a_second', $this->secondDate),
         ]);
 
+        $this->order->setAttendees($attendees);
         $html = $this->mail($attendees)->render();
 
         $this->assertStringContainsString('Thu, Nov 5, 2026', $html);
         $this->assertStringContainsString('Thu, Nov 12, 2026', $html);
         $this->assertStringContainsString('Late show', $html);
+        $this->assertStringContainsString($this->orderUrl(), $html);
+        $this->assertSame(1, substr_count($html, 'View Tickets'));
+        $this->assertSame(1, substr_count($html, 'class="button button-primary"'));
+        $this->assertStringNotContainsString('/product/10/a_first', $html);
+        $this->assertStringNotContainsString('/product/10/a_second', $html);
+        $this->assertSame(2, substr_count($html, 'border: 1px solid #e5e7eb'));
+        $this->assertLessThan(strpos($html, 'Date &amp; Time:'), strpos($html, 'View Tickets'));
+        $this->assertSame(2, substr_count($html, 'General Admission'));
+    }
+
+    public function test_partial_grouped_mail_never_links_to_order_and_retains_each_ticket_link(): void
+    {
+        $first = $this->attendee(101, 'a_first', $this->firstDate);
+        $second = $this->attendee(102, 'a_second', $this->secondDate);
+        $other = $this->attendee(103, 'a_other', $this->secondDate);
+        $this->order->setAttendees(collect([$first, $second, $other]));
+
+        $html = $this->mail(collect([$first, $second]))->render();
+
+        $this->assertStringNotContainsString($this->orderUrl(), $html);
         $this->assertStringContainsString('/product/10/a_first', $html);
         $this->assertStringContainsString('/product/10/a_second', $html);
-        $this->assertSame(2, substr_count($html, 'General Admission'));
+        $this->assertStringNotContainsString('/product/10/a_other', $html);
+        $this->assertSame(2, substr_count($html, 'border: 1px solid #e5e7eb'));
+        $this->assertSame(1, substr_count($html, 'class="button button-primary"'));
+    }
+
+    public function test_grouped_mail_requires_exact_order_attendee_ids(): void
+    {
+        $first = $this->attendee(101, 'a_first', $this->firstDate);
+        $second = $this->attendee(102, 'a_second', $this->secondDate);
+        $other = $this->attendee(103, 'a_other', $this->secondDate);
+        $mail = $this->mail(collect([$first, $second]));
+
+        $this->assertNull($mail->content()->with['orderUrl']);
+        $this->order->setAttendees(collect([$first, $other]));
+        $this->assertNull($mail->content()->with['orderUrl']);
+        $this->order->setAttendees(collect([$second, $first]));
+        $this->assertSame($this->orderUrl(), $mail->content()->with['orderUrl']);
     }
 
     public function test_grouped_mail_uses_plural_subject(): void
@@ -95,6 +137,10 @@ class GroupedAttendeeTicketMailTest extends TestCase
     public function test_single_ticket_mail_keeps_singular_subject_and_one_link(): void
     {
         $attendee = $this->attendee(101, 'a_first', $this->firstDate);
+        $this->order->setAttendees(collect([
+            $attendee,
+            $this->attendee(102, 'a_other', $this->secondDate),
+        ]));
         $mail = new AttendeeTicketMail(
             order: $this->order,
             attendee: $attendee,
@@ -105,7 +151,14 @@ class GroupedAttendeeTicketMailTest extends TestCase
         );
 
         $this->assertSame('🎟️ Your Ticket for Jazz Nights', $mail->envelope()->subject);
-        $this->assertSame(1, substr_count($mail->render(), '/product/10/a_first'));
+        $html = $mail->render();
+        $this->assertSame(1, substr_count($html, '/product/10/a_first'));
+        $this->assertSame(1, substr_count($html, 'View Ticket'));
+        $this->assertSame(1, substr_count($html, 'class="button button-primary"'));
+        $this->assertSame(1, substr_count($html, 'border: 1px solid #e5e7eb'));
+        $this->assertStringNotContainsString($this->orderUrl(), $html);
+        $this->assertStringNotContainsString('/product/10/a_other', $html);
+        $this->assertLessThan(strpos($html, 'Date &amp; Time:'), strpos($html, 'View Ticket'));
     }
 
     public function test_ticket_mail_renders_ferry_booking_and_community_reminders(): void
@@ -123,6 +176,15 @@ class GroupedAttendeeTicketMailTest extends TestCase
                 'arrives_at' => '2026-11-05T11:00:00+00:00',
                 'arrival_label' => 'Island',
                 'boat_name' => 'Sea Star',
+                'price' => 0,
+            ], [
+                'direction' => 'RETURN',
+                'departure_pier' => ['name' => 'Central Pier', 'symbol' => 'circle', 'colour' => '#123456', 'is_tbc' => false],
+                'departs_at' => '2026-11-05T12:00:00+00:00',
+                'arrives_at' => null,
+                'arrival_label' => 'Island',
+                'boat_name' => null,
+                'price' => 12,
             ]],
             communityRuleReminders: [['id' => 1, 'title' => 'Respect', 'short_reminder' => 'Be kind']],
         );
@@ -134,6 +196,16 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertStringContainsString('Island', $html);
         $this->assertStringContainsString('Sea Star', $html);
         $this->assertStringContainsString('Be kind', $html);
+        $this->assertSame(1, substr_count($html, 'border: 1px solid #e5e7eb'));
+        $this->assertSame(1, substr_count($html, 'border-top: 1px solid #e5e7eb'));
+        $this->assertStringNotContainsString(Currency::format(0, 'HKD'), $html);
+        $this->assertStringContainsString(Currency::format(12, 'HKD'), $html);
+        $this->assertLessThan(strpos($html, 'Community reminders'), strpos($html, 'Ferry sailings'));
+
+        $document = new DOMDocument;
+        @$document->loadHTML($html);
+        $xpath = new DOMXPath($document);
+        $this->assertSame(1, $xpath->query('//div[contains(@style, "border: 1px solid #e5e7eb")]/div[contains(@style, "border-top: 1px solid #e5e7eb") and contains(., "Ferry sailings")]')->length);
     }
 
     public function test_ticket_mail_omits_empty_ferry_and_community_sections(): void
@@ -225,6 +297,11 @@ class GroupedAttendeeTicketMailTest extends TestCase
             occurrence: $attendees->first()->getEventOccurrence(),
             attendees: $attendees,
         );
+    }
+
+    private function orderUrl(): string
+    {
+        return sprintf(Url::getFrontEndUrlFromConfig(Url::ORDER_SUMMARY), 10, 'o_short');
     }
 
     private function attendee(int $id, string $shortId, EventOccurrenceDomainObject $occurrence): AttendeeDomainObject

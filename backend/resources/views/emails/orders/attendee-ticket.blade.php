@@ -32,6 +32,10 @@
 
 {{ __('Please find your ticket details below.') }}
 
+<x-mail::button :url="$orderUrl ?? $tickets[0]['ticketUrl']">
+{{ $orderUrl ? __('View Tickets') : __('View Ticket') }}
+</x-mail::button>
+
 @foreach($tickets as $ticket)
 @php
     $attendee = $ticket['attendee'];
@@ -51,8 +55,10 @@
     $productTitle = $attendee->getProduct()?->getTitle();
     $ferryBookings = $ticket['ferryBookings'];
 @endphp
-@if($startFormatted || $venueName || $addressString || $productTitle)
 <div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 16px; margin: 16px 0; line-height: 1.6;">
+@if(count($tickets) > 1)
+<strong>{{ trim($attendee->getFirstName() . ' ' . $attendee->getLastName()) }}</strong><br>
+@endif
 @if($startFormatted)
 <strong>{{ __('Date & Time:') }}</strong> {{ $startFormatted }}@if($endFormatted) – {{ $endFormatted }}@endif<br>
 @if($occurrence?->getLabel())
@@ -69,11 +75,12 @@
 <strong>{{ __('Seat:') }}</strong> {{ $attendee->getSeatLabel() }}<br>
 @endif
 <strong>{{ __('Attendee:') }}</strong> {{ trim($attendee->getFirstName() . ' ' . $attendee->getLastName()) }}
-</div>
+@if(count($tickets) > 1 && !$orderUrl)
+<br><a href="{{ $ticket['ticketUrl'] }}">{{ __('View Ticket') }}</a>
 @endif
 
 @if($ferryBookings !== [])
-<div style="border: 1px solid #dbeafe; border-radius: 6px; padding: 14px; margin: 12px 0; line-height: 1.6;">
+<div style="border-top: 1px solid #e5e7eb; margin-top: 12px; padding-top: 12px;">
 <strong>{{ __('Ferry sailings') }}</strong><br>
 @foreach($ferryBookings as $booking)
 <strong>{{ $booking['direction'] === 'OUTBOUND' ? __('Outbound ferry') : __('Return ferry') }}:</strong>
@@ -88,17 +95,13 @@
 {{ Carbon::parse($booking['departs_at'])->setTimezone($tz)->format('M j, g:i A') }}
 @if($booking['arrives_at']) ({{ Carbon::parse($booking['arrives_at'])->setTimezone($tz)->format('g:i A') }})@endif
 @if($booking['boat_name']) · {{ $booking['boat_name'] }}@endif<br>
-@if(isset($booking['price']))
+@if(isset($booking['price']) && (float) $booking['price'] > 0)
 {{ Currency::format($booking['price'], $event->getCurrency()) }}<br>
 @endif
 @endforeach
 </div>
 @endif
-
-<x-mail::button :url="$ticket['ticketUrl']">
-{{ __('View Ticket') }}
-</x-mail::button>
-
+</div>
 @endforeach
 
 @if($communityRuleReminders !== [])
