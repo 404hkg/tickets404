@@ -64,6 +64,19 @@
 @endforeach
 @endif
 
+@foreach($groupRecaps ?? [] as $recap)
+## {{ __('Group ferry recap') }}
+@foreach($recap as $entry)
+@php $sailing = $entry['sailing']; @endphp
+**{{ $sailing['direction'] === 'OUTBOUND' ? __('Outbound ferry') : __('Return ferry') }} — {{ trans_choice(':count guest|:count guests', count($entry['names']), ['count' => count($entry['names'])]) }}:** {{ $sailing['departure_pier']['name'] }}@if($sailing['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif, {{ $formatDateTime($sailing['departs_at']) }}<br>
+@if(!$entry['countOnly'])
+@foreach($entry['names'] as $name)
+- {{ $name }}
+@endforeach
+@endif
+@endforeach
+@endforeach
+
 @if(!empty($reminders))
 ## {{ __('Community reminders') }}
 @foreach($reminders as $rule)

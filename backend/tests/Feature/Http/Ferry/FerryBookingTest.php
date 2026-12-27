@@ -5,7 +5,9 @@ namespace Tests\Feature\Http\Ferry;
 use HiEvents\DomainObjects\Enums\Role;
 use HiEvents\Mail\Ferry\FerrySailingChangedMail;
 use HiEvents\Models\User;
+use HiEvents\Repository\FerryBookingRepository;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
+use HiEvents\Services\Domain\Ferry\FerryTicketDetailsService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -220,6 +222,31 @@ class FerryBookingTest extends TestCase
             'target_sailing_id' => $this->sailing(), 'notify_guest' => true,
         ], $this->headers())->assertOk();
         Mail::assertQueued(FerrySailingChangedMail::class, fn ($mail) => $mail->hasTo('buyer@example.com'));
+    }
+
+    public function test_notification_queries_exclude_cancelled_deleted_and_released_guests_and_bookings(): void
+    {
+        $booking = $this->booking('RESERVED', now()->addHour(), 'Alice');
+        $order = $booking['order'];
+        $alice = DB::table('attendees')->where('order_id', $order)->value('id');
+        $this->insertAttendee($order, $this->productId, $this->priceId, $this->occurrenceId, 'CANCELLED');
+        $this->insertAttendee($order, $this->productId, $this->priceId, $this->occurrenceId, 'ACTIVE', true);
+        $this->insertAttendee($order, $this->productId, $this->priceId, $this->occurrenceId);
+        $guests = DB::table('attendees')->where('order_id', $order)->orderBy('id')->get();
+        foreach ($guests->skip(1) as $guest) {
+            DB::table('attendee_ferry_bookings')->insert([
+                'event_id' => $this->eventId, 'order_id' => $order, 'attendee_id' => $guest->id,
+                'direction' => 'OUTBOUND', 'ferry_sailing_id' => $this->sailingId, 'price' => 0,
+                'status' => $guest->id === $guests->last()->id ? 'RELEASED' : 'RESERVED',
+                'created_at' => now(), 'updated_at' => now(),
+            ]);
+        }
+
+        $repository = app(FerryBookingRepository::class);
+        $this->assertEquals([$alice], $repository->notificationRecipients($this->eventId, sailingId: $this->sailingId)->pluck('id')->all());
+        $this->assertEquals([$alice, $guests->last()->id], $repository->notificationOrderAttendees($this->eventId, [$order])->pluck('id')->all());
+        $details = app(FerryTicketDetailsService::class)->forAttendees($this->eventId, $guests->pluck('id')->all());
+        $this->assertEquals([$alice], array_keys($details));
     }
 
     public function test_move_notification_is_not_queued_when_disabled_omitted_or_move_fails(): void
