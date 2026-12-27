@@ -147,7 +147,7 @@ class FerrySailingChangeNotificationServiceTest extends TestCase
         $recipients = collect([
             (object) ['id' => 4, 'order_id' => 20, 'email' => 'one@example.com', 'locale' => 'en'],
             (object) ['id' => 5, 'order_id' => 21, 'email' => 'ONE@example.com', 'locale' => 'fr'],
-            (object) ['id' => 6, 'order_id' => 22, 'email' => 'two@example.com', 'locale' => 'fr'],
+            (object) ['id' => 6, 'order_id' => 22, 'email' => '  ', 'order_email' => 'two@example.com', 'locale' => 'fr'],
         ]);
         $bookingRepository = Mockery::mock(FerryBookingRepository::class);
         $bookingRepository->shouldReceive('notificationRecipients')->once()->with(10, null, 8)->andReturn($recipients);
@@ -183,6 +183,7 @@ class FerrySailingChangeNotificationServiceTest extends TestCase
             ->queueAfterCommit(10, 8, $old, $new, 'Updated timetable');
 
         Mail::assertQueued(FerrySailingChangedMail::class, 2);
+        Mail::assertQueued(FerrySailingChangedMail::class, fn ($mail) => $mail->hasTo('two@example.com'));
         Mail::assertQueued(FerrySailingChangedMail::class, fn ($mail) => $mail->content()->with['oldSailing'] === $old
             && $mail->content()->with['newSailing'] === $new
             && $mail->content()->with['changeNote'] === 'Updated timetable'
