@@ -29,6 +29,8 @@ test.describe('multi-ticket checkout', () => {
     await checkout.setQuantityForProduct(secondProductTitle, 1);
     await checkout.continueToCheckout();
 
+    await expect(page.getByLabel(/^First Name/).first()).toBeVisible();
+    await page.getByLabel('Add individual names/emails for my group').check();
     await checkout.fillOrderDetails({ firstName: 'Multi', lastName: 'Buyer', email: buyerEmail });
     for (const [index, attendee] of attendees.entries()) {
       const blockIndex = index + 1;

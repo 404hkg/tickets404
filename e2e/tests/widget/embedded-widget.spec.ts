@@ -76,6 +76,7 @@ test.describe('embedded widget', () => {
     await expect(checkoutFrame.getByRole('heading', { name: 'Your Details' })).toBeVisible();
     await checkout.fillOrderDetails(buyer);
     await checkout.fillFirstAttendee(buyer);
+    await expect(checkoutFrame.getByLabel(/^First Name/)).toHaveCount(2);
     await checkout.completeFreeOrder();
 
     await expect(checkoutFrame.getByText(`You're going to ${event.title}`)).toBeVisible();
