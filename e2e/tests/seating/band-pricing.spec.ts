@@ -70,7 +70,7 @@ test.describe('price bands', () => {
     await picker.continueToDetails();
     await expect(page.getByTestId('inline-order-summary')).toContainText(money(premiumPrice + BASE_PRICE));
 
-    await page.getByLabel('Add individual names/emails for my group').check();
+    await page.getByLabel('Add names for each guest').check();
     const cards = page.getByText(/^Premium Seat · Stalls · /);
     await expect(cards).toHaveCount(2);
     const cardLabels = await cards.allInnerTexts();
