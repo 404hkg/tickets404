@@ -290,6 +290,24 @@ class FerryBookingTest extends TestCase
             && str_contains($mail->render(), '2 guests'));
     }
 
+    public function test_sailing_edit_notifies_guest_using_buyer_email_fallback(): void
+    {
+        Mail::fake();
+        $booking = $this->booking('RESERVED', now()->addHour(), 'Alice');
+        DB::table('attendees')->where('order_id', $booking['order'])->update(['email' => null]);
+        DB::table('orders')->where('id', $booking['order'])->update(['email' => 'buyer@example.com']);
+
+        $this->putJson($this->base()."/sailings/{$this->sailingId}", [
+            'direction' => 'OUTBOUND', 'departs_at' => '2030-06-01T10:00:00+00:00',
+            'departure_pier_id' => $this->pierId, 'arrival_label' => 'Island',
+            'capacity' => 5, 'staff_hold' => 1, 'notify_guests' => true,
+        ], $this->headers())->assertOk();
+
+        Mail::assertQueued(FerrySailingChangedMail::class, 1);
+        Mail::assertQueued(FerrySailingChangedMail::class, fn ($mail) => $mail->hasTo('buyer@example.com')
+            && array_column($mail->content()->with['sailings'], 'sailing_id') === [$this->sailingId]);
+    }
+
     public function test_move_notification_is_not_queued_when_disabled_omitted_or_move_fails(): void
     {
         Mail::fake();
