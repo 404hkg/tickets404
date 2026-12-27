@@ -72,7 +72,9 @@ class FerrySailingChangeNotificationServiceTest extends TestCase
             }
             $html = $mail->render();
 
-            return str_contains($html, 'Group ferry recap')
+            return $mail->content()->with['sailings'] === []
+                && ! str_contains($html, 'Ferry sailings')
+                && str_contains($html, 'Group ferry recap')
                 && str_contains($html, 'Outbound ferry')
                 && str_contains($html, 'Return ferry')
                 && str_contains($html, '2 guests')
@@ -87,6 +89,7 @@ class FerrySailingChangeNotificationServiceTest extends TestCase
 
                 return $mail->hasTo($personal)
                     && ! str_contains($html, 'Group ferry recap')
+                    && str_contains($html, 'Ferry sailings')
                     && ! str_contains($html, 'Alice Smith')
                     && ! str_contains($html, 'Bob smith')
                     && str_contains($html, 'Outbound ferry')
@@ -94,6 +97,38 @@ class FerrySailingChangeNotificationServiceTest extends TestCase
                     && str_contains($html, 'Be kind');
             });
         }
+    }
+
+    public function test_recap_does_not_hide_personal_sailings_from_another_order(): void
+    {
+        Mail::fake();
+        $guests = collect([
+            (object) ['id' => 4, 'order_id' => 20, 'first_name' => 'Alice', 'last_name' => 'Smith', 'email' => 'buyer@example.com', 'order_email' => 'buyer@example.com', 'locale' => 'en'],
+            (object) ['id' => 5, 'order_id' => 20, 'first_name' => 'Bob', 'last_name' => 'Smith', 'email' => 'buyer@example.com', 'order_email' => 'buyer@example.com', 'locale' => 'en'],
+            (object) ['id' => 6, 'order_id' => 21, 'first_name' => 'Alice', 'last_name' => 'Smith', 'email' => 'buyer@example.com', 'order_email' => 'buyer@example.com', 'locale' => 'en'],
+        ]);
+        $outbound = ['direction' => 'OUTBOUND', 'sailing_id' => 8, 'departure_pier' => ['name' => 'Central', 'is_tbc' => false], 'departs_at' => '2030-06-01T10:00:00+00:00', 'arrives_at' => null, 'arrival_label' => null, 'boat_name' => null];
+        $personal = array_replace($outbound, ['sailing_id' => 9, 'departure_pier' => ['name' => 'Other Pier', 'is_tbc' => false]]);
+        $bookings = Mockery::mock(FerryBookingRepository::class);
+        $bookings->shouldReceive('notificationRecipients')->once()->with(10, null, 8)->andReturn($guests->only([0, 2]));
+        $bookings->shouldReceive('notificationOrderAttendees')->once()->with(10, [20, 21])->andReturn($guests);
+        $details = Mockery::mock(FerryTicketDetailsService::class);
+        $details->shouldReceive('forAttendees')->once()->with(10, [4, 5, 6])->andReturn([4 => [$outbound], 5 => [$outbound], 6 => [$personal]]);
+        $details->shouldReceive('communityRuleReminders')->once()->with(10)->andReturn([]);
+        $event = (new EventDomainObject)->setId(10)->setTitle('Island Event')->setTimezone('UTC');
+        $events = Mockery::mock(EventRepositoryInterface::class);
+        $events->shouldReceive('loadRelation')->once()->andReturnSelf();
+        $events->shouldReceive('findById')->once()->with(10)->andReturn($event);
+        DB::shouldReceive('afterCommit')->once()->andReturnUsing(fn ($callback) => $callback());
+
+        (new FerrySailingChangeNotificationService($bookings, $events, $details))
+            ->queueAfterCommit(10, 8, $outbound, $outbound, null);
+
+        Mail::assertQueued(FerrySailingChangedMail::class, 1);
+        Mail::assertQueued(FerrySailingChangedMail::class, fn ($mail) => $mail->content()->with['sailings'] === [$personal]
+            && str_contains($mail->render(), 'Ferry sailings')
+            && str_contains($mail->render(), 'Other Pier')
+            && str_contains($mail->render(), 'Group ferry recap'));
     }
 
     public function test_moved_guest_mail_is_queued_only_after_commit(): void

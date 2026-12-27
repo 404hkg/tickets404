@@ -59,7 +59,7 @@ class FerrySailingChangeNotificationService
             if ($email !== '') {
                 $key = mb_strtolower($email);
                 $recipients[$key] ??= ['email' => $email, 'locale' => $attendee->locale ?? 'en', 'attendees' => [], 'groups' => []];
-                $recipients[$key]['attendees'][$attendee->id] = true;
+                $recipients[$key]['attendees'][$attendee->id] = $attendee->order_id;
                 if ($isGroup && ($sameEmail || ($buyerEmail !== '' && $key === mb_strtolower($buyerEmail)))) {
                     $recipients[$key]['groups'][$attendee->order_id] = $buyerEmail;
                 }
@@ -82,8 +82,10 @@ class FerrySailingChangeNotificationService
         $reminders = $this->ticketDetails->communityRuleReminders($eventId);
         foreach ($recipients as $recipient) {
             $personalSailings = [];
-            foreach (array_keys($recipient['attendees']) as $attendeeId) {
-                array_push($personalSailings, ...($sailings[$attendeeId] ?? []));
+            foreach ($recipient['attendees'] as $attendeeId => $orderId) {
+                if (! array_key_exists($orderId, $recipient['groups'])) {
+                    array_push($personalSailings, ...($sailings[$attendeeId] ?? []));
+                }
             }
             $recaps = [];
             foreach ($recipient['groups'] as $orderId => $buyerEmail) {

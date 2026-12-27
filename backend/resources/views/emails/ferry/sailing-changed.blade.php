@@ -43,7 +43,7 @@
 {{ $changeNote }}
 @endif
 
-@if($sailings !== null)
+@if(!empty($sailings))
 ## {{ __('Ferry sailings') }}
 @foreach($sailings as $sailing)
 **{{ $sailing['direction'] === 'OUTBOUND' ? __('Outbound ferry') : __('Return ferry') }}:**<br>
