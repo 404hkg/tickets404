@@ -249,6 +249,47 @@ class FerryBookingTest extends TestCase
         $this->assertEquals([$alice], array_keys($details));
     }
 
+    public function test_moving_a_guest_notifies_the_guest_and_buyer_with_the_correct_recap(): void
+    {
+        Mail::fake();
+        $booking = $this->booking('RESERVED', now()->addHour(), 'Alice');
+        $order = $booking['order'];
+        $alice = DB::table('attendees')->where('order_id', $order)->value('id');
+        DB::table('orders')->where('id', $order)->update(['email' => 'buyer@example.com']);
+        DB::table('attendees')->where('id', $alice)->update(['email' => 'alice@example.com']);
+        $this->insertAttendee($order, $this->productId, $this->priceId, $this->occurrenceId);
+        $bob = DB::table('attendees')->where('order_id', $order)->where('id', '!=', $alice)->value('id');
+        DB::table('attendees')->where('id', $bob)->update(['first_name' => 'Bob', 'last_name' => 'Example', 'email' => 'buyer@example.com']);
+        $return = $this->sailing(direction: 'RETURN');
+        foreach ([$alice, $bob] as $guest) {
+            foreach (['OUTBOUND' => $this->sailingId, 'RETURN' => $return] as $direction => $sailingId) {
+                if ($guest === $alice && $direction === 'OUTBOUND') {
+                    continue;
+                }
+                DB::table('attendee_ferry_bookings')->insert([
+                    'event_id' => $this->eventId, 'order_id' => $order, 'attendee_id' => $guest,
+                    'direction' => $direction, 'ferry_sailing_id' => $sailingId, 'price' => 0,
+                    'status' => 'RESERVED', 'created_at' => now(), 'updated_at' => now(),
+                ]);
+            }
+        }
+        $target = $this->sailing();
+        $this->putJson($this->base()."/bookings/{$booking['booking']}/move", [
+            'target_sailing_id' => $target, 'notify_guest' => true,
+        ], $this->headers())->assertOk();
+
+        Mail::assertQueued(FerrySailingChangedMail::class, 2);
+        Mail::assertQueued(FerrySailingChangedMail::class, fn ($mail) => $mail->hasTo('alice@example.com')
+            && array_column($mail->content()->with['sailings'], 'sailing_id') === [$target, $return]
+            && ! str_contains($mail->render(), 'Group ferry recap')
+            && ! str_contains($mail->render(), 'Bob Example'));
+        Mail::assertQueued(FerrySailingChangedMail::class, fn ($mail) => $mail->hasTo('buyer@example.com')
+            && str_contains($mail->render(), 'Group ferry recap')
+            && str_contains($mail->render(), 'Alice Example')
+            && str_contains($mail->render(), 'Bob Example')
+            && str_contains($mail->render(), '2 guests'));
+    }
+
     public function test_move_notification_is_not_queued_when_disabled_omitted_or_move_fails(): void
     {
         Mail::fake();

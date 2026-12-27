@@ -60,7 +60,7 @@ class FerrySailingChangeNotificationService
                 $key = mb_strtolower($email);
                 $recipients[$key] ??= ['email' => $email, 'locale' => $attendee->locale ?? 'en', 'attendees' => [], 'groups' => []];
                 $recipients[$key]['attendees'][$attendee->id] = true;
-                if ($isGroup && $sameEmail) {
+                if ($isGroup && ($sameEmail || ($buyerEmail !== '' && $key === mb_strtolower($buyerEmail)))) {
                     $recipients[$key]['groups'][$attendee->order_id] = $buyerEmail;
                 }
             }

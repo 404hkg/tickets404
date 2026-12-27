@@ -28,6 +28,7 @@ class FerrySailingChangeNotificationServiceTest extends TestCase
             'edit different emails' => [false, 'different-email'],
             'move different emails' => [true, 'different-email'],
             'edit buyer also affected' => [false, 'buyer-affected'],
+            'move buyer only' => [true, 'buyer-affected'],
         ];
     }
 
@@ -64,7 +65,7 @@ class FerrySailingChangeNotificationServiceTest extends TestCase
             $service->queueAfterCommit(10, 8, $outbound, $outbound, null);
         }
 
-        Mail::assertQueued(FerrySailingChangedMail::class, $sameEmail ? 1 : ($move ? 2 : ($type === 'buyer-affected' ? 2 : 3)));
+        Mail::assertQueued(FerrySailingChangedMail::class, $sameEmail || ($move && $type === 'buyer-affected') ? 1 : ($move ? 2 : ($type === 'buyer-affected' ? 2 : 3)));
         Mail::assertQueued(FerrySailingChangedMail::class, function ($mail) use ($type) {
             if (! $mail->hasTo('buyer@example.com') && ! $mail->hasTo('BUYER@example.com')) {
                 return false;
@@ -79,7 +80,7 @@ class FerrySailingChangeNotificationServiceTest extends TestCase
                     ? ! str_contains($html, 'Alice Smith')
                     : str_contains($html, 'Alice Smith') && str_contains($html, 'Bob smith'));
         });
-        if (! $sameEmail) {
+        if (! $sameEmail && ! ($move && $type === 'buyer-affected')) {
             $personal = $type === 'buyer-affected' ? 'bob@example.com' : 'alice@example.com';
             Mail::assertQueued(FerrySailingChangedMail::class, function ($mail) use ($personal) {
                 $html = $mail->render();
