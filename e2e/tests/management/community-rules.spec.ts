@@ -36,7 +36,7 @@ test('an organizer manages and copies event community rules', async ({ authedPag
   await expect(targetRules.rule(targetOnlyRule)).toHaveCount(0);
   await expect(targetRules.rule(editedRule)).toContainText('Edited rule body.');
   await expect(targetRules.rule(firstRule)).toContainText('First rule body.');
-  await expect(authedPage.getByLabel('Confirmation phrase')).toHaveValue(sourcePhrase);
+  await expect(authedPage.getByLabel('Confirmation phrase', { exact: true })).toHaveValue(sourcePhrase);
   await expect(authedPage.getByLabel('Enable community rules')).toBeChecked();
   await expect(targetRules.rows().nth(0)).toContainText(editedRule);
   await expect(targetRules.rows().nth(1)).toContainText(firstRule);

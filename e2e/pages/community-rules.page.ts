@@ -25,7 +25,7 @@ export class CommunityRulesPage {
       await enabledSwitch.uncheck();
     }
 
-    await this.page.getByLabel('Confirmation phrase').fill(phrase);
+    await this.page.getByLabel('Confirmation phrase', { exact: true }).fill(phrase);
     const [response] = await Promise.all([
       this.page.waitForResponse(response =>
         response.request().method() === 'PUT' &&
