@@ -39,7 +39,7 @@ import {useCheckoutPrefill, CheckoutPrefill} from "../../../../hooks/useCheckout
 import {UserGeneratedContent} from "../../../common/UserGeneratedContent";
 import {answersByQuestionId, findDisqualifyingQuestion, indexQuestions} from "../../../../utilites/questionLogic.ts";
 import {useGetCheckoutRequirements} from "../../../../queries/useGetCheckoutRequirements.ts";
-import {CheckoutFerries, ferrySelectionsValid, FerrySelections} from "./CheckoutFerries.tsx";
+import {CheckoutFerries, ferrySelectionsValid, FerrySelections, FerryWaitlistSelections} from "./CheckoutFerries.tsx";
 
 const LoadingSkeleton = () =>
     (
@@ -95,6 +95,7 @@ export const CollectInformation = () => {
     const [copyOption, setCopyOption] = useState<'none' | 'first' | 'all'>('none');
     const [individualDetails, setIndividualDetails] = useState(false);
     const [ferrySelections, setFerrySelections] = useState<FerrySelections>({});
+    const [ferryWaitlistSelections, setFerryWaitlistSelections] = useState<FerryWaitlistSelections>({});
     const [ruleStep, setRuleStep] = useState(-1);
     const [agreedRuleIds, setAgreedRuleIds] = useState<number[]>([]);
     const [confirmationPhrase, setConfirmationPhrase] = useState('');
@@ -446,6 +447,12 @@ export const CollectInformation = () => {
                     email: (individualDetails && product.email.trim()) || values.order.email,
                     email_confirmation: (individualDetails && product.email.trim()) ? product.email_confirmation : values.order.email,
                 } : {};
+                const requestedWaitlist = Object.fromEntries(
+                    Object.entries(ferryWaitlistSelections[index] ?? {}).filter(([direction, selection]) =>
+                        requirements.sailings[direction as 'OUTBOUND' | 'RETURN']
+                            .find(sailing => sailing.id === selection?.sailing_id)?.remaining_seats === 0,
+                    ),
+                );
                 return {
                     ...(editingFerries ? {
                         ...productValues,
@@ -453,6 +460,7 @@ export const CollectInformation = () => {
                     } : product),
                     ...contact,
                     ...(ticketIndices.includes(index) && hasFerries ? {ferry_sailings: ferrySelections[index]} : {}),
+                    ...(Object.keys(requestedWaitlist).length > 0 ? {ferry_waitlist: requestedWaitlist} : {}),
                 };
             }),
             ...(ticketIndices.length > 1 && individualDetails ? {individual_attendee_details: true} : {}),
@@ -958,6 +966,7 @@ export const CollectInformation = () => {
                         return [index, `${attendee?.first_name.trim() || form.values.order.first_name} ${attendee?.last_name.trim() || form.values.order.last_name}`.trim()];
                     })) : {}}
                     selections={ferrySelections}
+                    waitlistSelections={ferryWaitlistSelections}
                     timezone={event?.timezone || 'UTC'}
                     currency={event?.currency || 'USD'}
                     onChange={selections => {
@@ -965,6 +974,7 @@ export const CollectInformation = () => {
                         setRuleStep(-1);
                         setCheckoutErrors([]);
                     }}
+                    onWaitlistChange={setFerryWaitlistSelections}
                 />}
 
                 {checkoutErrors.length > 0 && <Card>
