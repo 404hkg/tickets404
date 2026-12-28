@@ -87,6 +87,32 @@ class PartialUpdateEventSettingsHandler
                     ?? $existingSettings->getPaymentLinksEnabled(),
                 'payment_link_expiry_hours' => $eventSettingsDTO->settings['payment_link_expiry_hours']
                     ?? $existingSettings->getPaymentLinkExpiryHours(),
+                'fps_proxy_type' => array_key_exists('fps_proxy_type', $eventSettingsDTO->settings)
+                    ? $eventSettingsDTO->settings['fps_proxy_type']
+                    : $existingSettings->getFpsProxyType(),
+                'fps_proxy_value' => array_key_exists('fps_proxy_value', $eventSettingsDTO->settings)
+                    ? $eventSettingsDTO->settings['fps_proxy_value']
+                    : $existingSettings->getFpsProxyValue(),
+                'fps_payee_name' => array_key_exists('fps_payee_name', $eventSettingsDTO->settings)
+                    ? $eventSettingsDTO->settings['fps_payee_name']
+                    : $existingSettings->getFpsPayeeName(),
+                'fps_qr_enabled' => $eventSettingsDTO->settings['fps_qr_enabled'] ?? $existingSettings->getFpsQrEnabled(),
+                'payme_qr_image_url' => array_key_exists('payme_qr_image_url', $eventSettingsDTO->settings)
+                    ? $eventSettingsDTO->settings['payme_qr_image_url']
+                    : $existingSettings->getPaymeQrImageUrl(),
+                'payme_paylink_url' => array_key_exists('payme_paylink_url', $eventSettingsDTO->settings)
+                    ? $eventSettingsDTO->settings['payme_paylink_url']
+                    : $existingSettings->getPaymePaylinkUrl(),
+                'payme_display_name' => array_key_exists('payme_display_name', $eventSettingsDTO->settings)
+                    ? $eventSettingsDTO->settings['payme_display_name']
+                    : $existingSettings->getPaymeDisplayName(),
+                'payme_instructions' => array_key_exists('payme_instructions', $eventSettingsDTO->settings)
+                    ? $eventSettingsDTO->settings['payme_instructions']
+                    : $existingSettings->getPaymeInstructions(),
+                'offline_payment_hold_hours' => $eventSettingsDTO->settings['offline_payment_hold_hours']
+                    ?? $existingSettings->getOfflinePaymentHoldHours(),
+                'offline_payment_reupload_hours' => $eventSettingsDTO->settings['offline_payment_reupload_hours']
+                    ?? $existingSettings->getOfflinePaymentReuploadHours(),
 
                 // Invoice settings
                 'enable_invoicing' => $eventSettingsDTO->settings['enable_invoicing'] ?? $existingSettings->getEnableInvoicing(),

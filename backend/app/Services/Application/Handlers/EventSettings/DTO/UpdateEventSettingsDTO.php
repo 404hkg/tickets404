@@ -54,6 +54,16 @@ class UpdateEventSettingsDTO extends BaseDTO
         public readonly bool $offline_payment_order_reference_enabled = true,
         public readonly bool $payment_links_enabled = false,
         public readonly int $payment_link_expiry_hours = 72,
+        public readonly ?string $fps_proxy_type = null,
+        public readonly ?string $fps_proxy_value = null,
+        public readonly ?string $fps_payee_name = null,
+        public readonly bool $fps_qr_enabled = false,
+        public readonly ?string $payme_qr_image_url = null,
+        public readonly ?string $payme_paylink_url = null,
+        public readonly ?string $payme_display_name = null,
+        public readonly ?string $payme_instructions = null,
+        public readonly int $offline_payment_hold_hours = 24,
+        public readonly int $offline_payment_reupload_hours = 12,
 
         // Invoice settings
         public readonly bool $enable_invoicing = false,

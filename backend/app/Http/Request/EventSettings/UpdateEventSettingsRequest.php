@@ -81,6 +81,16 @@ class UpdateEventSettingsRequest extends BaseRequest
             'offline_payment_order_reference_enabled' => ['boolean'],
             'payment_links_enabled' => ['boolean'],
             'payment_link_expiry_hours' => ['integer', 'min:1', 'max:720'],
+            'fps_proxy_type' => ['nullable', Rule::in(['FPS_ID', 'PHONE', 'EMAIL'])],
+            'fps_proxy_value' => ['nullable', 'string', 'max:255'],
+            'fps_payee_name' => ['nullable', 'string', 'max:255'],
+            'fps_qr_enabled' => ['boolean'],
+            'payme_qr_image_url' => ['nullable', 'url', 'max:2048'],
+            'payme_paylink_url' => ['nullable', 'url', 'max:2048'],
+            'payme_display_name' => ['nullable', 'string', 'max:255'],
+            'payme_instructions' => ['nullable', 'string', 'max:5000'],
+            'offline_payment_hold_hours' => ['integer', 'min:1', 'max:168'],
+            'offline_payment_reupload_hours' => ['integer', 'min:1', 'max:72'],
 
             // Invoice settings
             'enable_invoicing' => ['boolean'],

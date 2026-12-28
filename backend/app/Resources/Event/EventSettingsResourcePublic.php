@@ -70,6 +70,16 @@ class EventSettingsResourcePublic extends JsonResource
             'offline_payment_order_reference_enabled' => $this->getOfflinePaymentOrderReferenceEnabled(),
             'payment_links_enabled' => $this->getPaymentLinksEnabled(),
             'payment_link_expiry_hours' => $this->getPaymentLinkExpiryHours(),
+            'fps_proxy_type' => $this->getFpsProxyType(),
+            'fps_proxy_value' => $this->getFpsProxyValue(),
+            'fps_payee_name' => $this->getFpsPayeeName(),
+            'fps_qr_enabled' => $this->getFpsQrEnabled(),
+            'payme_qr_image_url' => $this->getPaymeQrImageUrl(),
+            'payme_paylink_url' => $this->getPaymePaylinkUrl(),
+            'payme_display_name' => $this->getPaymeDisplayName(),
+            'payme_instructions' => $this->getPaymeInstructions(),
+            'offline_payment_hold_hours' => $this->getOfflinePaymentHoldHours(),
+            'offline_payment_reupload_hours' => $this->getOfflinePaymentReuploadHours(),
 
             // Invoice settings
             'require_billing_address' => $this->getRequireBillingAddress(),
