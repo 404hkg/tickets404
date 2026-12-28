@@ -219,7 +219,18 @@ class FerryCheckoutService
         $existingBookings = DB::table('attendee_ferry_bookings')->where('order_id', $order->getId())
             ->whereIn('status', self::BOOKING_ACTIVE)->get()
             ->keyBy(fn ($booking) => $booking->attendee_id.':'.$booking->direction);
-        DB::table('attendee_ferry_bookings')->where('order_id', $order->getId())->delete();
+        $retainedIds = collect($selectedByDirection)->flatMap(
+            fn ($selections, $direction) => collect($selections)->map(function ($selection) use ($existingBookings, $direction) {
+                $previous = $existingBookings->get($selection['attendee']->id.':'.$direction);
+
+                return $selection['sailing_id'] !== null && $previous
+                    && (int) $previous->ferry_sailing_id === (int) $selection['sailing_id']
+                    ? $previous->id : null;
+            }),
+        )->filter()->all();
+        DB::table('attendee_ferry_bookings')->where('order_id', $order->getId())
+            ->whereIn('status', self::BOOKING_ACTIVE)->whereNotIn('id', $retainedIds)
+            ->update(['status' => 'RELEASED', 'updated_at' => now()]);
         foreach (['OUTBOUND', 'RETURN'] as $direction) {
             foreach ($selectedByDirection[$direction] as $selection) {
                 if ($selection['sailing_id'] === null) {
@@ -231,22 +242,29 @@ class FerryCheckoutService
                         'products' => __('Please select a sailing for each attendee.'),
                     ]);
                 }
+                $previous = $existingBookings->get($selection['attendee']->id.':'.$direction);
+                if ($previous && in_array($previous->id, $retainedIds, true)) {
+                    DB::table('attendee_ferry_bookings')->where('id', $previous->id)->update([
+                        'price' => filter_var($previous->price_fixed, FILTER_VALIDATE_BOOLEAN) ? $previous->price : $sailing->price,
+                        'status' => 'RESERVED',
+                        'updated_at' => now(),
+                    ]);
+
+                    continue;
+                }
                 if ($this->remainingSeats($order->getEventId(), $sailing) < 1) {
                     throw ValidationException::withMessages([
                         'products' => __('The selected ferry sailing is full.'),
                     ]);
                 }
-                $previous = $existingBookings->get($selection['attendee']->id.':'.$direction);
-                $fixedPrice = $previous && filter_var($previous->price_fixed, FILTER_VALIDATE_BOOLEAN)
-                    && (int) $previous->ferry_sailing_id === (int) $sailing->id;
                 DB::table('attendee_ferry_bookings')->insert([
                     'event_id' => $order->getEventId(),
                     'order_id' => $order->getId(),
                     'attendee_id' => $selection['attendee']->id,
                     'direction' => $direction,
                     'ferry_sailing_id' => $sailing->id,
-                    'price' => $fixedPrice ? $previous->price : $sailing->price,
-                    'price_fixed' => (bool) $fixedPrice,
+                    'price' => $sailing->price,
+                    'price_fixed' => false,
                     'status' => 'RESERVED',
                     'created_at' => now(),
                     'updated_at' => now(),
@@ -304,7 +322,11 @@ class FerryCheckoutService
                                 ->whereIn('orders.payment_status', ['PAYMENT_RECEIVED', 'NO_PAYMENT_REQUIRED'])
                                 ->where(function ($refund) {
                                     $refund->whereNull('orders.refund_status')
-                                        ->orWhere('orders.refund_status', '!=', 'REFUNDED');
+                                        ->orWhere('orders.refund_status', '!=', 'REFUNDED')
+                                        ->orWhereExists(fn ($requests) => $requests->selectRaw('1')->from('order_refund_requests')
+                                            ->whereColumn('order_refund_requests.order_id', 'orders.id')
+                                            ->where('order_refund_requests.status', 'COMPLETED')
+                                            ->where('order_refund_requests.keeps_ferry_bookings', true));
                                 });
                         });
                 })
@@ -400,7 +422,11 @@ class FerryCheckoutService
             ->whereIn('status', self::BOOKING_ACTIVE)
             ->whereIn('order_id', DB::table('orders')->select('id')->where(function ($query) {
                 $query->whereIn('status', ['CANCELLED', 'ABANDONED'])
-                    ->orWhere('refund_status', 'REFUNDED')
+                    ->orWhere(fn ($refunded) => $refunded->where('refund_status', 'REFUNDED')
+                        ->whereNotExists(fn ($requests) => $requests->selectRaw('1')->from('order_refund_requests')
+                            ->whereColumn('order_refund_requests.order_id', 'orders.id')
+                            ->where('order_refund_requests.status', 'COMPLETED')
+                            ->where('order_refund_requests.keeps_ferry_bookings', true)))
                     ->orWhere(function ($reserved) {
                         $reserved->where('status', 'RESERVED')
                             ->where(function ($expired) {

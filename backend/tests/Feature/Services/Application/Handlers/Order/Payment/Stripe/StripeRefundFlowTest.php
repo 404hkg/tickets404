@@ -6,8 +6,13 @@ use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\Status\OrderPaymentStatus;
 use HiEvents\DomainObjects\Status\OrderRefundStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
+use HiEvents\Mail\Order\GroupAttendeeCancelledMail;
+use HiEvents\Mail\Order\GroupOrderRefundSummaryMail;
 use HiEvents\Mail\Order\OrderRefunded;
 use HiEvents\Models\User;
+use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Application\Handlers\Order\CancelOrderHandler;
+use HiEvents\Services\Domain\EventStatistics\EventStatisticsCancellationService;
 use HiEvents\Services\Domain\Payment\Stripe\EventHandlers\ChargeRefundUpdatedHandler;
 use HiEvents\Services\Infrastructure\Stripe\StripeClientFactory;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -18,6 +23,7 @@ use Mockery;
 use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 use Stripe\Exception\ApiConnectionException;
 use Stripe\Exception\IdempotencyException;
+use Stripe\Exception\InvalidRequestException;
 use Stripe\Refund;
 use Stripe\Service\RefundService;
 use Stripe\StripeClient;
@@ -202,6 +208,140 @@ class StripeRefundFlowTest extends TestCase
         $this->assertRefundEmailsSent([]);
     }
 
+    public function test_cancellation_with_pending_stripe_refund_notifies_group_only_after_success(): void
+    {
+        $this->insertGroupAttendees();
+        $this->app->instance(EventStatisticsCancellationService::class, Mockery::mock(EventStatisticsCancellationService::class)->shouldIgnoreMissing());
+        $this->cancelWithRefund()->assertOk()->assertJsonPath('data.status', 'CANCELLED')
+            ->assertJsonPath('data.refund_status', 'REFUND_PENDING');
+        Mail::assertNothingQueued();
+        $this->stripeSends('re_1', 'pending');
+        Mail::assertNothingQueued();
+        $this->stripeSends('re_1', 'succeeded');
+        $this->stripeSends('re_1', 'succeeded');
+
+        Mail::assertQueued(GroupOrderRefundSummaryMail::class, 1);
+        Mail::assertQueued(GroupAttendeeCancelledMail::class, 2);
+        $this->assertOrder(OrderRefundStatus::REFUNDED, 40);
+    }
+
+    public function test_cancel_response_preserves_the_actual_order_status(): void
+    {
+        $order = app(OrderRepositoryInterface::class)->findById($this->orderId);
+        $order->setStatus('COMPLETED')->setRefundStatus('REFUND_PENDING');
+        $handler = Mockery::mock(CancelOrderHandler::class);
+        $handler->shouldReceive('handle')->once()->andReturn($order);
+        $this->app->instance(CancelOrderHandler::class, $handler);
+
+        $this->cancelWithRefund()->assertOk()->assertJsonPath('data.status', 'COMPLETED')
+            ->assertJsonPath('data.refund_status', 'REFUND_PENDING');
+    }
+
+    public function test_cancellation_with_failed_stripe_refund_does_not_send_refund_notifications(): void
+    {
+        $this->insertGroupAttendees();
+        $this->app->instance(EventStatisticsCancellationService::class, Mockery::mock(EventStatisticsCancellationService::class)->shouldIgnoreMissing());
+        $this->cancelWithRefund()->assertOk()->assertJsonPath('data.status', 'CANCELLED')
+            ->assertJsonPath('data.refund_status', 'REFUND_PENDING');
+        $this->stripeSends('re_1', 'failed');
+
+        Mail::assertNothingQueued();
+        $this->assertSame('CANCELLED', DB::table('orders')->where('id', $this->orderId)->value('status'));
+        $this->assertOrder(OrderRefundStatus::REFUND_FAILED, 0);
+        $this->cancelWithRefund()->assertOk()->assertJsonPath('data.refund_status', 'REFUND_PENDING');
+        $this->assertSame(['re_1', 're_2'], $this->createdRefundIds());
+        $this->stripeSends('re_2', 'succeeded');
+        Mail::assertQueued(GroupOrderRefundSummaryMail::class, 1);
+        Mail::assertQueued(GroupAttendeeCancelledMail::class, 2);
+    }
+
+    public function test_terminal_stripe_rejection_marks_refund_failed(): void
+    {
+        $this->stripeRefunds->rejectWithStatus = 400;
+        $this->groupRefund()->assertUnprocessable()->assertJsonPath('error_code', 'REFUND_REQUEST_FAILED');
+
+        $this->assertOrder(OrderRefundStatus::REFUND_FAILED, 0);
+        $this->assertSame('FAILED', DB::table('order_refund_requests')->where('order_id', $this->orderId)->value('status'));
+        Mail::assertNothingQueued();
+    }
+
+    public function test_terminal_stripe_rejection_rolls_back_cancellation_and_marks_refund_failed(): void
+    {
+        $this->insertGroupAttendees();
+        $this->app->instance(EventStatisticsCancellationService::class, Mockery::mock(EventStatisticsCancellationService::class)->shouldIgnoreMissing());
+        $this->stripeRefunds->rejectWithStatus = 400;
+        $this->cancelWithRefund()->assertUnprocessable()->assertJsonPath('error_code', 'REFUND_REQUEST_FAILED');
+
+        $this->assertSame('COMPLETED', DB::table('orders')->where('id', $this->orderId)->value('status'));
+        $this->assertSame(['ACTIVE', 'ACTIVE'], DB::table('attendees')->where('order_id', $this->orderId)->pluck('status')->all());
+        $this->assertOrder(OrderRefundStatus::REFUND_FAILED, 0);
+        $this->assertSame('FAILED', DB::table('order_refund_requests')->where('order_id', $this->orderId)->value('status'));
+        Mail::assertNothingQueued();
+    }
+
+    public function test_ambiguous_stripe_errors_keep_refund_request_pending(): void
+    {
+        foreach ([409, 429] as $status) {
+            $this->stripeRefunds->rejectWithStatus = $status;
+            $this->groupRefund()->assertUnprocessable();
+            $this->assertSame('PENDING', DB::table('order_refund_requests')->where('order_id', $this->orderId)->value('status'));
+            $this->assertOrder(null, 0);
+        }
+        Mail::assertNothingQueued();
+    }
+
+    public function test_cancellation_retries_a_lost_stripe_response_using_the_same_request(): void
+    {
+        $this->insertGroupAttendees();
+        $this->app->instance(EventStatisticsCancellationService::class, Mockery::mock(EventStatisticsCancellationService::class)->shouldIgnoreMissing());
+        $this->stripeRefunds->loseNextResponse = true;
+        $this->cancelWithRefund()->assertUnprocessable();
+        $this->assertSame('COMPLETED', DB::table('orders')->where('id', $this->orderId)->value('status'));
+        Mail::assertNothingQueued();
+        $this->cancelWithRefund()->assertOk()->assertJsonPath('data.refund_status', 'REFUND_PENDING');
+        $this->assertSame(['re_1'], $this->createdRefundIds());
+        $this->stripeSends('re_1', 'succeeded');
+        Mail::assertQueued(GroupOrderRefundSummaryMail::class, 1);
+        Mail::assertQueued(GroupAttendeeCancelledMail::class, 2);
+    }
+
+    public function test_offline_cancellation_refund_sends_group_notifications_after_completion(): void
+    {
+        $this->insertGroupAttendees();
+        $this->app->instance(EventStatisticsCancellationService::class, Mockery::mock(EventStatisticsCancellationService::class)->shouldIgnoreMissing());
+        DB::table('orders')->where('id', $this->orderId)->update(['payment_provider' => 'OFFLINE']);
+        $this->cancelWithRefund()->assertOk()->assertJsonPath('data.status', 'CANCELLED')
+            ->assertJsonPath('data.refund_status', 'REFUNDED');
+        Mail::assertQueued(GroupOrderRefundSummaryMail::class, 1);
+        Mail::assertQueued(GroupAttendeeCancelledMail::class, 2);
+    }
+
+    public function test_cancellation_refund_with_notification_disabled_sends_no_mail(): void
+    {
+        $this->insertGroupAttendees();
+        $this->app->instance(EventStatisticsCancellationService::class, Mockery::mock(EventStatisticsCancellationService::class)->shouldIgnoreMissing());
+        $this->cancelWithRefund(false)->assertOk();
+        $this->stripeSends('re_1', 'succeeded');
+        Mail::assertNothingQueued();
+    }
+
+    private function insertGroupAttendees(): void
+    {
+        $item = DB::table('order_items')->where('order_id', $this->orderId)->first();
+        DB::table('product_prices')->where('id', $item->product_price_id)->update(['quantity_sold' => 2]);
+        $this->insertAttendee($this->orderId, $item->product_id, $item->product_price_id, $item->event_occurrence_id);
+        $this->insertAttendee($this->orderId, $item->product_id, $item->product_price_id, $item->event_occurrence_id);
+    }
+
+    private function cancelWithRefund(bool $notify = true): TestResponse
+    {
+        $this->app['tymon.jwt']->unsetToken();
+
+        return $this->postJson("/events/{$this->eventId}/orders/{$this->orderId}/cancel", [
+            'refund' => true, 'notify_buyer' => $notify,
+        ], ['Authorization' => 'Bearer '.JWTAuth::claims(['account_id' => $this->accountId])->fromUser(User::find($this->userId))]);
+    }
+
     private function refund(float $amount, bool $notifyBuyer = true): TestResponse
     {
         $this->app['tymon.jwt']->unsetToken();
@@ -210,6 +350,18 @@ class StripeRefundFlowTest extends TestCase
             'amount' => $amount,
             'notify_buyer' => $notifyBuyer,
             'cancel_order' => false,
+        ], ['Authorization' => 'Bearer '.JWTAuth::claims(['account_id' => $this->accountId])->fromUser(User::find($this->userId))]);
+    }
+
+    private function groupRefund(): TestResponse
+    {
+        $this->app['tymon.jwt']->unsetToken();
+
+        return $this->postJson("/events/{$this->eventId}/orders/{$this->orderId}/refund", [
+            'refund_type' => 'PARTIAL',
+            'ticket_action' => 'KEEP_VALID',
+            'amount' => 20,
+            'request_id' => 'd76ed1e3-1f62-48cc-9a9d-cd09b2d8e6e3',
         ], ['Authorization' => 'Bearer '.JWTAuth::claims(['account_id' => $this->accountId])->fromUser(User::find($this->userId))]);
     }
 
@@ -258,10 +410,15 @@ class StripeRefundFlowTest extends TestCase
 
             public bool $loseNextResponse = false;
 
+            public ?int $rejectWithStatus = null;
+
             private array $responsesByIdempotencyKey = [];
 
             public function create($params = null, $opts = null)
             {
+                if ($this->rejectWithStatus !== null) {
+                    throw InvalidRequestException::factory('Stripe rejected the request', $this->rejectWithStatus);
+                }
                 $key = $opts['idempotency_key'];
 
                 if (isset($this->responsesByIdempotencyKey[$key])) {

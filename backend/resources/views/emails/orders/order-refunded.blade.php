@@ -11,6 +11,10 @@
 
 {{ __('You have received a refund of :refundAmount for the following event: :eventTitle.', ['refundAmount' => $refundAmount, 'eventTitle' => $event->getTitle()]) }}
 
+@if($ticketCancelled !== null)
+**{{ __('Tickets') }}:** {{ $ticketCancelled ? __('Cancelled') : __('Active') }}
+@endif
+
 {{ __('Thank you') }},<br>
 {{ $organizer->getName() ?: config('app.name') }}
 

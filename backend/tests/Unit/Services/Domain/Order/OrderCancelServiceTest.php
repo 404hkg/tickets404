@@ -11,11 +11,14 @@ use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
+use HiEvents\Enterprise\Seating\Services\Domain\SeatClaimService;
+use HiEvents\Enterprise\Seating\Services\Domain\SeatingEventLockService;
 use HiEvents\Events\CapacityChangedEvent;
 use HiEvents\Mail\Order\OrderCancelled;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Repository\OrderRefundRequestRepository;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsCancellationService;
 use HiEvents\Services\Domain\Order\OrderCancelService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
@@ -56,6 +59,10 @@ class OrderCancelServiceTest extends TestCase
 
     private RevertWaitlistOffersForCancelledOrderService $revertWaitlistOffersService;
 
+    private SeatClaimService $seatClaims;
+
+    private OrderRefundRequestRepository $refundRequests;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -74,6 +81,8 @@ class OrderCancelServiceTest extends TestCase
         $this->domainEventDispatcherService = m::mock(DomainEventDispatcherService::class);
         $this->eventStatisticsCancellationService = m::mock(EventStatisticsCancellationService::class);
         $this->revertWaitlistOffersService = m::mock(RevertWaitlistOffersForCancelledOrderService::class);
+        $this->seatClaims = m::mock(SeatClaimService::class)->shouldIgnoreMissing();
+        $this->refundRequests = m::mock(OrderRefundRequestRepository::class)->shouldIgnoreMissing();
 
         $this->service = new OrderCancelService(
             mailer: $this->mailer,
@@ -85,6 +94,9 @@ class OrderCancelServiceTest extends TestCase
             domainEventDispatcherService: $this->domainEventDispatcherService,
             eventStatisticsCancellationService: $this->eventStatisticsCancellationService,
             revertWaitlistOffersService: $this->revertWaitlistOffersService,
+            seatClaims: $this->seatClaims,
+            seatingEventLock: m::mock(SeatingEventLockService::class)->shouldIgnoreMissing(),
+            refundRequests: $this->refundRequests,
         );
     }
 
@@ -97,6 +109,8 @@ class OrderCancelServiceTest extends TestCase
         $attendee1 = $this->makeAttendee(productPriceId: 1, productId: 10);
         $attendee2 = $this->makeAttendee(productPriceId: 2, productId: 20);
         $attendees = new Collection([$attendee1, $attendee2]);
+        $this->seatClaims->shouldReceive('releaseForAttendees')->once()->with([1, 2]);
+        $this->refundRequests->shouldReceive('releaseFerryBookings')->once()->with(1, [1, 2]);
 
         $this->attendeeRepository
             ->shouldReceive('findWhere')
@@ -380,6 +394,7 @@ class OrderCancelServiceTest extends TestCase
     private function makeAttendee(int $productPriceId, int $productId): AttendeeDomainObject
     {
         $attendee = m::mock(AttendeeDomainObject::class);
+        $attendee->shouldReceive('getId')->andReturn($productPriceId);
         $attendee->shouldReceive('getProductPriceId')->andReturn($productPriceId);
         $attendee->shouldReceive('getProductId')->andReturn($productId);
         $attendee->shouldReceive('getEventOccurrenceId')->andReturn(1);

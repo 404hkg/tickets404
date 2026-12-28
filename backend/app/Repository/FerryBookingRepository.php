@@ -28,7 +28,12 @@ class FerryBookingRepository
                 ->from('attendees')
                 ->whereColumn('attendees.id', 'attendee_ferry_bookings.attendee_id')
                 ->where('attendees.status', 'CANCELLED'))
-            ->where(fn ($query) => $query->whereNull('orders.refund_status')->orWhere('orders.refund_status', '!=', 'REFUNDED'))
+            ->where(fn ($query) => $query->whereNull('orders.refund_status')
+                ->orWhere('orders.refund_status', '!=', 'REFUNDED')
+                ->orWhereExists(fn ($requests) => $requests->selectRaw('1')->from('order_refund_requests')
+                    ->whereColumn('order_refund_requests.order_id', 'orders.id')
+                    ->where('order_refund_requests.status', 'COMPLETED')
+                    ->where('order_refund_requests.keeps_ferry_bookings', true)))
             ->where(function ($query) {
                 $query->where(fn ($reserved) => $reserved->where('orders.status', 'RESERVED')->where('orders.reserved_until', '>', now()))
                     ->orWhere('orders.status', 'AWAITING_OFFLINE_PAYMENT')
