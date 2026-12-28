@@ -77,7 +77,7 @@ test.describe('reserved seating picker on a phone', () => {
 
     await picker.selectSeat('e2.0.11');
     await picker.continueToDetails();
-    await page.getByLabel('Add individual names/emails for my group').check();
+    await page.getByLabel('Add names for each guest').check();
     await expect(page.getByText('Premium Seat · Stalls · A-10')).toBeVisible();
     await expect(page.getByText('Premium Seat · Stalls · A-12')).toBeVisible();
 
@@ -106,7 +106,7 @@ test.describe('reserved seating picker on a phone', () => {
     await expect(picker.continueButton()).toBeEnabled();
 
     await picker.continueToDetails();
-    await page.getByLabel('Add individual names/emails for my group').check();
+    await page.getByLabel('Add names for each guest').check();
     await expect(page.getByText('Premium Seat · Stalls · A-1')).toBeVisible();
     await expect(page.getByText('Premium Seat · Stalls · A-2')).toBeVisible();
   });
@@ -124,7 +124,7 @@ test.describe('reserved seating picker on a phone', () => {
     expect(labels).toHaveLength(3);
 
     await picker.continueToDetails();
-    await page.getByLabel('Add individual names/emails for my group').check();
+    await page.getByLabel('Add names for each guest').check();
     for (const label of labels) {
       await expect(page.getByText(`Premium Seat · ${label}`)).toBeVisible();
     }
