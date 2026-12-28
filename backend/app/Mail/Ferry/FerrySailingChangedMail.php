@@ -28,6 +28,8 @@ class FerrySailingChangedMail extends BaseMail implements ContainsEventContent
 
     private ?array $reminders = null;
 
+    private ?array $groupRecaps = null;
+
     public function __construct(
         EventDomainObject $event,
         ?EventSettingDomainObject $eventSettings,
@@ -36,6 +38,7 @@ class FerrySailingChangedMail extends BaseMail implements ContainsEventContent
         ?string $changeNote = null,
         ?array $sailings = null,
         ?array $reminders = null,
+        ?array $groupRecaps = null,
     ) {
         parent::__construct();
         $this->event = $event;
@@ -45,6 +48,7 @@ class FerrySailingChangedMail extends BaseMail implements ContainsEventContent
         $this->changeNote = $changeNote;
         $this->sailings = $sailings;
         $this->reminders = $reminders;
+        $this->groupRecaps = $groupRecaps;
     }
 
     public function envelope(): Envelope
@@ -66,6 +70,7 @@ class FerrySailingChangedMail extends BaseMail implements ContainsEventContent
                 'changeNote' => $this->changeNote,
                 'sailings' => $this->sailings,
                 'reminders' => $this->reminders,
+                'groupRecaps' => $this->groupRecaps,
             ],
         );
     }
