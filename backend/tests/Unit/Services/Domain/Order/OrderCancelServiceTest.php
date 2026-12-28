@@ -17,6 +17,7 @@ use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsCancellationService;
+use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Order\OrderCancelService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Domain\Waitlist\RevertWaitlistOffersForCancelledOrderService;
@@ -56,6 +57,8 @@ class OrderCancelServiceTest extends TestCase
 
     private RevertWaitlistOffersForCancelledOrderService $revertWaitlistOffersService;
 
+    private FerryCheckoutService $ferryCheckoutService;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -74,6 +77,8 @@ class OrderCancelServiceTest extends TestCase
         $this->domainEventDispatcherService = m::mock(DomainEventDispatcherService::class);
         $this->eventStatisticsCancellationService = m::mock(EventStatisticsCancellationService::class);
         $this->revertWaitlistOffersService = m::mock(RevertWaitlistOffersForCancelledOrderService::class);
+        $this->ferryCheckoutService = m::mock(FerryCheckoutService::class);
+        $this->ferryCheckoutService->shouldReceive('releaseInactiveBookings')->byDefault();
 
         $this->service = new OrderCancelService(
             mailer: $this->mailer,
@@ -85,6 +90,7 @@ class OrderCancelServiceTest extends TestCase
             domainEventDispatcherService: $this->domainEventDispatcherService,
             eventStatisticsCancellationService: $this->eventStatisticsCancellationService,
             revertWaitlistOffersService: $this->revertWaitlistOffersService,
+            ferryCheckoutService: $this->ferryCheckoutService,
         );
     }
 

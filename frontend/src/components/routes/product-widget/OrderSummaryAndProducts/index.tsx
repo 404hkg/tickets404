@@ -1,6 +1,6 @@
 import {t} from "@lingui/macro";
 import {NavLink, useNavigate, useParams, useLocation} from "react-router";
-import {ActionIcon, Alert, Button, Group, SimpleGrid, Text, Tooltip} from "@mantine/core";
+import {ActionIcon, Alert, Button, CopyButton, Group, Paper, SimpleGrid, Text, Tooltip} from "@mantine/core";
 import {
     IconBuilding,
     IconCalendar,
@@ -19,6 +19,7 @@ import {
     IconTicket,
     IconUser
 } from "@tabler/icons-react";
+import QRCode from "react-qr-code";
 import {useEffect, useState} from "react";
 import {useQueryClient} from "@tanstack/react-query";
 
@@ -57,6 +58,7 @@ import {UserGeneratedContent} from "../../../common/UserGeneratedContent";
 import {OfflinePaymentDetails} from "../../../common/OfflinePaymentDetails";
 import {formatCurrency, plainAmount} from "../../../../utilites/currency.ts";
 import {ReportOfflinePayment} from "./ReportOfflinePayment";
+import {SubmitPaymentProof} from "./SubmitPaymentProof";
 import {
     SharePaymentDetailsEntryPoint,
     SharePaymentDetailsModal,
@@ -453,6 +455,8 @@ const PostCheckoutMessage = ({ message }: { message: string }) => (
 
 const OfflinePaymentInstructions = ({event, order, canShare}: { event: Event; order: Order; canShare: boolean }) => {
     const shareModal = usePaymentLinkModal();
+    const fpsProxy = event?.settings?.fps_proxy_value;
+    const hasPayMeDetails = !!event.settings?.payme_qr_image_url || !!event.settings?.payme_paylink_url;
 
     return (
         <div style={{marginTop: '20px', marginBottom: '40px'}}>
@@ -461,9 +465,93 @@ const OfflinePaymentInstructions = ({event, order, canShare}: { event: Event; or
                 <OfflinePaymentDetails
                     amount={formatCurrency(order.total_gross, order.currency)}
                     amountToCopy={plainAmount(order.total_gross, order.currency)}
-                    reference={event?.settings?.offline_payment_order_reference_enabled ? order.public_id : null}
+                    reference={
+                        event?.settings?.offline_payment_order_reference_enabled || order.fps_qr_payload || hasPayMeDetails
+                            ? order.public_id
+                            : null
+                    }
                 />
                 <UserGeneratedContent html={event?.settings?.offline_payment_instructions || ""}/>
+                {event.settings?.offline_payment_help_note && (
+                    <Alert color="blue" mt="md">{event.settings.offline_payment_help_note}</Alert>
+                )}
+                {order.payment_due_at && (
+                    <Alert color="orange" mt="md" title={t`Payment deadline`}>
+                        {t`Please complete payment by ${dateToBrowserTz(order.payment_due_at, event.timezone)}. Your tickets and ferry seats will be released automatically if payment is not received in time.`}
+                    </Alert>
+                )}
+                {order.fps_qr_payload && (
+                    <Paper withBorder p="md" mt="md" radius="md">
+                        <Text fw={600} mb="sm">{t`Pay with FPS`}</Text>
+                        <div id="fps-order-qr" style={{background: 'white', padding: 12, width: 'fit-content'}}>
+                            <QRCode value={order.fps_qr_payload} size={220} level="M"/>
+                        </div>
+                        <Button
+                            mt="sm"
+                            variant="default"
+                            onClick={() => {
+                                const svg = document.querySelector('#fps-order-qr svg');
+                                if (!svg) return;
+                                const svgUrl = URL.createObjectURL(new Blob(
+                                    [new XMLSerializer().serializeToString(svg)],
+                                    {type: 'image/svg+xml'},
+                                ));
+                                const image = new Image();
+                                image.onload = () => {
+                                    const canvas = document.createElement('canvas');
+                                    canvas.width = 440;
+                                    canvas.height = 440;
+                                    const context = canvas.getContext('2d');
+                                    context?.drawImage(image, 0, 0, canvas.width, canvas.height);
+                                    canvas.toBlob((blob) => {
+                                        if (!blob) {
+                                            URL.revokeObjectURL(svgUrl);
+                                            return;
+                                        }
+                                        const url = URL.createObjectURL(blob);
+                                        const link = document.createElement('a');
+                                        link.href = url;
+                                        link.download = `${order.public_id}-fps-qr.png`;
+                                        link.click();
+                                        setTimeout(() => URL.revokeObjectURL(url), 1000);
+                                        URL.revokeObjectURL(svgUrl);
+                                    }, 'image/png');
+                                };
+                                image.onerror = () => URL.revokeObjectURL(svgUrl);
+                                image.src = svgUrl;
+                            }}
+                        >
+                            {t`Save / download QR image`}
+                        </Button>
+                        {fpsProxy && (
+                            <Group mt="sm">
+                                <Text>{t`FPS proxy`}: {fpsProxy}</Text>
+                                <CopyButton value={fpsProxy}>
+                                    {({copied, copy}) => (
+                                        <Button variant="default" onClick={copy}>
+                                            {copied ? t`Copied` : t`Copy FPS details`}
+                                        </Button>
+                                    )}
+                                </CopyButton>
+                            </Group>
+                        )}
+                        {event.settings?.fps_payee_name && <Text mt="sm">{event.settings.fps_payee_name}</Text>}
+                    </Paper>
+                )}
+                {(event.settings?.payme_qr_image_url || event.settings?.payme_paylink_url) && (
+                    <Paper withBorder p="md" mt="md" radius="md">
+                        <Text fw={600} mb="sm">{event.settings.payme_display_name || t`Pay with PayMe`}</Text>
+                        {event.settings.payme_qr_image_url && (
+                            <img src={event.settings.payme_qr_image_url} alt={t`PayMe QR code`} style={{maxWidth: 220}}/>
+                        )}
+                        {event.settings.payme_instructions && <Text>{event.settings.payme_instructions}</Text>}
+                        {event.settings.payme_paylink_url && (
+                            <Button component="a" href={event.settings.payme_paylink_url} target="_blank" rel="noopener noreferrer" mt="sm">
+                                {t`Open PayMe`}
+                            </Button>
+                        )}
+                    </Paper>
+                )}
             </Card>
             {canShare && (
                 <>
@@ -683,6 +771,9 @@ export const OrderSummaryAndProducts = () => {
 
                 {(order?.status === 'AWAITING_OFFLINE_PAYMENT' && event?.settings?.offline_payment_reporting_enabled) && (
                     <ReportOfflinePayment order={order} event={event}/>
+                )}
+                {order.status === 'AWAITING_OFFLINE_PAYMENT' && (
+                    <SubmitPaymentProof order={order} helpNote={event.settings?.offline_payment_help_note}/>
                 )}
 
                 <h1 className={classes.heading}>{t`Order Details`}</h1>

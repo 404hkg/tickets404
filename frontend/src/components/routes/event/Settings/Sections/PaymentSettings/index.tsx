@@ -1,11 +1,11 @@
 import {t} from "@lingui/macro";
-import {Button, Checkbox, Input, NumberInput, Paper, Stack, Switch, Text, TextInput} from "@mantine/core";
+import {Button, Checkbox, FileInput, Input, NumberInput, Paper, Select, Stack, Switch, Text, TextInput} from "@mantine/core";
 import {useForm} from "@mantine/form";
 import {useParams} from "react-router";
 import {useEffect} from "react";
 import {EventSettings, PaymentProvider} from "../../../../../../types.ts";
 import {Card} from "../../../../../common/Card";
-import {showSuccess} from "../../../../../../utilites/notifications.tsx";
+import {showError, showSuccess} from "../../../../../../utilites/notifications.tsx";
 import {useFormErrorResponseHandler} from "../../../../../../hooks/useFormErrorResponseHandler.tsx";
 import {useUpdateEventSettings} from "../../../../../../mutations/useUpdateEventSettings.ts";
 import {useGetEventSettings} from "../../../../../../queries/useGetEventSettings.ts";
@@ -19,12 +19,14 @@ import {useAccess} from "../../../../../../hooks/useAccess.ts";
 import {UserGeneratedContent} from "../../../../../common/UserGeneratedContent";
 import {OfflinePaymentDetails} from "../../../../../common/OfflinePaymentDetails";
 import classes from "./PaymentSettings.module.scss";
+import {useUploadImage} from "../../../../../../mutations/useUploadImage.ts";
 
 export const PaymentAndInvoicingSettings = () => {
     const {eventId} = useParams();
     const eventSettingsQuery = useGetEventSettings(eventId);
     const eventQuery = useGetEvent(eventId);
     const updateMutation = useUpdateEventSettings();
+    const uploadPayMeQrMutation = useUploadImage();
     const canEditOfflineInstructions = useAccess().can('MANAGE_PAYMENTS');
     const form = useForm({
         initialValues: {
@@ -36,6 +38,17 @@ export const PaymentAndInvoicingSettings = () => {
             offline_payment_order_reference_enabled: true,
             payment_links_enabled: false,
             payment_link_expiry_hours: 72 as number | string,
+            fps_proxy_type: null as 'FPS_ID' | 'PHONE' | 'EMAIL' | null,
+            fps_proxy_value: "",
+            fps_payee_name: "",
+            fps_qr_enabled: false,
+            payme_qr_image_url: "",
+            payme_paylink_url: "",
+            payme_display_name: "",
+            payme_instructions: "",
+            offline_payment_hold_hours: 24 as number | string,
+            offline_payment_reupload_hours: 12 as number | string,
+            offline_payment_help_note: "",
             enable_invoicing: false,
             invoice_label: "",
             invoice_prefix: "",
@@ -56,6 +69,8 @@ export const PaymentAndInvoicingSettings = () => {
                 && !(values.payment_links_enabled && values.payment_providers.includes('STRIPE'))
                 ? 72
                 : values.payment_link_expiry_hours,
+            offline_payment_hold_hours: Number(values.offline_payment_hold_hours) || 24,
+            offline_payment_reupload_hours: Number(values.offline_payment_reupload_hours) || 12,
             invoice_notes: isEmptyHtml(values.invoice_notes) ? null : values.invoice_notes,
             invoice_tax_details: isEmptyHtml(values.invoice_tax_details) ? null : values.invoice_tax_details,
         }),
@@ -73,6 +88,17 @@ export const PaymentAndInvoicingSettings = () => {
                 offline_payment_order_reference_enabled: eventSettingsQuery.data.offline_payment_order_reference_enabled ?? true,
                 payment_links_enabled: eventSettingsQuery.data.payment_links_enabled ?? false,
                 payment_link_expiry_hours: eventSettingsQuery.data.payment_link_expiry_hours ?? 72,
+                fps_proxy_type: eventSettingsQuery.data.fps_proxy_type ?? null,
+                fps_proxy_value: eventSettingsQuery.data.fps_proxy_value ?? "",
+                fps_payee_name: eventSettingsQuery.data.fps_payee_name ?? "",
+                fps_qr_enabled: eventSettingsQuery.data.fps_qr_enabled ?? false,
+                payme_qr_image_url: eventSettingsQuery.data.payme_qr_image_url ?? "",
+                payme_paylink_url: eventSettingsQuery.data.payme_paylink_url ?? "",
+                payme_display_name: eventSettingsQuery.data.payme_display_name ?? "",
+                payme_instructions: eventSettingsQuery.data.payme_instructions ?? "",
+                offline_payment_hold_hours: eventSettingsQuery.data.offline_payment_hold_hours ?? 24,
+                offline_payment_reupload_hours: eventSettingsQuery.data.offline_payment_reupload_hours ?? 12,
+                offline_payment_help_note: eventSettingsQuery.data.offline_payment_help_note ?? "",
                 enable_invoicing: eventSettingsQuery.data.enable_invoicing || false,
                 invoice_label: eventSettingsQuery.data.invoice_label || "",
                 invoice_prefix: eventSettingsQuery.data.invoice_prefix || "",
@@ -222,6 +248,100 @@ export const PaymentAndInvoicingSettings = () => {
                                             description={t`Check-in staff are told the order is unpaid and can mark it as paid at the door. When this is off, guests from unpaid orders can't be checked in.`}
                                             checked={form.values.allow_orders_awaiting_offline_payment_to_check_in}
                                             {...form.getInputProps('allow_orders_awaiting_offline_payment_to_check_in', {type: 'checkbox'})}
+                                        />
+                                    </div>
+
+                                    <div className={classes.group}>
+                                        <Text className={classes.groupTitle}>{t`Hong Kong payments`}</Text>
+                                        <Switch
+                                            label={t`Generate an FPS HKQR code for HKD orders`}
+                                            description={t`Buyers can scan a unique QR code containing the order amount and reference.`}
+                                            checked={form.values.fps_qr_enabled}
+                                            disabled={!canEditOfflineInstructions}
+                                            onChange={(event) => form.setFieldValue('fps_qr_enabled', event.currentTarget.checked)}
+                                        />
+                                        {form.values.fps_qr_enabled && (
+                                            <Stack gap="sm">
+                                                <Select
+                                                    label={t`FPS proxy type`}
+                                                    data={[
+                                                        {value: 'FPS_ID', label: t`FPS ID`},
+                                                        {value: 'PHONE', label: t`Phone number`},
+                                                        {value: 'EMAIL', label: t`Email address`},
+                                                    ]}
+                                                    value={form.values.fps_proxy_type}
+                                                    disabled={!canEditOfflineInstructions}
+                                                    onChange={(value) => form.setFieldValue('fps_proxy_type', value as 'FPS_ID' | 'PHONE' | 'EMAIL' | null)}
+                                                />
+                                                <TextInput
+                                                    label={t`FPS proxy`}
+                                                    placeholder={form.values.fps_proxy_type === 'PHONE' ? '+852 12345678' : undefined}
+                                                    disabled={!canEditOfflineInstructions}
+                                                    {...form.getInputProps('fps_proxy_value')}
+                                                />
+                                                <TextInput
+                                                    label={t`Payee display name`}
+                                                    disabled={!canEditOfflineInstructions}
+                                                    {...form.getInputProps('fps_payee_name')}
+                                                />
+                                            </Stack>
+                                        )}
+                                        <FileInput
+                                            label={t`Upload PayMe QR image`}
+                                            description={t`PNG, JPG or WebP, up to 5 MB`}
+                                            accept="image/png,image/jpeg,image/webp"
+                                            disabled={!canEditOfflineInstructions || uploadPayMeQrMutation.isPending}
+                                            onChange={(image) => {
+                                                if (!image) return;
+                                                uploadPayMeQrMutation.mutate({image}, {
+                                                    onSuccess: ({data}) => form.setFieldValue('payme_qr_image_url', data.url),
+                                                    onError: () => showError(t`Could not upload PayMe QR image`),
+                                                });
+                                            }}
+                                        />
+                                        <TextInput
+                                            label={t`PayMe QR image URL`}
+                                            description={t`Optional publicly accessible PayMe QR image.`}
+                                            disabled={!canEditOfflineInstructions}
+                                            {...form.getInputProps('payme_qr_image_url')}
+                                        />
+                                        <TextInput
+                                            label={t`PayMe PayLink URL`}
+                                            disabled={!canEditOfflineInstructions}
+                                            {...form.getInputProps('payme_paylink_url')}
+                                        />
+                                        <TextInput
+                                            label={t`PayMe display name`}
+                                            disabled={!canEditOfflineInstructions}
+                                            {...form.getInputProps('payme_display_name')}
+                                        />
+                                        <TextInput
+                                            label={t`PayMe instructions`}
+                                            disabled={!canEditOfflineInstructions}
+                                            {...form.getInputProps('payme_instructions')}
+                                        />
+                                        <NumberInput
+                                            label={t`Payment hold duration`}
+                                            description={t`Orders expire after this many hours, unless the ticket sale ends sooner.`}
+                                            min={1}
+                                            max={168}
+                                            disabled={!canEditOfflineInstructions}
+                                            {...form.getInputProps('offline_payment_hold_hours')}
+                                        />
+                                        <NumberInput
+                                            label={t`Re-upload window after proof rejection`}
+                                            description={t`Buyers get this many hours to submit new payment proof.`}
+                                            min={1}
+                                            max={72}
+                                            disabled={!canEditOfflineInstructions}
+                                            {...form.getInputProps('offline_payment_reupload_hours')}
+                                        />
+                                        <TextInput
+                                            label={t`Payment proof help note (optional)`}
+                                            description={t`For example, tell buyers how to contact you if they have trouble uploading proof.`}
+                                            maxLength={500}
+                                            disabled={!canEditOfflineInstructions}
+                                            {...form.getInputProps('offline_payment_help_note')}
                                         />
                                     </div>
 

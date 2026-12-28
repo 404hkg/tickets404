@@ -65,6 +65,7 @@ class EventSettingsResource extends JsonResource
             'payme_instructions' => $this->getPaymeInstructions(),
             'offline_payment_hold_hours' => $this->getOfflinePaymentHoldHours(),
             'offline_payment_reupload_hours' => $this->getOfflinePaymentReuploadHours(),
+            'offline_payment_help_note' => $this->getOfflinePaymentHelpNote(),
 
             // Invoice settings
             'enable_invoicing' => $this->getEnableInvoicing(),

@@ -24,6 +24,8 @@ class EventSettingDomainObject extends Generated\EventSettingDomainObjectAbstrac
 
     protected int $offline_payment_reupload_hours = 12;
 
+    protected ?string $offline_payment_help_note = null;
+
     public function setFpsProxyType(?string $value): self
     {
         $this->fps_proxy_type = $value;
@@ -142,6 +144,18 @@ class EventSettingDomainObject extends Generated\EventSettingDomainObjectAbstrac
     public function getOfflinePaymentReuploadHours(): int
     {
         return $this->offline_payment_reupload_hours;
+    }
+
+    public function setOfflinePaymentHelpNote(?string $value): self
+    {
+        $this->offline_payment_help_note = $value;
+
+        return $this;
+    }
+
+    public function getOfflinePaymentHelpNote(): ?string
+    {
+        return $this->offline_payment_help_note;
     }
 
     /**

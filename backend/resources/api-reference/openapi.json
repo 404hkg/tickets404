@@ -16409,6 +16409,211 @@
         }
       }
     },
+    "/events/{eventId}/orders/{orderId}/reject-payment-proof": {
+      "post": {
+        "operationId": "orders.rejectPaymentProofAction",
+        "summary": "Reject Payment Proof",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RejectPaymentProofRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "`OrderResource`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/OrderResource"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "errors"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "errors"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "403": {
+            "description": "The authenticated user is not allowed to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/orders/{orderId}/payment-proof": {
+      "get": {
+        "operationId": "orders.downloadPaymentProofAction",
+        "summary": "Download Payment Proof",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File download",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "description": "The authenticated user is not allowed to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/events/{eventId}/orders/export": {
       "post": {
         "operationId": "orders.exportOrdersAction",
@@ -18207,6 +18412,232 @@
           },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "description": "Too many requests. Retry once the rate limit window resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/public/events/{eventId}/order/{orderShortId}/payment-proof": {
+      "post": {
+        "operationId": "public.submitPaymentProofActionPublic",
+        "summary": "Submit Payment Proof (public)",
+        "tags": [
+          "Orders / Public"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "orderShortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitPaymentProofRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "`OrderResourcePublic`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/OrderResourcePublic"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "errors"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "errors"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "description": "Too many requests. Retry once the rate limit window resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "get": {
+        "operationId": "public.downloadPaymentProofPublicAction",
+        "summary": "Download Payment Proof (public)",
+        "tags": [
+          "Orders / Public"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "orderShortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "proof_token",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File download",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "Error overview."
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
           },
           "429": {
             "description": "Too many requests. Retry once the rate limit window resets.",
@@ -33267,6 +33698,63 @@
           "payment_link_expiry_hours": {
             "type": "integer"
           },
+          "fps_proxy_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fps_proxy_value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fps_payee_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fps_qr_enabled": {
+            "type": "boolean"
+          },
+          "payme_qr_image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payme_paylink_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payme_display_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payme_instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "offline_payment_hold_hours": {
+            "type": "integer"
+          },
+          "offline_payment_reupload_hours": {
+            "type": "integer"
+          },
+          "offline_payment_help_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "enable_invoicing": {
             "type": "boolean",
             "description": "Invoice settings"
@@ -33422,6 +33910,17 @@
           "offline_payment_order_reference_enabled",
           "payment_links_enabled",
           "payment_link_expiry_hours",
+          "fps_proxy_type",
+          "fps_proxy_value",
+          "fps_payee_name",
+          "fps_qr_enabled",
+          "payme_qr_image_url",
+          "payme_paylink_url",
+          "payme_display_name",
+          "payme_instructions",
+          "offline_payment_hold_hours",
+          "offline_payment_reupload_hours",
+          "offline_payment_help_note",
           "enable_invoicing",
           "invoice_label",
           "invoice_prefix",
@@ -33633,6 +34132,63 @@
           "payment_link_expiry_hours": {
             "type": "integer"
           },
+          "fps_proxy_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fps_proxy_value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fps_payee_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fps_qr_enabled": {
+            "type": "boolean"
+          },
+          "payme_qr_image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payme_paylink_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payme_display_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payme_instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "offline_payment_hold_hours": {
+            "type": "integer"
+          },
+          "offline_payment_reupload_hours": {
+            "type": "integer"
+          },
+          "offline_payment_help_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "require_billing_address": {
             "type": "boolean",
             "description": "Invoice settings"
@@ -33744,6 +34300,17 @@
           "offline_payment_order_reference_enabled",
           "payment_links_enabled",
           "payment_link_expiry_hours",
+          "fps_proxy_type",
+          "fps_proxy_value",
+          "fps_payee_name",
+          "fps_qr_enabled",
+          "payme_qr_image_url",
+          "payme_paylink_url",
+          "payme_display_name",
+          "payme_instructions",
+          "offline_payment_hold_hours",
+          "offline_payment_reupload_hours",
+          "offline_payment_help_note",
           "require_billing_address",
           "invoice_label",
           "show_marketing_opt_in",
@@ -35538,6 +36105,54 @@
               "null"
             ]
           },
+          "payment_due_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payment_proof_method": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payment_proof_reference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payment_proof_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payment_proof_submitted_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payment_proof_rejected_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payment_proof_file_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payment_proof_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "promo_code": {
             "type": [
               "string",
@@ -35620,6 +36235,7 @@
           "payment_link_created_at",
           "offline_payment_reported_at",
           "offline_payment_note",
+          "payment_due_at",
           "promo_code",
           "event_id"
         ],
@@ -35732,6 +36348,24 @@
             "type": "boolean"
           },
           "offline_payment_reported_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payment_due_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payment_proof_submitted_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fps_qr_payload": {
             "type": [
               "string",
               "null"
@@ -35953,6 +36587,9 @@
           "payment_link_created_at",
           "is_payment_link_payer",
           "offline_payment_reported_at",
+          "payment_due_at",
+          "payment_proof_submitted_at",
+          "fps_qr_payload",
           "promo_code",
           "taxes_and_fees_rollup"
         ],
@@ -38823,6 +39460,19 @@
         ],
         "title": "RefundOrderRequest"
       },
+      "RejectPaymentProofRequest": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500
+          }
+        },
+        "title": "RejectPaymentProofRequest"
+      },
       "ReportOfflinePaymentRequest": {
         "type": "object",
         "properties": {
@@ -39249,6 +39899,50 @@
           ]
         },
         "title": "SortQuestionsRequest"
+      },
+      "SubmitPaymentProofRequest": {
+        "type": "object",
+        "properties": {
+          "proof_token": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "FPS",
+              "PayMe",
+              "Other"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "description": "Maximum file size: 10240 kilobytes."
+          },
+          "reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 255
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "proof_token",
+          "method",
+          "file"
+        ],
+        "title": "SubmitPaymentProofRequest"
       },
       "TaxAndFeeResource": {
         "type": "object",
@@ -39914,6 +40608,84 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 720
+          },
+          "fps_proxy_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "FPS_ID",
+              "PHONE",
+              "EMAIL",
+              null
+            ]
+          },
+          "fps_proxy_value": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 255
+          },
+          "fps_payee_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 255
+          },
+          "fps_qr_enabled": {
+            "type": "boolean"
+          },
+          "payme_qr_image_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "pattern": "^https:\\/\\/",
+            "maxLength": 2048
+          },
+          "payme_paylink_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "pattern": "^https:\\/\\/",
+            "maxLength": 2048
+          },
+          "payme_display_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 255
+          },
+          "payme_instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 5000
+          },
+          "offline_payment_hold_hours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 168
+          },
+          "offline_payment_reupload_hours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 72
+          },
+          "offline_payment_help_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500
           },
           "enable_invoicing": {
             "type": "boolean",

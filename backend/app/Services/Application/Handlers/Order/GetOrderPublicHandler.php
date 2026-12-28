@@ -12,6 +12,7 @@ use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\Generated\EventDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\OrganizerDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\ProductDomainObjectAbstract;
+use HiEvents\DomainObjects\Generated\ProductPriceDomainObjectAbstract;
 use HiEvents\DomainObjects\ImageDomainObject;
 use HiEvents\DomainObjects\InvoiceDomainObject;
 use HiEvents\DomainObjects\LocationDomainObject;
@@ -26,6 +27,8 @@ use HiEvents\Exceptions\UnauthorizedException;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\DTO\GetOrderPublicDTO;
+use HiEvents\Services\Domain\Order\FpsHkqrPayloadGenerator;
+use HiEvents\Services\Domain\Order\OfflinePaymentDeadlineService;
 use HiEvents\Services\Domain\Order\OfflinePaymentInstructionsRenderService;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderPaymentLinkTokenService;
@@ -40,6 +43,8 @@ class GetOrderPublicHandler
         private readonly OrderPaymentLinkTokenService $paymentLinkTokenService,
         private readonly OfflinePaymentInstructionsRenderService $offlinePaymentInstructionsRenderService,
         private readonly AccountSubscriptionAccessService $accountSubscriptionAccessService,
+        private readonly FpsHkqrPayloadGenerator $fpsHkqrPayloadGenerator,
+        private readonly OfflinePaymentDeadlineService $offlinePaymentDeadlineService,
     ) {}
 
     public function handle(GetOrderPublicDTO $getOrderData): OrderDomainObject
@@ -57,6 +62,37 @@ class GetOrderPublicHandler
         }
 
         $this->offlinePaymentInstructionsRenderService->renderForOrder($order);
+        $settings = $order->getEvent()?->getEventSettings();
+        if ($order->isOrderReserved() && $settings !== null) {
+            $tierDeadlines = [];
+            foreach ($order->getOrderItems() ?? [] as $orderItem) {
+                $tierDeadlines[] = $orderItem->getProduct()?->getSaleEndDate();
+                $tierDeadlines[] = $orderItem->getProductPrice()?->getSaleEndDate();
+            }
+
+            $order->setPaymentDueAt($this->offlinePaymentDeadlineService->calculate(
+                createdAt: $order->getCreatedAt(),
+                tierDeadlines: $tierDeadlines,
+                holdHours: $settings->getOfflinePaymentHoldHours(),
+            )->toDateTimeString());
+        }
+
+        if (
+            $order->isOrderAwaitingOfflinePayment()
+            && $order->getCurrency() === 'HKD'
+            && $order->getTotalGross() > 0
+            && $settings?->getFpsQrEnabled()
+            && $settings->getFpsProxyType()
+            && $settings->getFpsProxyValue()
+        ) {
+            $order->setFpsQrPayload($this->fpsHkqrPayloadGenerator->generate(
+                proxyType: $settings->getFpsProxyType(),
+                proxyValue: $settings->getFpsProxyValue(),
+                amount: number_format($order->getTotalGross(), 2, '.', ''),
+                reference: $order->getPublicId(),
+                payeeName: $settings->getFpsPayeeName(),
+            ));
+        }
 
         $organizer = $order->getEvent()?->getOrganizer();
         $organizer?->setBrandingRemoved(
@@ -122,6 +158,14 @@ class GetOrderPublicHandler
             ->loadRelation(new Relationship(
                 domainObject: OrderItemDomainObject::class,
                 nested: [
+                    new Relationship(
+                        domainObject: ProductDomainObject::class,
+                        name: ProductDomainObjectAbstract::SINGULAR_NAME,
+                    ),
+                    new Relationship(
+                        domainObject: ProductPriceDomainObject::class,
+                        name: ProductPriceDomainObjectAbstract::SINGULAR_NAME,
+                    ),
                     new Relationship(
                         domainObject: EventOccurrenceDomainObject::class,
                         nested: [

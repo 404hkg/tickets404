@@ -4,6 +4,7 @@ namespace HiEvents\Resources\Order;
 
 use HiEvents\DomainObjects\Enums\Permission;
 use HiEvents\DomainObjects\OrderDomainObject;
+use HiEvents\Helper\Url;
 use HiEvents\Resources\Attendee\AttendeeResource;
 use HiEvents\Resources\BaseResource;
 use HiEvents\Resources\Order\Invoice\InvoiceResource;
@@ -64,6 +65,20 @@ class OrderResource extends BaseResource
             'payment_link_created_at' => $this->getPaymentLinkCreatedAt(),
             'offline_payment_reported_at' => $this->getOfflinePaymentReportedAt(),
             'offline_payment_note' => $this->getOfflinePaymentNote(),
+            'payment_due_at' => $this->getPaymentDueAt(),
+            $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn () => [
+                'payment_proof_method' => $this->getPaymentProofMethod(),
+                'payment_proof_reference' => $this->getPaymentProofReference(),
+                'payment_proof_note' => $this->getPaymentProofNote(),
+                'payment_proof_submitted_at' => $this->getPaymentProofSubmittedAt(),
+                'payment_proof_rejected_reason' => $this->getPaymentProofRejectedReason(),
+                'payment_proof_file_type' => $this->getPaymentProofPath() !== null
+                    ? strtolower(pathinfo($this->getPaymentProofPath(), PATHINFO_EXTENSION))
+                    : null,
+                'payment_proof_url' => $this->getPaymentProofPath() !== null
+                    ? Url::getApiUrl(sprintf('/events/%s/orders/%s/payment-proof', $this->getEventId(), $this->getId()))
+                    : null,
+            ]),
             'promo_code' => $this->getPromoCode(),
             'event_id' => $this->getEventId(),
             'order_items' => $this->when(

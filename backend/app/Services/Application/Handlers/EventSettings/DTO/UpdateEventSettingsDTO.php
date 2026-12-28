@@ -64,6 +64,7 @@ class UpdateEventSettingsDTO extends BaseDTO
         public readonly ?string $payme_instructions = null,
         public readonly int $offline_payment_hold_hours = 24,
         public readonly int $offline_payment_reupload_hours = 12,
+        public readonly ?string $offline_payment_help_note = null,
 
         // Invoice settings
         public readonly bool $enable_invoicing = false,

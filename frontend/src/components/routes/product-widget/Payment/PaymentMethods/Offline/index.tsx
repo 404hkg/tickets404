@@ -1,8 +1,19 @@
 import {t} from "@lingui/macro";
 import {Card} from "../../../../../common/Card";
 import classes from "./OfflinePaymentMethod.module.scss";
+import {dateToBrowserTz} from "../../../../../../utilites/dates.ts";
 
-export const OfflinePaymentMethod = ({isPayer}: { isPayer: boolean }) => (
+export const OfflinePaymentMethod = ({
+    isPayer,
+    holdHours,
+    paymentDueAt,
+    timezone,
+}: {
+    isPayer: boolean;
+    holdHours: number;
+    paymentDueAt?: string | null;
+    timezone: string;
+}) => (
     <Card>
         <div className={classes.title}>{t`How paying later works`}</div>
         <ol className={classes.steps} data-testid="pay-later-steps">
@@ -14,5 +25,10 @@ export const OfflinePaymentMethod = ({isPayer}: { isPayer: boolean }) => (
             </li>
             <li>{t`The organizer confirms your order once your payment arrives.`}</li>
         </ol>
+        <p>
+            {paymentDueAt
+                ? t`Please complete payment by ${dateToBrowserTz(paymentDueAt, timezone)}. Your tickets and ferry seats will be released automatically if payment is not received in time.`
+                : t`Payment is due within ${holdHours} hours after placing your order. The ticket sale deadline may be earlier.`}
+        </p>
     </Card>
 );

@@ -30,9 +30,51 @@ class UpdateEventSettingsRequest extends BaseRequest
         return [
             function (Validator $validator): void {
                 $refusal = $this->offlinePaymentInstructionsChangeRefusal();
+                $paymentFields = [
+                    'fps_proxy_type',
+                    'fps_proxy_value',
+                    'fps_payee_name',
+                    'fps_qr_enabled',
+                    'payme_qr_image_url',
+                    'payme_paylink_url',
+                    'payme_display_name',
+                    'payme_instructions',
+                    'offline_payment_hold_hours',
+                    'offline_payment_reupload_hours',
+                    'offline_payment_help_note',
+                ];
 
                 if ($refusal !== null && $this->changesOfflinePaymentInstructions()) {
                     $validator->errors()->add('offline_payment_instructions', $refusal);
+                }
+                if ($refusal !== null && collect($paymentFields)->contains(fn (string $field) => $this->exists($field))) {
+                    $validator->errors()->add('fps_proxy_type', $refusal);
+                }
+
+                if ($this->boolean('fps_qr_enabled')) {
+                    $savedSettings = null;
+                    if (! $this->exists('fps_proxy_type') || ! $this->exists('fps_proxy_value')) {
+                        $event = $this->eventTheMemberCanEdit();
+                        $savedSettings = $event === null
+                            ? null
+                            : app(EventSettingsRepositoryInterface::class)->findFirstWhere(['event_id' => $event->getId()]);
+                    }
+                    $proxyType = $this->exists('fps_proxy_type')
+                        ? $this->input('fps_proxy_type')
+                        : $savedSettings?->getFpsProxyType();
+                    $proxyValue = $this->exists('fps_proxy_value')
+                        ? $this->input('fps_proxy_value')
+                        : $savedSettings?->getFpsProxyValue();
+
+                    if (! $proxyType || ! $proxyValue) {
+                        $validator->errors()->add('fps_proxy_value', __('Select an FPS proxy type and enter its value.'));
+                    } elseif (
+                        ($proxyType === 'FPS_ID' && ! preg_match('/^\d+$/', (string) $proxyValue))
+                        || ($proxyType === 'PHONE' && ! preg_match('/^(?:\+?852[- ]?)?\d{8}$/', (string) $proxyValue))
+                        || ($proxyType === 'EMAIL' && ! filter_var($proxyValue, FILTER_VALIDATE_EMAIL))
+                    ) {
+                        $validator->errors()->add('fps_proxy_value', __('The FPS proxy value does not match the selected type.'));
+                    }
                 }
             },
         ];
@@ -85,12 +127,13 @@ class UpdateEventSettingsRequest extends BaseRequest
             'fps_proxy_value' => ['nullable', 'string', 'max:255'],
             'fps_payee_name' => ['nullable', 'string', 'max:255'],
             'fps_qr_enabled' => ['boolean'],
-            'payme_qr_image_url' => ['nullable', 'url', 'max:2048'],
-            'payme_paylink_url' => ['nullable', 'url', 'max:2048'],
+            'payme_qr_image_url' => ['nullable', 'url', 'regex:/^https:\/\//i', 'max:2048'],
+            'payme_paylink_url' => ['nullable', 'url', 'regex:/^https:\/\//i', 'max:2048'],
             'payme_display_name' => ['nullable', 'string', 'max:255'],
             'payme_instructions' => ['nullable', 'string', 'max:5000'],
             'offline_payment_hold_hours' => ['integer', 'min:1', 'max:168'],
             'offline_payment_reupload_hours' => ['integer', 'min:1', 'max:72'],
+            'offline_payment_help_note' => ['nullable', 'string', 'max:500'],
 
             // Invoice settings
             'enable_invoicing' => ['boolean'],

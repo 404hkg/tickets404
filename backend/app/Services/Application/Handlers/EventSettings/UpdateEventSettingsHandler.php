@@ -85,6 +85,7 @@ class UpdateEventSettingsHandler
                     'payme_instructions' => $this->purifier->purify($settings->payme_instructions),
                     'offline_payment_hold_hours' => $settings->offline_payment_hold_hours,
                     'offline_payment_reupload_hours' => $settings->offline_payment_reupload_hours,
+                    'offline_payment_help_note' => $settings->offline_payment_help_note,
 
                     // Invoice settings
                     'enable_invoicing' => $settings->enable_invoicing,

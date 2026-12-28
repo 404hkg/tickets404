@@ -346,12 +346,14 @@ export const OrdersTable = ({orders, event, compact}: OrdersTableProps) => {
                     return (
                         <div
                             className={classes.statusBadge}
-                            data-status={order.status === 'AWAITING_OFFLINE_PAYMENT' && order.offline_payment_reported_at ? 'PAYMENT_REPORTED' : order.status}
+                            data-status={order.status === 'AWAITING_OFFLINE_PAYMENT' && order.payment_proof_submitted_at
+                                ? 'PAYMENT_PROOF_SUBMITTED'
+                                : order.status === 'AWAITING_OFFLINE_PAYMENT' && order.offline_payment_reported_at ? 'PAYMENT_REPORTED' : order.status}
                         >
                             {order.status === 'COMPLETED' && (
                                 <>
                                     <IconCheck size={14}/>
-                                    {t`Completed`}
+                                    {order.payment_provider === 'OFFLINE' ? t`Paid` : t`Completed`}
                                 </>
                             )}
                             {order.status === 'RESERVED' && (
@@ -360,16 +362,22 @@ export const OrdersTable = ({orders, event, compact}: OrdersTableProps) => {
                                     {t`Reserved`}
                                 </>
                             )}
-                            {order.status === 'AWAITING_OFFLINE_PAYMENT' && !order.offline_payment_reported_at && (
+                            {order.status === 'AWAITING_OFFLINE_PAYMENT' && !order.offline_payment_reported_at && !order.payment_proof_submitted_at && (
                                 <>
                                     <IconClockPause size={14}/>
-                                    {t`Awaiting Payment`}
+                                    {t`Awaiting proof`}
                                 </>
                             )}
-                            {order.status === 'AWAITING_OFFLINE_PAYMENT' && order.offline_payment_reported_at && (
+                            {order.status === 'AWAITING_OFFLINE_PAYMENT' && order.offline_payment_reported_at && !order.payment_proof_submitted_at && (
                                 <>
                                     <IconCashBanknote size={14}/>
                                     {t`Payment reported`}
+                                </>
+                            )}
+                            {order.status === 'AWAITING_OFFLINE_PAYMENT' && order.payment_proof_submitted_at && (
+                                <>
+                                    <IconCashBanknote size={14}/>
+                                    {t`Proof submitted`}
                                 </>
                             )}
                             {order.status === 'CANCELLED' && (

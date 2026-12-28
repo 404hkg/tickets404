@@ -2,22 +2,28 @@
 
 namespace HiEvents\Services\Application\Handlers\Order;
 
+use Carbon\Carbon;
 use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\Generated\OrderDomainObjectAbstract;
+use HiEvents\DomainObjects\Generated\ProductDomainObjectAbstract;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
+use HiEvents\DomainObjects\ProductDomainObject;
+use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\DomainObjects\Status\OrderPaymentStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Enterprise\Seating\Services\Domain\SeatedOrderCompletionGuard;
 use HiEvents\Events\OrderStatusChangedEvent;
 use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Exceptions\UnauthorizedException;
+use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\DTO\TransitionOrderToOfflinePaymentPublicDTO;
-use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
+use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
+use HiEvents\Services\Domain\Order\OfflinePaymentDeadlineService;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
@@ -39,6 +45,7 @@ class TransitionOrderToOfflinePaymentHandler
         private readonly SeatedOrderCompletionGuard $seatedOrderCompletionGuard,
         private readonly TransactionLockService $transactionLockService,
         private readonly FerryCheckoutService $ferryCheckoutService,
+        private readonly OfflinePaymentDeadlineService $offlinePaymentDeadlineService,
     ) {}
 
     public function handle(TransitionOrderToOfflinePaymentPublicDTO $dto): OrderDomainObject
@@ -48,7 +55,13 @@ class TransitionOrderToOfflinePaymentHandler
 
             /** @var OrderDomainObjectAbstract $order */
             $order = $this->orderRepository
-                ->loadRelation(OrderItemDomainObject::class)
+                ->loadRelation(new Relationship(
+                    domainObject: OrderItemDomainObject::class,
+                    nested: [
+                        new Relationship(ProductDomainObject::class, name: ProductDomainObjectAbstract::SINGULAR_NAME),
+                        new Relationship(ProductPriceDomainObject::class, name: ProductPriceDomainObject::SINGULAR_NAME),
+                    ],
+                ))
                 ->findByShortId($dto->orderShortId);
 
             if ($order === null) {
@@ -74,7 +87,18 @@ class TransitionOrderToOfflinePaymentHandler
 
             $this->seatedOrderCompletionGuard->assertSeatsHeld($order);
 
-            $this->updateOrderStatuses($order->getId());
+            $tierDeadlines = [];
+            foreach ($order->getOrderItems() ?? [] as $orderItem) {
+                $tierDeadlines[] = $orderItem->getProduct()?->getSaleEndDate();
+                $tierDeadlines[] = $orderItem->getProductPrice()?->getSaleEndDate();
+            }
+
+            $paymentDueAt = $this->offlinePaymentDeadlineService->calculate(
+                createdAt: $order->getCreatedAt(),
+                tierDeadlines: $tierDeadlines,
+                holdHours: $eventSettings->getOfflinePaymentHoldHours(),
+            );
+            $this->updateOrderStatuses($order->getId(), $paymentDueAt->toDateTimeString());
 
             $this->productQuantityUpdateService->updateQuantitiesFromOrder($order);
 
@@ -99,13 +123,15 @@ class TransitionOrderToOfflinePaymentHandler
         });
     }
 
-    private function updateOrderStatuses(int $orderId): void
+    private function updateOrderStatuses(int $orderId, string $paymentDueAt): void
     {
         $this->orderRepository
             ->updateFromArray($orderId, [
                 OrderDomainObjectAbstract::PAYMENT_STATUS => OrderPaymentStatus::AWAITING_OFFLINE_PAYMENT->name,
                 OrderDomainObjectAbstract::STATUS => OrderStatus::AWAITING_OFFLINE_PAYMENT->name,
                 OrderDomainObjectAbstract::PAYMENT_PROVIDER => PaymentProviders::OFFLINE->value,
+                'payment_due_at' => $paymentDueAt,
+                'payment_proof_token_created_at' => Carbon::now('UTC')->toDateTimeString(),
             ]);
     }
 

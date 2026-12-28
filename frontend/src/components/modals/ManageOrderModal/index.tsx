@@ -14,9 +14,10 @@ import {useOrderActions} from "../../../hooks/useOrderActions.tsx";
 import {OrderStatusBadge} from "../../common/OrderStatusBadge";
 import {useForm} from "@mantine/form";
 import {useEffect, useState} from "react";
+import {useMutation} from "@tanstack/react-query";
 import {useEditOrder} from "../../../mutations/useEditOrder";
 import {useFormErrorResponseHandler} from "../../../hooks/useFormErrorResponseHandler";
-import {showSuccess} from "../../../utilites/notifications";
+import {showError, showSuccess} from "../../../utilites/notifications";
 import {InputGroup} from "../../common/InputGroup";
 import {InputLabelWithHelp} from "../../common/InputLabelWithHelp";
 import {getInitials} from "../../../utilites/helpers.ts";
@@ -26,7 +27,7 @@ import {formatAddress} from "../../../utilites/addressUtilities.ts";
 import {capitalize} from "../../../utilites/stringHelper.ts";
 import {getBoxOfficeTenderLabel} from "../../../ee/box-office/utilites/boxOfficeTender.ts";
 import classes from './ManageOrderModal.module.scss';
-import {EditOrderPayload} from "../../../api/order.client.ts";
+import {EditOrderPayload, orderClient} from "../../../api/order.client.ts";
 import {
     DrawerStat,
     SideDrawer,
@@ -35,6 +36,7 @@ import {
     SideDrawerSection,
     SideDrawerStats
 } from "../../common/SideDrawer";
+import {WriteAccess} from "../../common/WriteAccess";
 
 interface ManageOrderModalProps {
     orderId: IdParam;
@@ -48,8 +50,21 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
     const {data: event, data: {product_categories: productCategories} = {}} = useGetEvent(eventId);
     const products = productCategories?.flatMap(category => category.products);
     const [isEditing, setIsEditing] = useState(false);
+    const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
+    const [proofReason, setProofReason] = useState("");
+    const [proofPreviewLoading, setProofPreviewLoading] = useState(false);
     const errorHandler = useFormErrorResponseHandler();
     const mutation = useEditOrder();
+    const rejectProofMutation = useMutation({
+        mutationFn: () => orderClient.rejectPaymentProof(eventId!, orderId, proofReason || null),
+        onSuccess: () => {
+            showSuccess(t`Payment proof rejected. The buyer has been emailed a new payment deadline.`);
+            setProofReason("");
+            setProofPreviewUrl(null);
+            refetchOrder();
+        },
+        onError: () => showError(t`Could not reject payment proof`),
+    });
     const access = useAccess();
     const {getOrderActions, orderActionModals} = useOrderActions({
         eventId,
@@ -75,6 +90,10 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
             });
         }
     }, [order]);
+
+    useEffect(() => () => {
+        if (proofPreviewUrl) URL.revokeObjectURL(proofPreviewUrl);
+    }, [proofPreviewUrl]);
 
     if (!order || !event) {
         return <SideDrawer opened={true} onClose={onClose} loading/>;
@@ -112,6 +131,18 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
     );
 
     const canViewFinancials = access.can('VIEW_FINANCIALS');
+
+    const showPaymentProof = async () => {
+        setProofPreviewLoading(true);
+        try {
+            const blob = await orderClient.downloadPaymentProof(eventId!, orderId);
+            setProofPreviewUrl(URL.createObjectURL(blob));
+        } catch {
+            showError(t`Could not load payment proof`);
+        } finally {
+            setProofPreviewLoading(false);
+        }
+    };
     const stats: DrawerStat[] = [
         ...(canViewFinancials ? [{
             label: t`Total`,
@@ -187,6 +218,19 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
                         <span>{relativeDate(order.offline_payment_reported_at)}</span>
                     </Tooltip>
                     {order.offline_payment_note && <div>{t`Note: ${order.offline_payment_note}`}</div>}
+                </>
+            ),
+        }] : []),
+        ...(canViewFinancials && order.payment_proof_submitted_at ? [{
+            label: t`Payment proof submitted`,
+            value: (
+                <>
+                    <Tooltip label={prettyDate(order.payment_proof_submitted_at, event.timezone)} position="bottom" withArrow>
+                        <span>{relativeDate(order.payment_proof_submitted_at)}</span>
+                    </Tooltip>
+                    {order.payment_proof_method && <div>{t`Method: ${order.payment_proof_method}`}</div>}
+                    {order.payment_proof_reference && <div>{t`Reference: ${order.payment_proof_reference}`}</div>}
+                    {order.payment_proof_note && <div>{t`Note: ${order.payment_proof_note}`}</div>}
                 </>
             ),
         }] : []),
@@ -319,6 +363,54 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
                     <SideDrawerSection title={t`Details`}>
                         <SideDrawerFields fields={fields}/>
                     </SideDrawerSection>
+
+                    {order.payment_proof_submitted_at && (canViewFinancials || access.can('ISSUE_REFUNDS')) && (
+                        <SideDrawerSection title={t`Payment proof`}>
+                            {canViewFinancials && (
+                                <>
+                                    <Text size="sm">{t`Payment method`}: {order.payment_proof_method}</Text>
+                                    {order.payment_proof_reference && (
+                                        <Text size="sm">{t`Transfer reference (optional)`}: {order.payment_proof_reference}</Text>
+                                    )}
+                                    {order.payment_proof_note && (
+                                        <Text size="sm">{t`Note (optional)`}: {order.payment_proof_note}</Text>
+                                    )}
+                                    <Text size="sm">
+                                        {t`Payment proof submitted`}: {formatDateWithLocale(order.payment_proof_submitted_at, 'fullDateTime', event.timezone)}
+                                    </Text>
+                                    <Button loading={proofPreviewLoading} onClick={showPaymentProof} variant="default">
+                                        {t`Preview uploaded proof`}
+                                    </Button>
+                                    {proofPreviewUrl && (
+                                        order.payment_proof_file_type === 'pdf'
+                                            ? <iframe title={t`Payment proof`} src={proofPreviewUrl} sandbox="" width="100%" height="480"/>
+                                            : <img src={proofPreviewUrl} alt={t`Payment proof`} style={{maxWidth: "100%"}}/>
+                                    )}
+                                </>
+                            )}
+                            {access.can('ISSUE_REFUNDS') && order.status === 'AWAITING_OFFLINE_PAYMENT' && (
+                                <WriteAccess>
+                                    <>
+                                        <Textarea
+                                            mt="md"
+                                            label={t`Rejection reason (optional)`}
+                                            value={proofReason}
+                                            onChange={(event) => setProofReason(event.currentTarget.value)}
+                                            maxLength={500}
+                                        />
+                                        <Button
+                                            mt="sm"
+                                            color="red"
+                                            loading={rejectProofMutation.isPending}
+                                            onClick={() => rejectProofMutation.mutate()}
+                                        >
+                                            {t`Reject proof and request re-upload`}
+                                        </Button>
+                                    </>
+                                </WriteAccess>
+                            )}
+                        </SideDrawerSection>
+                    )}
 
                     {canViewFinancials && (
                         <SideDrawerSection title={t`Order Summary`} surface>

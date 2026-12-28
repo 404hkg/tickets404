@@ -113,6 +113,9 @@ class PartialUpdateEventSettingsHandler
                     ?? $existingSettings->getOfflinePaymentHoldHours(),
                 'offline_payment_reupload_hours' => $eventSettingsDTO->settings['offline_payment_reupload_hours']
                     ?? $existingSettings->getOfflinePaymentReuploadHours(),
+                'offline_payment_help_note' => array_key_exists('offline_payment_help_note', $eventSettingsDTO->settings)
+                    ? $eventSettingsDTO->settings['offline_payment_help_note']
+                    : $existingSettings->getOfflinePaymentHelpNote(),
 
                 // Invoice settings
                 'enable_invoicing' => $eventSettingsDTO->settings['enable_invoicing'] ?? $existingSettings->getEnableInvoicing(),
