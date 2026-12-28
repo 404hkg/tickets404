@@ -59,6 +59,22 @@ class OrderPaymentLinkTest extends TestCase
         $this->orderShortId = DB::table('orders')->where('id', $this->orderId)->value('short_id');
     }
 
+    public function test_public_reserved_order_uses_its_selected_price_sale_end_as_payment_deadline(): void
+    {
+        $deadline = now()->addHours(2)->startOfSecond();
+        DB::table('product_prices')->where('id', $this->priceId)->update(['sale_end_date' => $deadline]);
+        $otherPriceId = $this->insertPrice($this->productId, null);
+        DB::table('product_prices')->where('id', $otherPriceId)->update(['sale_end_date' => now()->addHour()]);
+
+        $response = $this->getJson($this->orderUrl().'?include=event&session_identifier='.self::OWNER_SESSION)->assertOk();
+
+        $this->assertNotNull($response->json('data.payment_due_at'));
+        $this->assertSame(
+            $deadline->getTimestamp(),
+            Carbon::parse($response->json('data.payment_due_at'))->getTimestamp(),
+        );
+    }
+
     public function test_the_buyer_can_create_a_payment_link_that_holds_their_places(): void
     {
         Mail::fake();
