@@ -141,6 +141,63 @@ class OfflinePaymentInstructionsAccessTest extends TestCase
         $this->assertSame('<p>Pay by transfer</p>', $this->savedInstructions());
     }
 
+    public function test_payment_settings_can_be_round_tripped_but_not_changed_without_permission(): void
+    {
+        $paymentSettings = [
+            'fps_proxy_type' => 'FPS_ID',
+            'fps_proxy_value' => '1234567',
+            'fps_payee_name' => 'Original payee',
+            'fps_qr_enabled' => true,
+            'payme_qr_image_url' => 'https://example.com/qr.png',
+            'payme_paylink_url' => 'https://example.com/pay',
+            'payme_display_name' => 'Original name',
+            'payme_instructions' => '<p>Original instructions</p>',
+            'offline_payment_hold_hours' => 36,
+            'offline_payment_reupload_hours' => 6,
+            'offline_payment_help_note' => 'Original help',
+        ];
+        $this->patchJson("/events/{$this->eventId}/settings", $paymentSettings, $this->headersFor($this->owner, $this->accountId))->assertOk();
+        $this->assertSame('FPS_ID', DB::table('event_settings')->where('event_id', $this->eventId)->value('fps_proxy_type'));
+
+        $organizer = $this->addAccountUser($this->accountId, Role::ORGANIZER);
+        $apiKey = $this->createApiKey($this->owner, $this->accountId);
+
+        foreach ([
+            fn () => $this->headersFor($organizer, $this->accountId),
+            fn () => $this->apiKeyHeaders($apiKey),
+        ] as $headers) {
+            $this->patchJson("/events/{$this->eventId}/settings", $paymentSettings, $headers())->assertOk();
+            $this->putJson("/events/{$this->eventId}/settings", $this->fullSettings([]), $headers())->assertOk();
+            $this->assertSame('FPS_ID', DB::table('event_settings')->where('event_id', $this->eventId)->value('fps_proxy_type'));
+
+            foreach ([
+                'fps_proxy_type' => 'EMAIL',
+                'fps_proxy_value' => '7654321',
+                'fps_payee_name' => 'Changed payee',
+                'fps_qr_enabled' => false,
+                'payme_qr_image_url' => 'https://example.com/other.png',
+                'payme_paylink_url' => 'https://example.com/other',
+                'payme_display_name' => 'Changed name',
+                'payme_instructions' => '<p>Changed instructions</p>',
+                'offline_payment_hold_hours' => 48,
+                'offline_payment_reupload_hours' => 8,
+                'offline_payment_help_note' => 'Changed help',
+            ] as $field => $value) {
+                $response = $this->patchJson("/events/{$this->eventId}/settings", [$field => $value], $headers());
+                $this->assertSame(422, $response->status(), $field);
+                $response->assertJsonValidationErrors(['fps_proxy_type']);
+            }
+
+            $this->putJson("/events/{$this->eventId}/settings", $this->fullSettings([], without: 'fps_proxy_value'), $headers())
+                ->assertUnprocessable()
+                ->assertJsonValidationErrors(['fps_proxy_type']);
+        }
+
+        $settings = DB::table('event_settings')->where('event_id', $this->eventId)->first();
+        $this->assertSame('1234567', $settings->fps_proxy_value);
+        $this->assertSame('<p>Original instructions</p>', $settings->payme_instructions);
+    }
+
     public function test_an_api_key_cannot_change_the_instructions_even_for_an_admin(): void
     {
         $apiKey = $this->createApiKey($this->owner, $this->accountId);

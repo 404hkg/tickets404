@@ -30,24 +30,10 @@ class UpdateEventSettingsRequest extends BaseRequest
         return [
             function (Validator $validator): void {
                 $refusal = $this->offlinePaymentInstructionsChangeRefusal();
-                $paymentFields = [
-                    'fps_proxy_type',
-                    'fps_proxy_value',
-                    'fps_payee_name',
-                    'fps_qr_enabled',
-                    'payme_qr_image_url',
-                    'payme_paylink_url',
-                    'payme_display_name',
-                    'payme_instructions',
-                    'offline_payment_hold_hours',
-                    'offline_payment_reupload_hours',
-                    'offline_payment_help_note',
-                ];
-
                 if ($refusal !== null && $this->changesOfflinePaymentInstructions()) {
                     $validator->errors()->add('offline_payment_instructions', $refusal);
                 }
-                if ($refusal !== null && collect($paymentFields)->contains(fn (string $field) => $this->exists($field))) {
+                if ($refusal !== null && $this->changesOfflinePaymentSettings($validator)) {
                     $validator->errors()->add('fps_proxy_type', $refusal);
                 }
 
@@ -271,6 +257,59 @@ class UpdateEventSettingsRequest extends BaseRequest
 
         return $submitted !== $saved
             && trim(app(HtmlPurifierService::class)->purify($submitted)) !== $saved;
+    }
+
+    private function changesOfflinePaymentSettings(Validator $validator): bool
+    {
+        $defaults = [
+            'fps_proxy_type' => null,
+            'fps_proxy_value' => null,
+            'fps_payee_name' => null,
+            'fps_qr_enabled' => false,
+            'payme_qr_image_url' => null,
+            'payme_paylink_url' => null,
+            'payme_display_name' => null,
+            'payme_instructions' => null,
+            'offline_payment_hold_hours' => 24,
+            'offline_payment_reupload_hours' => 12,
+            'offline_payment_help_note' => null,
+        ];
+
+        if (! $this->isMethod('PUT') && ! collect(array_keys($defaults))->contains(fn (string $field) => $this->exists($field))) {
+            return false;
+        }
+
+        $event = $this->eventTheMemberCanEdit();
+        if ($event === null) {
+            return false;
+        }
+
+        $settings = app(EventSettingsRepositoryInterface::class)->findFirstWhere(['event_id' => $event->getId()]);
+        if ($settings === null) {
+            return false;
+        }
+
+        foreach ($defaults as $field => $default) {
+            if ((! $this->isMethod('PUT') && ! $this->exists($field)) || $validator->errors()->has($field)) {
+                continue;
+            }
+
+            $getter = 'get'.str_replace(' ', '', ucwords(str_replace('_', ' ', $field)));
+            $submitted = $this->input($field, $default);
+            if ($field === 'fps_qr_enabled') {
+                $submitted = (bool) $submitted;
+            } elseif (in_array($field, ['offline_payment_hold_hours', 'offline_payment_reupload_hours'], true)) {
+                $submitted = (int) $submitted;
+            } elseif ($field === 'payme_instructions') {
+                $submitted = app(HtmlPurifierService::class)->purify($submitted);
+            }
+
+            if ($submitted !== $settings->$getter()) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function eventTheMemberCanEdit(): ?EventDomainObject
