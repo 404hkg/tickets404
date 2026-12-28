@@ -511,7 +511,9 @@ export const CollectInformation = () => {
             });
             if (editingFerries) {
                 setFerrySelections(existingSelections);
-                const hasIndividualEmails = (order?.attendees ?? []).some(attendee => attendee.email !== order?.email);
+                const hasIndividualEmails = (order?.attendees ?? []).some(attendee =>
+                    attendee.email?.trim().toLowerCase() !== order?.email?.trim().toLowerCase()
+                );
                 setIndividualEmails(hasIndividualEmails);
                 setIndividualDetails(hasIndividualEmails || (order?.attendees ?? []).some(attendee =>
                     attendee.first_name !== order?.first_name || attendee.last_name !== order?.last_name

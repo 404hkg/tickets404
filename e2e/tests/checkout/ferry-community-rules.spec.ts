@@ -153,9 +153,19 @@ for (const mode of ['names', 'emails', 'emails-only'] as const) {
     }
     await page.getByRole('radio', {name: /Group boat/}).check();
     await checkout.continueToPayment();
+    if (mode === 'names') {
+      await page.route(url => /\/public\/events\/\d+\/order\/[^/]+$/.test(url.pathname), async route => {
+        const response = await route.fetch();
+        const body = await response.json();
+        body.data.email = ` ${buyerEmail.toUpperCase()} `;
+        body.data.attendees[0].email = ` ${buyerEmail} `;
+        await route.fulfill({response, json: body});
+      });
+    }
     await page.getByRole('link', {name: 'Change: Ferry selections'}).click();
     await expect(individual).toBeChecked();
     if (mode === 'names') {
+      await expect(page.getByLabel(/^Email Address/).first()).toHaveValue(buyerEmail.toUpperCase());
       await expect(individualEmails).not.toBeChecked();
       await expect(page.getByLabel(/^Email Address/)).toHaveCount(1);
     } else {
