@@ -467,9 +467,9 @@ test('switches phrase modes and checks each applicable rule during checkout', as
   await rules.goto(event.eventId);
   await rules.setSettings(true, 'Respect the island');
   await rules.setPhraseMode('Different phrase per rule');
-  await expect(authedPage.getByLabel('Confirmation phrase', {exact: true})).toHaveCount(0);
+  await expect(rules.confirmationPhrase()).toHaveCount(0);
   await rules.setPhraseMode('One phrase for all rules');
-  await expect(authedPage.getByLabel('Confirmation phrase', {exact: true})).toHaveValue('Respect the island');
+  await expect(rules.confirmationPhrase()).toHaveValue('Respect the island');
   await rules.setPhraseMode('Different phrase per rule');
 
   const checkout = new CheckoutPage(page);
