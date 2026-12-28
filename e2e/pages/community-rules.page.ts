@@ -17,6 +17,10 @@ export class CommunityRulesPage {
     });
   }
 
+  confirmationPhrase(): Locator {
+    return this.page.getByRole('textbox', { name: /^Confirmation phrase(?:\s*\*)?$/ });
+  }
+
   async setSettings(enabled: boolean, phrase: string): Promise<void> {
     const enabledSwitch = this.page.getByLabel('Enable community rules');
     if (enabled) {
@@ -25,7 +29,7 @@ export class CommunityRulesPage {
       await enabledSwitch.uncheck();
     }
 
-    await this.page.getByLabel('Confirmation phrase', { exact: true }).fill(phrase);
+    await this.confirmationPhrase().fill(phrase);
     const [response] = await Promise.all([
       this.page.waitForResponse(response =>
         response.request().method() === 'PUT' &&
