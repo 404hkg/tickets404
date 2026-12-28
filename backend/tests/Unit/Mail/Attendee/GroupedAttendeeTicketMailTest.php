@@ -91,6 +91,8 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertSame(2, substr_count($html, 'border: 1px solid #e5e7eb'));
         $this->assertLessThan(strpos($html, 'Date &amp; Time:'), strpos($html, 'View Tickets'));
         $this->assertSame(2, substr_count($html, 'General Admission'));
+        $this->assertSame(2, substr_count($html, 'Sam Buyer'));
+        $this->assertStringNotContainsString('Attendee:', $html);
     }
 
     public function test_partial_grouped_mail_never_links_to_order_and_retains_each_ticket_link(): void
@@ -107,7 +109,9 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertStringContainsString('/product/10/a_second', $html);
         $this->assertStringNotContainsString('/product/10/a_other', $html);
         $this->assertSame(2, substr_count($html, 'border: 1px solid #e5e7eb'));
-        $this->assertSame(1, substr_count($html, 'class="button button-primary"'));
+        $this->assertStringNotContainsString('class="button button-primary"', $html);
+        $this->assertStringNotContainsString('Attendee:', $html);
+        $this->assertSame(2, substr_count($html, 'Sam Buyer'));
     }
 
     public function test_grouped_mail_requires_exact_order_attendee_ids(): void

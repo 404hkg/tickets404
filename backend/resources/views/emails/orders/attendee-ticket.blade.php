@@ -32,9 +32,11 @@
 
 {{ __('Please find your ticket details below.') }}
 
+@if(count($tickets) === 1 || $orderUrl)
 <x-mail::button :url="$orderUrl ?? $tickets[0]['ticketUrl']">
 {{ $orderUrl ? __('View Tickets') : __('View Ticket') }}
 </x-mail::button>
+@endif
 
 @foreach($tickets as $ticket)
 @php
@@ -74,7 +76,9 @@
 @if($attendee->getSeatLabel())
 <strong>{{ __('Seat:') }}</strong> {{ $attendee->getSeatLabel() }}<br>
 @endif
+@if(count($tickets) === 1)
 <strong>{{ __('Attendee:') }}</strong> {{ trim($attendee->getFirstName() . ' ' . $attendee->getLastName()) }}
+@endif
 @if(count($tickets) > 1 && !$orderUrl)
 <br><a href="{{ $ticket['ticketUrl'] }}">{{ __('View Ticket') }}</a>
 @endif
