@@ -138,6 +138,7 @@ class PartialUpdateEventSettingsHandler
 
                 // Self-service settings
                 'allow_attendee_self_edit' => $eventSettingsDTO->settings['allow_attendee_self_edit'] ?? $existingSettings->getAllowAttendeeSelfEdit(),
+                'resale_refund_include_processing_fee' => $eventSettingsDTO->settings['resale_refund_include_processing_fee'] ?? $existingSettings->getResaleRefundIncludeProcessingFee(),
 
                 // Occurrence display
                 'show_available_occurrence_capacity' => $eventSettingsDTO->settings['show_available_occurrence_capacity'] ?? $existingSettings->getShowAvailableOccurrenceCapacity(),
