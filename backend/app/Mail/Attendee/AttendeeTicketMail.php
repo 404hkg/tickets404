@@ -94,6 +94,21 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
             );
         }
 
+        $tickets = $this->tickets();
+        $orderAttendees = $this->order->getAttendees();
+        $ticketIds = $tickets->map(fn (AttendeeDomainObject $attendee) => $attendee->getId())->sort()->values();
+        $orderAttendeeIds = $orderAttendees?->map(fn (AttendeeDomainObject $attendee) => $attendee->getId())->sort()->values();
+        $orderUrl = $tickets->count() > 1
+            && $orderAttendeeIds !== null
+            && $ticketIds->unique()->count() === $ticketIds->count()
+            && $ticketIds->all() === $orderAttendeeIds->all()
+                ? sprintf(
+                    Url::getFrontEndUrlFromConfig(Url::ORDER_SUMMARY),
+                    $this->event->getId(),
+                    $this->order->getShortId(),
+                )
+                : null;
+
         return new Content(
             markdown: 'emails.orders.attendee-ticket',
             with: [
@@ -101,9 +116,10 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
                 'eventSettings' => $this->eventSettings,
                 'organizer' => $this->organizer,
                 'order' => $this->order,
+                'orderUrl' => $orderUrl,
                 'lineup' => $this->lineup,
                 'communityRuleReminders' => $this->communityRuleReminders ?? [],
-                'tickets' => $this->tickets()
+                'tickets' => $tickets
                     ->map(fn (AttendeeDomainObject $attendee) => $this->ticketViewData($attendee))
                     ->all(),
             ]
