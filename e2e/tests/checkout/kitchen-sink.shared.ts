@@ -360,13 +360,17 @@ export async function runKitchenSinkCheckout(
 
   const firstNameFields = checkoutRoot.getByLabel(/^First Name/);
   await expect(firstNameFields.first()).toBeVisible();
-  const individualAttendees = checkoutRoot.getByLabel('Add individual names/emails for my group');
+  const individualAttendees = checkoutRoot.getByLabel('Add names for each guest');
   if (await individualAttendees.count()) {
     if (opts.attendeeCollection === 'PER_ATTENDEE') {
       await individualAttendees.check();
     } else {
       await expect(individualAttendees).not.toBeChecked();
     }
+  }
+  const individualEmails = checkoutRoot.getByLabel("Send tickets to each guest's own email");
+  if (await individualEmails.count() && !await individualEmails.isChecked()) {
+    await individualEmails.check();
   }
   await expect(firstNameFields).toHaveCount(1 + guests.length);
   const attendeeHeadingCount = opts.attendeeCollection === 'PER_ATTENDEE' ? 4 : 1;
