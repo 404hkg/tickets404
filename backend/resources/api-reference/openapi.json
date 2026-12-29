@@ -13294,6 +13294,23 @@
                           "properties": {
                             "status": {
                               "type": "string",
+                              "const": "UNAVAILABLE"
+                            },
+                            "message": {
+                              "type": "string",
+                              "const": "This ferry sailing has already departed. Please choose a later sailing."
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "string",
                               "const": "LEFT"
                             }
                           },

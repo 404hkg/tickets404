@@ -6,7 +6,9 @@ use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\Status\OrderStatus;
+use HiEvents\Mail\Ferry\FerryWaitlistMail;
 use HiEvents\Repository\FerryBookingRepository;
+use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderProductDataDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\CreatedProductDataDTO;
@@ -120,12 +122,43 @@ class FerryCheckoutTest extends TestCase
     public function test_existing_booking_remains_valid_after_departure(): void
     {
         $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        $offlineOrderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        $completedOrderId = $this->createActiveBooking(OrderStatus::COMPLETED->name);
         DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['departs_at' => now()->subMinute()]);
 
         $this->assertSame([], app(FerryCheckoutService::class)->requirements($this->eventId)['sailings']['OUTBOUND']);
-        app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
+        foreach ([$this->orderId, $offlineOrderId, $completedOrderId] as $orderId) {
+            $order = app(OrderRepositoryInterface::class)->findById($orderId);
+            app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($order);
+        }
+        $this->assertSame($this->sailingId, app(FerryTicketDetailsService::class)->forAttendee($this->eventId, $this->attendeeId)[0]['sailing_id']);
         $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
         $this->assertSame($this->sailingId, (int) DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->value('ferry_sailing_id'));
+    }
+
+    public function test_queued_offer_and_reminder_are_not_sent_after_departure(): void
+    {
+        $event = app(EventRepositoryInterface::class)->findById($this->eventId);
+        $sailing = DB::table('event_ferry_sailings')->where('id', $this->sailingId)->first();
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['departs_at' => now()->subMinute()]);
+
+        foreach (['OFFER', 'REMINDER'] as $type) {
+            $mail = new FerryWaitlistMail(
+                type: $type,
+                event: $event,
+                eventSettings: null,
+                sailing: $sailing,
+                deadline: null,
+                timezone: 'UTC',
+                actionUrl: null,
+                releaseUrl: null,
+                manageUrl: null,
+                rejoinUrl: null,
+                position: null,
+                heldSeats: null,
+            );
+            $this->assertNull($mail->send(null));
+        }
     }
 
     public function test_departed_sailing_rejects_waitlist_joins_and_rejoins(): void
@@ -156,7 +189,9 @@ class FerryCheckoutTest extends TestCase
         $orderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
         $attendeeId = (int) DB::table('attendees')->where('order_id', $orderId)->value('id');
         $offeredId = $this->insertWaitlistEntry($orderId, [$attendeeId], 'OFFERED', 1);
-        $waitingId = $this->insertWaitlistEntry($orderId, [$attendeeId], 'WAITING', 2);
+        $waitingOrderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        $waitingAttendeeId = (int) DB::table('attendees')->where('order_id', $waitingOrderId)->value('id');
+        $waitingId = $this->insertWaitlistEntry($waitingOrderId, [$waitingAttendeeId], 'WAITING', 2);
         $offerId = $this->insertWaitlistOffer($offeredId, 'departed-offer', 1, now()->subMinute());
         DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['departs_at' => now()->subMinute()]);
 
