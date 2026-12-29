@@ -35,6 +35,7 @@ class OrderResource extends BaseResource
                 'ferry_total' => app(FerryCheckoutService::class)->totalForOrder($this->getId()),
                 'total_tax' => $this->getTotalTax(),
                 'total_fee' => $this->getTotalFee(),
+                'refund_processing_fee' => $this->when($this->refundProcessingFee !== null, $this->refundProcessingFee),
                 'total_refunded' => $this->getTotalRefunded(),
                 'taxes_and_fees_rollup' => $this->getTaxesAndFeesRollup(),
             ]),

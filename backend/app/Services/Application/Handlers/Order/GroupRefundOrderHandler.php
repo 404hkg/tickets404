@@ -23,6 +23,7 @@ use HiEvents\Services\Application\Handlers\Attendee\PartialEditAttendeeHandler;
 use HiEvents\Services\Domain\Order\GroupRefundNotificationService;
 use HiEvents\Services\Domain\Order\OfflineOrderRefundService;
 use HiEvents\Services\Domain\Order\OrderCancelService;
+use HiEvents\Services\Domain\Order\RefundProcessingFeeService;
 use HiEvents\Services\Domain\Payment\Stripe\StripePaymentIntentRefundService;
 use HiEvents\Services\Infrastructure\Stripe\StripeClientFactory;
 use HiEvents\Values\MoneyValue;
@@ -50,6 +51,7 @@ class GroupRefundOrderHandler
         private readonly LoggerInterface $logger,
         private readonly SeatingEventLockService $seatingEventLock,
         private readonly OrderCancelService $orderCancelService,
+        private readonly RefundProcessingFeeService $refundProcessingFeeService,
     ) {}
 
     public function handle(int $eventId, int $orderId, array $input): OrderDomainObject
@@ -76,6 +78,7 @@ class GroupRefundOrderHandler
                 unset($existingPayload['affected_attendee_ids']);
                 $existingPayload['cancel_order_refund'] ??= false;
                 $existingPayload['retry_cancel_request_id'] ??= null;
+                $existingPayload['include_processing_fee'] ??= null;
                 if ($existingPayload !== $payload) {
                     throw ValidationException::withMessages(['request_id' => __('The request ID has already been used with different refund details.')]);
                 }
@@ -112,14 +115,23 @@ class GroupRefundOrderHandler
                 throw new RefundNotPossibleException(__('There is no Stripe data associated with this order.'));
             }
 
-            $available = Money::of((string) $row->total_gross, $row->currency)
+            $remaining = Money::of((string) $row->total_gross, $row->currency)
                 ->minus(Money::of((string) $row->total_refunded, $row->currency))->getMinorAmount()->toInt();
+            $available = $remaining;
+            if ($payload['include_processing_fee'] === false) {
+                $fee = MoneyValue::fromFloat(
+                    $this->refundProcessingFeeService->forOrder($order),
+                    $order->getCurrency(),
+                )->toMinorUnit();
+                $available = max(0, $available - $fee);
+            }
             try {
                 $amount = $payload['refund_type'] === 'FULL'
-                    ? $available
+                    ? (isset($input['amount'])
+                        ? Money::of((string) $input['amount'], $row->currency)->getMinorAmount()->toInt()
+                        : $available)
                     : Money::of((string) ($input['amount'] ?? ''), $row->currency)->getMinorAmount()->toInt();
-                if ($payload['refund_type'] === 'FULL' && isset($input['amount'])
-                    && Money::of((string) $input['amount'], $row->currency)->getMinorAmount()->toInt() !== $available) {
+                if ($payload['refund_type'] === 'FULL' && $amount !== $available) {
                     throw ValidationException::withMessages(['amount' => __('The full refund amount must equal the amount available to refund.')]);
                 }
             } catch (MathException $exception) {
@@ -294,6 +306,9 @@ class GroupRefundOrderHandler
             'attendee_ids' => $ids,
             'amount' => isset($input['amount']) ? (string) $input['amount'] : null,
             'notify' => (bool) ($input['notify'] ?? $input['notify_buyer'] ?? true),
+            'include_processing_fee' => array_key_exists('include_processing_fee', $input)
+                ? (bool) $input['include_processing_fee']
+                : null,
             'cancel_order_refund' => (bool) ($input['cancel_order_refund'] ?? false),
             'retry_cancel_request_id' => $input['retry_cancel_request_id'] ?? null,
         ];

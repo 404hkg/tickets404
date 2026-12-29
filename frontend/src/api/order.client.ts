@@ -102,6 +102,7 @@ export interface RefundOrderPayload {
     ticket_action?: 'KEEP_VALID' | 'VOID_SELECTED' | 'VOID_ALL';
     attendee_ids?: number[];
     request_id?: string;
+    include_processing_fee?: boolean;
 }
 
 export const orderClient = {

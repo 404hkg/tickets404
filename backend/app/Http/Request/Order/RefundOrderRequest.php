@@ -18,6 +18,7 @@ class RefundOrderRequest extends FormRequest
             'attendee_ids' => 'required_if:ticket_action,VOID_SELECTED|array|min:1',
             'attendee_ids.*' => 'integer|min:1',
             'request_id' => 'required_with:refund_type|uuid',
+            'include_processing_fee' => 'sometimes|boolean',
         ];
     }
 }

@@ -17,6 +17,7 @@ use HiEvents\Services\Application\Handlers\Order\GroupRefundOrderHandler;
 use HiEvents\Services\Domain\Order\GroupRefundNotificationService;
 use HiEvents\Services\Domain\Order\OfflineOrderRefundService;
 use HiEvents\Services\Domain\Order\OrderCancelService;
+use HiEvents\Services\Domain\Order\RefundProcessingFeeService;
 use HiEvents\Services\Domain\Payment\Stripe\StripePaymentIntentRefundService;
 use HiEvents\Services\Infrastructure\Stripe\StripeClientFactory;
 use HiEvents\Values\MoneyValue;
@@ -49,6 +50,8 @@ class GroupRefundOrderHandlerTest extends TestCase
     private $stripeClients;
 
     private $logger;
+
+    private $refundProcessingFees;
 
     private $order;
 
@@ -93,6 +96,7 @@ class GroupRefundOrderHandlerTest extends TestCase
         $this->stripeRefunds = Mockery::mock(StripePaymentIntentRefundService::class);
         $this->stripeClients = Mockery::mock(StripeClientFactory::class);
         $this->logger = Mockery::mock(LoggerInterface::class);
+        $this->refundProcessingFees = Mockery::mock(RefundProcessingFeeService::class);
         $this->handler = new GroupRefundOrderHandler(
             $database,
             $this->orders,
@@ -106,6 +110,7 @@ class GroupRefundOrderHandlerTest extends TestCase
             $this->logger,
             Mockery::mock(SeatingEventLockService::class)->shouldIgnoreMissing(),
             Mockery::mock(OrderCancelService::class)->shouldIgnoreMissing(),
+            $this->refundProcessingFees,
         );
     }
 
@@ -167,6 +172,21 @@ class GroupRefundOrderHandlerTest extends TestCase
         $this->offlineRefunds->shouldNotReceive('refundOrder');
         $this->expectException(ValidationException::class);
         $this->handler->handle(10, 20, $input);
+    }
+
+    public function test_full_refund_excludes_processing_fee_when_requested(): void
+    {
+        $this->refundProcessingFees->shouldReceive('forOrder')->once()->with($this->order)->andReturn(3.0);
+        $input = $this->input();
+        $input['include_processing_fee'] = false;
+        $input['ticket_action'] = 'KEEP_VALID';
+        $input['attendee_ids'] = [];
+        $input['notify_buyer'] = false;
+        $this->offlineRefunds->shouldReceive('refundOrder')->once()
+            ->withArgs(fn ($order, MoneyValue $amount) => $amount->toMinorUnit() === 9720);
+
+        $this->handler->handle(10, 20, $input);
+        $this->assertSame(9720, $this->stored->amount_minor);
     }
 
     public function test_pending_stripe_refund_waits_for_success_before_voiding_or_notifying(): void

@@ -43,6 +43,8 @@ class OrderDomainObject extends Generated\OrderDomainObjectAbstract implements I
 
     private bool $accessedViaPaymentLink = false;
 
+    public ?float $refundProcessingFee = null;
+
     public static function getAllowedFilterFields(): array
     {
         return [

@@ -83,6 +83,7 @@ class EventSettingsResource extends JsonResource
 
             // Self-service settings
             'allow_attendee_self_edit' => $this->getAllowAttendeeSelfEdit(),
+            'resale_refund_include_processing_fee' => $this->getResaleRefundIncludeProcessingFee(),
 
             // Occurrence display
             'show_available_occurrence_capacity' => $this->getShowAvailableOccurrenceCapacity(),
