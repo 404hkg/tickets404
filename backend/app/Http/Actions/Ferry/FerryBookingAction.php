@@ -11,6 +11,7 @@ use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Attributes\RequiresPermission;
 use HiEvents\Resources\Ferry\FerrySailingResource;
 use HiEvents\Services\Application\Handlers\Ferry\FerryBookingHandler;
+use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
 use HiEvents\Services\Infrastructure\Export\SpreadsheetFormulaEscaper;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -22,6 +23,7 @@ class FerryBookingAction extends BaseAction
     public function __construct(
         private readonly FerryBookingHandler $handler,
         private readonly SpreadsheetFormulaEscaper $escaper,
+        private readonly FerryWaitlistService $waitlist,
     ) {}
 
     #[QueryParameter('search', description: 'Search attendee name, email or permitted order reference.', type: 'string')]
@@ -64,6 +66,25 @@ class FerryBookingAction extends BaseAction
             'Content-Disposition' => 'attachment; filename="'.$filename.'"',
             'Cache-Control' => 'no-store',
         ]);
+    }
+
+    public function waitlist(int $eventId, int $sailingId): JsonResponse
+    {
+        $this->isActionAuthorized($eventId, EventDomainObject::class);
+
+        return $this->jsonResponse(
+            $this->waitlist->adminQueue($eventId, $sailingId, $this->canSeeOrderReference()),
+            wrapInData: true,
+        );
+    }
+
+    public function updateWaitlist(int $eventId, int $entryId, Request $request): Response
+    {
+        $this->isActionAuthorized($eventId, EventDomainObject::class);
+        $data = $this->validate($request, ['status' => ['required', 'in:LEFT,WAITING']]);
+        $this->waitlist->updateAdminEntry($eventId, $entryId, $data['status']);
+
+        return $this->noContentResponse();
     }
 
     #[BodyParameter('target_sailing_id', required: true, type: 'int')]

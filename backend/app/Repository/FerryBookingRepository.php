@@ -2,6 +2,7 @@
 
 namespace HiEvents\Repository;
 
+use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -9,6 +10,8 @@ use Illuminate\Validation\ValidationException;
 
 class FerryBookingRepository
 {
+    public function __construct(private readonly FerryWaitlistService $waitlist) {}
+
     public function notificationRecipients(int $eventId, ?int $bookingId = null, ?int $sailingId = null): Collection
     {
         return $this->activeBookings($eventId)
@@ -32,6 +35,11 @@ class FerryBookingRepository
     }
 
     public function activeBookings(int $eventId): Builder
+    {
+        return self::activeBookingsQuery($eventId);
+    }
+
+    public static function activeBookingsQuery(int $eventId): Builder
     {
         return DB::table('attendee_ferry_bookings')
             ->join('orders', 'orders.id', '=', 'attendee_ferry_bookings.order_id')
@@ -132,7 +140,8 @@ class FerryBookingRepository
             if ($sailingId === $targetId) {
                 return $sailingId;
             }
-            if (! $allowOverbook && $this->count($eventId, $targetId) >= (int) $target->capacity - (int) $target->staff_hold) {
+            $capacity = $this->waitlist->capacitySnapshot($eventId, $targetId);
+            if ((! $allowOverbook || $capacity['active_waitlist_holds'] > 0) && $capacity['public_available'] < 1) {
                 throw ValidationException::withMessages(['target_sailing_id' => __('The selected ferry sailing is full.')]);
             }
             DB::table('attendee_ferry_bookings')->where('id', $bookingId)->update([

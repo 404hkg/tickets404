@@ -1,4 +1,4 @@
-import {Badge, Card, Radio, Stack, Switch, Text} from "@mantine/core";
+import {Badge, Card, Checkbox, Radio, Stack, Switch, Text} from "@mantine/core";
 import {t} from "@lingui/macro";
 import {useState} from "react";
 import {CheckoutRequirements, FerryDirection} from "../../../../api/order.client.ts";
@@ -7,6 +7,10 @@ import {formatCurrency} from "../../../../utilites/currency.ts";
 import classes from "./CollectInformation.module.scss";
 
 export type FerrySelections = Record<number, Partial<Record<FerryDirection, number>>>;
+export type FerryWaitlistSelections = Record<number, Partial<Record<FerryDirection, {
+    sailing_id: number;
+    preference: 'ANY_SINGLE_SEAT' | 'WHOLE_GROUP';
+}>>>;
 
 const directions: FerryDirection[] = ['OUTBOUND', 'RETURN'];
 const symbols: Record<string, string> = {circle: '●', triangle: '▲', square: '■', diamond: '◆', star: '★'};
@@ -25,12 +29,14 @@ export const ferrySelectionsValid = (
     });
 });
 
-export const CheckoutFerries = ({requirements, indices, names, selections, onChange, timezone, currency}: {
+export const CheckoutFerries = ({requirements, indices, names, selections, waitlistSelections, onChange, onWaitlistChange, timezone, currency}: {
     requirements: CheckoutRequirements;
     indices: number[];
     names: Record<number, string>;
     selections: FerrySelections;
+    waitlistSelections: FerryWaitlistSelections;
     onChange: (selections: FerrySelections) => void;
+    onWaitlistChange: (selections: FerryWaitlistSelections) => void;
     timezone: string;
     currency: string;
 }) => {
@@ -59,6 +65,43 @@ export const CheckoutFerries = ({requirements, indices, names, selections, onCha
         onChange(next);
     };
 
+    const updateWaitlist = (
+        index: number,
+        direction: FerryDirection,
+        sailingId: number,
+        preference: 'ANY_SINGLE_SEAT' | 'WHOLE_GROUP' | null,
+    ) => {
+        const targets = sameBoats ? indices : [index];
+        const next = {...waitlistSelections};
+        targets.forEach(target => {
+            const current = {...(next[target] ?? {})};
+            if (preference === null) {
+                if (current[direction]?.sailing_id === sailingId) delete current[direction];
+            } else {
+                current[direction] = {sailing_id: sailingId, preference};
+            }
+            next[target] = current;
+        });
+        onWaitlistChange(next);
+    };
+
+    const setWaitlistPreference = (
+        index: number,
+        direction: FerryDirection,
+        sailingId: number,
+        preference: 'ANY_SINGLE_SEAT' | 'WHOLE_GROUP',
+    ) => {
+        const targets = sameBoats ? indices : [index];
+        const next = {...waitlistSelections};
+        targets.forEach(target => {
+            next[target] = {
+                ...(next[target] ?? {}),
+                [direction]: {sailing_id: sailingId, preference},
+            };
+        });
+        onWaitlistChange(next);
+    };
+
     return <Stack mt="lg">
         <Text fw={700} size="lg">{t`Ferry selections`}</Text>
         {indices.length > 1 && <Switch
@@ -75,6 +118,9 @@ export const CheckoutFerries = ({requirements, indices, names, selections, onCha
                     const needed = sameBoats ? indices.length : 1;
                     const full = sailing.remaining_seats <= 0;
                     const disabled = full || others + needed > sailing.remaining_seats;
+                    const waitlistSelection = waitlistSelections[index]?.[direction];
+                    const wantsWaitlist = waitlistSelection?.sailing_id === sailing.id;
+                    const sailingDate = formatDateWithLocale(sailing.departs_at, 'shortDateTime', timezone);
                     return <Card key={sailing.id} withBorder padding="sm">
                         <Radio
                             name={`ferry-${index}-${direction}`}
@@ -101,6 +147,40 @@ export const CheckoutFerries = ({requirements, indices, names, selections, onCha
                                 </Text>
                             </Stack>}
                         />
+                        {full && <Stack mt="sm" gap="xs">
+                            <Checkbox
+                                label={t`Join the waitlist for ${sailingDate}`}
+                                checked={wantsWaitlist}
+                                onChange={event => updateWaitlist(
+                                    index,
+                                    direction,
+                                    sailing.id,
+                                    event.currentTarget.checked
+                                        ? waitlistSelection?.preference ?? 'ANY_SINGLE_SEAT'
+                                        : null,
+                                )}
+                            />
+                            {wantsWaitlist && <Text size="sm">
+                                {t`You’ll be notified by email if a seat opens up. Once notified, you’ll have 12 hours to claim it.`}
+                            </Text>}
+                            {wantsWaitlist && indices.length > 1 && <Radio.Group
+                                value={waitlistSelection?.preference ?? 'ANY_SINGLE_SEAT'}
+                                onChange={value => setWaitlistPreference(
+                                    index,
+                                    direction,
+                                    sailing.id,
+                                    value as 'ANY_SINGLE_SEAT' | 'WHOLE_GROUP',
+                                )}
+                            >
+                                <Stack gap={4}>
+                                    <Radio value="ANY_SINGLE_SEAT" label={t`Notify me if any single seat becomes available`}/>
+                                    <Radio value="WHOLE_GROUP" label={t`Only notify me when enough seats are available for the whole group`}/>
+                                </Stack>
+                            </Radio.Group>}
+                            {wantsWaitlist && waitlistSelection?.preference === 'WHOLE_GROUP' && <Text size="sm">
+                                {t`If fewer seats open than your group needs, single-seat offers may go to later waitlist entries.`}
+                            </Text>}
+                        </Stack>}
                     </Card>;
                 })}
             </Stack>)}
