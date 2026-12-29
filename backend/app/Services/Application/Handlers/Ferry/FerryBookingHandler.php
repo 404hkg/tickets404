@@ -6,6 +6,7 @@ use HiEvents\Repository\FerryBookingRepository;
 use HiEvents\Repository\Interfaces\FerryRepositoryInterface;
 use HiEvents\Services\Domain\Ferry\FerrySailingChangeNotificationService;
 use HiEvents\Services\Domain\Ferry\FerryService;
+use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -17,6 +18,7 @@ class FerryBookingHandler
         private readonly FerryRepositoryInterface $ferries,
         private readonly FerryService $service,
         private readonly FerrySailingChangeNotificationService $notifications,
+        private readonly FerryWaitlistService $waitlist,
     ) {}
 
     public function bookings(int $eventId, int $sailingId, array $input, bool $includeOrderReference): Collection
@@ -44,6 +46,9 @@ class FerryBookingHandler
 
         return DB::transaction(function () use ($eventId, $bookingId, $targetId, $data, $includeOrderReference) {
             $sourceId = $this->bookings->move($eventId, $bookingId, $targetId, filter_var($data['allow_overbook'] ?? false, FILTER_VALIDATE_BOOLEAN));
+            if ($sourceId !== $targetId) {
+                $this->waitlist->processAvailableSeats($eventId, $sourceId);
+            }
 
             $source = $this->service->sailing($eventId, $sourceId);
             $target = $this->service->sailing($eventId, $targetId);

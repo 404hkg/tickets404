@@ -13,6 +13,7 @@ class FerryService
     public function __construct(
         private readonly FerryRepositoryInterface $repository,
         private readonly FerrySailingChangeNotificationService $sailingChangeNotificationService,
+        private readonly FerryWaitlistService $waitlist,
     ) {}
 
     public function piers(int $eventId): array
@@ -74,7 +75,17 @@ class FerryService
         $timezone = $this->repository->timezone($eventId);
         $counts = $this->repository->bookingCounts($eventId);
 
-        return $sailings->map(fn ($sailing) => $this->sailingData($sailing, $piers->get($sailing->departure_pier_id), $timezone, (int) $counts->get($sailing->id, 0)))->all();
+        return $sailings->map(function ($sailing) use ($eventId, $piers, $timezone, $counts) {
+            $capacity = $this->waitlist->capacitySnapshot($eventId, (int) $sailing->id);
+
+            return $this->sailingData(
+                $sailing,
+                $piers->get($sailing->departure_pier_id),
+                $timezone,
+                (int) $counts->get($sailing->id, 0),
+                $capacity,
+            );
+        })->all();
     }
 
     public function grouped(int $eventId): array
@@ -92,7 +103,13 @@ class FerryService
         $sailing = $this->repository->sailing($eventId, $sailingId);
         $pier = $this->repository->piersIncludingDeleted($eventId)->firstWhere('id', $sailing->departure_pier_id);
 
-        return $this->sailingData($sailing, $pier, $this->repository->timezone($eventId), (int) $this->repository->bookingCounts($eventId)->get($sailingId, 0));
+        return $this->sailingData(
+            $sailing,
+            $pier,
+            $this->repository->timezone($eventId),
+            (int) $this->repository->bookingCounts($eventId)->get($sailingId, 0),
+            $this->waitlist->capacitySnapshot($eventId, $sailingId),
+        );
     }
 
     public function saveSailing(
@@ -122,12 +139,14 @@ class FerryService
             }
             $previous = $sailingId === null ? null : $this->repository->sailing($eventId, $sailingId, true);
             $counts = $this->repository->bookingCounts($eventId);
-            $booked = $sailingId === null ? 0 : (int) $counts->get($sailingId, 0);
+            $capacity = $sailingId === null ? null : $this->waitlist->capacitySnapshot($eventId, $sailingId);
+            $booked = $sailingId === null ? 0 : $capacity['active_booked_seats'];
             $bookable = (int) $data['capacity'] - (int) $data['staff_hold'];
-            if ($bookable < $booked) {
+            $committedSeats = $booked + ($capacity['active_waitlist_holds'] ?? 0);
+            if ($bookable < $committedSeats) {
                 throw ValidationException::withMessages([
                     'capacity' => __('This sailing already has :booked booked seats. Capacity minus staff hold must be at least :booked (currently :bookable). Move guests first or adjust capacity or staff hold.', [
-                        'booked' => $booked,
+                        'booked' => $committedSeats,
                         'bookable' => $bookable,
                     ]),
                 ]);
@@ -139,6 +158,7 @@ class FerryService
                 ? $this->repository->createSailing($eventId, $data)
                 : $this->repository->updateSailing($eventId, $sailingId, $data);
             $pier = $this->repository->piersIncludingDeleted($eventId)->firstWhere('id', $sailing->departure_pier_id);
+            $this->waitlist->processAvailableSeats($eventId, (int) $sailing->id);
 
             if ($notifyGuests && $previous !== null && $this->scheduleChanged($previous, $sailing)
             ) {
@@ -151,7 +171,13 @@ class FerryService
                 );
             }
 
-            return $this->sailingData($sailing, $pier, $timezone, $booked);
+            return $this->sailingData(
+                $sailing,
+                $pier,
+                $timezone,
+                $booked,
+                $this->waitlist->capacitySnapshot($eventId, (int) $sailing->id),
+            );
         });
     }
 
@@ -250,7 +276,7 @@ class FerryService
         ];
     }
 
-    private function sailingData(object $sailing, object $pier, string $timezone, int $booked): array
+    private function sailingData(object $sailing, object $pier, string $timezone, int $booked, array $capacity): array
     {
         return [
             'id' => (int) $sailing->id, 'direction' => $sailing->direction,
@@ -260,9 +286,11 @@ class FerryService
             'arrival_label' => $sailing->arrival_label, 'boat_name' => $sailing->boat_name,
             'capacity' => (int) $sailing->capacity, 'staff_hold' => (int) $sailing->staff_hold,
             'seats_available' => (int) $sailing->capacity - (int) $sailing->staff_hold,
-            'bookable_capacity' => max(0, (int) $sailing->capacity - (int) $sailing->staff_hold),
+            'bookable_capacity' => $capacity['bookable_capacity'],
             'booked_count' => $booked,
-            'remaining_seats' => max(0, (int) $sailing->capacity - (int) $sailing->staff_hold - $booked),
+            'waitlist_hold' => $capacity['active_waitlist_holds'],
+            'waitlist_count' => $this->waitlist->waitingCount((int) $sailing->id),
+            'remaining_seats' => $capacity['public_available'],
             'description' => $sailing->description, 'price' => (float) $sailing->price,
             'is_hidden' => filter_var($sailing->is_hidden, FILTER_VALIDATE_BOOLEAN), 'sort_order' => (int) $sailing->sort_order,
         ];
