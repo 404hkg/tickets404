@@ -282,6 +282,7 @@ class FerryCheckoutTest extends TestCase
 
     public function test_second_missed_offer_pauses_entry_and_rejoin_resets_it_at_back_of_queue(): void
     {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['capacity' => 1]);
         $sourceSailingId = $this->createSailing(capacity: 3);
         $orderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
         DB::table('attendee_ferry_bookings')->where('order_id', $orderId)->update(['ferry_sailing_id' => $sourceSailingId]);
@@ -304,13 +305,14 @@ class FerryCheckoutTest extends TestCase
         $secondOrderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
         DB::table('attendee_ferry_bookings')->where('order_id', $secondOrderId)->update(['ferry_sailing_id' => $sourceSailingId]);
         $secondAttendeeId = (int) DB::table('attendees')->where('order_id', $secondOrderId)->value('id');
-        $this->insertWaitlistEntry($secondOrderId, [$secondAttendeeId], 'WAITING', 2);
+        $secondEntryId = $this->insertWaitlistEntry($secondOrderId, [$secondAttendeeId], 'WAITING', 2);
 
         $result = $waitlist->rejoin('manage-'.$orderId, $this->eventId);
 
         $this->assertSame(2, $result['position']);
         $this->assertSame(0, DB::table('ferry_waitlist_entries')->where('id', $entryId)->value('missed_offers_count'));
         $this->assertSame('WAITING', DB::table('ferry_waitlist_entries')->where('id', $entryId)->value('status'));
+        $this->assertSame('OFFERED', DB::table('ferry_waitlist_entries')->where('id', $secondEntryId)->value('status'));
     }
 
     public function test_offer_reminder_is_recorded_only_once(): void
