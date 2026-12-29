@@ -196,6 +196,7 @@ class OrderDomainObject extends Generated\OrderDomainObjectAbstract implements I
     {
         return $this->paymentProofUrl;
     }
+
     public ?float $refundProcessingFee = null;
 
     public static function getAllowedFilterFields(): array
