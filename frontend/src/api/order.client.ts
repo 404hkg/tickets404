@@ -98,6 +98,7 @@ export interface RefundOrderPayload {
     amount: number;
     notify_buyer: boolean;
     cancel_order: boolean;
+    include_processing_fee?: boolean;
 }
 
 export const orderClient = {
