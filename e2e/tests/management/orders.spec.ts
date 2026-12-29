@@ -91,7 +91,7 @@ test.describe('orders management', () => {
     await orders.chooseRowAction(order.buyerEmail, 'Cancel order');
     await orders.confirmCancelOrder();
 
-    await expect(orders.rowByEmail(order.buyerEmail).getByText('Cancelled')).toBeVisible();
+    await expect(orders.rowByEmail(order.buyerEmail).getByText('Cancelled', { exact: true })).toBeVisible();
     const cancellation = await mailpit.waitForMessage(order.buyerEmail, { subjectContains: 'cancelled' });
     expect(cancellation.Subject).toContain('cancelled');
   });

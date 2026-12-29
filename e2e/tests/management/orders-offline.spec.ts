@@ -93,7 +93,7 @@ test.describe('offline orders', () => {
     await orders.confirmCancelOrder();
 
     const row = orders.rowByEmail(order.buyerEmail);
-    await expect(row.getByText('Cancelled')).toBeVisible();
+    await expect(row.getByText('Cancelled', { exact: true })).toBeVisible();
     await expect(row.getByText(/Refunded/)).toBeVisible();
   });
 
@@ -134,7 +134,7 @@ test.describe('offline orders', () => {
     await orders.confirmCancelOrder();
 
     const row = orders.rowByEmail(buyerEmail);
-    await expect(row.getByText('Cancelled')).toBeVisible();
+    await expect(row.getByText('Cancelled', { exact: true })).toBeVisible();
     await expect(row.getByText(/Refunded/)).toBeVisible();
   });
 });
