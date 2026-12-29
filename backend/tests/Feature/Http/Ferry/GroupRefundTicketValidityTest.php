@@ -2,9 +2,11 @@
 
 namespace Tests\Feature\Http\Ferry;
 
+use HiEvents\Repository\OrderRefundRequestRepository;
 use HiEvents\Services\Application\Handlers\Order\GroupRefundOrderHandler;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsCancellationService;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsRefundService;
+use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
@@ -64,6 +66,10 @@ class GroupRefundTicketValidityTest extends TestCase
             ]);
         }
 
+        $waitlist = Mockery::mock(FerryWaitlistService::class);
+        $waitlist->shouldReceive('processAvailableSeats')->twice()->with($this->eventId, $sailingId);
+        $this->app->instance(FerryWaitlistService::class, $waitlist);
+
         $input = [
             'request_id' => 'b64ee347-7d36-4cd7-9332-5cc1ae347c46',
             'refund_type' => 'PARTIAL', 'amount' => '10.00',
@@ -81,5 +87,14 @@ class GroupRefundTicketValidityTest extends TestCase
         $this->assertSame('CONFIRMED', DB::table('attendee_ferry_bookings')->where('attendee_id', $ids[1])->value('status'));
         $this->assertSame(1, DB::table('order_refunds')->where('order_id', $orderId)->count());
         $this->assertEquals(10, DB::table('orders')->where('id', $orderId)->value('total_refunded'));
+
+        $repository = $this->app->make(OrderRefundRequestRepository::class);
+        $repository->releaseFerryBookings($orderId, []);
+        DB::beginTransaction();
+        $repository->releaseFerryBookings($orderId, [$ids[1]]);
+        DB::rollBack();
+        $this->assertSame('CONFIRMED', DB::table('attendee_ferry_bookings')->where('attendee_id', $ids[1])->value('status'));
+        DB::transaction(fn () => $repository->releaseFerryBookings($orderId, $ids));
+        $this->assertSame('RELEASED', DB::table('attendee_ferry_bookings')->where('attendee_id', $ids[1])->value('status'));
     }
 }

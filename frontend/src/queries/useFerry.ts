@@ -52,6 +52,24 @@ export const useFerryBookings = (eventId: IdParam, sailingId: number) => useQuer
     enabled: !!eventId && !!sailingId,
 });
 
+export const useFerryWaitlist = (eventId: IdParam, sailingId: number) => useQuery({
+    queryKey: ["ferry", eventId, "waitlist", sailingId],
+    queryFn: () => ferryClient.waitlist(eventId, sailingId),
+    enabled: !!eventId && !!sailingId,
+});
+
+export const useUpdateFerryWaitlistEntry = (eventId: IdParam, sailingId: number) => {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: ({entryId, status}: {entryId: number; status: "LEFT" | "WAITING"}) =>
+            ferryClient.updateWaitlist(eventId, entryId, status),
+        onSuccess: () => {
+            queryClient.invalidateQueries({queryKey: ["ferry", eventId, "waitlist", sailingId]});
+            queryClient.invalidateQueries({queryKey: ["ferry", eventId, "sailings"]});
+        },
+    });
+};
+
 export const useMoveFerryBooking = (eventId: IdParam) => {
     const queryClient = useQueryClient();
     return useMutation({

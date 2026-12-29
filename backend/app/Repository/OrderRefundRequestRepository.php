@@ -2,12 +2,16 @@
 
 namespace HiEvents\Repository;
 
+use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
 use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
 use Illuminate\Support\Facades\DB;
 
 class OrderRefundRequestRepository
 {
-    public function __construct(private readonly TransactionLockService $locks) {}
+    public function __construct(
+        private readonly TransactionLockService $locks,
+        private readonly FerryWaitlistService $waitlist,
+    ) {}
 
     public function lockOrder(int $eventId, int $orderId): ?object
     {
@@ -75,8 +79,17 @@ class OrderRefundRequestRepository
 
     public function releaseFerryBookings(int $orderId, array $attendeeIds): void
     {
-        DB::table('attendee_ferry_bookings')->where('order_id', $orderId)->whereIn('attendee_id', $attendeeIds)
-            ->whereIn('status', ['RESERVED', 'CONFIRMED'])
-            ->update(['status' => 'RELEASED', 'updated_at' => now()]);
+        $bookings = DB::table('attendee_ferry_bookings')->where('order_id', $orderId)
+            ->whereIn('attendee_id', $attendeeIds)->whereIn('status', ['RESERVED', 'CONFIRMED']);
+        $sailings = (clone $bookings)->distinct()->get(['event_id', 'ferry_sailing_id']);
+        $bookings->update(['status' => 'RELEASED', 'updated_at' => now()]);
+
+        if ($sailings->isNotEmpty()) {
+            DB::afterCommit(function () use ($sailings) {
+                foreach ($sailings as $sailing) {
+                    $this->waitlist->processAvailableSeats((int) $sailing->event_id, (int) $sailing->ferry_sailing_id);
+                }
+            });
+        }
     }
 }

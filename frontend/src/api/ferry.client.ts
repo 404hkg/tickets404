@@ -34,9 +34,11 @@ export interface FerrySailing {
     booked_count: number;
     bookable_capacity: number;
     remaining_seats: number;
+    waitlist_hold: number;
+    waitlist_count: number;
 }
 
-export type FerrySailingInput = Omit<FerrySailing, "id" | "seats_available" | "price" | "booked_count" | "bookable_capacity" | "remaining_seats"> & {price?: number; notify_guests?: boolean};
+export type FerrySailingInput = Omit<FerrySailing, "id" | "seats_available" | "price" | "booked_count" | "bookable_capacity" | "remaining_seats" | "waitlist_hold" | "waitlist_count"> & {price?: number; notify_guests?: boolean};
 
 export interface FerryBooking {
     id: number;
@@ -52,6 +54,17 @@ export interface FerryBooking {
     ticket_name: string | null;
 }
 
+export interface FerryWaitlistEntry {
+    id: number;
+    position: number;
+    attendees: {id: number; name: string}[];
+    order_short_id?: string;
+    preference: "ANY_SINGLE_SEAT" | "WHOLE_GROUP";
+    missed_offers_count: number;
+    status: string;
+    offer_expires_at: string | null;
+}
+
 const base = (eventId: IdParam) => `events/${eventId}/ferry`;
 
 export const ferryClient = {
@@ -61,10 +74,14 @@ export const ferryClient = {
         (await api.get<GenericDataResponse<FerrySailing[]>>(`${base(eventId)}/sailings`)).data.data,
     bookings: async (eventId: IdParam, sailingId: number) =>
         (await api.get<GenericDataResponse<FerryBooking[]>>(`${base(eventId)}/sailings/${sailingId}/bookings`)).data.data,
+    waitlist: async (eventId: IdParam, sailingId: number) =>
+        (await api.get<GenericDataResponse<FerryWaitlistEntry[]>>(`${base(eventId)}/sailings/${sailingId}/waitlist`)).data.data,
     exportBookings: async (eventId: IdParam, sailingId: number) =>
         api.get<Blob>(`${base(eventId)}/sailings/${sailingId}/bookings/export`, {responseType: "blob"}),
     moveBooking: async (eventId: IdParam, bookingId: number, targetSailingId: number, allowOverbook: boolean, notifyGuest: boolean) =>
         api.put(`${base(eventId)}/bookings/${bookingId}/move`, {target_sailing_id: targetSailingId, allow_overbook: allowOverbook, notify_guest: notifyGuest}),
+    updateWaitlist: async (eventId: IdParam, entryId: number, status: "LEFT" | "WAITING") =>
+        api.put(`${base(eventId)}/waitlist/${entryId}`, {status}),
     savePier: async (eventId: IdParam, pier: FerryPierInput, id?: number) =>
         id ? api.put(`${base(eventId)}/piers/${id}`, pier) : api.post(`${base(eventId)}/piers`, pier),
     deletePier: async (eventId: IdParam, id: number) =>
