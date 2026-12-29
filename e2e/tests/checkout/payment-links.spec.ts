@@ -77,7 +77,7 @@ test.describe('payment links and payment reporting', () => {
     await expect(row.getByText('Payment reported')).toBeVisible();
 
     await orders.chooseRowAction(buyerEmail, 'Mark as paid');
-    await expect(row.getByText('Completed')).toBeVisible();
+    await expect(row.getByText('Paid', { exact: true })).toBeVisible();
   });
 
   test('on an offline-only event, a buyer places the order and shares the payment details with whoever is paying', async ({ page, browser, authedPage, api, account }) => {
@@ -159,7 +159,7 @@ test.describe('payment links and payment reporting', () => {
     await expect(drawer.getByText('Payment reported', { exact: true })).toBeVisible();
 
     await orders.chooseDrawerAction('Mark as paid');
-    await expect(drawer.getByText('Completed', { exact: true })).toBeVisible();
+    await expect(drawer.getByText('Paid', { exact: true })).toBeVisible();
   });
 
   test('buyers cannot report payments or create links when the organizer has not allowed it', async ({ page, api, account, publicApi }) => {
