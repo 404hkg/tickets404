@@ -20,14 +20,18 @@ class OrderRefunded extends BaseMail implements ContainsEventContent
 {
     use ProvidesEventContent;
 
+    private ?bool $ticketCancelled = null;
+
     public function __construct(
         private readonly OrderDomainObject $order,
         private readonly EventDomainObject $event,
         private readonly OrganizerDomainObject $organizer,
         private readonly EventSettingDomainObject $eventSettings,
         private readonly MoneyValue $refundAmount,
+        ?bool $ticketCancelled = null,
     ) {
         parent::__construct();
+        $this->ticketCancelled = $ticketCancelled;
     }
 
     public function envelope(): Envelope
@@ -48,6 +52,7 @@ class OrderRefunded extends BaseMail implements ContainsEventContent
                 'organizer' => $this->organizer,
                 'eventSettings' => $this->eventSettings,
                 'refundAmount' => $this->refundAmount,
+                'ticketCancelled' => $this->ticketCancelled ?? null,
             ]
         );
     }

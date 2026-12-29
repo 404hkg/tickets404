@@ -4,8 +4,8 @@ namespace HiEvents\Http\Actions\Orders;
 
 use HiEvents\DomainObjects\Enums\Permission;
 use HiEvents\DomainObjects\EventDomainObject;
-use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Exceptions\RefundNotPossibleException;
+use HiEvents\Exceptions\RefundRequestFailedException;
 use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Resources\Order\OrderResource;
@@ -37,14 +37,23 @@ class CancelOrderAction extends BaseAction
             $this->requirePermission(Permission::ISSUE_REFUNDS);
         }
 
+        $request->validate(['notify_buyer' => 'sometimes|boolean']);
+
         try {
             $order = $this->cancelOrderHandler->handle(new CancelOrderDTO(
                 eventId: $eventId,
                 orderId: $orderId,
-                refund: $request->boolean('refund')
+                refund: $request->boolean('refund'),
+                notifyBuyer: $request->has('notify_buyer') ? $request->boolean('notify_buyer') : null,
             ));
         } catch (ResourceConflictException $e) {
             return $this->errorResponse($e->getMessage(), HttpResponse::HTTP_CONFLICT);
+        } catch (RefundRequestFailedException $exception) {
+            return $this->jsonResponse([
+                'message' => $exception->getMessage(),
+                'errors' => ['refund' => [$exception->getMessage()]],
+                'error_code' => 'REFUND_REQUEST_FAILED',
+            ], 422);
         } catch (ApiErrorException|RefundNotPossibleException $exception) {
             throw ValidationException::withMessages([
                 'refund' => $exception instanceof ApiErrorException
@@ -53,6 +62,6 @@ class CancelOrderAction extends BaseAction
             ]);
         }
 
-        return $this->resourceResponse(OrderResource::class, $order->setStatus(OrderStatus::CANCELLED->name));
+        return $this->resourceResponse(OrderResource::class, $order);
     }
 }

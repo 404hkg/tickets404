@@ -14,6 +14,12 @@ class OrderItemDomainObject extends Generated\OrderItemDomainObjectAbstract
 
     private ?EventOccurrenceDomainObject $eventOccurrence = null;
 
+    private ?int $activeAttendeesCount = null;
+
+    private ?int $cancelledAttendeesCount = null;
+
+    private ?int $activeItemCount = null;
+
     public function getTotalBeforeDiscount(): float
     {
         return Currency::round($this->getPriceBeforeDiscount() * $this->getQuantity());
@@ -65,5 +71,29 @@ class OrderItemDomainObject extends Generated\OrderItemDomainObjectAbstract
         $this->eventOccurrence = $eventOccurrence;
 
         return $this;
+    }
+
+    public function setAttendeeCounts(?int $active, ?int $cancelled, ?int $activeItemCount): self
+    {
+        $this->activeAttendeesCount = $active;
+        $this->cancelledAttendeesCount = $cancelled;
+        $this->activeItemCount = $activeItemCount;
+
+        return $this;
+    }
+
+    public function getActiveAttendeesCount(): ?int
+    {
+        return $this->activeAttendeesCount;
+    }
+
+    public function getCancelledAttendeesCount(): ?int
+    {
+        return $this->cancelledAttendeesCount;
+    }
+
+    public function getActiveItemCount(): ?int
+    {
+        return $this->activeItemCount;
     }
 }

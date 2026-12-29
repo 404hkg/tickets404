@@ -7,11 +7,13 @@ use HiEvents\DomainObjects\Generated\OrderDomainObjectAbstract;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\Exceptions\RefundNotPossibleException;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Repository\OrderRefundRequestRepository;
 use HiEvents\Services\Application\Handlers\Order\DTO\RefundOrderDTO;
 use HiEvents\Services\Application\Handlers\Order\Payment\Offline\RefundOfflineOrderHandler;
 use HiEvents\Services\Application\Handlers\Order\Payment\Stripe\RefundOrderHandler as RefundStripeOrderHandler;
 use HiEvents\Services\Application\Handlers\Order\RefundOrderHandler;
 use HiEvents\Services\Domain\Order\RefundProcessingFeeService;
+use Illuminate\Database\DatabaseManager;
 use Mockery;
 use Mockery\MockInterface;
 use Symfony\Component\Routing\Exception\ResourceNotFoundException;
@@ -29,9 +31,9 @@ class RefundOrderHandlerTest extends TestCase
 
     private RefundOfflineOrderHandler|MockInterface $refundOfflineOrderHandler;
 
-    private RefundOrderHandler $handler;
-
     private RefundProcessingFeeService|MockInterface $refundProcessingFeeService;
+
+    private RefundOrderHandler $handler;
 
     protected function setUp(): void
     {
@@ -40,12 +42,22 @@ class RefundOrderHandlerTest extends TestCase
         $this->orderRepository = Mockery::mock(OrderRepositoryInterface::class);
         $this->refundStripeOrderHandler = Mockery::mock(RefundStripeOrderHandler::class);
         $this->refundOfflineOrderHandler = Mockery::mock(RefundOfflineOrderHandler::class);
+        $database = Mockery::mock(DatabaseManager::class);
+        $database->shouldReceive('transaction')->andReturnUsing(fn (callable $callback) => $callback());
+        $requests = Mockery::mock(OrderRefundRequestRepository::class);
+        $requests->shouldReceive('lockOrder')->andReturn((object) [
+            'currency' => 'USD', 'total_gross' => '100', 'total_refunded' => '0',
+        ]);
+        $requests->shouldReceive('hasPending')->andReturn(false);
+        $requests->shouldReceive('clearFerryValidity');
         $this->refundProcessingFeeService = Mockery::mock(RefundProcessingFeeService::class);
 
         $this->handler = new RefundOrderHandler(
             $this->orderRepository,
             $this->refundStripeOrderHandler,
             $this->refundOfflineOrderHandler,
+            $database,
+            $requests,
             $this->refundProcessingFeeService,
         );
     }

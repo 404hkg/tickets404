@@ -105,9 +105,13 @@ export interface ProductFormPayload {
 }
 
 export interface RefundOrderPayload {
-    amount: number;
+    amount?: number;
     notify_buyer: boolean;
     cancel_order: boolean;
+    refund_type?: 'FULL' | 'PARTIAL';
+    ticket_action?: 'KEEP_VALID' | 'VOID_SELECTED' | 'VOID_ALL';
+    attendee_ids?: number[];
+    request_id?: string;
     include_processing_fee?: boolean;
 }
 
@@ -134,9 +138,10 @@ export const orderClient = {
         return response.data;
     },
 
-    cancel: async (eventId: IdParam, orderId: IdParam, refund?: boolean) => {
+    cancel: async (eventId: IdParam, orderId: IdParam, refund?: boolean, notifyBuyer?: boolean) => {
         const response = await api.post<GenericDataResponse<Order>>('events/' + eventId + '/orders/' + orderId + '/cancel', {
-            refund: refund ?? false
+            refund: refund ?? false,
+            ...(notifyBuyer !== undefined ? {notify_buyer: notifyBuyer} : {}),
         });
         return response.data;
     },

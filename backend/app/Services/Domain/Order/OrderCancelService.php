@@ -11,12 +11,15 @@ use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
+use HiEvents\Enterprise\Seating\Services\Domain\SeatClaimService;
+use HiEvents\Enterprise\Seating\Services\Domain\SeatingEventLockService;
 use HiEvents\Events\CapacityChangedEvent;
 use HiEvents\Mail\Order\OrderCancelled;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Repository\OrderRefundRequestRepository;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsCancellationService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Domain\Waitlist\RevertWaitlistOffersForCancelledOrderService;
@@ -39,22 +42,30 @@ class OrderCancelService
         private readonly DomainEventDispatcherService $domainEventDispatcherService,
         private readonly EventStatisticsCancellationService $eventStatisticsCancellationService,
         private readonly RevertWaitlistOffersForCancelledOrderService $revertWaitlistOffersService,
+        private readonly SeatClaimService $seatClaims,
+        private readonly SeatingEventLockService $seatingEventLock,
+        private readonly OrderRefundRequestRepository $refundRequests,
     ) {}
 
     /**
      * @throws Throwable
      */
-    public function cancelOrder(OrderDomainObject $order): void
+    public function cancelOrder(OrderDomainObject $order, bool $notifyBuyer = true): void
     {
-        $this->databaseManager->transaction(function () use ($order) {
+        $this->databaseManager->transaction(function () use ($order, $notifyBuyer) {
+            $this->seatingEventLock->lock($order->getEventId());
             $this->eventStatisticsCancellationService->decrementForCancelledOrder($order);
 
-            $this->adjustProductQuantities($order);
+            $attendeeIds = $this->adjustProductQuantities($order);
+            $this->seatClaims->releaseForAttendees($attendeeIds);
+            $this->refundRequests->releaseFerryBookings($order->getId(), $attendeeIds);
             $this->cancelAttendees($order);
             $this->updateOrderStatus($order);
             $capacityEvents = $this->revertWaitlistOffersService->revertOffersForOrder($order->getId());
 
-            $this->sendOrderCancelledEmail($order);
+            if ($notifyBuyer) {
+                $this->sendOrderCancelledEmail($order);
+            }
 
             $this->domainEventDispatcherService->dispatch(
                 new OrderEvent(
@@ -107,11 +118,13 @@ class OrderCancelService
         );
     }
 
-    private function adjustProductQuantities(OrderDomainObject $order): void
+    private function adjustProductQuantities(OrderDomainObject $order): array
     {
         $attendees = $this->attendeeRepository->findWhere([
             'order_id' => $order->getId(),
-        ])->filter(function (AttendeeDomainObject $attendee) use ($order) {
+        ]);
+        $attendeeIds = $attendees->map(fn (AttendeeDomainObject $attendee) => $attendee->getId())->values()->all();
+        $attendees = $attendees->filter(function (AttendeeDomainObject $attendee) use ($order) {
             if ($order->isOrderAwaitingOfflinePayment()) {
                 return $attendee->getStatus() === AttendeeStatus::ACTIVE->name
                     || $attendee->getStatus() === AttendeeStatus::AWAITING_PAYMENT->name;
@@ -134,6 +147,8 @@ class OrderCancelService
         }
 
         $this->restoreNonTicketQuantities($order);
+
+        return $attendeeIds;
     }
 
     private function restoreNonTicketQuantities(OrderDomainObject $order): void

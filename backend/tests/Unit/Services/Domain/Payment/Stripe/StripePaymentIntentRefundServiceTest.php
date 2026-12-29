@@ -61,6 +61,18 @@ class StripePaymentIntentRefundServiceTest extends TestCase
         $this->assertSame($this->requests[0]['params'], $this->requests[1]['params']);
     }
 
+    public function test_request_id_is_stable_across_retries_and_distinct_per_order(): void
+    {
+        $this->refund(amount: 12.50, alreadyRefunded: 0.0, failedRefundCount: 0, requestId: 'request-1', orderId: 1);
+        $this->refund(amount: 12.50, alreadyRefunded: 12.50, failedRefundCount: 1, requestId: 'request-1', orderId: 1);
+        $this->refund(amount: 12.50, alreadyRefunded: 0.0, failedRefundCount: 0, requestId: 'request-1', orderId: 2);
+        $this->refund(amount: 12.50, alreadyRefunded: 0.0, failedRefundCount: 0, requestId: 'request-2', orderId: 1);
+
+        $this->assertSame($this->requests[0]['opts']['idempotency_key'], $this->requests[1]['opts']['idempotency_key']);
+        $this->assertNotSame($this->requests[0]['opts']['idempotency_key'], $this->requests[2]['opts']['idempotency_key']);
+        $this->assertNotSame($this->requests[0]['opts']['idempotency_key'], $this->requests[3]['opts']['idempotency_key']);
+    }
+
     public function test_the_buyer_notification_request_travels_with_the_refund_as_metadata(): void
     {
         $this->refund(amount: 12.50, alreadyRefunded: 0.0, failedRefundCount: 0, notifyBuyer: true);
@@ -91,6 +103,8 @@ class StripePaymentIntentRefundServiceTest extends TestCase
         int $failedRefundCount,
         bool $notifyBuyer = false,
         bool $saasMode = false,
+        ?string $requestId = null,
+        ?int $orderId = null,
     ): Refund {
         $payment = (new StripePaymentDomainObject)
             ->setId(1)
@@ -120,6 +134,8 @@ class StripePaymentIntentRefundServiceTest extends TestCase
             payment: $payment,
             stripeClient: $stripeClient,
             notifyBuyer: $notifyBuyer,
+            requestId: $requestId,
+            orderId: $orderId,
         );
     }
 }

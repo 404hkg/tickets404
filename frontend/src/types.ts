@@ -1479,6 +1479,8 @@ export interface Order {
     is_expired: boolean;
     order_items?: OrderItem[];
     attendees?: Attendee[];
+    active_attendees_count?: number;
+    cancelled_attendees_count?: number;
     created_at: string;
     currency: string;
     status: 'RESERVED' | 'CANCELLED' | 'COMPLETED' | 'AWAITING_OFFLINE_PAYMENT' | 'ABANDONED';
@@ -1527,6 +1529,9 @@ export interface OrderItem {
     price_before_discount?: number;
     price: number;
     quantity: number;
+    active_item_count?: number;
+    active_attendees_count?: number;
+    cancelled_attendees_count?: number;
     total_gross?: number;
     event_occurrence_id?: number;
     event_occurrence?: EventOccurrence;

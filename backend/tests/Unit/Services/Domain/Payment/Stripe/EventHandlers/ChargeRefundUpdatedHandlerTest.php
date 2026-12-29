@@ -16,6 +16,7 @@ use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRefundRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\Interfaces\StripePaymentsRepositoryInterface;
+use HiEvents\Services\Application\Handlers\Order\GroupRefundOrderHandler;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsRefundService;
 use HiEvents\Services\Domain\Payment\Stripe\EventHandlers\ChargeRefundUpdatedHandler;
 use HiEvents\Services\Domain\Payment\Stripe\StripePaymentIntentRefundService;
@@ -61,6 +62,8 @@ class ChargeRefundUpdatedHandlerTest extends TestCase
 
     private Mailer|MockInterface $mailer;
 
+    private GroupRefundOrderHandler|MockInterface $groupRefundOrderHandler;
+
     private ChargeRefundUpdatedHandler $handler;
 
     protected function setUp(): void
@@ -75,6 +78,7 @@ class ChargeRefundUpdatedHandlerTest extends TestCase
         $this->transactionLockService = Mockery::mock(TransactionLockService::class);
         $this->eventRepository = Mockery::mock(EventRepositoryInterface::class);
         $this->mailer = Mockery::mock(Mailer::class);
+        $this->groupRefundOrderHandler = Mockery::mock(GroupRefundOrderHandler::class);
 
         $databaseManager = Mockery::mock(DatabaseManager::class);
         $databaseManager->shouldReceive('transaction')->andReturnUsing(fn (callable $callback) => $callback());
@@ -90,6 +94,7 @@ class ChargeRefundUpdatedHandlerTest extends TestCase
             $this->transactionLockService,
             $this->eventRepository,
             $this->mailer,
+            $this->groupRefundOrderHandler,
         );
     }
 
@@ -346,6 +351,19 @@ class ChargeRefundUpdatedHandlerTest extends TestCase
         $this->mailer->shouldNotReceive('to');
 
         $this->handler->handleEvent($this->refund(amountMinor: 2500, status: Refund::STATUS_SUCCEEDED));
+    }
+
+    public function test_succeeded_group_refund_finishes_ticket_actions_once(): void
+    {
+        $this->givenASuccessfulRefundIsRecorded(email: 'buyer@example.com', locale: 'en');
+        $requestId = '9bf7bcdb-505d-4cbb-859c-82dbf347bb6e';
+        $this->groupRefundOrderHandler->shouldReceive('handleStripeResult')->once()
+            ->withArgs(fn (OrderDomainObject $order, string $id, bool $succeeded) => $order->getId() === self::ORDER_ID
+                && $id === $requestId && $succeeded);
+        $refund = $this->refund(amountMinor: 2500, status: Refund::STATUS_SUCCEEDED);
+        $refund->metadata[StripePaymentIntentRefundService::REQUEST_METADATA_KEY] = $requestId;
+
+        $this->handler->handleEvent($refund);
     }
 
     public function test_a_succeeded_refund_for_an_order_without_an_email_does_not_email_anyone(): void
