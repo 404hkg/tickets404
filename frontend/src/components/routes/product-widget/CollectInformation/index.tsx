@@ -39,7 +39,7 @@ import {useCheckoutPrefill, CheckoutPrefill} from "../../../../hooks/useCheckout
 import {UserGeneratedContent} from "../../../common/UserGeneratedContent";
 import {answersByQuestionId, findDisqualifyingQuestion, indexQuestions} from "../../../../utilites/questionLogic.ts";
 import {useGetCheckoutRequirements} from "../../../../queries/useGetCheckoutRequirements.ts";
-import {CheckoutFerries, ferrySelectionsValid, FerrySelections} from "./CheckoutFerries.tsx";
+import {CheckoutFerries, ferrySelectionsValid, FerrySelections, FerryWaitlistSelections} from "./CheckoutFerries.tsx";
 
 const LoadingSkeleton = () =>
     (
@@ -94,7 +94,9 @@ export const CollectInformation = () => {
     const isPerOrderCollection = event?.settings?.attendee_details_collection_method === 'PER_ORDER';
     const [copyOption, setCopyOption] = useState<'none' | 'first' | 'all'>('none');
     const [individualDetails, setIndividualDetails] = useState(false);
+    const [individualEmails, setIndividualEmails] = useState(false);
     const [ferrySelections, setFerrySelections] = useState<FerrySelections>({});
+    const [ferryWaitlistSelections, setFerryWaitlistSelections] = useState<FerryWaitlistSelections>({});
     const [ruleStep, setRuleStep] = useState(-1);
     const [agreedRuleIds, setAgreedRuleIds] = useState<number[]>([]);
     const [confirmationPhrase, setConfirmationPhrase] = useState('');
@@ -149,7 +151,7 @@ export const CollectInformation = () => {
                 email_confirmation: (value, values, path) => {
                     const index = parseInt(path.split('.')[1]);
                     const product = values.products[index];
-                    if (getTicketAttendeeIndices().length > 1 && !individualDetails) return null;
+                    if (getTicketAttendeeIndices().length > 1 && (!individualDetails || !individualEmails)) return null;
                     if (product && product.email !== value) {
                         return t`Email addresses do not match`;
                     }
@@ -443,9 +445,15 @@ export const CollectInformation = () => {
                 const contact = useGroupDefaults ? {
                     first_name: (individualDetails && product.first_name.trim()) || values.order.first_name,
                     last_name: (individualDetails && product.last_name.trim()) || values.order.last_name,
-                    email: (individualDetails && product.email.trim()) || values.order.email,
-                    email_confirmation: (individualDetails && product.email.trim()) ? product.email_confirmation : values.order.email,
+                    email: (individualDetails && individualEmails && product.email.trim()) || values.order.email,
+                    email_confirmation: (individualDetails && individualEmails && product.email.trim()) ? product.email_confirmation : values.order.email,
                 } : {};
+                const requestedWaitlist = Object.fromEntries(
+                    Object.entries(ferryWaitlistSelections[index] ?? {}).filter(([direction, selection]) =>
+                        requirements.sailings[direction as 'OUTBOUND' | 'RETURN']
+                            .find(sailing => sailing.id === selection?.sailing_id)?.remaining_seats === 0,
+                    ),
+                );
                 return {
                     ...(editingFerries ? {
                         ...productValues,
@@ -453,6 +461,7 @@ export const CollectInformation = () => {
                     } : product),
                     ...contact,
                     ...(ticketIndices.includes(index) && hasFerries ? {ferry_sailings: ferrySelections[index]} : {}),
+                    ...(Object.keys(requestedWaitlist).length > 0 ? {ferry_waitlist: requestedWaitlist} : {}),
                 };
             }),
             ...(ticketIndices.length > 1 && individualDetails ? {individual_attendee_details: true} : {}),
@@ -510,9 +519,13 @@ export const CollectInformation = () => {
             });
             if (editingFerries) {
                 setFerrySelections(existingSelections);
-                setIndividualDetails(prefilledProducts.some((product: any) => ticketProductIds.has(product.product_id) && (
-                    product.first_name !== order?.first_name || product.last_name !== order?.last_name || product.email !== order?.email
-                )));
+                const hasIndividualEmails = (order?.attendees ?? []).some(attendee =>
+                    attendee.email?.trim().toLowerCase() !== order?.email?.trim().toLowerCase()
+                );
+                setIndividualEmails(hasIndividualEmails);
+                setIndividualDetails(hasIndividualEmails || (order?.attendees ?? []).some(attendee =>
+                    attendee.first_name !== order?.first_name || attendee.last_name !== order?.last_name
+                ));
             }
 
             form.setValues({
@@ -716,13 +729,24 @@ export const CollectInformation = () => {
                     {orderRequiresAttendeeDetails && totalTicketAttendees > 1 && (
                         <div className={classes.copyDetailsSection}>
                             <Switch
-                                label={t`Add individual names/emails for my group`}
+                                label={t`Add names for each guest`}
+                                description={t`Helpful if your group is taking different ferries.`}
                                 checked={individualDetails}
                                 onChange={event => {
                                     setIndividualDetails(event.currentTarget.checked);
+                                    if (!event.currentTarget.checked) setIndividualEmails(false);
                                     form.clearErrors();
                                 }}
                             />
+                            {individualDetails && <Checkbox
+                                label={t`Send tickets to each guest's own email`}
+                                description={t`Leave unchecked to send all tickets to your email above.`}
+                                checked={individualEmails}
+                                onChange={event => {
+                                    setIndividualEmails(event.currentTarget.checked);
+                                    form.clearErrors();
+                                }}
+                            />}
                         </div>
                     )}
                     {orderRequiresAttendeeDetails && !isPerOrderCollection && totalTicketAttendees === 1 && !lock && (
@@ -896,7 +920,7 @@ export const CollectInformation = () => {
                                                         />
                                                     </InputGroup>
 
-                                                    <InputGroup>
+                                                    {(totalTicketAttendees === 1 || individualEmails) && <InputGroup>
                                                         <TextInput
                                                             withAsterisk={totalTicketAttendees === 1}
                                                             type={"email"}
@@ -917,7 +941,7 @@ export const CollectInformation = () => {
                                                                 <EmailCheckIcon/> : null}
                                                             {...form.getInputProps(`products.${currentProductIndex}.email_confirmation`)}
                                                         />
-                                                    </InputGroup>
+                                                    </InputGroup>}
                                                 </>
                                             )}
 
@@ -958,6 +982,7 @@ export const CollectInformation = () => {
                         return [index, `${attendee?.first_name.trim() || form.values.order.first_name} ${attendee?.last_name.trim() || form.values.order.last_name}`.trim()];
                     })) : {}}
                     selections={ferrySelections}
+                    waitlistSelections={ferryWaitlistSelections}
                     timezone={event?.timezone || 'UTC'}
                     currency={event?.currency || 'USD'}
                     onChange={selections => {
@@ -965,6 +990,7 @@ export const CollectInformation = () => {
                         setRuleStep(-1);
                         setCheckoutErrors([]);
                     }}
+                    onWaitlistChange={setFerryWaitlistSelections}
                 />}
 
                 {checkoutErrors.length > 0 && <Card>

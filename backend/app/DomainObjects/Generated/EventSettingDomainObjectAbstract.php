@@ -143,6 +143,8 @@ abstract class EventSettingDomainObjectAbstract extends AbstractDomainObject
 
     final public const PAYMENT_LINK_EXPIRY_HOURS = 'payment_link_expiry_hours';
 
+    final public const RESALE_REFUND_INCLUDE_PROCESSING_FEE = 'resale_refund_include_processing_fee';
+
     protected int $id;
 
     protected int $event_id;
@@ -273,6 +275,8 @@ abstract class EventSettingDomainObjectAbstract extends AbstractDomainObject
 
     protected int $payment_link_expiry_hours = 72;
 
+    protected bool $resale_refund_include_processing_fee = false;
+
     public function toArray(): array
     {
         return [
@@ -341,6 +345,7 @@ abstract class EventSettingDomainObjectAbstract extends AbstractDomainObject
             'offline_payment_order_reference_enabled' => $this->offline_payment_order_reference_enabled ?? null,
             'payment_links_enabled' => $this->payment_links_enabled ?? null,
             'payment_link_expiry_hours' => $this->payment_link_expiry_hours ?? null,
+            'resale_refund_include_processing_fee' => $this->resale_refund_include_processing_fee ?? null,
         ];
     }
 
@@ -1123,5 +1128,17 @@ abstract class EventSettingDomainObjectAbstract extends AbstractDomainObject
     public function getPaymentLinkExpiryHours(): int
     {
         return $this->payment_link_expiry_hours;
+    }
+
+    public function setResaleRefundIncludeProcessingFee(bool $resale_refund_include_processing_fee): self
+    {
+        $this->resale_refund_include_processing_fee = $resale_refund_include_processing_fee;
+
+        return $this;
+    }
+
+    public function getResaleRefundIncludeProcessingFee(): bool
+    {
+        return $this->resale_refund_include_processing_fee;
     }
 }

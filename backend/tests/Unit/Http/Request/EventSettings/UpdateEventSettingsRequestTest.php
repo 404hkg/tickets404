@@ -9,6 +9,24 @@ use Tests\TestCase;
 
 class UpdateEventSettingsRequestTest extends TestCase
 {
+    public function test_resale_refund_processing_fee_requires_a_boolean_when_present(): void
+    {
+        $rules = (new UpdateEventSettingsRequest)->rules();
+
+        foreach ([true, false, 1, 0, '1', '0'] as $value) {
+            $validator = Validator::make(['resale_refund_include_processing_fee' => $value], $rules);
+            $this->assertFalse($validator->errors()->has('resale_refund_include_processing_fee'));
+        }
+
+        foreach ([null, 'yes', [], 2] as $value) {
+            $validator = Validator::make(['resale_refund_include_processing_fee' => $value], $rules);
+            $this->assertTrue($validator->errors()->has('resale_refund_include_processing_fee'));
+        }
+
+        $validator = Validator::make([], $rules);
+        $this->assertFalse($validator->errors()->has('resale_refund_include_processing_fee'));
+    }
+
     public function test_valid_date_display_modes_are_accepted(): void
     {
         foreach (TicketDateDisplayMode::valuesArray() as $mode) {
