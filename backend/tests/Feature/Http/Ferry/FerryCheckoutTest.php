@@ -161,6 +161,23 @@ class FerryCheckoutTest extends TestCase
         }
     }
 
+    public function test_checkout_resubmission_preserves_omitted_departed_booking_and_fare(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 5]);
+        DB::table('orders')->where('id', $this->orderId)->update(['email' => 'buyer@example.test', 'total_gross' => 5]);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['departs_at' => now()->subMinute()]);
+
+        $order = app(OrderRepositoryInterface::class)->loadRelation(OrderItemDomainObject::class)->findById($this->orderId);
+        $this->assertSame(5.0, app(FerryCheckoutService::class)->quote($order, collect([
+            new CompleteOrderProductDataDTO(product_price_id: $this->priceId),
+        ])));
+        $this->saveRequirements([]);
+        $booking = DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->first();
+        $this->assertSame($this->sailingId, (int) $booking->ferry_sailing_id);
+        $this->assertEquals(5, $booking->price);
+    }
+
     public function test_departed_sailing_rejects_waitlist_joins_and_rejoins(): void
     {
         $attendeeShortId = DB::table('attendees')->where('id', $this->attendeeId)->value('short_id');
