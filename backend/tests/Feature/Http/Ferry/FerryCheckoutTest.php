@@ -93,6 +93,86 @@ class FerryCheckoutTest extends TestCase
         $this->assertSame(1, $service->requirements($this->eventId, $this->orderId)['sailings']['OUTBOUND'][0]['remaining_seats']);
     }
 
+    public function test_departed_sailings_are_hidden_and_rejected_but_one_minute_ahead_is_available(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-06-01 10:00:00', 'UTC'));
+        try {
+            DB::table('events')->where('id', $this->eventId)->update(['timezone' => 'Asia/Hong_Kong']);
+            DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['departs_at' => '2026-06-01 18:00:00']);
+            $futureId = $this->createSailing(capacity: 3);
+            DB::table('event_ferry_sailings')->where('id', $futureId)->update(['departs_at' => '2026-06-01 18:01:00']);
+
+            $sailings = app(FerryCheckoutService::class)->requirements($this->eventId)['sailings']['OUTBOUND'];
+            $this->assertSame([$futureId], array_column($sailings, 'id'));
+            try {
+                $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+                $this->fail('Expected departed sailing validation');
+            } catch (ValidationException $exception) {
+                $this->assertSame('This ferry sailing has already departed. Please choose a later sailing.', $exception->errors()['products'][0]);
+            }
+            $this->saveRequirements(['OUTBOUND' => $futureId]);
+            $this->assertSame($futureId, (int) DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->value('ferry_sailing_id'));
+        } finally {
+            Carbon::setTestNow();
+        }
+    }
+
+    public function test_existing_booking_remains_valid_after_departure(): void
+    {
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['departs_at' => now()->subMinute()]);
+
+        $this->assertSame([], app(FerryCheckoutService::class)->requirements($this->eventId)['sailings']['OUTBOUND']);
+        app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        $this->assertSame($this->sailingId, (int) DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->value('ferry_sailing_id'));
+    }
+
+    public function test_departed_sailing_rejects_waitlist_joins_and_rejoins(): void
+    {
+        $attendeeShortId = DB::table('attendees')->where('id', $this->attendeeId)->value('short_id');
+        $entryId = $this->insertWaitlistEntry($this->orderId, [$this->attendeeId], 'PAUSED', 1);
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['departs_at' => now()->subMinute()]);
+        $waitlist = app(FerryWaitlistService::class);
+
+        foreach ([
+            fn () => $waitlist->join($this->eventId, $this->sailingId, [$attendeeShortId], 'ANY_SINGLE_SEAT'),
+            fn () => $waitlist->joinFromCheckout($this->eventId, $this->sailingId, $this->orderId, [$this->attendeeId], 'ANY_SINGLE_SEAT'),
+            fn () => $waitlist->rejoin('manage-'.$this->orderId, $this->eventId),
+            fn () => $waitlist->updateAdminEntry($this->eventId, $entryId, 'WAITING'),
+        ] as $join) {
+            try {
+                $join();
+                $this->fail('Expected departed sailing validation');
+            } catch (ValidationException $exception) {
+                $this->assertArrayHasKey('sailing_id', $exception->errors());
+            }
+        }
+        $this->assertSame('PAUSED', DB::table('ferry_waitlist_entries')->where('id', $entryId)->value('status'));
+    }
+
+    public function test_departed_sailing_neither_offers_nor_counts_late_claim_as_missed(): void
+    {
+        $orderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        $attendeeId = (int) DB::table('attendees')->where('order_id', $orderId)->value('id');
+        $offeredId = $this->insertWaitlistEntry($orderId, [$attendeeId], 'OFFERED', 1);
+        $waitingId = $this->insertWaitlistEntry($orderId, [$attendeeId], 'WAITING', 2);
+        $offerId = $this->insertWaitlistOffer($offeredId, 'departed-offer', 1, now()->subMinute());
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['departs_at' => now()->subMinute()]);
+
+        $waitlist = app(FerryWaitlistService::class);
+        $result = $waitlist->processOfferAction('departed-offer', $this->eventId, 'claim');
+        $this->assertSame('UNAVAILABLE', $result['status']);
+        $this->assertSame('This ferry sailing has already departed. Please choose a later sailing.', $result['message']);
+        $waitlist->processAvailableSeats($this->eventId, $this->sailingId);
+        $waitlist->processExpiredOffers();
+
+        $this->assertSame(0, (int) DB::table('ferry_waitlist_entries')->where('id', $offeredId)->value('missed_offers_count'));
+        $this->assertSame('EXPIRED', DB::table('ferry_waitlist_offers')->where('id', $offerId)->value('status'));
+        $this->assertSame(0, DB::table('ferry_waitlist_offers')->where('ferry_waitlist_entry_id', $waitingId)->count());
+        $this->assertSame('WAITING', DB::table('ferry_waitlist_entries')->where('id', $waitingId)->value('status'));
+    }
+
     public function test_full_sailing_is_rejected_and_offline_orders_hold_seats(): void
     {
         DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['capacity' => 1]);
