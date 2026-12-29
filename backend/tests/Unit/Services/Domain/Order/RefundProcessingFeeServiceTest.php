@@ -16,6 +16,7 @@ class RefundProcessingFeeServiceTest extends TestCase
         $this->assertSame(3.75, $this->feeFor('USD', 'USD', ['total_fee' => 375]));
         $this->assertSame(0.0, $this->feeFor('USD', 'USD', ['total_fee' => 0]));
         $this->assertSame(375.0, $this->feeFor('JPY', 'JPY', ['total_fee' => 375]));
+        $this->assertSame(3.125, $this->feeFor('KWD', 'KWD', ['total_fee' => 3125]));
     }
 
     public function test_it_falls_back_when_the_fee_is_missing_or_in_another_currency(): void

@@ -3,7 +3,7 @@ import {useAccess} from "../../../hooks/useAccess.ts";
 import {useParams} from "react-router";
 import {useGetEvent} from "../../../queries/useGetEvent.ts";
 import {useGetOrder} from "../../../queries/useGetOrder.ts";
-import {Modal} from "../../common/Modal";
+import {Modal, ModalFooter} from "../../common/Modal";
 import {Button, Checkbox, LoadingOverlay} from "@mantine/core";
 import classes from './CancelOrderModal.module.scss';
 import {Callout} from "../../common/Callout";
@@ -25,6 +25,7 @@ export const CancelOrderModal = ({onClose, orderId}: RefundOrderModalProps) => {
     const {data: event, data: {products} = {}} = useGetEvent(eventId);
     const cancelOrderMutation = useCancelOrder();
     const [shouldRefund, setShouldRefund] = useState(true);
+    const [notifyBuyer, setNotifyBuyer] = useState(true);
 
     const canIssueRefunds = useAccess().can('ISSUE_REFUNDS');
     const isRefundable = order && canIssueRefunds && isOrderRefundable(order);
@@ -33,12 +34,17 @@ export const CancelOrderModal = ({onClose, orderId}: RefundOrderModalProps) => {
         cancelOrderMutation.mutate({
             eventId, 
             orderId,
-            refund: shouldRefund && isRefundable
+            refund: shouldRefund && isRefundable,
+            notifyBuyer,
         }, {
-            onSuccess: () => {
-                const message = shouldRefund && isRefundable 
-                    ? t`Order has been canceled and refunded. The order owner has been notified.`
-                    : t`Order has been canceled and the order owner has been notified.`;
+            onSuccess: response => {
+                const message = response.data.refund_status === 'REFUND_PENDING'
+                    ? t`Your refund is processing.`
+                    : notifyBuyer
+                    ? (shouldRefund && isRefundable
+                        ? t`Order has been canceled and refunded. The order owner has been notified.`
+                        : t`Order has been canceled and the order owner has been notified.`)
+                    : t`Order cancelled`;
                 showSuccess(message);
                 onClose();
             },
@@ -79,10 +85,14 @@ export const CancelOrderModal = ({onClose, orderId}: RefundOrderModalProps) => {
                 />
             )}
 
-            <Button loading={cancelOrderMutation.isPending} className={'mb20'} color={'red'} fullWidth
-                    onClick={handleCancelOrder}>
-                {t`Cancel Order`}
-            </Button>
+            <Checkbox mt="md" checked={notifyBuyer} onChange={(event) => setNotifyBuyer(event.currentTarget.checked)}
+                label={t`Send cancellation notification emails`}/>
+            <ModalFooter>
+                <Button variant="default" onClick={onClose}>{t`Close`}</Button>
+                <Button loading={cancelOrderMutation.isPending} color="red" onClick={handleCancelOrder}>
+                    {t`Cancel Order`}
+                </Button>
+            </ModalFooter>
         </Modal>
     )
 };

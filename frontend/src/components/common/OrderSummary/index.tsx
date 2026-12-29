@@ -3,6 +3,7 @@ import classes from "./OrderSummary.module.scss";
 import {Currency} from "../Currency";
 import {t} from "@lingui/macro";
 import {formatDateWithLocale} from "../../../utilites/dates.ts";
+import {getOrderItemCount} from "../../../utilites/orderItemCount.ts";
 
 interface OrderSummaryProps {
     event: Event,
@@ -16,11 +17,15 @@ export const OrderSummary = ({event, order, showFreeWhenZeroTotal = true}: Order
             <div className={classes.items}>
                 {order?.order_items?.map(item => {
                     const occurrence = item.event_occurrence;
+                    const cancelledCount = item.cancelled_attendees_count;
                     return (
                         <div key={item.id} className={classes.itemRow}>
                             <div className={classes.itemName}>
                                 {/* eslint-disable-next-line lingui/no-unlocalized-strings */}
-                                <div>{item.quantity} x {item.item_name}</div>
+                                <div>{getOrderItemCount(item)} x {item.item_name}</div>
+                                {!!cancelledCount && (
+                                    <div className={classes.occurrenceMeta}>{cancelledCount} {t`Cancelled`}</div>
+                                )}
                                 {occurrence && (
                                     <div className={classes.occurrenceMeta}>
                                         {formatDateWithLocale(occurrence.start_date, 'shortDate', event.timezone)}

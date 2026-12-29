@@ -1,4 +1,4 @@
-import {ActionIcon, Avatar, Collapse, Group, Text, Tooltip} from "@mantine/core";
+import {ActionIcon, Avatar, Badge, Collapse, Group, Text, Tooltip} from "@mantine/core";
 import {getInitials} from "../../../utilites/helpers.ts";
 import {NavLink} from "react-router";
 import {IconChevronUp, IconExternalLink, IconMessageCircle2} from "@tabler/icons-react";
@@ -16,6 +16,8 @@ interface AttendeeListProps {
 }
 
 export const AttendeeList = ({order, products, refetchOrder, questionAnswers = []}: AttendeeListProps) => {
+    const [expandedAttendees, setExpandedAttendees] = useState<IdParam[]>([]);
+
     if (!order.attendees?.length) {
         return (
             <div className={classes.container}>
@@ -25,8 +27,6 @@ export const AttendeeList = ({order, products, refetchOrder, questionAnswers = [
             </div>
         );
     }
-
-    const [expandedAttendees, setExpandedAttendees] = useState<IdParam[]>([]);
 
     const hasQuestions = (attendeeId: IdParam) => {
         return questionAnswers.some(qa => qa.attendee_id === attendeeId);
@@ -71,12 +71,14 @@ export const AttendeeList = ({order, products, refetchOrder, questionAnswers = [
                                     <Text size="sm" fw={500} className={classes.name}>
                                         {fullName}
                                     </Text>
+                                    {attendee.status === 'CANCELLED' && <Badge color="red" size="xs">{t`Cancelled`}</Badge>}
                                     {product?.title && (
                                         <Text size="xs" className={classes.product} lineClamp={1}>
                                             {product.title}
                                             {attendee.seat_label && ` · ${attendee.seat_label}`}
                                         </Text>
                                     )}
+                                    {attendee.notes && <Text size="xs" c="dimmed">{attendee.notes}</Text>}
                                 </div>
 
                                 <Group gap="xs">

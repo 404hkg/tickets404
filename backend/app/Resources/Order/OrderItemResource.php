@@ -18,6 +18,16 @@ class OrderItemResource extends BaseResource
         return [
             'id' => $this->getId(),
             'order_id' => $this->getOrderId(),
+            $this->mergeWhen($this->getActiveItemCount() !== null, fn () => [
+                /** @var int */
+                'active_item_count' => $this->getActiveItemCount(),
+            ]),
+            $this->mergeWhen($this->getActiveAttendeesCount() !== null, fn () => [
+                /** @var int */
+                'active_attendees_count' => $this->getActiveAttendeesCount(),
+                /** @var int */
+                'cancelled_attendees_count' => $this->getCancelledAttendeesCount(),
+            ]),
             $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn () => [
                 'total_before_additions' => $this->getTotalBeforeAdditions(),
                 'price' => $this->getPrice(),
