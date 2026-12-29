@@ -309,6 +309,7 @@ use HiEvents\Http\Actions\Orders\Public\DownloadOrderInvoicePublicAction;
 use HiEvents\Http\Actions\Orders\Public\GetCheckoutRequirementsActionPublic;
 use HiEvents\Http\Actions\Orders\Public\GetOrderActionPublic;
 use HiEvents\Http\Actions\Orders\Public\ReportOfflinePaymentActionPublic;
+use HiEvents\Http\Actions\Orders\Public\SelectOrderPaymentMethodPublicAction;
 use HiEvents\Http\Actions\Orders\Public\TransitionOrderToOfflinePaymentPublicAction;
 use HiEvents\Http\Actions\Orders\ResendOrderConfirmationAction;
 use HiEvents\Http\Actions\Organizers\CreateOrganizerAction;
@@ -1018,6 +1019,7 @@ $router->prefix('/public')->group(
         $router->get('/events/{event_id}/order/{order_short_id}', GetOrderActionPublic::class);
         $router->post('/events/{event_id}/order/{order_short_id}/abandon', AbandonOrderActionPublic::class);
         $router->post('/events/{event_id}/order/{order_short_id}/await-offline-payment', TransitionOrderToOfflinePaymentPublicAction::class);
+        $router->post('/events/{event_id}/order/{order_short_id}/payment-method', SelectOrderPaymentMethodPublicAction::class);
         $router->post('/events/{event_id}/order/{order_short_id}/payment-link', CreateOrderPaymentLinkActionPublic::class)
             ->middleware('throttle:10,1,public-order-payment-link');
         $router->post('/events/{event_id}/order/{order_short_id}/report-offline-payment', ReportOfflinePaymentActionPublic::class)

@@ -2,6 +2,8 @@
 
 namespace HiEvents\Services\Application\Handlers\TaxAndFee;
 
+use HiEvents\DomainObjects\Enums\PaymentMethodFeeScope;
+use HiEvents\DomainObjects\Enums\TaxType;
 use HiEvents\DomainObjects\TaxAndFeesDomainObject;
 use HiEvents\Exceptions\ResourceNameAlreadyExistsException;
 use HiEvents\Repository\Interfaces\TaxAndFeeRepositoryInterface;
@@ -48,6 +50,9 @@ class CreateTaxOrFeeHandler
             'is_default' => $data->is_default,
             'account_id' => $data->account_id,
             'type' => $data->type->name,
+            'payment_method_scope' => $data->type === TaxType::FEE
+                ? ($data->payment_method_scope ?? PaymentMethodFeeScope::ALL)->value
+                : PaymentMethodFeeScope::ALL->value,
         ]);
 
         $this->logger->info('Created tax', [

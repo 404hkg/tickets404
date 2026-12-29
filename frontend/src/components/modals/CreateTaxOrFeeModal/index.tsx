@@ -3,7 +3,7 @@ import {Button} from "@mantine/core";
 import {t} from "@lingui/macro";
 import {TaxAndFeeForm} from "../../forms/TaxAndFeeForm";
 import {Modal, ModalFooter} from "../../common/Modal";
-import {GenericModalProps, TaxAndFee, TaxAndFeeCalculationType, TaxAndFeeType} from "../../../types.ts";
+import {GenericModalProps, PaymentMethodFeeScope, TaxAndFee, TaxAndFeeCalculationType, TaxAndFeeType} from "../../../types.ts";
 import {useCreateTaxOrFee} from "../../../mutations/useCreateTaxOrFee.ts";
 import {useFormErrorResponseHandler} from "../../../hooks/useFormErrorResponseHandler.tsx";
 import {showSuccess} from "../../../utilites/notifications.tsx";
@@ -25,6 +25,7 @@ export const CreateTaxOrFeeModal = ({onClose, onCreated}: CreateTaxOrFeeModalPro
             description: '',
             is_default: true,
             is_active: true,
+            payment_method_scope: PaymentMethodFeeScope.All,
         },
     });
 

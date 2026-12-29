@@ -10,6 +10,7 @@ import {ProductPriceAvailability} from "../../../../../common/ProductPriceAvaila
 import {formatCurrency, getCurrencySymbol} from "../../../../../../utilites/currency.ts";
 import {FeeBreakdown, FeeBreakdownRow} from "../FeeBreakdown";
 import {getBeforeDiscountDisplayPrice} from "../../priceTotals.ts";
+import {getApplicableFeeNames} from "../../../../../../utilites/productPricing.ts";
 
 const LIMIT_MESSAGE_TIMEOUT_MS = 4000;
 
@@ -57,6 +58,14 @@ export const TieredPricing = ({
 
     const priceDisplayMode = event?.settings?.price_display_mode;
     const isInclusive = priceDisplayMode === 'INCLUSIVE';
+    const hasConditionalFees = (product.taxes ?? []).some(item =>
+        item.type === TaxAndFeeType.Fee
+        && item.payment_method_scope !== undefined
+        && item.payment_method_scope !== 'ALL',
+    );
+    const hasBothPaymentMethods = event.settings?.payment_providers?.includes('STRIPE')
+        && event.settings?.payment_providers?.includes('OFFLINE');
+    const showPaymentMethodFeeNote = !!hasConditionalFees && !!hasBothPaymentMethods;
 
     const getQuantityCap = (price: ProductPrice): number =>
         Math.min(price.quantity_remaining ?? 50, product.max_per_order ?? 50);
@@ -80,7 +89,7 @@ export const TieredPricing = ({
     const exclusiveFootnote = isInclusive ? undefined : t`Added at checkout`;
 
     const buildSinglePriceRows = (price: ProductPrice): FeeBreakdownRow[] => {
-        const feeNames = (product.taxes || []).filter(item => item.type === TaxAndFeeType.Fee).map(item => item.name).join(', ');
+        const feeNames = getApplicableFeeNames(product, price).join(', ');
         const taxNames = (product.taxes || []).filter(item => item.type === TaxAndFeeType.Tax).map(item => item.name).join(', ');
 
         const rows: FeeBreakdownRow[] = [{label: t`Base price`, amount: Number(price.price)}];
@@ -181,6 +190,11 @@ export const TieredPricing = ({
                         footnote={exclusiveFootnote}
                     />
                 )}
+                {showPaymentMethodFeeNote && isPriceAvailable && (
+                    <div className={'hi-fee-breakdown-footnote'}>
+                        {t`This price uses the lower available total. It may change if you switch between card and offline payment.`}
+                    </div>
+                )}
                 {renderRowMessages(0)}
             </div>
         );
@@ -245,6 +259,11 @@ export const TieredPricing = ({
                                 currency={event?.currency}
                                 footnote={exclusiveFootnote}
                             />
+                        )}
+                        {product.type !== 'DONATION' && showPaymentMethodFeeNote && isPriceAvailable && (
+                            <div className={'hi-fee-breakdown-footnote'}>
+                                {t`This price uses the lower available total. It may change if you switch between card and offline payment.`}
+                            </div>
                         )}
 
                         {beforeDiscountPrice !== null && (

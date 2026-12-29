@@ -2,6 +2,8 @@
 
 namespace Tests\Unit\Services\Domain\Product;
 
+use HiEvents\DomainObjects\Enums\PaymentMethodFeeScope;
+use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\Enums\ProductPriceType;
 use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\Enums\PromoCodeDiscountAppliesToEnum;
@@ -129,6 +131,52 @@ class ProductFilterServiceDisplayPricingTest extends TestCase
         $this->assertSame(2.65, $price->getTaxTotal());
         $this->assertSame(14.15, $price->getPriceIncludingTaxAndServiceFee());
         $this->assertSame(17.22, $price->getPriceBeforeDiscountIncludingTaxesAndFees());
+    }
+
+    public function test_public_preview_uses_the_lowest_total_among_enabled_payment_methods(): void
+    {
+        $product = $this->createPaidProduct(price: 100.00, taxesAndFees: [
+            $this->fee(TaxCalculationType::PERCENTAGE, 10, PaymentMethodFeeScope::STRIPE_ONLY),
+            $this->fee(TaxCalculationType::FIXED, 2, PaymentMethodFeeScope::OFFLINE_ONLY),
+            $this->tax(TaxCalculationType::PERCENTAGE, 10),
+        ]);
+        $event = (new EventDomainObject)
+            ->setId(self::EVENT_ID)
+            ->setCurrency('EUR')
+            ->setEventSettings((new EventSettingDomainObject)->setPaymentProviders([
+                PaymentProviders::STRIPE->value,
+                PaymentProviders::OFFLINE->value,
+            ]));
+
+        $this->filter($product, null, null, $event, selectLowestPricePaymentProvider: true);
+
+        $price = $product->getProductPrices()->first();
+        $this->assertSame(2.00, $price->getFeeTotal());
+        $this->assertSame(10.20, $price->getTaxTotal());
+        $this->assertSame(112.20, $price->getPriceIncludingTaxAndServiceFee());
+    }
+
+    public function test_non_public_product_pricing_keeps_all_scoped_fees_by_default(): void
+    {
+        $product = $this->createPaidProduct(price: 100.00, taxesAndFees: [
+            $this->fee(TaxCalculationType::PERCENTAGE, 10, PaymentMethodFeeScope::STRIPE_ONLY),
+            $this->fee(TaxCalculationType::FIXED, 2, PaymentMethodFeeScope::OFFLINE_ONLY),
+            $this->tax(TaxCalculationType::PERCENTAGE, 10),
+        ]);
+        $event = (new EventDomainObject)
+            ->setId(self::EVENT_ID)
+            ->setCurrency('EUR')
+            ->setEventSettings((new EventSettingDomainObject)->setPaymentProviders([
+                PaymentProviders::STRIPE->value,
+                PaymentProviders::OFFLINE->value,
+            ]));
+
+        $this->filter($product, null, null, $event);
+
+        $price = $product->getProductPrices()->first();
+        $this->assertSame(12.00, $price->getFeeTotal());
+        $this->assertSame(11.20, $price->getTaxTotal());
+        $this->assertSame(123.20, $price->getPriceIncludingTaxAndServiceFee());
     }
 
     public function test_a_promo_code_without_a_discount_type_publishes_no_struck_price(): void
@@ -267,6 +315,7 @@ class ProductFilterServiceDisplayPricingTest extends TestCase
         ?int $eventOccurrenceId,
         ?EventDomainObject $event = null,
         ?OrderPlatformFeePassThroughService $platformFeeService = null,
+        bool $selectLowestPricePaymentProvider = false,
     ): void {
         $eventRepository = Mockery::mock(EventRepositoryInterface::class);
         $eventRepository->shouldReceive('loadRelation')->andReturnSelf();
@@ -307,6 +356,7 @@ class ProductFilterServiceDisplayPricingTest extends TestCase
             promoCode: $promoCode,
             hideSoldOutProducts: false,
             eventOccurrenceId: $eventOccurrenceId,
+            selectLowestPricePaymentProvider: $selectLowestPricePaymentProvider,
         );
     }
 
@@ -341,12 +391,15 @@ class ProductFilterServiceDisplayPricingTest extends TestCase
         $eventSeatMapLookup = Mockery::mock(EventSeatMapLookupService::class);
         $eventSeatMapLookup->shouldReceive('bandOf')->andReturn(null);
 
+        $platformFeeService = Mockery::mock(OrderPlatformFeePassThroughService::class);
+        $platformFeeService->shouldReceive('calculatePlatformFeeFromSnapshot')->andReturn(0);
+
         $service = new OrderItemProcessingService(
             orderRepository: $orderRepository,
             productRepository: $productRepository,
             taxCalculationService: new TaxAndFeeCalculationService(new TaxAndFeeRollupService),
             productPriceService: $this->productPriceService(),
-            platformFeeService: Mockery::mock(OrderPlatformFeePassThroughService::class),
+            platformFeeService: $platformFeeService,
             eventRepository: $eventRepository,
             orderDiscountAllocationService: new OrderDiscountAllocationService,
             seatedProductLookup: $seatedProductLookup,
@@ -414,14 +467,18 @@ class ProductFilterServiceDisplayPricingTest extends TestCase
             ]));
     }
 
-    private function fee(TaxCalculationType $calculationType, float $rate): TaxAndFeesDomainObject
-    {
+    private function fee(
+        TaxCalculationType $calculationType,
+        float $rate,
+        PaymentMethodFeeScope $scope = PaymentMethodFeeScope::ALL,
+    ): TaxAndFeesDomainObject {
         return (new TaxAndFeesDomainObject)
             ->setId(1)
             ->setName('Booking fee')
             ->setType(TaxType::FEE->name)
             ->setCalculationType($calculationType->name)
-            ->setRate($rate);
+            ->setRate($rate)
+            ->setPaymentMethodScope($scope->value);
     }
 
     private function tax(TaxCalculationType $calculationType, float $rate): TaxAndFeesDomainObject

@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Domain\Tax;
 
+use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\Enums\TaxCalculationType;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\TaxAndFeesDomainObject;
@@ -20,11 +21,13 @@ class TaxAndFeeCalculationService
     public function calculateTaxAndFeesForProduct(
         ProductDomainObject $product,
         float $price,
-        int $quantity = 1
+        int $quantity = 1,
+        ?PaymentProviders $paymentProvider = null,
     ): TaxCalculationResponse {
         $this->taxRollupService->resetRollUp();
 
         $fees = $product->getFees()
+            ?->filter(fn ($fee) => $paymentProvider === null || $fee->getPaymentMethodFeeScope()->appliesTo($paymentProvider))
             ?->sum(fn ($taxOrFee) => $this->calculateFee($taxOrFee, $price, $quantity)) ?: 0.00;
 
         $taxFees = $product->getTaxRates()

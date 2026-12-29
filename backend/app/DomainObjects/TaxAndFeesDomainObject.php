@@ -2,6 +2,7 @@
 
 namespace HiEvents\DomainObjects;
 
+use HiEvents\DomainObjects\Enums\PaymentMethodFeeScope;
 use HiEvents\DomainObjects\Enums\TaxType;
 
 class TaxAndFeesDomainObject extends Generated\TaxAndFeesDomainObjectAbstract
@@ -14,5 +15,11 @@ class TaxAndFeesDomainObject extends Generated\TaxAndFeesDomainObjectAbstract
     public function isFee(): bool
     {
         return $this->getType() === TaxType::FEE->name;
+    }
+
+    public function getPaymentMethodFeeScope(): PaymentMethodFeeScope
+    {
+        return PaymentMethodFeeScope::tryFrom($this->getPaymentMethodScope())
+            ?? PaymentMethodFeeScope::ALL;
     }
 }
