@@ -9,12 +9,26 @@ use Illuminate\Validation\ValidationException;
 
 class FerryBookingRepository
 {
-    public function notificationRecipient(int $eventId, int $bookingId): ?object
+    public function notificationRecipients(int $eventId, ?int $bookingId = null, ?int $sailingId = null): Collection
     {
         return $this->activeBookings($eventId)
             ->join('attendees', 'attendees.id', '=', 'attendee_ferry_bookings.attendee_id')
-            ->where('attendee_ferry_bookings.id', $bookingId)
-            ->first(['attendees.id', 'attendees.email', 'attendees.locale', 'orders.email as order_email']);
+            ->whereNull('attendees.deleted_at')
+            ->when($bookingId !== null, fn ($query) => $query->where('attendee_ferry_bookings.id', $bookingId))
+            ->when($sailingId !== null, fn ($query) => $query->where('attendee_ferry_bookings.ferry_sailing_id', $sailingId))
+            ->orderBy('attendees.id')
+            ->get(['attendees.id', 'attendees.order_id', 'attendees.email', 'attendees.locale', 'orders.email as order_email']);
+    }
+
+    public function notificationOrderAttendees(int $eventId, array $orderIds): Collection
+    {
+        return DB::table('attendees')
+            ->where('event_id', $eventId)
+            ->whereIn('order_id', $orderIds)
+            ->whereNull('deleted_at')
+            ->where('status', '!=', 'CANCELLED')
+            ->orderBy('id')
+            ->get(['id', 'order_id', 'first_name', 'last_name', 'email']);
     }
 
     public function activeBookings(int $eventId): Builder
@@ -27,7 +41,9 @@ class FerryBookingRepository
                 ->selectRaw('1')
                 ->from('attendees')
                 ->whereColumn('attendees.id', 'attendee_ferry_bookings.attendee_id')
-                ->where('attendees.status', 'CANCELLED'))
+                ->where(fn ($attendee) => $attendee
+                    ->where('attendees.status', 'CANCELLED')
+                    ->orWhereNotNull('attendees.deleted_at')))
             ->where(fn ($query) => $query->whereNull('orders.refund_status')
                 ->orWhere('orders.refund_status', '!=', 'REFUNDED')
                 ->orWhereExists(fn ($requests) => $requests->selectRaw('1')->from('order_refund_requests')
