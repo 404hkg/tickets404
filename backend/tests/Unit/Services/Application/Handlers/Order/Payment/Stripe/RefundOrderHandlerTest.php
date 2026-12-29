@@ -133,6 +133,25 @@ class RefundOrderHandlerTest extends TestCase
         $this->handler->handle($this->givenDTO());
     }
 
+    public function test_refund_cannot_exceed_the_remaining_balance(): void
+    {
+        $order = (new OrderDomainObject)
+            ->setId(self::ORDER_ID)
+            ->setEventId(self::EVENT_ID)
+            ->setCurrency('USD')
+            ->setTotalGross(40.0)
+            ->setTotalRefunded(20.0)
+            ->setStripePayment(new StripePaymentDomainObject);
+
+        $this->orderRepository->shouldReceive('loadRelation')->once()->andReturnSelf();
+        $this->orderRepository->shouldReceive('findFirstWhere')->once()->andReturn($order);
+        $this->orderRepository->shouldNotReceive('updateFromArray');
+        $this->refundService->shouldNotReceive('refundPayment');
+
+        $this->expectException(RefundNotPossibleException::class);
+        $this->handler->handle($this->givenDTO(amount: 20.01));
+    }
+
     public function test_the_order_is_marked_refund_pending_before_the_stripe_refund_is_created(): void
     {
         $calls = [];

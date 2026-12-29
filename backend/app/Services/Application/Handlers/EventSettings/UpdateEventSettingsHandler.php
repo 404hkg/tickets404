@@ -34,7 +34,7 @@ class UpdateEventSettingsHandler
 
         $wasAutoProcessEnabled = $existingSettings?->getWaitlistAutoProcess();
 
-        $result = $this->databaseManager->transaction(function () use ($settings) {
+        $result = $this->databaseManager->transaction(function () use ($settings, $existingSettings) {
             $this->eventSettingsRepository->updateWhere(
                 attributes: [
                     'post_checkout_message' => $this->purifier->purify($settings->post_checkout_message),
@@ -119,6 +119,9 @@ class UpdateEventSettingsHandler
 
                     // Self-service settings
                     'allow_attendee_self_edit' => $settings->allow_attendee_self_edit,
+                    'resale_refund_include_processing_fee' => $settings->resale_refund_include_processing_fee
+                        ?? $existingSettings?->getResaleRefundIncludeProcessingFee()
+                        ?? false,
 
                     // Occurrence display
                     'show_available_occurrence_capacity' => $settings->show_available_occurrence_capacity,

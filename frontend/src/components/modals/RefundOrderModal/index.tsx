@@ -1,10 +1,9 @@
 import {Button, Checkbox, Group, LoadingOverlay, NumberInput, Paper, Stack, Text, Title} from "@mantine/core";
 import {GenericModalProps, IdParam, Order} from "../../../types.ts";
-import {useForm, UseFormReturnType} from "@mantine/form";
+import {useForm} from "@mantine/form";
 import {useParams} from "react-router";
 import {useGetOrder} from "../../../queries/useGetOrder.ts";
-import {useEffect} from "react";
-import {Currency} from "../../common/Currency";
+import {useEffect, useRef} from "react";
 import {useRefundOrder} from "../../../mutations/useRefundOrder.ts";
 import {RefundOrderPayload} from "../../../api/order.client.ts";
 import {useFormErrorResponseHandler} from "../../../hooks/useFormErrorResponseHandler.tsx";
@@ -15,32 +14,56 @@ import {Modal} from "../../common/Modal";
 import classes from './RefundOrderModal.module.scss';
 import {t} from "@lingui/macro";
 import {isOfflineOrder} from "../../../utilites/orderHelper.ts";
+import {isZeroDecimalCurrency, minorUnitFactor, plainAmount} from "../../../utilites/currency.ts";
+import {getClientLocale, toIntlLocale} from "../../../locales.ts";
 
 interface RefundOrderModalProps extends GenericModalProps {
     orderId: IdParam;
 }
+
+const refundAmounts = (order: Order) => {
+    const factor = minorUnitFactor(order.currency);
+    const remaining = Math.max(0, Math.round(order.total_gross * factor) - Math.round(order.total_refunded * factor));
+    const fee = Math.min(remaining, Math.max(0, Math.round((order.refund_processing_fee ?? order.total_fee ?? 0) * factor)));
+    return {remaining: remaining / factor, fee: fee / factor, subtotal: (remaining - fee) / factor};
+};
 
 export const RefundOrderModal = ({onClose, orderId}: RefundOrderModalProps) => {
     const {eventId} = useParams();
     const {data: order} = useGetOrder(eventId, orderId);
     const mutation = useRefundOrder();
     const formErrorResponseHandler = useFormErrorResponseHandler();
+    const initializedOrderId = useRef<IdParam>(undefined);
     const form = useForm({
         initialValues: {
             amount: 0,
             notify_buyer: false,
             cancel_order: false,
+            include_processing_fee: false,
+        },
+        validate: {
+            amount: (value, values) => {
+                if (!order) return t`Enter a valid refund amount`;
+                const {remaining, subtotal} = refundAmounts(order);
+                const maximum = values.include_processing_fee ? remaining : subtotal;
+                const amount = Number(value);
+                const factor = minorUnitFactor(order.currency);
+                return Number.isFinite(amount) && amount >= 1 / factor && amount <= maximum
+                    && Math.abs(amount * factor - Math.round(amount * factor)) < 1e-8
+                    ? null : t`Enter a valid refund amount`;
+            },
         },
     });
     const isRefundPending = order?.refund_status === 'REFUND_PENDING';
     const isRefunded = order?.refund_status === 'REFUNDED';
 
     useEffect(() => {
-        if (!order) {
+        if (!order || initializedOrderId.current === order.id) {
             return;
         }
-        form.setFieldValue('amount', order.total_gross - order.total_refunded)
-    }, [order]);
+        initializedOrderId.current = order.id;
+        form.setFieldValue('amount', refundAmounts(order).subtotal);
+    }, [order, form]);
 
     if (!order) {
         return <LoadingOverlay visible/>;
@@ -50,9 +73,10 @@ export const RefundOrderModal = ({onClose, orderId}: RefundOrderModalProps) => {
             eventId: eventId,
             orderId: orderId,
             refundData: {
-                amount: values.amount,
+                amount: Number(values.amount),
                 notify_buyer: values.notify_buyer,
                 cancel_order: values.cancel_order,
+                include_processing_fee: values.include_processing_fee,
             },
         },
         {
@@ -67,8 +91,15 @@ export const RefundOrderModal = ({onClose, orderId}: RefundOrderModalProps) => {
         }
     );
 
-    const modalForm = ({order, form}: { order: Order, form: UseFormReturnType<RefundOrderPayload> }) => {
-        const remainingAmount = order.total_gross - order.total_refunded;
+    const modalForm = () => {
+        const {remaining: remainingAmount, fee, subtotal} = refundAmounts(order);
+        const maximumAmount = form.values.include_processing_fee ? remainingAmount : subtotal;
+        const decimals = isZeroDecimalCurrency(order.currency) ? 0 : 2;
+        const formatAmount = (value: number) => new Intl.NumberFormat(toIntlLocale(getClientLocale()), {
+            style: 'currency', currency: order.currency, minimumFractionDigits: decimals, maximumFractionDigits: decimals,
+        }).format(value);
+        const currentAmount = Math.max(0, Number(form.values.amount) || 0);
+        const includedFee = form.values.include_processing_fee ? Math.min(fee, Math.max(0, currentAmount - subtotal)) : 0;
         const isPartialRefund = form.values.amount < remainingAmount;
         const isOffline = isOfflineOrder(order);
 
@@ -83,37 +114,57 @@ export const RefundOrderModal = ({onClose, orderId}: RefundOrderModalProps) => {
                     <Paper radius="md" p="md" withBorder>
                         <Stack gap="sm">
                             <Group justify="space-between">
+                                <Text size="sm" c="dimmed">{t`Subtotal`}</Text>
+                                <Text size="sm">{formatAmount(order.total_before_additions)}</Text>
+                            </Group>
+                            <Group justify="space-between">
                                 <Text size="sm" c="dimmed">{t`Order Total`}</Text>
                                 <Text size="lg" fw={600}>
-                                    <Currency currency={order.currency} price={order.total_gross}/>
+                                    {formatAmount(order.total_gross)}
                                 </Text>
                             </Group>
                             {order.total_refunded > 0 && (
                                 <Group justify="space-between">
                                     <Text size="sm" c="dimmed">{t`Already Refunded`}</Text>
                                     <Text size="lg" c="red">
-                                        -<Currency currency={order.currency} price={order.total_refunded}/>
+                                        -{formatAmount(order.total_refunded)}
                                     </Text>
                                 </Group>
                             )}
                             <Group justify="space-between" className={classes.remainingRow}>
                                 <Text size="sm" fw={500}>{t`Available to Refund`}</Text>
                                 <Text size="lg" fw={700}>
-                                    <Currency currency={order.currency} price={remainingAmount}/>
+                                    {formatAmount(remainingAmount)}
                                 </Text>
+                            </Group>
+                            <Group justify="space-between">
+                                <Text size="sm" c="dimmed">{t`Remaining amount excluding processing fee`}</Text>
+                                <Text size="sm">{formatAmount(subtotal)}</Text>
+                            </Group>
+                            <Group justify="space-between">
+                                <Text size="sm" c="dimmed">{t`Refund excluding processing fee`}</Text>
+                                <Text size="sm">{formatAmount(currentAmount - includedFee)}</Text>
+                            </Group>
+                            <Group justify="space-between">
+                                <Text size="sm" c="dimmed">{form.values.include_processing_fee ? t`Processing fee (included)` : t`Processing fee (retained)`}</Text>
+                                <Text size="sm">{formatAmount(form.values.include_processing_fee ? includedFee : fee)}</Text>
+                            </Group>
+                            <Group justify="space-between">
+                                <Text size="sm" fw={500}>{t`Total refund`}</Text>
+                                <Text size="sm" fw={600}>{formatAmount(Number.isFinite(currentAmount) ? currentAmount : 0)}</Text>
                             </Group>
                         </Stack>
                     </Paper>
 
                     <NumberInput
                         size="md"
-                        max={remainingAmount}
-                        min={0.01}
-                        decimalScale={2}
+                        max={maximumAmount}
+                        min={1 / minorUnitFactor(order.currency)}
+                        decimalScale={decimals}
                         fixedDecimalScale
                         {...form.getInputProps('amount')}
                         label={t`Refund amount`}
-                        placeholder={remainingAmount.toFixed(2)}
+                        placeholder={plainAmount(maximumAmount, order.currency)}
                         description={isPartialRefund ? t`Partial refund` : t`Full refund`}
                         leftSection={<IconCash size={20}/>}
                         rightSectionWidth={50}
@@ -127,6 +178,16 @@ export const RefundOrderModal = ({onClose, orderId}: RefundOrderModalProps) => {
                         }}
                     />
                     <Stack gap="xs">
+                        <Checkbox
+                            checked={form.values.include_processing_fee}
+                            onChange={(event) => {
+                                const checked = event.currentTarget.checked;
+                                form.setFieldValue('include_processing_fee', checked);
+                                form.setFieldValue('amount', checked ? remainingAmount : subtotal);
+                                form.clearFieldError('amount');
+                            }}
+                            label={t`Include processing fee in refund`}
+                        />
                         {order.email && (
                             <Checkbox
                                 {...form.getInputProps('notify_buyer', {type: 'checkbox'})}
@@ -146,12 +207,13 @@ export const RefundOrderModal = ({onClose, orderId}: RefundOrderModalProps) => {
 
                     {(isPartialRefund && Number(form.values.amount) > 0) && (
                         <Callout variant="info">
-                            {t`You are issuing a partial refund. The customer will be refunded ${Number(form.values.amount).toFixed(2)} ${order.currency}.`}
+                            {t`You are issuing a partial refund. The customer will be refunded ${plainAmount(form.values.amount, order.currency)} ${order.currency}.`}
                         </Callout>
                     )}
 
                     <Button
                         loading={mutation.isPending}
+                        disabled={maximumAmount === 0}
                         fullWidth
                         size="md"
                         type={'submit'}
@@ -184,7 +246,7 @@ export const RefundOrderModal = ({onClose, orderId}: RefundOrderModalProps) => {
             return <CannotRefund message={t`This order has already been refunded.`}/>
         }
 
-        return modalForm({order, form});
+        return modalForm();
     }
 
     return (

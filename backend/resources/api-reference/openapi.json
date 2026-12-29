@@ -33858,6 +33858,9 @@
             "type": "boolean",
             "description": "Self-service settings"
           },
+          "resale_refund_include_processing_fee": {
+            "type": "boolean"
+          },
           "show_available_occurrence_capacity": {
             "type": "boolean",
             "description": "Occurrence display"
@@ -33937,6 +33940,7 @@
           "homepage_theme_settings",
           "homepage_sections",
           "allow_attendee_self_edit",
+          "resale_refund_include_processing_fee",
           "show_available_occurrence_capacity",
           "hide_sold_out_occurrences",
           "waitlist_auto_process",
@@ -35917,6 +35921,12 @@
           },
           "total_fee": {
             "type": "number"
+          },
+          "refund_processing_fee": {
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "total_refunded": {
             "type": "number"
@@ -39451,6 +39461,9 @@
           },
           "cancel_order": {
             "type": "boolean"
+          },
+          "include_processing_fee": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -41036,6 +41049,9 @@
           "allow_attendee_self_edit": {
             "type": "boolean",
             "description": "Self-service settings"
+          },
+          "resale_refund_include_processing_fee": {
+            "type": "boolean"
           },
           "show_available_occurrence_capacity": {
             "type": "boolean",

@@ -9,6 +9,8 @@ use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\DTO\RefundOrderDTO;
 use HiEvents\Services\Application\Handlers\Order\Payment\Offline\RefundOfflineOrderHandler;
 use HiEvents\Services\Application\Handlers\Order\Payment\Stripe\RefundOrderHandler as RefundStripeOrderHandler;
+use HiEvents\Services\Domain\Order\RefundProcessingFeeService;
+use HiEvents\Values\MoneyValue;
 use Symfony\Component\Routing\Exception\ResourceNotFoundException;
 use Throwable;
 
@@ -18,6 +20,7 @@ class RefundOrderHandler
         private readonly OrderRepositoryInterface $orderRepository,
         private readonly RefundStripeOrderHandler $refundStripeOrderHandler,
         private readonly RefundOfflineOrderHandler $refundOfflineOrderHandler,
+        private readonly RefundProcessingFeeService $refundProcessingFeeService,
     ) {}
 
     /**
@@ -36,6 +39,14 @@ class RefundOrderHandler
                 'id' => $refundOrderDTO->order_id,
                 'eventId' => $refundOrderDTO->event_id,
             ]));
+        }
+
+        if ($refundOrderDTO->include_processing_fee === false) {
+            $available = max(0, $order->getTotalGross() - $order->getTotalRefunded() - $this->refundProcessingFeeService->forOrder($order));
+            if (MoneyValue::fromFloat($refundOrderDTO->amount, $order->getCurrency())->toMinorUnit()
+                > MoneyValue::fromFloat($available, $order->getCurrency())->toMinorUnit()) {
+                throw new RefundNotPossibleException(__('The refund amount cannot exceed the amount available to refund.'));
+            }
         }
 
         if ($order->isPaidOutsidePlatform()) {

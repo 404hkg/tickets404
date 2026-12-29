@@ -96,6 +96,7 @@ class UpdateEventSettingsDTO extends BaseDTO
 
         // Self-service settings
         public readonly bool $allow_attendee_self_edit = false,
+        public readonly ?bool $resale_refund_include_processing_fee = null,
 
         // Occurrence display
         public readonly bool $show_available_occurrence_capacity = false,
