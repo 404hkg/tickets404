@@ -39,7 +39,7 @@ import {useCheckoutPrefill, CheckoutPrefill} from "../../../../hooks/useCheckout
 import {UserGeneratedContent} from "../../../common/UserGeneratedContent";
 import {answersByQuestionId, findDisqualifyingQuestion, indexQuestions} from "../../../../utilites/questionLogic.ts";
 import {useGetCheckoutRequirements} from "../../../../queries/useGetCheckoutRequirements.ts";
-import {CheckoutFerries, ferrySelectionsValid, FerrySelections, FerryWaitlistSelections} from "./CheckoutFerries.tsx";
+import {CheckoutFerries, ferrySelectionsValid, FerryBackupSelections, FerrySelections, FerryWaitlistSelections} from "./CheckoutFerries.tsx";
 
 const LoadingSkeleton = () =>
     (
@@ -96,6 +96,7 @@ export const CollectInformation = () => {
     const [individualDetails, setIndividualDetails] = useState(false);
     const [individualEmails, setIndividualEmails] = useState(false);
     const [ferrySelections, setFerrySelections] = useState<FerrySelections>({});
+    const [ferryBackupSelections, setFerryBackupSelections] = useState<FerryBackupSelections>({});
     const [ferryWaitlistSelections, setFerryWaitlistSelections] = useState<FerryWaitlistSelections>({});
     const [ruleStep, setRuleStep] = useState(-1);
     const [agreedRuleIds, setAgreedRuleIds] = useState<number[]>([]);
@@ -206,13 +207,16 @@ export const CollectInformation = () => {
         setRuleConfirmationPhrases({});
         setWillShareRules(false);
     }, [rulesKey, eventId, orderShortId]);
-    const ferryValid = !!requirements && ferrySelectionsValid(requirements, ticketIndices, ferrySelections);
+    const ferryValid = !!requirements && ferrySelectionsValid(requirements, ticketIndices, ferrySelections, ferryBackupSelections);
     const hasFerries = !!requirements && ticketIndices.length > 0
         && (requirements.sailings.OUTBOUND.length > 0 || requirements.sailings.RETURN.length > 0);
     const selectedFerryTotal = ticketIndices.reduce((total, index) => {
         return total + (['OUTBOUND', 'RETURN'] as const).reduce((sum, direction) => {
             const sailing = requirements?.sailings[direction].find(item => item.id === ferrySelections[index]?.[direction]);
-            return sum + Math.round((sailing?.price ?? 0) * 100);
+            const pricedSailing = sailing?.is_provisional
+                ? requirements?.sailings[direction].find(item => item.id === ferryBackupSelections[index]?.[direction])
+                : sailing;
+            return sum + Math.round((pricedSailing?.price ?? 0) * 100);
         }, 0);
     }, 0) / 100;
     const ferryDelta = selectedFerryTotal - (order?.ferry_total ?? 0);
@@ -461,6 +465,7 @@ export const CollectInformation = () => {
                     } : product),
                     ...contact,
                     ...(ticketIndices.includes(index) && hasFerries ? {ferry_sailings: ferrySelections[index]} : {}),
+                    ...(ticketIndices.includes(index) && hasFerries ? {ferry_backup_sailings: ferryBackupSelections[index]} : {}),
                     ...(Object.keys(requestedWaitlist).length > 0 ? {ferry_waitlist: requestedWaitlist} : {}),
                 };
             }),
@@ -982,6 +987,7 @@ export const CollectInformation = () => {
                         return [index, `${attendee?.first_name.trim() || form.values.order.first_name} ${attendee?.last_name.trim() || form.values.order.last_name}`.trim()];
                     })) : {}}
                     selections={ferrySelections}
+                    backups={ferryBackupSelections}
                     waitlistSelections={ferryWaitlistSelections}
                     timezone={event?.timezone || 'UTC'}
                     currency={event?.currency || 'USD'}
@@ -990,6 +996,7 @@ export const CollectInformation = () => {
                         setRuleStep(-1);
                         setCheckoutErrors([]);
                     }}
+                    onBackupChange={setFerryBackupSelections}
                     onWaitlistChange={setFerryWaitlistSelections}
                 />}
 

@@ -93,6 +93,10 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
             boat_name: sailing?.boat_name ?? "",
             capacity: sailing?.capacity ?? 1,
             staff_hold: sailing?.staff_hold ?? 0,
+            min_passengers: sailing?.min_passengers ?? null as number | null,
+            confirmation_deadline_at: sailing?.confirmation_deadline_at ? dayjs(sailing.confirmation_deadline_at).tz(timezone).format().slice(0, 16) : "",
+            include_processing_fee_on_refund: sailing?.include_processing_fee_on_refund ?? true,
+            refund_window_hours: sailing?.refund_window_hours ?? null as number | null,
             description: sailing?.description ?? "",
             price: Number(sailing?.price ?? 0),
             is_hidden: sailing?.is_hidden ?? false,
@@ -105,6 +109,9 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
             arrives_at: (value, values) => value && value < values.departs_at ? t`Arrival must not be before departure` : null,
             capacity: value => Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= 500 ? null : t`Capacity must be between 1 and 500`,
             staff_hold: (value, values) => Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= Number(values.capacity) ? null : t`Staff hold must be between 0 and capacity`,
+            min_passengers: (value, values) => value == null || (Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= Number(values.capacity)) ? null : t`Minimum passengers must be between 1 and capacity`,
+            confirmation_deadline_at: (value, values) => values.min_passengers == null || value ? null : t`Enter a confirmation deadline`,
+            refund_window_hours: value => value == null || (Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= 720) ? null : t`Refund window must be between 1 and 720 hours`,
             price: value => !canEditPrice || (String(value).trim() !== "" && Number(value) >= 0) ? null : t`Enter a valid price`,
             sort_order: value => Number.isInteger(Number(value)) && Number(value) >= 0 ? null : t`Enter a valid sort order`,
         },
@@ -136,6 +143,10 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
                             description: values.description.trim() || null,
                             capacity: Number(values.capacity),
                             staff_hold: Number(values.staff_hold),
+                            min_passengers: values.min_passengers == null ? null : Number(values.min_passengers),
+                            confirmation_deadline_at: values.confirmation_deadline_at ? timeInZone(values.confirmation_deadline_at) : null,
+                            include_processing_fee_on_refund: values.include_processing_fee_on_refund,
+                            refund_window_hours: values.refund_window_hours == null ? null : Number(values.refund_window_hours),
                             ...(canEditPrice ? {price: Number(price)} : {}),
                             sort_order: Number(values.sort_order),
                         },
@@ -156,6 +167,12 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
                 <TextInput label={t`Boat name`} {...form.getInputProps("boat_name")}/>
                 <NumberInput label={t`Capacity`} required min={1} max={500} allowDecimal={false} {...form.getInputProps("capacity")}/>
                 <NumberInput label={t`Staff hold`} required min={0} max={Number(form.values.capacity)} allowDecimal={false} {...form.getInputProps("staff_hold")}/>
+                <NumberInput label={t`Minimum paid passengers`} min={1} max={Number(form.values.capacity)} allowDecimal={false} {...form.getInputProps("min_passengers")}/>
+                {form.values.min_passengers != null && <>
+                    <TextInput type="datetime-local" label={t`Decision deadline`} description={timezone} required {...form.getInputProps("confirmation_deadline_at")}/>
+                    <Checkbox label={t`Include processing fee in refunds if this sailing is cancelled`} {...form.getInputProps("include_processing_fee_on_refund", {type: "checkbox"})}/>
+                    <NumberInput label={t`Refund request window override in hours`} min={1} max={720} allowDecimal={false} {...form.getInputProps("refund_window_hours")}/>
+                </>}
                 {sailing && <Text size="sm">{t`Booked`}: {booked} · {t`Bookable capacity`}: {bookable ?? "–"}</Text>}
                 {overbooked && <Alert color="red" role="alert">{t`Overbooked by ${over} seat(s): ${committedSeats} booked or waitlist-held, only ${bookable} bookable.`}</Alert>}
                 <Textarea label={t`Description`} {...form.getInputProps("description")}/>
@@ -224,6 +241,7 @@ function FerryContent() {
     const [copyOpen, setCopyOpen] = useState(false);
     const [bookingsSailing, setBookingsSailing] = useState<FerrySailing | null>(null);
     const [waitlistSailing, setWaitlistSailing] = useState<FerrySailing | null>(null);
+    const [refundWindowValue, setRefundWindowValue] = useState<number | string>("");
     const piers = [...(actions.piers.data ?? [])].sort((a, b) => a.sort_order - b.sort_order);
     const pierById = new Map(piers.map(pier => [pier.id, pier]));
 
@@ -245,6 +263,19 @@ function FerryContent() {
             <PageTitle>{t`Ferries`}</PageTitle>
             {(actions.piers.isError || actions.sailings.isError) && <Alert color="red">{t`Could not load ferry information. Please try again.`}</Alert>}
             <Stack gap="xl">
+                <Group align="end">
+                    <NumberInput label={t`Default refund request window in hours`} min={1} max={720} allowDecimal={false}
+                        value={refundWindowValue === "" ? actions.refundWindow.data?.refund_window_hours ?? 72 : refundWindowValue}
+                        onChange={setRefundWindowValue}/>
+                    <WriteAccess><Button loading={actions.saveRefundWindow.isPending} onClick={() => {
+                        const hours = Number(refundWindowValue === "" ? actions.refundWindow.data?.refund_window_hours ?? 72 : refundWindowValue);
+                        if (!Number.isInteger(hours) || hours < 1 || hours > 720) return;
+                        actions.saveRefundWindow.mutate(hours, {
+                            onSuccess: () => {setRefundWindowValue(""); showSuccess(t`Refund window saved`);},
+                            onError: () => showError(t`Could not save the refund window.`),
+                        });
+                    }}>{t`Save refund window`}</Button></WriteAccess>
+                </Group>
                 <Group justify="space-between">
                     <Title order={2}>{t`Piers`}</Title>
                     <Group>
@@ -294,6 +325,10 @@ function FerryContent() {
                                     <Table.Td>
                                         <Text size="sm">{t`Booked`}: {guests} · {t`Waitlist hold`}: {sailing.waitlist_hold} · {t`Staff hold`}: {staff} · {t`Capacity`}: {capacity}</Text>
                                         <Text size="sm">{t`Waitlist entries`}: {sailing.waitlist_count}</Text>
+                                        {sailing.min_passengers != null && <Text size="sm">
+                                            {t`${sailing.paid_opt_in_count} / ${sailing.min_passengers} paid`} · {sailing.confirmation_status}
+                                            {sailing.confirmation_deadline_at && ` · ${prettyDate(sailing.confirmation_deadline_at, timezone)}`}
+                                        </Text>}
                                         <Text size="sm">{t`Bookable capacity`}: {sailing.bookable_capacity} · {t`Available`}: {sailing.remaining_seats}</Text>
                                         {guests + sailing.waitlist_hold > sailing.bookable_capacity ? <Badge color="red">{t`Overbooked`}</Badge> : <Progress.Root size="lg" aria-label={t`Sailing occupancy`}>
                                             <Progress.Section value={capacity > 0 ? Math.min(staff / capacity * 100, 100) : 0} color="orange"/>
@@ -306,6 +341,14 @@ function FerryContent() {
                                         <Button variant="subtle" onClick={() => setBookingsSailing(sailing)}>{t`Ferry bookings`}</Button>
                                         <Button variant="subtle" onClick={() => setWaitlistSailing(sailing)}>{t`Waitlist`} ({sailing.waitlist_count})</Button>
                                         <WriteAccess>
+                                        {sailing.confirmation_status === "PROVISIONAL" && <>
+                                            <Button variant="light" onClick={() => confirmationDialog(t`Confirm this sailing even if it is below the minimum?`, () => {
+                                                actions.confirmSailing.mutate(sailing.id, {onSuccess: () => showSuccess(t`Sailing confirmed`), onError: () => showError(t`Could not confirm the sailing.`)});
+                                            })}>{t`Confirm anyway`}</Button>
+                                            <Button variant="light" color="red" onClick={() => confirmationDialog(t`Cancel this provisional sailing now?`, () => {
+                                                actions.cancelSailing.mutate(sailing.id, {onSuccess: () => showSuccess(t`Sailing cancelled`), onError: () => showError(t`Could not cancel the sailing.`)});
+                                            }, {destructive: true})}>{t`Cancel sailing now`}</Button>
+                                        </>}
                                         <ActionIcon variant="subtle" aria-label={t`Edit sailing`} onClick={() => setSailingModal({sailing, direction})}><IconPencil size={18}/></ActionIcon>
                                         <ActionIcon variant="subtle" color="red" aria-label={t`Delete sailing`} onClick={() => confirmationDialog(t`Delete this sailing?`, () => {
                                             actions.deleteSailing.mutate(sailing.id, {onError: () => showError(t`Could not delete the sailing.`)});

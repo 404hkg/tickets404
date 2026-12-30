@@ -16,6 +16,11 @@ export const useFerry = (eventId: IdParam) => {
         queryFn: () => ferryClient.sailings(eventId),
         enabled: !!eventId,
     });
+    const refundWindow = useQuery({
+        queryKey: [...queryKey, "refund-window"],
+        queryFn: () => ferryClient.refundWindow(eventId),
+        enabled: !!eventId,
+    });
     const savePier = useMutation({
         mutationFn: ({pier, id}: {pier: FerryPierInput; id?: number}) => ferryClient.savePier(eventId, pier, id),
         onSuccess: invalidate,
@@ -42,8 +47,20 @@ export const useFerry = (eventId: IdParam) => {
             ferryClient.copy(eventId, sourceEventId, daysShift),
         onSuccess: invalidate,
     });
+    const saveRefundWindow = useMutation({
+        mutationFn: (hours: number) => ferryClient.saveRefundWindow(eventId, hours),
+        onSuccess: invalidate,
+    });
+    const confirmSailing = useMutation({
+        mutationFn: (id: number) => ferryClient.confirmSailing(eventId, id),
+        onSuccess: invalidate,
+    });
+    const cancelSailing = useMutation({
+        mutationFn: (id: number) => ferryClient.cancelSailing(eventId, id),
+        onSuccess: invalidate,
+    });
 
-    return {piers, sailings, savePier, deletePier, reorderPiers, saveSailing, deleteSailing, copy};
+    return {piers, sailings, refundWindow, saveRefundWindow, confirmSailing, cancelSailing, savePier, deletePier, reorderPiers, saveSailing, deleteSailing, copy};
 };
 
 export const useFerryBookings = (eventId: IdParam, sailingId: number) => useQuery({

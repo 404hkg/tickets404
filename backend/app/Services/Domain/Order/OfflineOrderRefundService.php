@@ -25,18 +25,32 @@ class OfflineOrderRefundService
         private readonly DomainEventDispatcherService $domainEventDispatcherService,
     ) {}
 
-    public function refundOrder(OrderDomainObject $order, MoneyValue $amount): void
-    {
+    public function refundOrder(
+        OrderDomainObject $order,
+        MoneyValue $amount,
+        bool $manualPayout = false,
+        ?string $requestId = null,
+    ): void {
         $refundedAmount = $amount->toFloat();
 
         $this->orderRefundRepository->create([
             'order_id' => $order->getId(),
             'payment_provider' => PaymentProviders::OFFLINE->value,
-            'refund_id' => 'offline_'.Str::uuid()->toString(),
+            'refund_id' => $manualPayout
+                ? 'offline_manual_'.($requestId ?? Str::uuid()->toString())
+                : 'offline_'.Str::uuid()->toString(),
             'amount' => $refundedAmount,
             'currency' => $order->getCurrency(),
-            'status' => 'succeeded',
+            'status' => $manualPayout ? 'pending_manual' : 'succeeded',
         ]);
+
+        if ($manualPayout) {
+            $this->orderRepository->updateFromArray($order->getId(), [
+                OrderDomainObjectAbstract::REFUND_STATUS => OrderRefundStatus::REFUND_PENDING->name,
+            ]);
+
+            return;
+        }
 
         $this->orderRepository->increment(
             id: $order->getId(),

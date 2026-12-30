@@ -103,7 +103,10 @@ class FerryRepository implements FerryRepositoryInterface
 
     public function sailingHasActiveBookings(int $eventId, int $id): bool
     {
-        return $this->bookings->count($eventId, $id) > 0;
+        return $this->bookings->count($eventId, $id) > 0
+            || $this->bookings->activeBookings($eventId)
+                ->where('attendee_ferry_bookings.provisional_sailing_id', $id)
+                ->exists();
     }
 
     public function timezone(int $eventId): string
