@@ -38,10 +38,10 @@ test.describe('order refunds', () => {
     await orders.chooseRowAction(buyer.email, 'Refund order');
 
     await expect(authedPage.getByRole('heading', { name: /^Refund Order/ }).first()).toBeVisible();
+    await authedPage.getByRole('radio', { name: 'Partial refund' }).check();
     const amountInput = authedPage.getByLabel(/^Refund amount/);
-    await expect(amountInput).toHaveValue(/25/);
     await amountInput.fill('12.50');
-    await authedPage.getByRole('checkbox', { name: /Send refund notification email/ }).check();
+    await expect(authedPage.getByRole('checkbox', { name: /Send refund notification email/ })).toBeChecked();
     await authedPage.getByRole('button', { name: 'Process Refund' }).click();
 
     await expect(

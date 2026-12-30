@@ -26,6 +26,7 @@ import {formatDateWithLocale, prettyDate, relativeDate} from "../../../utilites/
 import {formatAddress} from "../../../utilites/addressUtilities.ts";
 import {capitalize} from "../../../utilites/stringHelper.ts";
 import {getBoxOfficeTenderLabel} from "../../../ee/box-office/utilites/boxOfficeTender.ts";
+import {getOrderItemCount} from "../../../utilites/orderItemCount.ts";
 import classes from './ManageOrderModal.module.scss';
 import {EditOrderPayload, orderClient} from "../../../api/order.client.ts";
 import {
@@ -150,8 +151,13 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
         }] : []),
         {
             label: t`Items`,
-            value: (order.order_items ?? []).reduce((total, item) => total + item.quantity, 0),
+            value: (order.order_items ?? []).reduce((total, item) =>
+                total + getOrderItemCount(item), 0),
         },
+        ...(order.active_attendees_count != null ? [{
+            label: `${t`Attendees`} (${t`Active`})`,
+            value: order.active_attendees_count,
+        }] : []),
         {
             label: t`Status`,
             value: <OrderStatusBadge order={order} variant="light"/>,

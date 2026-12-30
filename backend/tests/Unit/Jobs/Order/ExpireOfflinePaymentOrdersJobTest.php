@@ -40,7 +40,7 @@ class ExpireOfflinePaymentOrdersJobTest extends TestCase
         $database = m::mock(DatabaseManager::class);
         $database->shouldReceive('transaction')->once()->andReturnUsing(fn (callable $callback) => $callback());
         $cancellation = m::mock(OrderCancelService::class);
-        $cancellation->shouldReceive('cancelOrder')->once()->with($order, true);
+        $cancellation->shouldReceive('cancelOrder')->once()->with($order, true, true);
 
         (new ExpireOfflinePaymentOrdersJob)->handle($orders, $lock, $database, $cancellation);
     }

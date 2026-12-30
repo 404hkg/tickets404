@@ -38,6 +38,7 @@ import {CellContext} from "@tanstack/react-table";
 import {formatCurrency} from "../../../utilites/currency.ts";
 import {getBoxOfficeTenderLabel} from "../../../ee/box-office/utilites/boxOfficeTender.ts";
 import {WriteAccess} from "../WriteAccess";
+import {getOrderItemCount} from "../../../utilites/orderItemCount.ts";
 
 interface OrdersTableProps {
     event: Event,
@@ -256,10 +257,14 @@ export const OrdersTable = ({orders, event, compact}: OrdersTableProps) => {
                 enableHiding: true,
                 cell: (info: CellContext<Order, unknown>) => {
                     const order = info.row.original;
-                    const totalQuantity = order.order_items?.reduce((sum, item) => sum + item.quantity, 0) || 0;
-                    const itemBreakdown = order.order_items?.map(item =>
-                        `${item.quantity}x ${item.item_name}`
-                    ).join('\n') || '';
+                    const totalQuantity = order.order_items?.reduce((sum, item) =>
+                        sum + getOrderItemCount(item), 0) || 0;
+                    const itemBreakdown = order.order_items?.map(item => {
+                        const count = item.cancelled_attendees_count;
+                        const active = getOrderItemCount(item);
+                        return `${active}x ${item.item_name}${count ? ` (${count} ${t`Cancelled`})` : ''}`;
+                    }).join('\n') || '';
+                    const cancelledCount = order.cancelled_attendees_count;
 
                     return (
                         <Tooltip
@@ -271,6 +276,7 @@ export const OrdersTable = ({orders, event, compact}: OrdersTableProps) => {
                             <div className={classes.itemsBadge}>
                                 <IconTicket size={14}/>
                                 {formatNumber(totalQuantity)} {t`item(s)`}
+                                {!!cancelledCount && ` · ${cancelledCount} ${t`Cancelled`}`}
                             </div>
                         </Tooltip>
                     );

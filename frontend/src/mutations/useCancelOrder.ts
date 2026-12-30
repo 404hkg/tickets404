@@ -11,11 +11,12 @@ export const useCancelOrder = () => {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: ({eventId, orderId, refund}: {
+        mutationFn: ({eventId, orderId, refund, notifyBuyer}: {
             eventId: IdParam,
             orderId: IdParam,
             refund?: boolean,
-        }) => orderClient.cancel(eventId, orderId, refund),
+            notifyBuyer?: boolean,
+        }) => orderClient.cancel(eventId, orderId, refund, notifyBuyer),
 
         onSuccess: (_, variables) => {
             queryClient.invalidateQueries({

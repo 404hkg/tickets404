@@ -11,6 +11,8 @@ use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
+use HiEvents\Enterprise\Seating\Services\Domain\SeatClaimService;
+use HiEvents\Enterprise\Seating\Services\Domain\SeatingEventLockService;
 use HiEvents\Events\CapacityChangedEvent;
 use HiEvents\Mail\Order\OfflinePaymentExpiredMail;
 use HiEvents\Mail\Order\OrderCancelled;
@@ -18,6 +20,7 @@ use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Repository\OrderRefundRequestRepository;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsCancellationService;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
@@ -42,26 +45,34 @@ class OrderCancelService
         private readonly EventStatisticsCancellationService $eventStatisticsCancellationService,
         private readonly RevertWaitlistOffersForCancelledOrderService $revertWaitlistOffersService,
         private readonly FerryCheckoutService $ferryCheckoutService,
+        private readonly SeatClaimService $seatClaims,
+        private readonly SeatingEventLockService $seatingEventLock,
+        private readonly OrderRefundRequestRepository $refundRequests,
     ) {}
 
     /**
      * @throws Throwable
      */
-    public function cancelOrder(OrderDomainObject $order, bool $paymentHoldExpired = false): void
+    public function cancelOrder(OrderDomainObject $order, bool $notifyBuyer = true, bool $paymentHoldExpired = false): void
     {
-        $this->databaseManager->transaction(function () use ($order, $paymentHoldExpired) {
+        $this->databaseManager->transaction(function () use ($order, $notifyBuyer, $paymentHoldExpired) {
+            $this->seatingEventLock->lock($order->getEventId());
             $this->eventStatisticsCancellationService->decrementForCancelledOrder($order);
 
-            $this->adjustProductQuantities($order);
+            $attendeeIds = $this->adjustProductQuantities($order);
+            $this->seatClaims->releaseForAttendees($attendeeIds);
+            $this->refundRequests->releaseFerryBookings($order->getId(), $attendeeIds);
             $this->cancelAttendees($order);
             $this->updateOrderStatus($order);
             $this->ferryCheckoutService->releaseInactiveBookings($order->getEventId());
             $capacityEvents = $this->revertWaitlistOffersService->revertOffersForOrder($order->getId());
 
-            if ($paymentHoldExpired) {
-                $this->sendOfflinePaymentExpiredEmail($order);
-            } else {
-                $this->sendOrderCancelledEmail($order);
+            if ($notifyBuyer) {
+                if ($paymentHoldExpired) {
+                    $this->sendOfflinePaymentExpiredEmail($order);
+                } else {
+                    $this->sendOrderCancelledEmail($order);
+                }
             }
 
             $this->domainEventDispatcherService->dispatch(
@@ -132,11 +143,13 @@ class OrderCancelService
         );
     }
 
-    private function adjustProductQuantities(OrderDomainObject $order): void
+    private function adjustProductQuantities(OrderDomainObject $order): array
     {
         $attendees = $this->attendeeRepository->findWhere([
             'order_id' => $order->getId(),
-        ])->filter(function (AttendeeDomainObject $attendee) use ($order) {
+        ]);
+        $attendeeIds = $attendees->map(fn (AttendeeDomainObject $attendee) => $attendee->getId())->values()->all();
+        $attendees = $attendees->filter(function (AttendeeDomainObject $attendee) use ($order) {
             if ($order->isOrderAwaitingOfflinePayment()) {
                 return $attendee->getStatus() === AttendeeStatus::ACTIVE->name
                     || $attendee->getStatus() === AttendeeStatus::AWAITING_PAYMENT->name;
@@ -159,6 +172,8 @@ class OrderCancelService
         }
 
         $this->restoreNonTicketQuantities($order);
+
+        return $attendeeIds;
     }
 
     private function restoreNonTicketQuantities(OrderDomainObject $order): void
