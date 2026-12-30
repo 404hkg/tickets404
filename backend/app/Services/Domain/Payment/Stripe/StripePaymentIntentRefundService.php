@@ -15,6 +15,8 @@ class StripePaymentIntentRefundService
 {
     public const NOTIFY_BUYER_METADATA_KEY = 'notify_buyer';
 
+    public const REQUEST_METADATA_KEY = 'order_refund_request_id';
+
     public function __construct(
         private readonly Repository $config,
     ) {}
@@ -30,6 +32,8 @@ class StripePaymentIntentRefundService
         StripePaymentDomainObject $payment,
         StripeClient $stripeClient,
         bool $notifyBuyer,
+        ?string $requestId = null,
+        ?int $orderId = null,
     ): Refund {
         $params = [
             'payment_intent' => $payment->getPaymentIntentId(),
@@ -39,12 +43,17 @@ class StripePaymentIntentRefundService
         if ($notifyBuyer) {
             $params['metadata'] = [self::NOTIFY_BUYER_METADATA_KEY => '1'];
         }
+        if ($requestId !== null) {
+            $params['metadata'][self::REQUEST_METADATA_KEY] = $requestId;
+        }
 
         return $stripeClient->refunds->create(
             params: $params,
             opts: array_merge(
                 $this->getStripeAccountData($payment),
-                ['idempotency_key' => $this->idempotencyKey($payment, $amount, $alreadyRefunded, $failedRefundCount)],
+                ['idempotency_key' => $requestId !== null
+                    ? sprintf('order_%d_refund_%s', $orderId, $requestId)
+                    : $this->idempotencyKey($payment, $amount, $alreadyRefunded, $failedRefundCount)],
             ),
         );
     }

@@ -93,11 +93,12 @@ If an account requires two-factor authentication and the user has not set it up,
 
 ## Errors
 
-Errors return JSON with a `message`. Validation errors (`422`) also include an `errors` object keyed by field. Access errors include an `error_code`:
+Errors return JSON with a `message`. Validation errors (`422`) also include an `errors` object keyed by field. Some errors include an `error_code`:
 
 | Status | `error_code` | Meaning |
 | --- | --- | --- |
 | `401` | — | Missing, invalid or expired token, or an invalid, expired or revoked API key |
+| `422` | `REFUND_REQUEST_FAILED` | The refund request definitively failed; a new request ID may be used for a new attempt |
 | `401` | `SESSION_REVOKED` | The session token was signed out everywhere, for example after a password reset |
 | `401` | `SSO_REQUIRED` | The user's organization requires single sign-on; sign in again through it |
 | `401` | `SSO_SESSION_EXPIRED` | A session started through single sign-on can't be refreshed; sign in again |

@@ -16,6 +16,7 @@ use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Ferry\FerryService;
 use HiEvents\Services\Domain\Ferry\FerryTicketDetailsService;
 use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Crypt;
@@ -223,6 +224,55 @@ class FerryCheckoutTest extends TestCase
         $this->assertSame('EXPIRED', DB::table('ferry_waitlist_offers')->where('id', $offerId)->value('status'));
         $this->assertSame(0, DB::table('ferry_waitlist_offers')->where('ferry_waitlist_entry_id', $waitingId)->count());
         $this->assertSame('WAITING', DB::table('ferry_waitlist_entries')->where('id', $waitingId)->value('status'));
+    }
+
+    public function test_resubmission_preserves_released_bookings_when_changing_and_rebooking_a_sailing(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['capacity' => 1]);
+        $otherSailing = $this->createSailing(capacity: 1);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        $original = DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->first();
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        $this->assertSame($original->id, DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->value('id'));
+
+        $this->saveRequirements(['OUTBOUND' => $otherSailing]);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+
+        $bookings = DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->orderBy('id')->get();
+        $this->assertCount(3, $bookings);
+        $this->assertSame(['RELEASED', 'RELEASED', 'RESERVED'], $bookings->pluck('status')->all());
+        $this->assertEquals([$this->sailingId, $otherSailing, $this->sailingId], $bookings->pluck('ferry_sailing_id')->all());
+        $this->assertSame($original->id, $bookings[0]->id);
+        $this->assertSame(0, app(FerryCheckoutService::class)->requirements($this->eventId)['sailings']['OUTBOUND'][0]['remaining_seats']);
+    }
+
+    public function test_resubmission_refreshes_an_unfixed_price_without_replacing_the_booking(): void
+    {
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        $bookingId = DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->value('id');
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 5]);
+        DB::table('orders')->where('id', $this->orderId)->update(['total_gross' => 5]);
+
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+
+        $booking = DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->sole();
+        $this->assertSame($bookingId, $booking->id);
+        $this->assertEquals(5, $booking->price);
+    }
+
+    public function test_only_one_active_booking_per_attendee_and_direction_is_allowed(): void
+    {
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        $booking = (array) DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->first();
+        unset($booking['id']);
+        $booking['status'] = 'CONFIRMED';
+
+        try {
+            DB::transaction(fn () => DB::table('attendee_ferry_bookings')->insert($booking));
+            $this->fail('Expected the active booking uniqueness constraint');
+        } catch (QueryException $exception) {
+            $this->assertSame('23505', $exception->errorInfo[0]);
+        }
     }
 
     public function test_full_sailing_is_rejected_and_offline_orders_hold_seats(): void
