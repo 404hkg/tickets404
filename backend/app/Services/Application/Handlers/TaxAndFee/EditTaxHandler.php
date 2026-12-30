@@ -2,6 +2,8 @@
 
 namespace HiEvents\Services\Application\Handlers\TaxAndFee;
 
+use HiEvents\DomainObjects\Enums\PaymentMethodFeeScope;
+use HiEvents\DomainObjects\Enums\TaxType;
 use HiEvents\DomainObjects\TaxAndFeesDomainObject;
 use HiEvents\Exceptions\ResourceNameAlreadyExistsException;
 use HiEvents\Repository\Interfaces\TaxAndFeeRepositoryInterface;
@@ -43,6 +45,11 @@ class EditTaxHandler
             );
         }
 
+        $currentTax = $this->taxRepository->findFirstWhere([
+            'id' => $data->id,
+            'account_id' => $data->account_id,
+        ]);
+
         $this->taxRepository->updateWhere(
             attributes: [
                 'name' => $data->name,
@@ -52,6 +59,9 @@ class EditTaxHandler
                 'is_active' => $data->is_active,
                 'is_default' => $data->is_default,
                 'type' => $data->type->name,
+                'payment_method_scope' => $data->type === TaxType::FEE
+                    ? ($data->payment_method_scope ?? $currentTax?->getPaymentMethodFeeScope() ?? PaymentMethodFeeScope::ALL)->value
+                    : PaymentMethodFeeScope::ALL->value,
             ],
             where: [
                 'id' => $data->id,

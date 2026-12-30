@@ -49,12 +49,34 @@ class OrderPlatformFeePassThroughService
         int $quantity,
         string $currency,
     ): float {
-        if (! $this->isEnabled($eventSettings) || $total <= 0) {
+        $snapshot = $this->getPassThroughSnapshot($organizerConfiguration, $eventSettings, $currency);
+
+        return $this->calculatePlatformFeeFromSnapshot($snapshot, $total, $quantity);
+    }
+
+    public function getPassThroughSnapshot(
+        OrganizerConfigurationDomainObject $organizerConfiguration,
+        EventSettingDomainObject $eventSettings,
+        string $currency,
+    ): ?array {
+        if (! $this->isEnabled($eventSettings)) {
+            return null;
+        }
+
+        return [
+            'fixed_fee' => $this->getConvertedFixedFee($organizerConfiguration, $currency),
+            'percentage_rate' => $organizerConfiguration->getPercentageApplicationFee() / 100,
+        ];
+    }
+
+    public function calculatePlatformFeeFromSnapshot(?array $snapshot, float $total, int $quantity): float
+    {
+        if ($snapshot === null || $total <= 0) {
             return 0.0;
         }
 
-        $fixedFee = $this->getConvertedFixedFee($organizerConfiguration, $currency);
-        $percentageRate = $organizerConfiguration->getPercentageApplicationFee() / 100;
+        $fixedFee = (float) $snapshot['fixed_fee'];
+        $percentageRate = (float) $snapshot['percentage_rate'];
 
         if ($percentageRate >= 1) {
             return Currency::round(($fixedFee * $quantity) + ($total * $percentageRate));

@@ -28,6 +28,7 @@ class FerryWaitlistService
         return DB::transaction(function () use ($eventId, $sailingId, $attendeeShortIds, $preference) {
             $sailing = $this->lockSailing($eventId, $sailingId);
             $this->assertSailingVisible($eventId, $sailing);
+            $this->assertNotDeparted($eventId, $sailing);
             $attendees = $this->eligibleAttendees($eventId, $sailing, $attendeeShortIds);
 
             if ($attendees->isEmpty() || $attendees->count() !== count(array_unique($attendeeShortIds))) {
@@ -104,6 +105,7 @@ class FerryWaitlistService
         return DB::transaction(function () use ($eventId, $sailingId, $orderId, $attendeeIds, $preference) {
             $sailing = $this->lockSailing($eventId, $sailingId);
             $this->assertSailingVisible($eventId, $sailing);
+            $this->assertNotDeparted($eventId, $sailing);
             $attendees = FerryBookingRepository::activeBookingsQuery($eventId)
                 ->where('attendee_ferry_bookings.order_id', $orderId)
                 ->where('attendee_ferry_bookings.direction', $sailing->direction)
@@ -209,6 +211,7 @@ class FerryWaitlistService
             if ($entry->status !== 'PAUSED') {
                 throw ValidationException::withMessages(['waitlist' => __('This waitlist entry cannot be rejoined.')]);
             }
+            $this->assertNotDeparted($eventId, $sailing);
 
             $position = $this->nextPosition((int) $entry->ferry_sailing_id);
             DB::table('ferry_waitlist_entries')->where('id', $entry->id)->update([
@@ -254,6 +257,10 @@ class FerryWaitlistService
 
             if ($action !== 'claim') {
                 throw ValidationException::withMessages(['action' => __('The requested waitlist action is invalid.')]);
+            }
+
+            if ($this->hasDeparted($eventId, $sailing)) {
+                return ['status' => 'UNAVAILABLE', 'message' => __('This ferry sailing has already departed. Please choose a later sailing.')];
             }
 
             if ($offer->status !== 'OFFERED' && $offer->status !== 'EXPIRED') {
@@ -398,6 +405,14 @@ class FerryWaitlistService
                 }
                 $entry = DB::table('ferry_waitlist_entries')->where('id', $entry->id)->lockForUpdate()->first();
                 DB::table('ferry_waitlist_offers')->where('id', $offerId)->update(['status' => 'EXPIRED', 'updated_at' => now()]);
+                if ($this->hasDeparted((int) $entry->event_id, $sailing)) {
+                    DB::table('ferry_waitlist_entries')->where('id', $entry->id)->update([
+                        'status' => 'EXPIRED_KEPT_FIRST',
+                        'updated_at' => now(),
+                    ]);
+
+                    return;
+                }
                 $misses = (int) $entry->missed_offers_count + 1;
                 $status = $misses >= 2 ? 'PAUSED' : 'EXPIRED_KEPT_FIRST';
                 DB::table('ferry_waitlist_entries')->where('id', $entry->id)->update([
@@ -432,6 +447,9 @@ class FerryWaitlistService
                     return;
                 }
                 $sailing = DB::table('event_ferry_sailings')->where('id', $entry->ferry_sailing_id)->first();
+                if ($sailing === null || $this->hasDeparted((int) $entry->event_id, $sailing)) {
+                    return;
+                }
                 DB::table('ferry_waitlist_offers')->where('id', $offerId)->update([
                     'reminder_sent_at' => now(),
                     'updated_at' => now(),
@@ -529,6 +547,7 @@ class FerryWaitlistService
                 if (! in_array($entry->status, ['LEFT', 'PAUSED'], true)) {
                     throw ValidationException::withMessages(['status' => __('Only left or paused entries can rejoin the waitlist.')]);
                 }
+                $this->assertNotDeparted($eventId, $sailing);
                 $position = $this->nextPosition((int) $entry->ferry_sailing_id);
                 DB::table('ferry_waitlist_entries')->where('id', $entryId)->update([
                     'position' => $position,
@@ -544,6 +563,10 @@ class FerryWaitlistService
 
     private function offerAvailableSeatsLocked(int $eventId, object $sailing, array $skipEntryIds = []): void
     {
+        if ($this->hasDeparted($eventId, $sailing)) {
+            return;
+        }
+
         $entries = DB::table('ferry_waitlist_entries')
             ->where('event_id', $eventId)
             ->where('ferry_sailing_id', $sailing->id)
@@ -554,6 +577,9 @@ class FerryWaitlistService
             ->get();
 
         foreach ($entries as $entry) {
+            if ($this->hasDeparted($eventId, $sailing)) {
+                return;
+            }
             if (in_array((int) $entry->id, $skipEntryIds, true)) {
                 continue;
             }
@@ -810,6 +836,22 @@ class FerryWaitlistService
                 ->whereNull('deleted_at')
                 ->doesntExist()) {
             abort(404);
+        }
+    }
+
+    private function hasDeparted(int $eventId, object $sailing): bool
+    {
+        $timezone = DB::table('events')->where('id', $eventId)->value('timezone') ?: 'UTC';
+
+        return FerryDeparture::hasDeparted($sailing, $timezone);
+    }
+
+    private function assertNotDeparted(int $eventId, object $sailing): void
+    {
+        if ($this->hasDeparted($eventId, $sailing)) {
+            throw ValidationException::withMessages([
+                'sailing_id' => __('This ferry sailing has already departed. Please choose a later sailing.'),
+            ]);
         }
     }
 
