@@ -12,6 +12,7 @@ import {useGetOrderPublic} from "../../../../queries/useGetOrderPublic.ts";
 import {
     useTransitionOrderToOfflinePaymentPublic
 } from "../../../../mutations/useTransitionOrderToOfflinePaymentPublic.ts";
+import {useSelectOrderPaymentMethodPublic} from "../../../../mutations/useSelectOrderPaymentMethodPublic.ts";
 import {Card} from "../../../common/Card";
 import {InlineOrderSummary} from "../../../common/InlineOrderSummary";
 import {showError} from "../../../../utilites/notifications.tsx";
@@ -30,13 +31,14 @@ import {
 const Payment = () => {
     const navigate = useNavigate();
     const {eventId, orderShortId} = useParams();
-    const {data: order, isFetched: isOrderFetched} = useGetOrderPublic(eventId, orderShortId, ['event']);
+    const {data: order, isFetched: isOrderFetched, refetch: refetchOrder} = useGetOrderPublic(eventId, orderShortId, ['event']);
     const isLoading = !isOrderFetched;
     const checkoutEvent = order?.event;
     const [isPaymentLoading, setIsPaymentLoading] = useState(false);
     const [activePaymentMethod, setActivePaymentMethod] = useState<'STRIPE' | 'OFFLINE' | null>(null);
     const [submitHandler, setSubmitHandler] = useState<(() => Promise<void>) | null>(null);
     const transitionOrderToOfflinePaymentMutation = useTransitionOrderToOfflinePaymentPublic();
+    const selectPaymentMethodMutation = useSelectOrderPaymentMethodPublic();
     const paymentLinkModal = usePaymentLinkModal();
     const isPaymentLinkPayer = !!order?.is_payment_link_payer;
     const hasPaymentLink = !!order?.payment_link_url;
@@ -108,6 +110,21 @@ const Payment = () => {
         }
     };
 
+    const handlePaymentMethodChange = async (paymentProvider: 'STRIPE' | 'OFFLINE') => {
+        if (paymentProvider === activePaymentMethod || !eventId || !orderShortId) {
+            return;
+        }
+
+        try {
+            await selectPaymentMethodMutation.mutateAsync({eventId, orderShortId, paymentProvider});
+            await refetchOrder();
+            setSubmitHandler(null);
+            setActivePaymentMethod(paymentProvider);
+        } catch (error: any) {
+            showError(error.response?.data?.message || t`Could not change payment method. Please try again.`);
+        }
+    };
+
     if (!isStripeEnabled && !isOfflineEnabled && isOrderFetched) {
         return (
             <CheckoutContent>
@@ -139,52 +156,54 @@ const Payment = () => {
                 )}
                 {ferryChangeLink}
                 {(isStripeEnabled && isOfflineEnabled) && (
-                    <div className={classes.paymentMethodSelector}>
-                        <Text size="sm" c="dimmed" className={classes.paymentMethodLabel}>
-                            {t`Payment method`}
-                        </Text>
-                        <div className={classes.paymentMethodTabs}>
-                            <button
-                                type="button"
-                                className={`${classes.paymentMethodTab} ${activePaymentMethod === 'STRIPE' ? classes.active : ''}`}
-                                onClick={() => setActivePaymentMethod('STRIPE')}
-                            >
-                                <IconWallet size={18}/>
-                                <span>{t`Pay now`}</span>
-                            </button>
-                            <button
-                                type="button"
-                                className={`${classes.paymentMethodTab} ${activePaymentMethod === 'OFFLINE' ? classes.active : ''}`}
-                                onClick={() => setActivePaymentMethod('OFFLINE')}
-                            >
-                                <IconBuildingBank size={18}/>
-                                <span>{t`Pay later`}</span>
-                            </button>
+                    <>
+                        <div className={classes.paymentMethodSelector}>
+                            <Text size="sm" c="dimmed" className={classes.paymentMethodLabel}>
+                                {t`Payment method`}
+                            </Text>
+                            <div className={classes.paymentMethodTabs}>
+                                <button
+                                    type="button"
+                                    disabled={selectPaymentMethodMutation.isPending}
+                                    className={`${classes.paymentMethodTab} ${activePaymentMethod === 'STRIPE' ? classes.active : ''}`}
+                                    onClick={() => handlePaymentMethodChange('STRIPE')}
+                                >
+                                    <IconWallet size={18}/>
+                                    <span>{t`Pay now`}</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    disabled={selectPaymentMethodMutation.isPending}
+                                    className={`${classes.paymentMethodTab} ${activePaymentMethod === 'OFFLINE' ? classes.active : ''}`}
+                                    onClick={() => handlePaymentMethodChange('OFFLINE')}
+                                >
+                                    <IconBuildingBank size={18}/>
+                                    <span>{t`Pay later`}</span>
+                                </button>
+                            </div>
                         </div>
-                    </div>
+                        <Text size="sm" c="dimmed">{t`The order starts with the lower available total. Your total may change if you switch between card and offline payment.`}</Text>
+                    </>
                 )}
 
-                {isStripeEnabled && (
-                    <div style={{display: activePaymentMethod === 'STRIPE' ? 'block' : 'none'}}>
-                        <StripePaymentMethod enabled={true} setSubmitHandler={setSubmitHandler}/>
-                    </div>
+                {isStripeEnabled && activePaymentMethod === 'STRIPE' && (
+                    <StripePaymentMethod enabled={true} setSubmitHandler={setSubmitHandler}/>
                 )}
 
-                {isOfflineEnabled && (
-                    <div style={{display: activePaymentMethod === 'OFFLINE' ? 'block' : 'none'}}>
-                        <OfflinePaymentMethod
-                            isPayer={isPaymentLinkPayer}
-                            holdHours={checkoutEvent?.settings?.offline_payment_hold_hours ?? 24}
-                            paymentDueAt={order?.payment_due_at}
-                            timezone={checkoutEvent?.timezone ?? "UTC"}
-                        />
-                    </div>
+                {isOfflineEnabled && activePaymentMethod === 'OFFLINE' && (
+                    <OfflinePaymentMethod
+                        isPayer={isPaymentLinkPayer}
+                        holdHours={checkoutEvent?.settings?.offline_payment_hold_hours ?? 24}
+                        paymentDueAt={order?.payment_due_at}
+                        timezone={checkoutEvent?.timezone ?? "UTC"}
+                    />
                 )}
 
                 <div className={classes.checkoutActions}>
                     <Button
                         className={classes.continueButton}
-                        loading={isLoading || isPaymentLoading}
+                        loading={isLoading || isPaymentLoading || selectPaymentMethodMutation.isPending}
+                        disabled={activePaymentMethod === 'STRIPE' && !submitHandler}
                         onClick={handleSubmit}
                         data-testid={activePaymentMethod === 'OFFLINE' ? 'offline-payment-button' : undefined}
                     >

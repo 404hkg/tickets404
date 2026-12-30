@@ -1254,6 +1254,7 @@ export interface ProductPrice {
     is_discounted?: boolean;
     tax_total?: number;
     fee_total?: number;
+    price_display_payment_provider?: PaymentProvider | null;
     is_available?: boolean;
     is_before_sale_start_date?: boolean;
     is_after_sale_end_date?: boolean;
@@ -2045,6 +2046,12 @@ export enum TaxAndFeeCalculationType {
     Fixed = 'FIXED'
 }
 
+export enum PaymentMethodFeeScope {
+    All = 'ALL',
+    StripeOnly = 'STRIPE_ONLY',
+    OfflineOnly = 'OFFLINE_ONLY',
+}
+
 export interface TaxAndFee {
     id?: number;
     name: string;
@@ -2053,6 +2060,7 @@ export interface TaxAndFee {
     calculation_type: TaxAndFeeCalculationType;
     is_default: boolean;
     is_active: boolean;
+    payment_method_scope?: PaymentMethodFeeScope;
     description?: string;
     account_id?: IdParam;
 }

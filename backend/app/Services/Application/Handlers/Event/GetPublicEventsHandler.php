@@ -135,6 +135,7 @@ class GetPublicEventsHandler
                 organizerConfiguration: $organizerConfiguration,
                 productQuantities: $productQuantities,
             ),
+            selectLowestPricePaymentProvider: true,
         ));
         $event->setProductsSoldOut($this->arePublicProductsSoldOut($products));
     }

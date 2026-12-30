@@ -13294,6 +13294,23 @@
                           "properties": {
                             "status": {
                               "type": "string",
+                              "const": "UNAVAILABLE"
+                            },
+                            "message": {
+                              "type": "string",
+                              "const": "This ferry sailing has already departed. Please choose a later sailing."
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "string",
                               "const": "LEFT"
                             }
                           },
@@ -17780,9 +17797,13 @@
                       "type": "string"
                     },
                     "account_id": {
-                      "type": [
-                        "string",
-                        "null"
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "string"
+                        }
                       ]
                     },
                     "public_key": {
@@ -18985,6 +19006,108 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/public/events/{eventId}/order/{orderShortId}/payment-method": {
+      "post": {
+        "operationId": "public.selectOrderPaymentMethodPublicAction",
+        "summary": "Select Order Payment Method (public)",
+        "tags": [
+          "Orders / Public"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "orderShortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SelectOrderPaymentMethodRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "`OrderResourcePublic`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/OrderResourcePublic"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "errors"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
           },
           "404": {
             "description": "The requested resource was not found.",
@@ -33056,6 +33179,9 @@
               "string",
               "null"
             ]
+          },
+          "payment_method_scope": {
+            "$ref": "#/components/schemas/PaymentMethodFeeScope"
           }
         },
         "required": [
@@ -38801,6 +38927,23 @@
         },
         "title": "PartialUpdateOrganizerSettingsRequest"
       },
+      "PaymentMethodFeeScope": {
+        "type": "string",
+        "enum": [
+          "ALL",
+          "STRIPE_ONLY",
+          "OFFLINE_ONLY"
+        ],
+        "title": "PaymentMethodFeeScope"
+      },
+      "PaymentProviders": {
+        "type": "string",
+        "enum": [
+          "STRIPE",
+          "OFFLINE"
+        ],
+        "title": "PaymentProviders"
+      },
       "PlatformFeePreviewResource": {
         "type": "object",
         "properties": {
@@ -39204,6 +39347,12 @@
               "null"
             ]
           },
+          "price_display_payment_provider": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "is_before_sale_start_date": {
             "type": "boolean"
           },
@@ -39257,6 +39406,7 @@
           "is_discounted",
           "tax_total",
           "fee_total",
+          "price_display_payment_provider",
           "is_before_sale_start_date",
           "is_after_sale_end_date",
           "is_available",
@@ -40663,6 +40813,18 @@
         ],
         "title": "SeatMapResource"
       },
+      "SelectOrderPaymentMethodRequest": {
+        "type": "object",
+        "properties": {
+          "payment_provider": {
+            "$ref": "#/components/schemas/PaymentProviders"
+          }
+        },
+        "required": [
+          "payment_provider"
+        ],
+        "title": "SelectOrderPaymentMethodRequest"
+      },
       "SendMessageRequest": {
         "type": "object",
         "properties": {
@@ -40926,6 +41088,9 @@
           },
           "type": {
             "type": "string"
+          },
+          "payment_method_scope": {
+            "type": "string"
           }
         },
         "required": [
@@ -40937,7 +41102,8 @@
           "rate",
           "is_active",
           "is_default",
-          "type"
+          "type",
+          "payment_method_scope"
         ],
         "title": "TaxAndFeeResource"
       },

@@ -30,6 +30,7 @@ class OrderItem extends BaseModel
             'total_service_fee' => 'float',
             'total_gross' => 'float',
             'taxes_and_fees_rollup' => 'array',
+            'fee_pricing_snapshot' => 'array',
         ];
     }
 

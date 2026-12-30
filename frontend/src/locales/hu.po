@@ -105,7 +105,7 @@ msgstr "{0} alapértelmezett"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "{0} kézbesítve · {1} megnyitva · {2} kattintva · {3} visszapattant"
 
-#: src/components/routes/product-widget/Payment/index.tsx:200
+#: src/components/routes/product-widget/Payment/index.tsx:219
 msgid "{0} due after you place your order"
 msgstr "{0} fizetendő a rendelés leadása után"
 
@@ -669,15 +669,15 @@ msgstr "{totalCount} jegytípus"
 msgid "{unscheduled} without a time"
 msgstr "{unscheduled} időpont nélkül"
 
-#: src/components/common/Currency/index.tsx:59
+#: src/components/common/Currency/index.tsx:60
 msgid "+ {formattedAmount} fees"
 msgstr "+ {formattedAmount} díjak"
 
-#: src/components/common/Currency/index.tsx:57
+#: src/components/common/Currency/index.tsx:58
 msgid "+ {formattedAmount} fees & tax"
 msgstr "+ {formattedAmount} díjak és adók"
 
-#: src/components/common/Currency/index.tsx:59
+#: src/components/common/Currency/index.tsx:60
 msgid "+ {formattedAmount} tax"
 msgstr "+ {formattedAmount} adó"
 
@@ -1238,7 +1238,7 @@ msgstr "Beavatkozás szükséges: ÁFA információ szükséges"
 msgid "Actions"
 msgstr "Műveletek"
 
-#: src/components/routes/settings/TaxesAndFees/index.tsx:62
+#: src/components/routes/settings/TaxesAndFees/index.tsx:67
 msgid "Actions for {0}"
 msgstr "{0} műveletei"
 
@@ -1584,9 +1584,9 @@ msgstr "Színpadok vagy termek hozzáadása"
 msgid "Add standing tickets"
 msgstr "Állóhelyes jegyek hozzáadása"
 
-#: src/components/modals/CreateTaxOrFeeModal/index.tsx:45
-#: src/components/routes/settings/TaxesAndFees/index.tsx:112
-#: src/components/routes/settings/TaxesAndFees/index.tsx:138
+#: src/components/modals/CreateTaxOrFeeModal/index.tsx:46
+#: src/components/routes/settings/TaxesAndFees/index.tsx:117
+#: src/components/routes/settings/TaxesAndFees/index.tsx:143
 msgid "Add tax or fee"
 msgstr "Adó vagy díj hozzáadása"
 
@@ -1640,7 +1640,7 @@ msgstr "Hozzáadás a naptárhoz"
 msgid "Add to Calendar"
 msgstr "Hozzáadás a naptárhoz"
 
-#: src/components/forms/TaxAndFeeForm/index.tsx:114
+#: src/components/forms/TaxAndFeeForm/index.tsx:128
 msgid "Add to new products automatically"
 msgstr "Automatikus hozzáadás az új termékekhez"
 
@@ -1690,7 +1690,7 @@ msgstr "Csak kiegészítők"
 msgid "Added"
 msgstr "Hozzáadva"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:80
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:89
 msgid "Added at checkout"
 msgstr "A fizetéskor kerül hozzáadásra"
 
@@ -1982,6 +1982,10 @@ msgstr "Minden időpont"
 msgid "All Occurrences"
 msgstr "Minden időpont"
 
+#: src/components/forms/TaxAndFeeForm/index.tsx:117
+msgid "All payment methods"
+msgstr "Minden fizetési mód"
+
 #: src/components/common/PromoCodeTable/index.tsx:142
 msgid "All Products"
 msgstr "Minden termék"
@@ -2161,7 +2165,7 @@ msgid "Amazing, Event, Keywords..."
 msgstr "Csodálatos, esemény, kulcsszavak..."
 
 #: src/components/common/OrdersTable/index.tsx:287
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:213
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:227
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:69
 msgid "Amount"
 msgstr "Összeg"
@@ -3254,7 +3258,7 @@ msgid "Bar"
 msgstr "Bár"
 
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:306
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:86
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:95
 msgid "Base price"
 msgstr "Alapár"
 
@@ -3615,7 +3619,7 @@ msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Pol
 msgstr "A folytatással elfogadja a <0>Szolgáltatási feltételeket</0> és az <1>Adatvédelmi irányelveket</1>."
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:1076
-#: src/components/routes/product-widget/Payment/index.tsx:206
+#: src/components/routes/product-widget/Payment/index.tsx:225
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "A folytatással elfogadja a(z) <0>{0} Szolgáltatási feltételeket</0>"
 
@@ -3718,7 +3722,7 @@ msgstr "Nem tudja használni a hitelesítő alkalmazást vagy a helyreállítás
 #: src/components/modals/CreateOrganizerWebhookModal/index.tsx:89
 #: src/components/modals/CreateProductCategoryModal/index.tsx:56
 #: src/components/modals/CreatePromoCodeModal/index.tsx:57
-#: src/components/modals/CreateTaxOrFeeModal/index.tsx:52
+#: src/components/modals/CreateTaxOrFeeModal/index.tsx:53
 #: src/components/modals/CreateWebhookModal/index.tsx:89
 #: src/components/modals/DuplicateEventModal/index.tsx:309
 #: src/components/modals/EditAffiliateModal/index.tsx:104
@@ -3950,9 +3954,17 @@ msgstr "Kapacitás, eladott, visszatartott és szabad székek árkategóriánké
 msgid "Card"
 msgstr "Kártya"
 
+#: src/components/forms/TaxAndFeeForm/index.tsx:118
+msgid "Card only"
+msgstr "Csak kártya"
+
 #: src/ee/box-office/components/layouts/BoxOffice/CardTender.tsx:146
 msgid "Card payment cancelled"
 msgstr "Kártyás fizetés megszakítva"
+
+#: src/components/routes/settings/TaxesAndFees/index.tsx:59
+msgid "Card payments only"
+msgstr "Csak kártyás fizetés"
 
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:187
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:260
@@ -4023,7 +4035,7 @@ msgstr "Székek"
 
 #: src/components/common/LocationPicker/index.tsx:201
 #: src/components/modals/ManageOrderModal/index.tsx:210
-#: src/components/routes/product-widget/Payment/index.tsx:57
+#: src/components/routes/product-widget/Payment/index.tsx:59
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:268
 #: src/ee/seating/components/AttendeeSeatField/index.tsx:64
 msgid "Change"
@@ -4194,7 +4206,7 @@ msgid "Check out this event!"
 msgstr "Nézze meg ezt az eseményt!"
 
 #: src/components/common/ReportTable/index.tsx:245
-#: src/components/routes/settings/TaxesAndFees/index.tsx:85
+#: src/components/routes/settings/TaxesAndFees/index.tsx:90
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:84
 msgid "Check your connection and try again."
 msgstr "Ellenőrizze a kapcsolatot, és próbálja újra."
@@ -4907,7 +4919,7 @@ msgid "Complete Order"
 msgstr "Megrendelés befejezése"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:578
-#: src/components/routes/product-widget/Payment/index.tsx:196
+#: src/components/routes/product-widget/Payment/index.tsx:215
 msgid "Complete Payment"
 msgstr "Fizetés befejezése"
 
@@ -5585,6 +5597,10 @@ msgstr "Sarkok lekerekítése"
 msgid "Could not add to the lineup. Please try again."
 msgstr "Nem sikerült hozzáadni a line-uphoz. Kérjük, próbálja újra."
 
+#: src/components/routes/product-widget/Payment/index.tsx:124
+msgid "Could not change payment method. Please try again."
+msgstr "Nem sikerült módosítani a fizetési módot. Próbálja újra."
+
 #: src/components/routes/event/Ferries/index.tsx:194
 msgid "Could not copy the ferry schedule. Please try again."
 msgstr "A kompmenetrend másolása nem sikerült. Próbálja újra."
@@ -5745,7 +5761,7 @@ msgstr "Nem sikerült betölteni a szervezőit"
 msgid "Couldn't load your security settings"
 msgstr "Nem sikerült betölteni a biztonsági beállításokat"
 
-#: src/components/routes/settings/TaxesAndFees/index.tsx:84
+#: src/components/routes/settings/TaxesAndFees/index.tsx:89
 msgid "Couldn't load your taxes and fees"
 msgstr "Nem sikerült betölteni az adóit és díjait"
 
@@ -5972,7 +5988,7 @@ msgstr "Esemény létrehozása"
 msgid "Create Event"
 msgstr "Esemény létrehozása"
 
-#: src/components/modals/CreateTaxOrFeeModal/index.tsx:54
+#: src/components/modals/CreateTaxOrFeeModal/index.tsx:55
 msgid "Create fee"
 msgstr "Díj létrehozása"
 
@@ -6034,7 +6050,7 @@ msgstr "Ütemezés létrehozása"
 msgid "Create seat map"
 msgstr "Ülésterv létrehozása"
 
-#: src/components/modals/CreateTaxOrFeeModal/index.tsx:54
+#: src/components/modals/CreateTaxOrFeeModal/index.tsx:55
 msgid "Create tax"
 msgstr "Adó létrehozása"
 
@@ -6539,7 +6555,7 @@ msgstr "törlés"
 #: src/components/routes/event/OccurrencesTab/index.tsx:548
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:68
 #: src/components/routes/event/Questions/QuestionRow.tsx:197
-#: src/components/routes/settings/TaxesAndFees/index.tsx:71
+#: src/components/routes/settings/TaxesAndFees/index.tsx:76
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:245
 msgid "Delete"
 msgstr "Törlés"
@@ -7390,7 +7406,7 @@ msgstr "Korai madár"
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:57
 #: src/components/routes/event/Questions/QuestionRow.tsx:165
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:284
-#: src/components/routes/settings/TaxesAndFees/index.tsx:68
+#: src/components/routes/settings/TaxesAndFees/index.tsx:73
 #: src/components/routes/settings/Team/MemberRow.tsx:177
 #: src/ee/box-office/components/layouts/BoxOffice/CartPanel.tsx:147
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
@@ -9087,7 +9103,7 @@ msgstr "Február"
 msgid "Fee"
 msgstr "Díj"
 
-#: src/components/modals/CreateTaxOrFeeModal/index.tsx:36
+#: src/components/modals/CreateTaxOrFeeModal/index.tsx:37
 msgid "Fee created"
 msgstr "Díj létrehozva"
 
@@ -9115,8 +9131,8 @@ msgstr "Díj frissítve"
 #: src/components/common/OrdersTable/index.tsx:298
 #: src/components/forms/ProductForm/index.tsx:497
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:54
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:88
-#: src/components/routes/settings/TaxesAndFees/index.tsx:126
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:97
+#: src/components/routes/settings/TaxesAndFees/index.tsx:131
 msgid "Fees"
 msgstr "Díjak"
 
@@ -9142,8 +9158,8 @@ msgstr "Kompmenetrend másolva"
 #: src/components/common/OrderSummary/index.tsx:58
 #: src/components/forms/StripeCheckoutForm/index.tsx:199
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:106
-#: src/components/routes/product-widget/Payment/index.tsx:57
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:73
+#: src/components/routes/product-widget/Payment/index.tsx:59
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:79
 msgid "Ferry selections"
 msgstr "Komp kiválasztása"
 
@@ -9464,15 +9480,15 @@ msgid "FPS proxy type"
 msgstr "FPS-proxytípus"
 
 #: src/components/common/AttendeeTicket/index.tsx:166
-#: src/components/common/Currency/index.tsx:88
+#: src/components/common/Currency/index.tsx:89
 #: src/components/common/Currency/index.tsx:128
 #: src/components/common/OrderSummary/index.tsx:71
 #: src/components/common/OrderSummary/index.tsx:124
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:160
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:170
 #: src/components/forms/ProductForm/index.tsx:296
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:157
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:229
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:166
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:243
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:37
 #: src/ee/box-office/components/layouts/BoxOffice/ProductTile.tsx:54
 #: src/ee/box-office/utilites/boxOfficeTender.ts:15
@@ -10542,15 +10558,15 @@ msgstr "Az identitásszolgáltatójánál hozzon létre egy bizalmas OpenID Conn
 msgid "Inactive"
 msgstr "Inaktív"
 
-#: src/components/common/Currency/index.tsx:52
+#: src/components/common/Currency/index.tsx:53
 msgid "incl. fees"
 msgstr "díjakkal együtt"
 
-#: src/components/common/Currency/index.tsx:50
+#: src/components/common/Currency/index.tsx:51
 msgid "incl. fees & tax"
 msgstr "díjakkal és adóval együtt"
 
-#: src/components/common/Currency/index.tsx:52
+#: src/components/common/Currency/index.tsx:53
 msgid "incl. tax"
 msgstr "adóval együtt"
 
@@ -11808,7 +11824,7 @@ msgstr "Max üzenetek / 24ó"
 msgid "Max Recipients / Message"
 msgstr "Max címzettek / üzenet"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:67
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:76
 msgid "Maximum {cap} per order"
 msgstr "Legfeljebb {cap} rendelésenként"
 
@@ -12447,7 +12463,7 @@ msgstr "Ezután jegyeket adsz hozzá, és beállítod az eseményoldalt."
 msgid "Next: {nextFormatted}"
 msgstr "Következő: {nextFormatted}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:127
+#: src/components/routes/product-widget/Payment/index.tsx:144
 msgid "Next: how to pay"
 msgstr "Következő: így fizethet"
 
@@ -12456,7 +12472,7 @@ msgid "Next: payment"
 msgstr "Következik: fizetés"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:660
-#: src/components/routes/product-widget/Payment/index.tsx:127
+#: src/components/routes/product-widget/Payment/index.tsx:144
 msgid "Next: review your order"
 msgstr "Következik: megrendelés ellenőrzése"
 
@@ -12880,7 +12896,7 @@ msgstr "Nincsenek fizetett rendelések"
 msgid "No past events"
 msgstr "Nincsenek múltbeli események"
 
-#: src/components/routes/product-widget/Payment/index.tsx:115
+#: src/components/routes/product-widget/Payment/index.tsx:132
 msgid "No payment methods are currently available. Please contact the event organizer for assistance."
 msgstr "Jelenleg nem állnak rendelkezésre fizetési módok. Kérjük, vegye fel a kapcsolatot az eseményszervezővel segítségért."
 
@@ -13037,7 +13053,7 @@ msgstr "Nincs színpad vagy terem"
 msgid "No suggestions"
 msgstr "Nincsenek javaslatok"
 
-#: src/components/routes/settings/TaxesAndFees/index.tsx:106
+#: src/components/routes/settings/TaxesAndFees/index.tsx:111
 msgid "No taxes or fees yet"
 msgstr "Még nincsenek adók vagy díjak"
 
@@ -13499,13 +13515,21 @@ msgstr "Az ajánlatok {timeoutHours} óra után lejárnak."
 msgid "Offline"
 msgstr "Offline"
 
-#: src/components/routes/product-widget/Payment/index.tsx:105
+#: src/components/forms/TaxAndFeeForm/index.tsx:119
+msgid "Offline only"
+msgstr "Csak offline"
+
+#: src/components/routes/product-widget/Payment/index.tsx:107
 msgid "Offline payment failed. Please try again or contact the event organizer."
 msgstr "Offline fizetés sikertelen. Kérjük, próbálja újra, vagy lépjen kapcsolatba az eseményszervezővel."
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:138
 msgid "Offline Payments"
 msgstr "Offline fizetések"
+
+#: src/components/routes/settings/TaxesAndFees/index.tsx:59
+msgid "Offline payments only"
+msgstr "Csak offline fizetés"
 
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:187
 msgid "Okta domain"
@@ -13683,7 +13707,7 @@ msgstr "Online esemény részletei"
 msgid "Online ticket sales for events with reserved seating keep working."
 msgstr "A foglalt ülőhelyes események online jegyértékesítése továbbra is működik."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:67
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:76
 msgid "Only {cap} available"
 msgstr "Csak {cap} elérhető"
 
@@ -14619,7 +14643,7 @@ msgstr "patrick@acme.com"
 msgid "Paused"
 msgstr "Szüneteltetve"
 
-#: src/components/routes/product-widget/Payment/index.tsx:194
+#: src/components/routes/product-widget/Payment/index.tsx:213
 msgid "Pay"
 msgstr "Fizetés"
 
@@ -14631,15 +14655,15 @@ msgstr "Fizetési határidő"
 msgid "Pay by {0}"
 msgstr "Fizetési határidő: {0}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:126
+#: src/components/routes/product-widget/Payment/index.tsx:143
 msgid "Pay for this order"
 msgstr "Rendelés kifizetése"
 
-#: src/components/routes/product-widget/Payment/index.tsx:161
+#: src/components/routes/product-widget/Payment/index.tsx:181
 msgid "Pay later"
 msgstr "Fizetés később"
 
-#: src/components/routes/product-widget/Payment/index.tsx:153
+#: src/components/routes/product-widget/Payment/index.tsx:172
 msgid "Pay now"
 msgstr "Fizetés most"
 
@@ -14647,7 +14671,7 @@ msgstr "Fizetés most"
 msgid "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
 msgstr "Fizess az alábbi utasítások szerint. {registrantName} e-mailben megkapta a rendelés adatait, és a szervező megerősíti a rendelést, amint megérkezik a fizetésed."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:212
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:226
 msgid "Pay what you want"
 msgstr "Fizess, amennyit szeretnél"
 
@@ -14694,7 +14718,7 @@ msgstr "PayMe QR-kép URL-je"
 
 #: src/components/common/OrdersTable/index.tsx:314
 #: src/components/common/ProgressStepper/index.tsx:19
-#: src/components/routes/product-widget/Payment/index.tsx:127
+#: src/components/routes/product-widget/Payment/index.tsx:144
 msgid "Payment"
 msgstr "Fizetés"
 
@@ -14754,9 +14778,13 @@ msgstr "Fizetési link létrehozva"
 
 #: src/components/modals/ManageOrderModal/index.tsx:377
 #: src/components/routes/product-widget/OrderSummaryAndProducts/SubmitPaymentProof/index.tsx:65
-#: src/components/routes/product-widget/Payment/index.tsx:144
+#: src/components/routes/product-widget/Payment/index.tsx:162
 msgid "Payment method"
 msgstr "Fizetési mód"
+
+#: src/components/forms/TaxAndFeeForm/index.tsx:121
+msgid "Payment method scope"
+msgstr "Fizetési mód hatóköre"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:153
 msgid "Payment Methods"
@@ -14844,7 +14872,7 @@ msgstr "Fizetés sikeres!"
 msgid "Payment Terms"
 msgstr "Fizetési feltételek"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:52
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:58
 msgid "Payments not available"
 msgstr "Fizetések nem elérhetők"
 
@@ -15138,7 +15166,7 @@ msgstr "Rögzítse a widgetet egy időpontra, vagy hagyja, hogy a látogatók v�
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:191
+#: src/components/routes/product-widget/Payment/index.tsx:210
 msgid "Place order"
 msgstr "Rendelés leadása"
 
@@ -15280,7 +15308,7 @@ msgstr "Kérlek, fizess {amount} összeget a(z) {0} regisztrációmért. A fizet
 msgid "Please provide an image."
 msgstr "Kérjük, adjon meg egy képet."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:69
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
 msgid "Please restart the checkout process."
 msgstr "Kérjük, indítsa újra a pénztári folyamatot."
 
@@ -15938,7 +15966,7 @@ msgstr "Arány"
 msgid "Rate limit exceeded. Please try again later."
 msgstr "Túllépte a korlátot. Kérjük, próbálja újra később."
 
-#: src/components/routes/settings/TaxesAndFees/index.tsx:135
+#: src/components/routes/settings/TaxesAndFees/index.tsx:140
 msgid "Rates you can add to products. They're shared by every organizer and event in this account."
 msgstr "Termékekhez adható tételek. A fiók minden szervezője és eseménye közösen használja őket."
 
@@ -16814,8 +16842,8 @@ msgstr "Feladat újrapróbálása"
 msgid "Return"
 msgstr "Visszaút"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:55
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:73
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:61
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:79
 msgid "Return to Event"
 msgstr "Vissza az eseményhez"
 
@@ -16881,7 +16909,7 @@ msgstr "Az automatikus ellenőrzés által lehetséges spamként megjelölt esem
 msgid "Review security settings"
 msgstr "Biztonsági beállítások áttekintése"
 
-#: src/components/routes/product-widget/Payment/index.tsx:126
+#: src/components/routes/product-widget/Payment/index.tsx:143
 msgid "Review the order, then choose how to pay"
 msgstr "Ellenőrizd a rendelést, majd válaszd ki a fizetés módját"
 
@@ -18340,7 +18368,7 @@ msgstr "Állítsa be az eladni kívánt jegyeket és azok árát"
 msgid "Set up two-factor authentication"
 msgstr "Kétlépcsős hitelesítés beállítása"
 
-#: src/components/routes/settings/TaxesAndFees/index.tsx:108
+#: src/components/routes/settings/TaxesAndFees/index.tsx:113
 msgid "Set up VAT, sales tax or a booking fee once, then add it to any product."
 msgstr "Állítsa be egyszer az ÁFÁ-t, a forgalmi adót vagy a foglalási díjat, majd adja hozzá bármely termékhez."
 
@@ -19067,7 +19095,7 @@ msgstr "Valami, amiből látja, hol használja, például „Zapier” vagy „W
 #: src/components/routes/product-widget/CollectInformation/index.tsx:324
 #: src/components/routes/product-widget/CollectInformation/index.tsx:624
 #: src/components/routes/product-widget/CollectInformation/index.tsx:636
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:68
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:74
 msgid "Something went wrong"
 msgstr "Valami hiba történt"
 
@@ -19112,7 +19140,7 @@ msgstr "Valami hiba történt. Kérjük, próbálja újra később."
 #: src/components/routes/my-tickets/index.tsx:264
 #: src/components/routes/oauth/Connect/index.tsx:65
 #: src/components/routes/oauth/Connect/index.tsx:72
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:69
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
 #: src/components/routes/product-widget/SelectProducts/index.tsx:383
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:79
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:30
@@ -19633,7 +19661,7 @@ msgstr "Stripe nincs csatlakoztatva"
 msgid "Stripe Payment ID"
 msgstr "Stripe fizetési azonosító"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:53
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:59
 msgid "Stripe payments are not enabled for this event."
 msgstr "A Stripe fizetések nincsenek engedélyezve ehhez az eseményhez."
 
@@ -20005,7 +20033,7 @@ msgstr "{0} kiválasztott alkalom résztvevőit célozza."
 #: src/components/common/OrdersTable/index.tsx:297
 #: src/components/forms/TaxAndFeeForm/index.tsx:21
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:89
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:91
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:100
 msgid "Tax"
 msgstr "Adó"
 
@@ -20013,7 +20041,7 @@ msgstr "Adó"
 msgid "Tax collected grouped by tax type and event"
 msgstr "Beszedett adók adótípus és esemény szerint csoportosítva"
 
-#: src/components/modals/CreateTaxOrFeeModal/index.tsx:36
+#: src/components/modals/CreateTaxOrFeeModal/index.tsx:37
 msgid "Tax created"
 msgstr "Adó létrehozva"
 
@@ -20045,7 +20073,7 @@ msgstr "Adó frissítve"
 #: src/components/common/InlineOrderSummary/index.tsx:203
 #: src/components/forms/ProductForm/index.tsx:494
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:48
-#: src/components/routes/settings/TaxesAndFees/index.tsx:123
+#: src/components/routes/settings/TaxesAndFees/index.tsx:128
 msgid "Taxes"
 msgstr "Adók"
 
@@ -20058,7 +20086,7 @@ msgid "Taxes & fees applied"
 msgstr "Adók és díjak alkalmazva"
 
 #: src/components/layouts/SettingsLayout/index.tsx:75
-#: src/components/routes/settings/TaxesAndFees/index.tsx:134
+#: src/components/routes/settings/TaxesAndFees/index.tsx:139
 msgid "Taxes and fees"
 msgstr "Adók és díjak"
 
@@ -20373,6 +20401,10 @@ msgstr "A termékek maximális száma {0} számára {1}"
 #: src/components/modals/DuplicateEventModal/index.tsx:230
 msgid "The new event keeps this event's repeat schedule. You can change its dates after duplicating."
 msgstr "Az új esemény megtartja ennek az eseménynek az ismétlődési ütemezését. Az időpontokat a duplikálás után módosíthatod."
+
+#: src/components/routes/product-widget/Payment/index.tsx:185
+msgid "The order starts with the lower available total. Your total may change if you switch between card and offline payment."
+msgstr "A rendelés a legalacsonyabb elérhető végösszeggel indul. A végösszeg megváltozhat, ha a kártyás és az offline fizetés között vált."
 
 #: src/components/layouts/Checkout/index.tsx:499
 msgid "The order was not paid in time, so the places are no longer held. Let {0} know so they can register again."
@@ -21061,6 +21093,11 @@ msgstr "Ez a fizetési link lejárt"
 msgid "This preview shows how your email will look with sample data. Actual emails will use real values."
 msgstr "Ez az előnézet mutatja, hogyan fog kinézni az e-mail mintaadatokkal. A tényleges e-mailek valódi értékeket fognak használni."
 
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:195
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:265
+msgid "This price uses the lower available total. It may change if you switch between card and offline payment."
+msgstr "Ez az ár a legalacsonyabb elérhető végösszeget használja. Ez megváltozhat, ha a kártyás és az offline fizetés között vált."
+
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:117
 msgid "This product cannot be deleted because it is associated with an order. You can hide it instead."
 msgstr "Ez a termék nem törölhető, mert megrendeléshez van társítva. Helyette elrejtheti."
@@ -21563,7 +21600,7 @@ msgstr "összesen"
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:99
 #: src/components/modals/ManageOrderModal/index.tsx:149
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:359
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:93
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:102
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:114
 msgid "Total"
 msgstr "Összesen"
@@ -21704,7 +21741,7 @@ msgstr "Módosítsa a szűrőket, hogy több időpontot lásson."
 #: src/components/routes/settings/Organizers/index.tsx:41
 #: src/components/routes/settings/Security/index.tsx:77
 #: src/components/routes/settings/Security/SignInMethods.tsx:160
-#: src/components/routes/settings/TaxesAndFees/index.tsx:87
+#: src/components/routes/settings/TaxesAndFees/index.tsx:92
 #: src/components/routes/settings/Team/index.tsx:232
 #: src/components/routes/sso/Callback/index.tsx:257
 #: src/ee/box-office/components/layouts/BoxOffice/CardTender.tsx:206
@@ -23808,7 +23845,7 @@ msgstr "Ezt később az egyes időpontoknál felülbírálhatja."
 msgid "You can still manually offer tickets if needed."
 msgstr "Szükség esetén továbbra is manuálisan ajánlhat fel jegyeket."
 
-#: src/components/forms/TaxAndFeeForm/index.tsx:115
+#: src/components/forms/TaxAndFeeForm/index.tsx:129
 msgid "You can still remove it from any product."
 msgstr "Bármely termékből továbbra is eltávolíthatja."
 

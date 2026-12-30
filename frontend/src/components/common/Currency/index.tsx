@@ -4,6 +4,7 @@ import {Product, ProductPrice} from "../../../types.ts";
 import {t} from "@lingui/macro";
 import {Popover} from "@mantine/core";
 import {IconInfoCircle} from "@tabler/icons-react";
+import {getApplicableFeeNames} from "../../../utilites/productPricing.ts";
 
 interface CurrencyProps {
     price?: number | null | undefined;
@@ -96,8 +97,7 @@ export const ProductPriceDisplay: React.FC<ProductPriceProps> = ({
     }
 
     // Order taxes and service fees for display
-    const orderedFees = [...(product.taxes || [])].sort((a, b) => a.type.localeCompare(b.type));
-    const feeDescriptions = orderedFees.map(fee => fee.name).join(', ');
+    const feeDescriptions = getApplicableFeeNames(product, price).join(', ');
 
     const getTextAppendage = () => {
         if (taxAndServiceFeeDisplayType === 'INCLUSIVE') {

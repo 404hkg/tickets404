@@ -124,6 +124,7 @@ class GetPublicEventHandler
             ),
             promoCode: $promoCodeDomainObject,
             eventOccurrenceId: $verifiedOccurrence?->getId(),
+            selectLowestPricePaymentProvider: true,
         ));
     }
 

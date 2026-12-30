@@ -3,6 +3,7 @@
 namespace HiEvents\Services\Application\Handlers\TaxAndFee\DTO;
 
 use HiEvents\DataTransferObjects\BaseDTO;
+use HiEvents\DomainObjects\Enums\PaymentMethodFeeScope;
 use HiEvents\DomainObjects\Enums\TaxCalculationType;
 use HiEvents\DomainObjects\Enums\TaxType;
 
@@ -18,5 +19,6 @@ class UpsertTaxDTO extends BaseDTO
         public readonly int $account_id,
         public readonly ?string $description = null,
         public readonly ?int $id = null,
+        public readonly ?PaymentMethodFeeScope $payment_method_scope = null,
     ) {}
 }

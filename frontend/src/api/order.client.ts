@@ -270,6 +270,14 @@ export const orderClientPublic = {
         return response.data;
     },
 
+    selectPaymentMethod: async (eventId: IdParam, orderShortId: IdParam, paymentProvider: 'STRIPE' | 'OFFLINE') => {
+        const response = await publicApi.post<GenericDataResponse<Order>>(
+            `events/${eventId}/order/${orderShortId}/payment-method`,
+            {payment_provider: paymentProvider},
+        );
+        return response.data;
+    },
+
     createPaymentLink: async (eventId: IdParam, orderShortId: IdParam) => {
         const response = await publicApi.post<GenericDataResponse<Order>>(`events/${eventId}/order/${orderShortId}/payment-link`);
         return response.data;

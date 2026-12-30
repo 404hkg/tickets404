@@ -105,7 +105,7 @@ msgstr "{0} Default"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 
-#: src/components/routes/product-widget/Payment/index.tsx:200
+#: src/components/routes/product-widget/Payment/index.tsx:219
 msgid "{0} due after you place your order"
 msgstr "{0} due after you place your order"
 
@@ -669,15 +669,15 @@ msgstr "{totalCount} ticket types"
 msgid "{unscheduled} without a time"
 msgstr "{unscheduled} without a time"
 
-#: src/components/common/Currency/index.tsx:59
+#: src/components/common/Currency/index.tsx:60
 msgid "+ {formattedAmount} fees"
 msgstr "+ {formattedAmount} fees"
 
-#: src/components/common/Currency/index.tsx:57
+#: src/components/common/Currency/index.tsx:58
 msgid "+ {formattedAmount} fees & tax"
 msgstr "+ {formattedAmount} fees & tax"
 
-#: src/components/common/Currency/index.tsx:59
+#: src/components/common/Currency/index.tsx:60
 msgid "+ {formattedAmount} tax"
 msgstr "+ {formattedAmount} tax"
 
@@ -1238,7 +1238,7 @@ msgstr "Action Required: VAT Information Needed"
 msgid "Actions"
 msgstr "Actions"
 
-#: src/components/routes/settings/TaxesAndFees/index.tsx:62
+#: src/components/routes/settings/TaxesAndFees/index.tsx:67
 msgid "Actions for {0}"
 msgstr "Actions for {0}"
 
@@ -1584,9 +1584,9 @@ msgstr "Add stages or rooms"
 msgid "Add standing tickets"
 msgstr "Add standing tickets"
 
-#: src/components/modals/CreateTaxOrFeeModal/index.tsx:45
-#: src/components/routes/settings/TaxesAndFees/index.tsx:112
-#: src/components/routes/settings/TaxesAndFees/index.tsx:138
+#: src/components/modals/CreateTaxOrFeeModal/index.tsx:46
+#: src/components/routes/settings/TaxesAndFees/index.tsx:117
+#: src/components/routes/settings/TaxesAndFees/index.tsx:143
 msgid "Add tax or fee"
 msgstr "Add tax or fee"
 
@@ -1640,7 +1640,7 @@ msgstr "Add to calendar"
 msgid "Add to Calendar"
 msgstr "Add to Calendar"
 
-#: src/components/forms/TaxAndFeeForm/index.tsx:114
+#: src/components/forms/TaxAndFeeForm/index.tsx:128
 msgid "Add to new products automatically"
 msgstr "Add to new products automatically"
 
@@ -1690,7 +1690,7 @@ msgstr "Add-ons only"
 msgid "Added"
 msgstr "Added"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:80
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:89
 msgid "Added at checkout"
 msgstr "Added at checkout"
 
@@ -1982,6 +1982,10 @@ msgstr "All occurrences"
 msgid "All Occurrences"
 msgstr "All Occurrences"
 
+#: src/components/forms/TaxAndFeeForm/index.tsx:117
+msgid "All payment methods"
+msgstr "All payment methods"
+
 #: src/components/common/PromoCodeTable/index.tsx:142
 msgid "All Products"
 msgstr "All Products"
@@ -2161,7 +2165,7 @@ msgid "Amazing, Event, Keywords..."
 msgstr "Amazing, Event, Keywords..."
 
 #: src/components/common/OrdersTable/index.tsx:287
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:213
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:227
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:69
 msgid "Amount"
 msgstr "Amount"
@@ -3254,7 +3258,7 @@ msgid "Bar"
 msgstr "Bar"
 
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:306
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:86
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:95
 msgid "Base price"
 msgstr "Base price"
 
@@ -3615,7 +3619,7 @@ msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Pol
 msgstr "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:1076
-#: src/components/routes/product-widget/Payment/index.tsx:206
+#: src/components/routes/product-widget/Payment/index.tsx:225
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "By continuing, you agree to the <0>{0} Terms of Service</0>"
 
@@ -3718,7 +3722,7 @@ msgstr "Can't use your authenticator app or recovery codes?"
 #: src/components/modals/CreateOrganizerWebhookModal/index.tsx:89
 #: src/components/modals/CreateProductCategoryModal/index.tsx:56
 #: src/components/modals/CreatePromoCodeModal/index.tsx:57
-#: src/components/modals/CreateTaxOrFeeModal/index.tsx:52
+#: src/components/modals/CreateTaxOrFeeModal/index.tsx:53
 #: src/components/modals/CreateWebhookModal/index.tsx:89
 #: src/components/modals/DuplicateEventModal/index.tsx:309
 #: src/components/modals/EditAffiliateModal/index.tsx:104
@@ -3950,9 +3954,17 @@ msgstr "Capacity, sold, held and free seats per price band and area, with revenu
 msgid "Card"
 msgstr "Card"
 
+#: src/components/forms/TaxAndFeeForm/index.tsx:118
+msgid "Card only"
+msgstr "Card only"
+
 #: src/ee/box-office/components/layouts/BoxOffice/CardTender.tsx:146
 msgid "Card payment cancelled"
 msgstr "Card payment cancelled"
+
+#: src/components/routes/settings/TaxesAndFees/index.tsx:59
+msgid "Card payments only"
+msgstr "Card payments only"
 
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:187
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:260
@@ -4023,7 +4035,7 @@ msgstr "Chairs"
 
 #: src/components/common/LocationPicker/index.tsx:201
 #: src/components/modals/ManageOrderModal/index.tsx:210
-#: src/components/routes/product-widget/Payment/index.tsx:57
+#: src/components/routes/product-widget/Payment/index.tsx:59
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:268
 #: src/ee/seating/components/AttendeeSeatField/index.tsx:64
 msgid "Change"
@@ -4194,7 +4206,7 @@ msgid "Check out this event!"
 msgstr "Check out this event!"
 
 #: src/components/common/ReportTable/index.tsx:245
-#: src/components/routes/settings/TaxesAndFees/index.tsx:85
+#: src/components/routes/settings/TaxesAndFees/index.tsx:90
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:84
 msgid "Check your connection and try again."
 msgstr "Check your connection and try again."
@@ -4907,7 +4919,7 @@ msgid "Complete Order"
 msgstr "Complete Order"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:578
-#: src/components/routes/product-widget/Payment/index.tsx:196
+#: src/components/routes/product-widget/Payment/index.tsx:215
 msgid "Complete Payment"
 msgstr "Complete Payment"
 
@@ -5585,6 +5597,10 @@ msgstr "Corner radius"
 msgid "Could not add to the lineup. Please try again."
 msgstr "Could not add to the lineup. Please try again."
 
+#: src/components/routes/product-widget/Payment/index.tsx:124
+msgid "Could not change payment method. Please try again."
+msgstr "Could not change payment method. Please try again."
+
 #: src/components/routes/event/Ferries/index.tsx:194
 msgid "Could not copy the ferry schedule. Please try again."
 msgstr "Could not copy the ferry schedule. Please try again."
@@ -5745,7 +5761,7 @@ msgstr "Couldn't load your organizers"
 msgid "Couldn't load your security settings"
 msgstr "Couldn't load your security settings"
 
-#: src/components/routes/settings/TaxesAndFees/index.tsx:84
+#: src/components/routes/settings/TaxesAndFees/index.tsx:89
 msgid "Couldn't load your taxes and fees"
 msgstr "Couldn't load your taxes and fees"
 
@@ -5972,7 +5988,7 @@ msgstr "Create event"
 msgid "Create Event"
 msgstr "Create Event"
 
-#: src/components/modals/CreateTaxOrFeeModal/index.tsx:54
+#: src/components/modals/CreateTaxOrFeeModal/index.tsx:55
 msgid "Create fee"
 msgstr "Create fee"
 
@@ -6034,7 +6050,7 @@ msgstr "Create schedule"
 msgid "Create seat map"
 msgstr "Create seat map"
 
-#: src/components/modals/CreateTaxOrFeeModal/index.tsx:54
+#: src/components/modals/CreateTaxOrFeeModal/index.tsx:55
 msgid "Create tax"
 msgstr "Create tax"
 
@@ -6539,7 +6555,7 @@ msgstr "delete"
 #: src/components/routes/event/OccurrencesTab/index.tsx:548
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:68
 #: src/components/routes/event/Questions/QuestionRow.tsx:197
-#: src/components/routes/settings/TaxesAndFees/index.tsx:71
+#: src/components/routes/settings/TaxesAndFees/index.tsx:76
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:245
 msgid "Delete"
 msgstr "Delete"
@@ -7390,7 +7406,7 @@ msgstr "Early bird"
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:57
 #: src/components/routes/event/Questions/QuestionRow.tsx:165
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:284
-#: src/components/routes/settings/TaxesAndFees/index.tsx:68
+#: src/components/routes/settings/TaxesAndFees/index.tsx:73
 #: src/components/routes/settings/Team/MemberRow.tsx:177
 #: src/ee/box-office/components/layouts/BoxOffice/CartPanel.tsx:147
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
@@ -9087,7 +9103,7 @@ msgstr "February"
 msgid "Fee"
 msgstr "Fee"
 
-#: src/components/modals/CreateTaxOrFeeModal/index.tsx:36
+#: src/components/modals/CreateTaxOrFeeModal/index.tsx:37
 msgid "Fee created"
 msgstr "Fee created"
 
@@ -9115,8 +9131,8 @@ msgstr "Fee updated"
 #: src/components/common/OrdersTable/index.tsx:298
 #: src/components/forms/ProductForm/index.tsx:497
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:54
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:88
-#: src/components/routes/settings/TaxesAndFees/index.tsx:126
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:97
+#: src/components/routes/settings/TaxesAndFees/index.tsx:131
 msgid "Fees"
 msgstr "Fees"
 
@@ -9142,8 +9158,8 @@ msgstr "Ferry schedule copied"
 #: src/components/common/OrderSummary/index.tsx:58
 #: src/components/forms/StripeCheckoutForm/index.tsx:199
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:106
-#: src/components/routes/product-widget/Payment/index.tsx:57
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:73
+#: src/components/routes/product-widget/Payment/index.tsx:59
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:79
 msgid "Ferry selections"
 msgstr "Ferry selections"
 
@@ -9464,15 +9480,15 @@ msgid "FPS proxy type"
 msgstr "FPS proxy type"
 
 #: src/components/common/AttendeeTicket/index.tsx:166
-#: src/components/common/Currency/index.tsx:88
+#: src/components/common/Currency/index.tsx:89
 #: src/components/common/Currency/index.tsx:128
 #: src/components/common/OrderSummary/index.tsx:71
 #: src/components/common/OrderSummary/index.tsx:124
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:160
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:170
 #: src/components/forms/ProductForm/index.tsx:296
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:157
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:229
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:166
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:243
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:37
 #: src/ee/box-office/components/layouts/BoxOffice/ProductTile.tsx:54
 #: src/ee/box-office/utilites/boxOfficeTender.ts:15
@@ -10542,15 +10558,15 @@ msgstr "In your identity provider, create a confidential OpenID Connect client t
 msgid "Inactive"
 msgstr "Inactive"
 
-#: src/components/common/Currency/index.tsx:52
+#: src/components/common/Currency/index.tsx:53
 msgid "incl. fees"
 msgstr "incl. fees"
 
-#: src/components/common/Currency/index.tsx:50
+#: src/components/common/Currency/index.tsx:51
 msgid "incl. fees & tax"
 msgstr "incl. fees & tax"
 
-#: src/components/common/Currency/index.tsx:52
+#: src/components/common/Currency/index.tsx:53
 msgid "incl. tax"
 msgstr "incl. tax"
 
@@ -11808,7 +11824,7 @@ msgstr "Max Messages / 24h"
 msgid "Max Recipients / Message"
 msgstr "Max Recipients / Message"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:67
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:76
 msgid "Maximum {cap} per order"
 msgstr "Maximum {cap} per order"
 
@@ -12447,7 +12463,7 @@ msgstr "Next, you'll add tickets and set up your event page."
 msgid "Next: {nextFormatted}"
 msgstr "Next: {nextFormatted}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:127
+#: src/components/routes/product-widget/Payment/index.tsx:144
 msgid "Next: how to pay"
 msgstr "Next: how to pay"
 
@@ -12456,7 +12472,7 @@ msgid "Next: payment"
 msgstr "Next: payment"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:660
-#: src/components/routes/product-widget/Payment/index.tsx:127
+#: src/components/routes/product-widget/Payment/index.tsx:144
 msgid "Next: review your order"
 msgstr "Next: review your order"
 
@@ -12880,7 +12896,7 @@ msgstr "No Paid Orders"
 msgid "No past events"
 msgstr "No past events"
 
-#: src/components/routes/product-widget/Payment/index.tsx:115
+#: src/components/routes/product-widget/Payment/index.tsx:132
 msgid "No payment methods are currently available. Please contact the event organizer for assistance."
 msgstr "No payment methods are currently available. Please contact the event organizer for assistance."
 
@@ -13037,7 +13053,7 @@ msgstr "No stage or room"
 msgid "No suggestions"
 msgstr "No suggestions"
 
-#: src/components/routes/settings/TaxesAndFees/index.tsx:106
+#: src/components/routes/settings/TaxesAndFees/index.tsx:111
 msgid "No taxes or fees yet"
 msgstr "No taxes or fees yet"
 
@@ -13499,13 +13515,21 @@ msgstr "Offers expire after {timeoutHours} hours."
 msgid "Offline"
 msgstr "Offline"
 
-#: src/components/routes/product-widget/Payment/index.tsx:105
+#: src/components/forms/TaxAndFeeForm/index.tsx:119
+msgid "Offline only"
+msgstr "Offline only"
+
+#: src/components/routes/product-widget/Payment/index.tsx:107
 msgid "Offline payment failed. Please try again or contact the event organizer."
 msgstr "Offline payment failed. Please try again or contact the event organizer."
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:138
 msgid "Offline Payments"
 msgstr "Offline Payments"
+
+#: src/components/routes/settings/TaxesAndFees/index.tsx:59
+msgid "Offline payments only"
+msgstr "Offline payments only"
 
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:187
 msgid "Okta domain"
@@ -13683,7 +13707,7 @@ msgstr "Online Event Details"
 msgid "Online ticket sales for events with reserved seating keep working."
 msgstr "Online ticket sales for events with reserved seating keep working."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:67
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:76
 msgid "Only {cap} available"
 msgstr "Only {cap} available"
 
@@ -14619,7 +14643,7 @@ msgstr "patrick@acme.com"
 msgid "Paused"
 msgstr "Paused"
 
-#: src/components/routes/product-widget/Payment/index.tsx:194
+#: src/components/routes/product-widget/Payment/index.tsx:213
 msgid "Pay"
 msgstr "Pay"
 
@@ -14631,15 +14655,15 @@ msgstr "Pay by"
 msgid "Pay by {0}"
 msgstr "Pay by {0}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:126
+#: src/components/routes/product-widget/Payment/index.tsx:143
 msgid "Pay for this order"
 msgstr "Pay for this order"
 
-#: src/components/routes/product-widget/Payment/index.tsx:161
+#: src/components/routes/product-widget/Payment/index.tsx:181
 msgid "Pay later"
 msgstr "Pay later"
 
-#: src/components/routes/product-widget/Payment/index.tsx:153
+#: src/components/routes/product-widget/Payment/index.tsx:172
 msgid "Pay now"
 msgstr "Pay now"
 
@@ -14647,7 +14671,7 @@ msgstr "Pay now"
 msgid "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
 msgstr "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:212
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:226
 msgid "Pay what you want"
 msgstr "Pay what you want"
 
@@ -14694,7 +14718,7 @@ msgstr "PayMe QR image URL"
 
 #: src/components/common/OrdersTable/index.tsx:314
 #: src/components/common/ProgressStepper/index.tsx:19
-#: src/components/routes/product-widget/Payment/index.tsx:127
+#: src/components/routes/product-widget/Payment/index.tsx:144
 msgid "Payment"
 msgstr "Payment"
 
@@ -14754,9 +14778,13 @@ msgstr "Payment link created"
 
 #: src/components/modals/ManageOrderModal/index.tsx:377
 #: src/components/routes/product-widget/OrderSummaryAndProducts/SubmitPaymentProof/index.tsx:65
-#: src/components/routes/product-widget/Payment/index.tsx:144
+#: src/components/routes/product-widget/Payment/index.tsx:162
 msgid "Payment method"
 msgstr "Payment method"
+
+#: src/components/forms/TaxAndFeeForm/index.tsx:121
+msgid "Payment method scope"
+msgstr "Payment method scope"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:153
 msgid "Payment Methods"
@@ -14844,7 +14872,7 @@ msgstr "Payment succeeded!"
 msgid "Payment Terms"
 msgstr "Payment Terms"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:52
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:58
 msgid "Payments not available"
 msgstr "Payments not available"
 
@@ -15138,7 +15166,7 @@ msgstr "Pin the widget to one date, or let visitors choose."
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:191
+#: src/components/routes/product-widget/Payment/index.tsx:210
 msgid "Place order"
 msgstr "Place order"
 
@@ -15280,7 +15308,7 @@ msgstr "Please pay {amount} for my registration for {0}. The payment details and
 msgid "Please provide an image."
 msgstr "Please provide an image."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:69
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
 msgid "Please restart the checkout process."
 msgstr "Please restart the checkout process."
 
@@ -15938,7 +15966,7 @@ msgstr "Rate"
 msgid "Rate limit exceeded. Please try again later."
 msgstr "Rate limit exceeded. Please try again later."
 
-#: src/components/routes/settings/TaxesAndFees/index.tsx:135
+#: src/components/routes/settings/TaxesAndFees/index.tsx:140
 msgid "Rates you can add to products. They're shared by every organizer and event in this account."
 msgstr "Rates you can add to products. They're shared by every organizer and event in this account."
 
@@ -16814,8 +16842,8 @@ msgstr "Retry Job"
 msgid "Return"
 msgstr "Return"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:55
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:73
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:61
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:79
 msgid "Return to Event"
 msgstr "Return to Event"
 
@@ -16881,7 +16909,7 @@ msgstr "Review events flagged as potential spam by the automated check"
 msgid "Review security settings"
 msgstr "Review security settings"
 
-#: src/components/routes/product-widget/Payment/index.tsx:126
+#: src/components/routes/product-widget/Payment/index.tsx:143
 msgid "Review the order, then choose how to pay"
 msgstr "Review the order, then choose how to pay"
 
@@ -18340,7 +18368,7 @@ msgstr "Set up the tickets you'll sell and their prices"
 msgid "Set up two-factor authentication"
 msgstr "Set up two-factor authentication"
 
-#: src/components/routes/settings/TaxesAndFees/index.tsx:108
+#: src/components/routes/settings/TaxesAndFees/index.tsx:113
 msgid "Set up VAT, sales tax or a booking fee once, then add it to any product."
 msgstr "Set up VAT, sales tax or a booking fee once, then add it to any product."
 
@@ -19067,7 +19095,7 @@ msgstr "Something that tells you where it's used, like \"Zapier\" or \"Website s
 #: src/components/routes/product-widget/CollectInformation/index.tsx:324
 #: src/components/routes/product-widget/CollectInformation/index.tsx:624
 #: src/components/routes/product-widget/CollectInformation/index.tsx:636
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:68
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:74
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
@@ -19112,7 +19140,7 @@ msgstr "Something went wrong. Please try again later."
 #: src/components/routes/my-tickets/index.tsx:264
 #: src/components/routes/oauth/Connect/index.tsx:65
 #: src/components/routes/oauth/Connect/index.tsx:72
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:69
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
 #: src/components/routes/product-widget/SelectProducts/index.tsx:383
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:79
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:30
@@ -19633,7 +19661,7 @@ msgstr "Stripe Not Connected"
 msgid "Stripe Payment ID"
 msgstr "Stripe Payment ID"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:53
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:59
 msgid "Stripe payments are not enabled for this event."
 msgstr "Stripe payments are not enabled for this event."
 
@@ -20005,7 +20033,7 @@ msgstr "Targeting attendees across {0} selected sessions."
 #: src/components/common/OrdersTable/index.tsx:297
 #: src/components/forms/TaxAndFeeForm/index.tsx:21
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:89
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:91
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:100
 msgid "Tax"
 msgstr "Tax"
 
@@ -20013,7 +20041,7 @@ msgstr "Tax"
 msgid "Tax collected grouped by tax type and event"
 msgstr "Tax collected grouped by tax type and event"
 
-#: src/components/modals/CreateTaxOrFeeModal/index.tsx:36
+#: src/components/modals/CreateTaxOrFeeModal/index.tsx:37
 msgid "Tax created"
 msgstr "Tax created"
 
@@ -20045,7 +20073,7 @@ msgstr "Tax updated"
 #: src/components/common/InlineOrderSummary/index.tsx:203
 #: src/components/forms/ProductForm/index.tsx:494
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:48
-#: src/components/routes/settings/TaxesAndFees/index.tsx:123
+#: src/components/routes/settings/TaxesAndFees/index.tsx:128
 msgid "Taxes"
 msgstr "Taxes"
 
@@ -20058,7 +20086,7 @@ msgid "Taxes & fees applied"
 msgstr "Taxes & fees applied"
 
 #: src/components/layouts/SettingsLayout/index.tsx:75
-#: src/components/routes/settings/TaxesAndFees/index.tsx:134
+#: src/components/routes/settings/TaxesAndFees/index.tsx:139
 msgid "Taxes and fees"
 msgstr "Taxes and fees"
 
@@ -20373,6 +20401,10 @@ msgstr "The maximum number of products for {0}is {1}"
 #: src/components/modals/DuplicateEventModal/index.tsx:230
 msgid "The new event keeps this event's repeat schedule. You can change its dates after duplicating."
 msgstr "The new event keeps this event's repeat schedule. You can change its dates after duplicating."
+
+#: src/components/routes/product-widget/Payment/index.tsx:185
+msgid "The order starts with the lower available total. Your total may change if you switch between card and offline payment."
+msgstr "The order starts with the lower available total. Your total may change if you switch between card and offline payment."
 
 #: src/components/layouts/Checkout/index.tsx:499
 msgid "The order was not paid in time, so the places are no longer held. Let {0} know so they can register again."
@@ -21061,6 +21093,11 @@ msgstr "This payment link has expired"
 msgid "This preview shows how your email will look with sample data. Actual emails will use real values."
 msgstr "This preview shows how your email will look with sample data. Actual emails will use real values."
 
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:195
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:265
+msgid "This price uses the lower available total. It may change if you switch between card and offline payment."
+msgstr "This price uses the lower available total. It may change if you switch between card and offline payment."
+
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:117
 msgid "This product cannot be deleted because it is associated with an order. You can hide it instead."
 msgstr "This product cannot be deleted because it is associated with an order. You can hide it instead."
@@ -21563,7 +21600,7 @@ msgstr "total"
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:99
 #: src/components/modals/ManageOrderModal/index.tsx:149
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:359
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:93
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:102
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:114
 msgid "Total"
 msgstr "Total"
@@ -21704,7 +21741,7 @@ msgstr "Try adjusting your filters to see more dates."
 #: src/components/routes/settings/Organizers/index.tsx:41
 #: src/components/routes/settings/Security/index.tsx:77
 #: src/components/routes/settings/Security/SignInMethods.tsx:160
-#: src/components/routes/settings/TaxesAndFees/index.tsx:87
+#: src/components/routes/settings/TaxesAndFees/index.tsx:92
 #: src/components/routes/settings/Team/index.tsx:232
 #: src/components/routes/sso/Callback/index.tsx:257
 #: src/ee/box-office/components/layouts/BoxOffice/CardTender.tsx:206
@@ -23808,7 +23845,7 @@ msgstr "You can override this for individual dates later."
 msgid "You can still manually offer tickets if needed."
 msgstr "You can still manually offer tickets if needed."
 
-#: src/components/forms/TaxAndFeeForm/index.tsx:115
+#: src/components/forms/TaxAndFeeForm/index.tsx:129
 msgid "You can still remove it from any product."
 msgstr "You can still remove it from any product."
 

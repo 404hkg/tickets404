@@ -9,7 +9,7 @@ import {useDeleteTaxOrFee} from "../../../../mutations/useDeleteTaxOrFee.ts";
 import {showError, showSuccess} from "../../../../utilites/notifications.tsx";
 import {confirmationDialog} from "../../../../utilites/confirmationDialog.tsx";
 import {formatCurrency} from "../../../../utilites/currency.ts";
-import {TaxAndFee, TaxAndFeeCalculationType, TaxAndFeeType} from "../../../../types.ts";
+import {PaymentMethodFeeScope, TaxAndFee, TaxAndFeeCalculationType, TaxAndFeeType} from "../../../../types.ts";
 import {CreateTaxOrFeeModal} from "../../../modals/CreateTaxOrFeeModal";
 import {EditTaxOrFeeModal} from "../../../modals/EditTaxOrFeeModal";
 import {SettingsPage, SettingsSection} from "../../../common/SettingsPage";
@@ -54,6 +54,11 @@ const TaxesAndFees = () => {
                     {!item.is_active && <span className={classes.tag}>{t`Inactive`}</span>}
                 </div>
                 {item.description && <div className={classes.itemDescription}>{item.description}</div>}
+                {item.type === TaxAndFeeType.Fee && item.payment_method_scope && item.payment_method_scope !== PaymentMethodFeeScope.All && (
+                    <div className={classes.itemDescription}>
+                        {item.payment_method_scope === PaymentMethodFeeScope.StripeOnly ? t`Card payments only` : t`Offline payments only`}
+                    </div>
+                )}
             </div>
             <div className={classes.rate}>{formatRate(item)}</div>
             {!isReadOnly && (

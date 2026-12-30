@@ -22,8 +22,10 @@ use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\DTO\TransitionOrderToOfflinePaymentPublicDTO;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
+use HiEvents\Services\Domain\Ferry\FerryPaymentIntentCancellationService;
 use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
 use HiEvents\Services\Domain\Order\OfflinePaymentDeadlineService;
+use HiEvents\Services\Domain\Order\OrderPaymentMethodPricingService;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
@@ -46,6 +48,8 @@ class TransitionOrderToOfflinePaymentHandler
         private readonly TransactionLockService $transactionLockService,
         private readonly FerryCheckoutService $ferryCheckoutService,
         private readonly OfflinePaymentDeadlineService $offlinePaymentDeadlineService,
+        private readonly OrderPaymentMethodPricingService $pricingService,
+        private readonly FerryPaymentIntentCancellationService $paymentIntentCancellationService,
     ) {}
 
     public function handle(TransitionOrderToOfflinePaymentPublicDTO $dto): OrderDomainObject
@@ -98,6 +102,9 @@ class TransitionOrderToOfflinePaymentHandler
                 tierDeadlines: $tierDeadlines,
                 holdHours: $eventSettings->getOfflinePaymentHoldHours(),
             );
+            $this->pricingService->reprice($order, PaymentProviders::OFFLINE);
+            $this->paymentIntentCancellationService->cancelForOrder($order->getId());
+
             $this->updateOrderStatuses($order->getId(), $paymentDueAt->toDateTimeString());
 
             $this->productQuantityUpdateService->updateQuantitiesFromOrder($order);
