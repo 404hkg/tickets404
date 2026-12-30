@@ -7,8 +7,11 @@ use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\Mail\BaseMail;
 use HiEvents\Mail\Concerns\ContainsEventContent;
 use HiEvents\Mail\Concerns\ProvidesEventContent;
+use HiEvents\Services\Domain\Ferry\FerryDeparture;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Mail\SentMessage;
+use Illuminate\Support\Facades\DB;
 
 class FerryWaitlistMail extends BaseMail implements ContainsEventContent
 {
@@ -43,6 +46,22 @@ class FerryWaitlistMail extends BaseMail implements ContainsEventContent
         };
 
         return new Envelope(replyTo: $this->eventSettings?->getSupportEmail(), subject: $subject);
+    }
+
+    public function send($mailer): ?SentMessage
+    {
+        if (in_array($this->type, ['OFFER', 'REMINDER'], true)) {
+            $sailing = DB::table('event_ferry_sailings')
+                ->join('events', 'events.id', '=', 'event_ferry_sailings.event_id')
+                ->where('event_ferry_sailings.id', $this->sailing->id)
+                ->whereNull('event_ferry_sailings.deleted_at')
+                ->first(['event_ferry_sailings.departs_at', 'events.timezone']);
+            if ($sailing === null || FerryDeparture::hasDeparted($sailing, $sailing->timezone ?: 'UTC')) {
+                return null;
+            }
+        }
+
+        return parent::send($mailer);
     }
 
     public function content(): Content
