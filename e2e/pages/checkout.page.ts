@@ -118,9 +118,13 @@ export class CheckoutPage {
 
   private async enableIndividualAttendeeDetails(): Promise<void> {
     await expect(this.surface.getByLabel(/^First Name/).first()).toBeVisible();
-    const individual = this.surface.getByLabel('Add individual names/emails for my group');
+    const individual = this.surface.getByLabel('Add names for each guest');
     if (await individual.count() && !await individual.isChecked()) {
       await individual.check();
+    }
+    const emails = this.surface.getByLabel("Send tickets to each guest's own email");
+    if (await emails.count() && !await emails.isChecked()) {
+      await emails.check();
     }
   }
 

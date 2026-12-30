@@ -36,11 +36,31 @@ for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
       await checkout.setFirstProductQuantity(2);
       await checkout.continueToCheckout();
       await checkout.fillOrderDetails({firstName: 'Ferry', lastName: 'Buyer', email: buyerEmail});
-      const individual = page.getByLabel('Add individual names/emails for my group');
+      const individual = page.getByLabel('Add names for each guest');
+      const individualEmails = page.getByLabel("Send tickets to each guest's own email");
       await expect(individual).not.toBeChecked();
+      await expect(individualEmails).toHaveCount(0);
       await expect(page.getByLabel(/^First Name/)).toHaveCount(1);
       if (mode !== 'buyer') {
         await individual.check();
+        await expect(individualEmails).not.toBeChecked();
+        await expect(page.getByLabel(/^Email Address/)).toHaveCount(1);
+        await expect(page.getByLabel(/^Confirm Email Address/)).toHaveCount(1);
+        if (mode === 'names') {
+          await individualEmails.check();
+          await page.getByLabel(/^Email Address/).nth(1).fill(guestEmails[0]);
+          await page.getByLabel(/^Confirm Email Address/).nth(1).fill(guestEmails[1]);
+          await individualEmails.uncheck();
+          await expect(page.getByLabel(/^Email Address/)).toHaveCount(1);
+        }
+        if (mode === 'emails') {
+          await individualEmails.check();
+          await individual.uncheck();
+          await expect(individualEmails).toHaveCount(0);
+          await individual.check();
+          await expect(individualEmails).not.toBeChecked();
+          await individualEmails.check();
+        }
         for (const [index, [first, last]] of [['Alex', 'Chan'], ['Sam', 'Lee']].entries()) {
           await page.getByLabel(/^First Name/).nth(index + 1).fill(first);
           await page.getByLabel(/^Last Name/).nth(index + 1).fill(last);
@@ -58,11 +78,23 @@ for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
       }
       await page.getByRole('radio', {name: /Group boat/}).nth(0).check();
       await page.getByRole('radio', {name: /Group boat/}).nth(1).check();
+      if (mode === 'emails') {
+        await page.getByLabel(/^Confirm Email Address/).nth(1).fill(guestEmails[1]);
+        await page.getByRole('button', {name: 'Complete Order'}).click();
+        await expect(page.getByText('Email addresses do not match')).toBeVisible();
+        await page.getByLabel(/^Confirm Email Address/).nth(1).fill(guestEmails[0]);
+      }
       const completed = page.waitForRequest(request => request.method() === 'PUT' && /\/public\/events\/\d+\/order\/[^/]+$/.test(new URL(request.url()).pathname));
       await checkout.completeFreeOrder();
       const payload = (await completed).postDataJSON();
       expect(payload.products.map((product: {questions: {response: {answer: string}}[]}) => product.questions[0].response.answer))
         .toEqual(['Vegetarian', 'Vegan']);
+      expect(payload.products.map((product: {first_name: string; last_name: string; email: string; email_confirmation: string}) =>
+        [product.first_name, product.last_name, product.email, product.email_confirmation]))
+        .toEqual(mode === 'buyer'
+          ? [['Ferry', 'Buyer', buyerEmail, buyerEmail], ['Ferry', 'Buyer', buyerEmail, buyerEmail]]
+          : [['Alex', 'Chan', mode === 'emails' ? guestEmails[0] : buyerEmail, mode === 'emails' ? guestEmails[0] : buyerEmail],
+            ['Sam', 'Lee', mode === 'emails' ? guestEmails[1] : buyerEmail, mode === 'emails' ? guestEmails[1] : buyerEmail]]);
       const response = await request.get(`events/${event.eventId}/ferry/sailings/${sailing.id}/bookings`);
       expect(response.ok(), await response.text()).toBeTruthy();
       const bookings = (await response.json()).data;
@@ -76,6 +108,77 @@ for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
       await request.dispose();
     });
   }
+}
+
+for (const mode of ['names', 'emails', 'emails-only'] as const) {
+  test(`preserves ${mode} when editing group ferry selections`, async ({page, api, account, playwright}) => {
+    const event = await createLiveEventWithPaidTicket(api, account.organizerId);
+    await enableOfflinePayments(api, event.eventId);
+    const request = await playwright.request.newContext({
+      baseURL: API_BASE_URL,
+      ignoreHTTPSErrors: true,
+      extraHTTPHeaders: {Authorization: ['Bearer', account.token].join(' '), Accept: 'application/json'},
+    });
+    const create = async (path: string, data: object) => {
+      const response = await request.post(`events/${event.eventId}/${path}`, {data});
+      expect(response.ok(), await response.text()).toBeTruthy();
+      return (await response.json()).data;
+    };
+    const pier = await create('ferry/piers', {name: 'North Pier', colour: '#123456', symbol: 'star'});
+    await create('ferry/sailings', {
+      direction: 'OUTBOUND', departs_at: '2030-07-01 10:00:00', departure_pier_id: pier.id,
+      arrival_label: 'Island', boat_name: 'Group boat', capacity: 2, staff_hold: 0, price: 0,
+    });
+    await request.dispose();
+
+    const buyerEmail = uniqueEmail('edit-buyer');
+    const guestEmails = [uniqueEmail('edit-alex'), uniqueEmail('edit-sam')];
+    const names = mode === 'emails-only' ? [['Ferry', 'Buyer'], ['Ferry', 'Buyer']] : [['Alex', 'Chan'], ['Sam', 'Lee']];
+    const checkout = new CheckoutPage(page);
+    await checkout.gotoPublicEvent(event.eventId, event.slug);
+    await checkout.setFirstProductQuantity(2);
+    await checkout.continueToCheckout();
+    await checkout.fillOrderDetails({firstName: 'Ferry', lastName: 'Buyer', email: buyerEmail});
+    const individual = page.getByLabel('Add names for each guest');
+    const individualEmails = page.getByLabel("Send tickets to each guest's own email");
+    await individual.check();
+    if (mode !== 'names') await individualEmails.check();
+    for (const [index, [first, last]] of names.entries()) {
+      await page.getByLabel(/^First Name/).nth(index + 1).fill(first);
+      await page.getByLabel(/^Last Name/).nth(index + 1).fill(last);
+      if (mode !== 'names') {
+        await page.getByLabel(/^Email Address/).nth(index + 1).fill(guestEmails[index]);
+        await page.getByLabel(/^Confirm Email Address/).nth(index + 1).fill(guestEmails[index]);
+      }
+    }
+    await page.getByRole('radio', {name: /Group boat/}).check();
+    await checkout.continueToPayment();
+    if (mode === 'names') {
+      await page.route(url => /\/public\/events\/\d+\/order\/[^/]+$/.test(url.pathname), async route => {
+        const response = await route.fetch();
+        const body = await response.json();
+        body.data.email = ` ${buyerEmail.toUpperCase()} `;
+        body.data.attendees[0].email = ` ${buyerEmail} `;
+        await route.fulfill({response, json: body});
+      });
+    }
+    await page.getByRole('link', {name: 'Change: Ferry selections'}).click();
+    await expect(individual).toBeChecked();
+    if (mode === 'names') {
+      await expect(page.getByLabel(/^Email Address/).first()).toHaveValue(buyerEmail.toUpperCase());
+      await expect(individualEmails).not.toBeChecked();
+      await expect(page.getByLabel(/^Email Address/)).toHaveCount(1);
+    } else {
+      await expect(individualEmails).toBeChecked();
+      for (const [index, email] of guestEmails.entries()) {
+        await expect(page.getByLabel(/^Email Address/).nth(index + 1)).toHaveValue(email);
+      }
+    }
+    for (const [index, [first, last]] of names.entries()) {
+      await expect(page.getByLabel(/^First Name/).nth(index + 1)).toHaveValue(first);
+      await expect(page.getByLabel(/^Last Name/).nth(index + 1)).toHaveValue(last);
+    }
+  });
 }
 
 test('defaults to shared ferry selection for one guest', async ({page, api, account, playwright}) => {

@@ -14,13 +14,14 @@ use HiEvents\Repository\Eloquent\Value\OrderAndDirection;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Resources\Order\OrderResource;
+use HiEvents\Services\Domain\Order\RefundProcessingFeeService;
 use Illuminate\Http\JsonResponse;
 
 class GetOrderAction extends BaseAction
 {
     private OrderRepositoryInterface $orderRepository;
 
-    public function __construct(OrderRepositoryInterface $orderRepository)
+    public function __construct(OrderRepositoryInterface $orderRepository, private readonly RefundProcessingFeeService $refundProcessingFeeService)
     {
         $this->orderRepository = $orderRepository;
     }
@@ -54,6 +55,8 @@ class GetOrderAction extends BaseAction
         if ($order === null) {
             throw new ResourceNotFoundException(__('Order not found'));
         }
+
+        $order->refundProcessingFee = $this->refundProcessingFeeService->forOrder($order);
 
         return $this->resourceResponse(OrderResource::class, $order);
     }

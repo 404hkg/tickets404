@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Domain\Order;
 
+use Brick\Money\Money;
 use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\Generated\OrderDomainObjectAbstract;
 use HiEvents\DomainObjects\OrderDomainObject;
@@ -43,7 +44,8 @@ class OfflineOrderRefundService
             amount: $refundedAmount,
         );
 
-        $refundStatus = $refundedAmount + $order->getTotalRefunded() >= $order->getTotalGross()
+        $refundStatus = $amount->getMoney()->plus(Money::of((string) $order->getTotalRefunded(), $order->getCurrency()))
+            ->isGreaterThanOrEqualTo(Money::of((string) $order->getTotalGross(), $order->getCurrency()))
             ? OrderRefundStatus::REFUNDED->name
             : OrderRefundStatus::PARTIALLY_REFUNDED->name;
 

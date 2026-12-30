@@ -3,7 +3,9 @@
 namespace HiEvents\Resources\Order;
 
 use HiEvents\DomainObjects\Enums\Permission;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\OrderDomainObject;
+use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\Resources\Attendee\AttendeeResource;
 use HiEvents\Resources\BaseResource;
 use HiEvents\Resources\Order\Invoice\InvoiceResource;
@@ -18,6 +20,9 @@ class OrderResource extends BaseResource
 {
     public function toArray(Request $request): array
     {
+        $attendeeCounts = $this->attendeeCounts();
+        $this->setOrderItemAttendeeCounts($attendeeCounts);
+
         return [
             'id' => $this->getId(),
             $this->mergeWhen($this->isPermitted(Permission::EDIT) && $this->isPermitted(Permission::VIEW_FINANCIALS), fn () => [
@@ -30,6 +35,7 @@ class OrderResource extends BaseResource
                 'ferry_total' => app(FerryCheckoutService::class)->totalForOrder($this->getId()),
                 'total_tax' => $this->getTotalTax(),
                 'total_fee' => $this->getTotalFee(),
+                'refund_processing_fee' => $this->when($this->refundProcessingFee !== null, $this->refundProcessingFee),
                 'total_refunded' => $this->getTotalRefunded(),
                 'taxes_and_fees_rollup' => $this->getTaxesAndFeesRollup(),
             ]),
@@ -66,6 +72,12 @@ class OrderResource extends BaseResource
             'offline_payment_note' => $this->getOfflinePaymentNote(),
             'promo_code' => $this->getPromoCode(),
             'event_id' => $this->getEventId(),
+            $this->mergeWhen($attendeeCounts !== null, fn () => [
+                /** @var int */
+                'active_attendees_count' => $attendeeCounts['active'],
+                /** @var int */
+                'cancelled_attendees_count' => $attendeeCounts['cancelled'],
+            ]),
             'order_items' => $this->when(
                 ! is_null($this->getOrderItems()),
                 fn () => OrderItemResource::collection($this->getOrderItems())
@@ -84,5 +96,88 @@ class OrderResource extends BaseResource
                 fn () => (new InvoiceResource($this->getLatestInvoice()))->toArray($request),
             ),
         ];
+    }
+
+    /**
+     * @return array{active: int, cancelled: int, by_item: array<string, array{active?: int, cancelled?: int}>}|null
+     */
+    private function attendeeCounts(): ?array
+    {
+        $attendees = $this->getAttendees();
+        if ($attendees === null) {
+            return null;
+        }
+
+        $counts = [
+            'active' => 0,
+            'cancelled' => 0,
+            'by_item' => [],
+        ];
+
+        foreach ($attendees as $attendee) {
+            if ($attendee->getDeletedAt() !== null) {
+                continue;
+            }
+
+            $status = match ($attendee->getStatus()) {
+                AttendeeStatus::CANCELLED->name => 'cancelled',
+                AttendeeStatus::ACTIVE->name, AttendeeStatus::AWAITING_PAYMENT->name => 'active',
+                default => null,
+            };
+
+            if ($status === null) {
+                continue;
+            }
+
+            $counts[$status]++;
+            $key = $this->attendeeGroupKey(
+                $attendee->getProductId(),
+                $attendee->getProductPriceId(),
+                $attendee->getEventOccurrenceId(),
+            );
+            $counts['by_item'][$key][$status] = ($counts['by_item'][$key][$status] ?? 0) + 1;
+        }
+
+        return $counts;
+    }
+
+    private function setOrderItemAttendeeCounts(?array $attendeeCounts): void
+    {
+        if ($attendeeCounts === null || $this->getOrderItems() === null) {
+            return;
+        }
+
+        $ticketItems = $this->getOrderItems()->filter(static fn ($orderItem) => $orderItem->getProductType() === ProductType::TICKET->name);
+
+        foreach ($this->getOrderItems()->reject(static fn ($orderItem) => $orderItem->getProductType() === ProductType::TICKET->name) as $orderItem) {
+            $orderItem->setAttendeeCounts(0, 0, $orderItem->getQuantity());
+        }
+
+        foreach ($ticketItems->groupBy(fn ($orderItem) => $this->attendeeGroupKey(
+            $orderItem->getProductId(),
+            $orderItem->getProductPriceId(),
+            $orderItem->getEventOccurrenceId(),
+        )) as $key => $items) {
+            $remainingActive = $attendeeCounts['by_item'][$key]['active'] ?? 0;
+            $remainingCancelled = $attendeeCounts['by_item'][$key]['cancelled'] ?? 0;
+            $items = $items->sortBy(static fn ($orderItem) => $orderItem->getId())->values();
+
+            foreach ($items as $index => $orderItem) {
+                $isLastItem = $index === $items->count() - 1;
+                $capacity = $orderItem->getQuantity();
+                $active = $isLastItem ? $remainingActive : min($remainingActive, $capacity);
+                $remainingActive -= $active;
+                $remainingCapacity = max($capacity - $active, 0);
+                $cancelled = $isLastItem ? $remainingCancelled : min($remainingCancelled, $remainingCapacity);
+                $remainingCancelled -= $cancelled;
+
+                $orderItem->setAttendeeCounts($active, $cancelled, $active);
+            }
+        }
+    }
+
+    private function attendeeGroupKey(int $productId, int $productPriceId, ?int $eventOccurrenceId): string
+    {
+        return $productId.':'.$productPriceId.':'.($eventOccurrenceId ?? 'null');
     }
 }

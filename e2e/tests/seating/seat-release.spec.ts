@@ -57,7 +57,7 @@ test.describe('releasing reserved seats', () => {
     await orders.goto(event.eventId);
     await orders.chooseRowAction(order.buyerEmail, 'Cancel order');
     await orders.confirmCancelOrder();
-    await expect(orders.rowByEmail(order.buyerEmail).getByText('Cancelled')).toBeVisible();
+    await expect(orders.rowByEmail(order.buyerEmail).getByText('Cancelled', { exact: true })).toBeVisible();
 
     await openPublicMap(page, event);
     await expect(publicSeat(page, A10)).toHaveAttribute('data-state', 'free');

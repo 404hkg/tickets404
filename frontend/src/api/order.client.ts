@@ -27,6 +27,10 @@ export interface FinaliseOrderPayload {
     products: (AttendeeDetails & {
         product_price_id: number | string,
         ferry_sailings?: Partial<Record<FerryDirection, number | null>>,
+        ferry_waitlist?: Partial<Record<FerryDirection, {
+            sailing_id: number;
+            preference: 'ANY_SINGLE_SEAT' | 'WHOLE_GROUP';
+        }>>,
     })[],
     community_rules?: {
         agreed_rule_ids: number[],
@@ -66,6 +70,12 @@ export interface CheckoutRequirements {
     };
 }
 
+export interface PublicFerryWaitlistJoinResponse {
+    id: number;
+    position: number;
+    leave_url: string;
+}
+
 export interface EditOrderPayload {
     first_name: string,
     last_name: string,
@@ -95,9 +105,14 @@ export interface ProductFormPayload {
 }
 
 export interface RefundOrderPayload {
-    amount: number;
+    amount?: number;
     notify_buyer: boolean;
     cancel_order: boolean;
+    refund_type?: 'FULL' | 'PARTIAL';
+    ticket_action?: 'KEEP_VALID' | 'VOID_SELECTED' | 'VOID_ALL';
+    attendee_ids?: number[];
+    request_id?: string;
+    include_processing_fee?: boolean;
 }
 
 export const orderClient = {
@@ -123,9 +138,10 @@ export const orderClient = {
         return response.data;
     },
 
-    cancel: async (eventId: IdParam, orderId: IdParam, refund?: boolean) => {
+    cancel: async (eventId: IdParam, orderId: IdParam, refund?: boolean, notifyBuyer?: boolean) => {
         const response = await api.post<GenericDataResponse<Order>>('events/' + eventId + '/orders/' + orderId + '/cancel', {
-            refund: refund ?? false
+            refund: refund ?? false,
+            ...(notifyBuyer !== undefined ? {notify_buyer: notifyBuyer} : {}),
         });
         return response.data;
     },
@@ -162,6 +178,26 @@ export const orderClient = {
 }
 
 export const orderClientPublic = {
+    ferryWaitlistSailings: async (eventId: number) => {
+        const response = await publicApi.get<GenericDataResponse<Record<FerryDirection, CheckoutSailing[]>>>(
+            `events/${eventId}/ferry/waitlist-sailings`
+        );
+        return response.data.data;
+    },
+
+    joinFerryWaitlist: async (
+        eventId: number,
+        sailingId: number,
+        attendeeShortIds: string[],
+        preference: 'ANY_SINGLE_SEAT' | 'WHOLE_GROUP',
+    ) => {
+        const response = await publicApi.post<GenericDataResponse<PublicFerryWaitlistJoinResponse>>(
+            `events/${eventId}/ferry/sailings/${sailingId}/waitlist`,
+            {attendee_short_ids: attendeeShortIds, preference}
+        );
+        return response.data.data;
+    },
+
     checkoutRequirements: async (eventId: number, orderShortId: string) => {
         const response = await publicApi.get<GenericDataResponse<CheckoutRequirements>>(
             `events/${eventId}/order/${orderShortId}/checkout-requirements`

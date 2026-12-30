@@ -124,6 +124,7 @@ class UpdateEventSettingsRequest extends BaseRequest
 
             // Self-service settings
             'allow_attendee_self_edit' => ['boolean'],
+            'resale_refund_include_processing_fee' => ['boolean'],
 
             // Occurrence display
             'show_available_occurrence_capacity' => ['boolean'],

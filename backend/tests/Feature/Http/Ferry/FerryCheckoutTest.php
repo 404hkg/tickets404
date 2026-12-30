@@ -13,7 +13,11 @@ use HiEvents\Services\Application\Handlers\Order\DTO\CreatedProductDataDTO;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Ferry\FerryService;
 use HiEvents\Services\Domain\Ferry\FerryTicketDetailsService;
+use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Tests\Feature\Support\InsertsRecurringEventRows;
@@ -90,6 +94,55 @@ class FerryCheckoutTest extends TestCase
         $this->assertSame(1, $service->requirements($this->eventId, $this->orderId)['sailings']['OUTBOUND'][0]['remaining_seats']);
     }
 
+    public function test_resubmission_preserves_released_bookings_when_changing_and_rebooking_a_sailing(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['capacity' => 1]);
+        $otherSailing = $this->createSailing(capacity: 1);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        $original = DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->first();
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        $this->assertSame($original->id, DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->value('id'));
+
+        $this->saveRequirements(['OUTBOUND' => $otherSailing]);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+
+        $bookings = DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->orderBy('id')->get();
+        $this->assertCount(3, $bookings);
+        $this->assertSame(['RELEASED', 'RELEASED', 'RESERVED'], $bookings->pluck('status')->all());
+        $this->assertEquals([$this->sailingId, $otherSailing, $this->sailingId], $bookings->pluck('ferry_sailing_id')->all());
+        $this->assertSame($original->id, $bookings[0]->id);
+        $this->assertSame(0, app(FerryCheckoutService::class)->requirements($this->eventId)['sailings']['OUTBOUND'][0]['remaining_seats']);
+    }
+
+    public function test_resubmission_refreshes_an_unfixed_price_without_replacing_the_booking(): void
+    {
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        $bookingId = DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->value('id');
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 5]);
+        DB::table('orders')->where('id', $this->orderId)->update(['total_gross' => 5]);
+
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+
+        $booking = DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->sole();
+        $this->assertSame($bookingId, $booking->id);
+        $this->assertEquals(5, $booking->price);
+    }
+
+    public function test_only_one_active_booking_per_attendee_and_direction_is_allowed(): void
+    {
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        $booking = (array) DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->first();
+        unset($booking['id']);
+        $booking['status'] = 'CONFIRMED';
+
+        try {
+            DB::transaction(fn () => DB::table('attendee_ferry_bookings')->insert($booking));
+            $this->fail('Expected the active booking uniqueness constraint');
+        } catch (QueryException $exception) {
+            $this->assertSame('23505', $exception->errorInfo[0]);
+        }
+    }
+
     public function test_full_sailing_is_rejected_and_offline_orders_hold_seats(): void
     {
         DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['capacity' => 1]);
@@ -104,6 +157,229 @@ class FerryCheckoutTest extends TestCase
         } catch (ValidationException $exception) {
             $this->assertSame('The selected ferry sailing is full.', $exception->errors()['products'][0]);
         }
+    }
+
+    public function test_active_waitlist_offers_are_excluded_from_public_capacity(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['capacity' => 2]);
+        $orderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        $attendeeId = (int) DB::table('attendees')->where('order_id', $orderId)->value('id');
+        $entryId = $this->insertWaitlistEntry($orderId, [$attendeeId], 'OFFERED', 1);
+        $this->insertWaitlistOffer($entryId, 'offered-token', 1, now()->addHours(12));
+
+        $snapshot = app(FerryWaitlistService::class)->capacitySnapshot($this->eventId, $this->sailingId);
+
+        $this->assertSame(2, $snapshot['bookable_capacity']);
+        $this->assertSame(1, $snapshot['active_booked_seats']);
+        $this->assertSame(1, $snapshot['active_waitlist_holds']);
+        $this->assertSame(0, $snapshot['public_available']);
+        $this->assertSame(
+            0,
+            app(FerryCheckoutService::class)->requirements($this->eventId)['sailings']['OUTBOUND'][0]['remaining_seats'],
+        );
+    }
+
+    public function test_expired_offer_stays_private_until_cascade_processing_releases_it(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['capacity' => 2]);
+        $orderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        $attendeeId = (int) DB::table('attendees')->where('order_id', $orderId)->value('id');
+        $entryId = $this->insertWaitlistEntry($orderId, [$attendeeId], 'OFFERED', 1);
+        $this->insertWaitlistOffer($entryId, 'pending-cascade-token', 1, now()->subMinute());
+
+        $waitlist = app(FerryWaitlistService::class);
+        $this->assertSame(0, $waitlist->capacitySnapshot($this->eventId, $this->sailingId)['public_available']);
+
+        $waitlist->processExpiredOffers();
+
+        $this->assertSame(1, $waitlist->capacitySnapshot($this->eventId, $this->sailingId)['public_available']);
+    }
+
+    public function test_expired_offer_cascades_and_late_guest_keeps_their_queue_position(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['capacity' => 1]);
+        $sourceSailingId = $this->createSailing(capacity: 3);
+        $firstOrderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        $secondOrderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        DB::table('attendee_ferry_bookings')
+            ->whereIn('order_id', [$firstOrderId, $secondOrderId])
+            ->update(['ferry_sailing_id' => $sourceSailingId]);
+        $firstAttendeeId = (int) DB::table('attendees')->where('order_id', $firstOrderId)->value('id');
+        $secondAttendeeId = (int) DB::table('attendees')->where('order_id', $secondOrderId)->value('id');
+        $firstEntryId = $this->insertWaitlistEntry($firstOrderId, [$firstAttendeeId], 'OFFERED', 1);
+        $secondEntryId = $this->insertWaitlistEntry($secondOrderId, [$secondAttendeeId], 'WAITING', 2);
+        $firstOfferId = $this->insertWaitlistOffer($firstEntryId, 'expired-token', 1, now()->subMinute());
+
+        app(FerryWaitlistService::class)->processExpiredOffers();
+
+        $secondOffer = DB::table('ferry_waitlist_offers')
+            ->where('ferry_waitlist_entry_id', $secondEntryId)
+            ->where('status', 'OFFERED')
+            ->first();
+        $this->assertNotNull($secondOffer);
+        $this->assertSame(0, app(FerryWaitlistService::class)->availableSeats($this->eventId, $this->sailingId));
+
+        $result = app(FerryWaitlistService::class)->processOfferAction(
+            'expired-token',
+            $this->eventId,
+            'claim',
+        );
+
+        $this->assertSame('MISSED', $result['status']);
+        $this->assertSame('EXPIRED_KEPT_FIRST', DB::table('ferry_waitlist_entries')->where('id', $firstEntryId)->value('status'));
+        $this->assertSame(1, DB::table('ferry_waitlist_entries')->where('id', $firstEntryId)->value('position'));
+        $this->assertSame('EXPIRED', DB::table('ferry_waitlist_offers')->where('id', $firstOfferId)->value('status'));
+        $this->assertSame('OFFERED', DB::table('ferry_waitlist_entries')->where('id', $secondEntryId)->value('status'));
+        $this->assertGreaterThan(now()->addHours(11), Carbon::parse($secondOffer->expires_at));
+    }
+
+    public function test_released_offer_cannot_be_claimed_from_its_old_link(): void
+    {
+        $orderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        $attendeeId = (int) DB::table('attendees')->where('order_id', $orderId)->value('id');
+        $entryId = $this->insertWaitlistEntry($orderId, [$attendeeId], 'OFFERED', 1);
+        $this->insertWaitlistOffer($entryId, 'released-token', 1, now()->addHours(12));
+
+        $waitlist = app(FerryWaitlistService::class);
+        $this->assertSame('LEFT', $waitlist->processOfferAction('released-token', $this->eventId, 'release')['status']);
+        $this->assertSame(
+            'UNAVAILABLE',
+            $waitlist->processOfferAction('released-token', $this->eventId, 'claim')['status'],
+        );
+        $this->assertSame('LEFT', DB::table('ferry_waitlist_entries')->where('id', $entryId)->value('status'));
+    }
+
+    public function test_checkout_retry_updates_a_waiting_entry_to_the_current_group_selection(): void
+    {
+        $sourceSailingId = $this->createSailing(capacity: 3);
+        $orderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        DB::table('attendee_ferry_bookings')->where('order_id', $orderId)->update(['ferry_sailing_id' => $sourceSailingId]);
+        $attendeeIds = DB::table('attendees')->where('order_id', $orderId)->pluck('id')->map(fn ($id) => (int) $id)->all();
+        $this->insertAttendee($orderId, $this->productId, $this->priceId, $this->occurrenceId);
+        $staleAttendeeId = (int) DB::table('attendees')->where('order_id', $orderId)->orderByDesc('id')->value('id');
+        $entryId = $this->insertWaitlistEntry($orderId, [$staleAttendeeId], 'WAITING', 1);
+
+        app(FerryWaitlistService::class)->joinFromCheckout(
+            $this->eventId,
+            $this->sailingId,
+            $orderId,
+            $attendeeIds,
+            'WHOLE_GROUP',
+        );
+
+        $entry = DB::table('ferry_waitlist_entries')->where('id', $entryId)->first();
+        $this->assertSame(json_encode($attendeeIds), $entry->attendee_ids);
+        $this->assertSame('WHOLE_GROUP', $entry->preference);
+    }
+
+    public function test_claim_moves_the_booking_and_releases_the_previous_sailing(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['capacity' => 1]);
+        $sourceSailingId = $this->createSailing(capacity: 3);
+        $orderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        DB::table('attendee_ferry_bookings')->where('order_id', $orderId)->update(['ferry_sailing_id' => $sourceSailingId]);
+        $attendee = DB::table('attendees')->where('order_id', $orderId)->first();
+        $entryId = $this->insertWaitlistEntry($orderId, [(int) $attendee->id], 'OFFERED', 1);
+        $this->insertWaitlistOffer($entryId, 'claim-token', 1, now()->addHours(12), [(int) $attendee->id]);
+
+        $result = app(FerryWaitlistService::class)->processOfferAction(
+            'claim-token',
+            $this->eventId,
+            'claim',
+            [$attendee->short_id],
+        );
+
+        $this->assertSame('CLAIMED', $result['status']);
+        $this->assertSame($this->sailingId, (int) DB::table('attendee_ferry_bookings')->where('order_id', $orderId)->value('ferry_sailing_id'));
+        $this->assertSame('CLAIMED', DB::table('ferry_waitlist_entries')->where('id', $entryId)->value('status'));
+        $this->assertSame('CLAIMED', DB::table('ferry_waitlist_offers')->where('ferry_waitlist_entry_id', $entryId)->value('status'));
+        $this->assertSame(3, app(FerryWaitlistService::class)->capacitySnapshot($this->eventId, $sourceSailingId)['public_available']);
+    }
+
+    public function test_whole_group_waits_until_all_group_seats_are_available(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['capacity' => 1]);
+        $sourceSailingId = $this->createSailing(capacity: 3);
+        $orderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        DB::table('attendee_ferry_bookings')->where('order_id', $orderId)->update(['ferry_sailing_id' => $sourceSailingId]);
+        $this->insertAttendee($orderId, $this->productId, $this->priceId, $this->occurrenceId);
+        $secondAttendeeId = (int) DB::table('attendees')->where('order_id', $orderId)->orderByDesc('id')->value('id');
+        DB::table('attendee_ferry_bookings')->insert([
+            'event_id' => $this->eventId,
+            'order_id' => $orderId,
+            'attendee_id' => $secondAttendeeId,
+            'direction' => 'OUTBOUND',
+            'ferry_sailing_id' => $sourceSailingId,
+            'price' => 0,
+            'status' => 'RESERVED',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        $attendeeIds = DB::table('attendees')->where('order_id', $orderId)->pluck('id')->map(fn ($id) => (int) $id)->all();
+        $entryId = $this->insertWaitlistEntry($orderId, $attendeeIds, 'WAITING', 1, 'WHOLE_GROUP');
+
+        $waitlist = app(FerryWaitlistService::class);
+        $waitlist->processAvailableSeats($this->eventId, $this->sailingId);
+        $this->assertSame(0, DB::table('ferry_waitlist_offers')->where('ferry_waitlist_entry_id', $entryId)->count());
+
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['capacity' => 2]);
+        $waitlist->processAvailableSeats($this->eventId, $this->sailingId);
+
+        $offer = DB::table('ferry_waitlist_offers')->where('ferry_waitlist_entry_id', $entryId)->first();
+        $this->assertNotNull($offer);
+        $this->assertSame(2, (int) $offer->held_seats);
+    }
+
+    public function test_second_missed_offer_pauses_entry_and_rejoin_resets_it_at_back_of_queue(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['capacity' => 1]);
+        $sourceSailingId = $this->createSailing(capacity: 3);
+        $orderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        DB::table('attendee_ferry_bookings')->where('order_id', $orderId)->update(['ferry_sailing_id' => $sourceSailingId]);
+        $attendeeId = (int) DB::table('attendees')->where('order_id', $orderId)->value('id');
+        $entryId = $this->insertWaitlistEntry($orderId, [$attendeeId], 'WAITING', 1);
+        $waitlist = app(FerryWaitlistService::class);
+
+        $waitlist->processAvailableSeats($this->eventId, $this->sailingId);
+        DB::table('ferry_waitlist_offers')->where('ferry_waitlist_entry_id', $entryId)->where('status', 'OFFERED')
+            ->update(['expires_at' => now()->subMinute()]);
+        $waitlist->processExpiredOffers();
+        $this->assertSame('EXPIRED_KEPT_FIRST', DB::table('ferry_waitlist_entries')->where('id', $entryId)->value('status'));
+
+        $waitlist->processAvailableSeats($this->eventId, $this->sailingId);
+        DB::table('ferry_waitlist_offers')->where('ferry_waitlist_entry_id', $entryId)->where('status', 'OFFERED')
+            ->update(['expires_at' => now()->subMinute()]);
+        $waitlist->processExpiredOffers();
+        $this->assertSame('PAUSED', DB::table('ferry_waitlist_entries')->where('id', $entryId)->value('status'));
+
+        $secondOrderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        DB::table('attendee_ferry_bookings')->where('order_id', $secondOrderId)->update(['ferry_sailing_id' => $sourceSailingId]);
+        $secondAttendeeId = (int) DB::table('attendees')->where('order_id', $secondOrderId)->value('id');
+        $secondEntryId = $this->insertWaitlistEntry($secondOrderId, [$secondAttendeeId], 'WAITING', 2);
+
+        $result = $waitlist->rejoin('manage-'.$orderId, $this->eventId);
+
+        $this->assertSame(2, $result['position']);
+        $this->assertSame(0, DB::table('ferry_waitlist_entries')->where('id', $entryId)->value('missed_offers_count'));
+        $this->assertSame('WAITING', DB::table('ferry_waitlist_entries')->where('id', $entryId)->value('status'));
+        $this->assertSame('OFFERED', DB::table('ferry_waitlist_entries')->where('id', $secondEntryId)->value('status'));
+    }
+
+    public function test_offer_reminder_is_recorded_only_once(): void
+    {
+        $orderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        $attendeeId = (int) DB::table('attendees')->where('order_id', $orderId)->value('id');
+        $entryId = $this->insertWaitlistEntry($orderId, [$attendeeId], 'OFFERED', 1);
+        $offerId = $this->insertWaitlistOffer($entryId, 'reminder-token', 1, now()->addMinutes(110));
+
+        $service = app(FerryWaitlistService::class);
+        $service->processExpiredOffers();
+        $sentAt = DB::table('ferry_waitlist_offers')->where('id', $offerId)->value('reminder_sent_at');
+        $this->assertNotNull($sentAt);
+
+        $service->processExpiredOffers();
+
+        $this->assertSame($sentAt, DB::table('ferry_waitlist_offers')->where('id', $offerId)->value('reminder_sent_at'));
     }
 
     public function test_expired_cancelled_and_refunded_orders_release_bookings(): void
@@ -503,5 +779,50 @@ class FerryCheckoutTest extends TestCase
         ]);
 
         return $orderId;
+    }
+
+    private function insertWaitlistEntry(
+        int $orderId,
+        array $attendeeIds,
+        string $status,
+        int $position,
+        string $preference = 'ANY_SINGLE_SEAT',
+    ): int {
+        $manageToken = 'manage-'.$orderId;
+
+        return DB::table('ferry_waitlist_entries')->insertGetId([
+            'event_id' => $this->eventId,
+            'ferry_sailing_id' => $this->sailingId,
+            'order_id' => $orderId,
+            'attendee_ids' => json_encode($attendeeIds),
+            'email' => 'guest@example.test',
+            'token_hash' => hash('sha256', $manageToken),
+            'manage_token_encrypted' => Crypt::encryptString($manageToken),
+            'preference' => $preference,
+            'status' => $status,
+            'position' => $position,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+    }
+
+    private function insertWaitlistOffer(
+        int $entryId,
+        string $token,
+        int $heldSeats,
+        \DateTimeInterface $expiresAt,
+        array $attendeeIds = [],
+    ): int {
+        return DB::table('ferry_waitlist_offers')->insertGetId([
+            'ferry_waitlist_entry_id' => $entryId,
+            'token_hash' => hash('sha256', $token),
+            'token_encrypted' => Crypt::encryptString($token),
+            'held_seats' => $heldSeats,
+            'attendee_ids' => json_encode($attendeeIds),
+            'status' => 'OFFERED',
+            'expires_at' => $expiresAt,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
     }
 }

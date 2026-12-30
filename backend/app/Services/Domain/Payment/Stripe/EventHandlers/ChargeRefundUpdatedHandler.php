@@ -15,6 +15,7 @@ use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRefundRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\Interfaces\StripePaymentsRepositoryInterface;
+use HiEvents\Services\Application\Handlers\Order\GroupRefundOrderHandler;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsRefundService;
 use HiEvents\Services\Domain\Payment\Stripe\StripePaymentIntentRefundService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
@@ -41,6 +42,7 @@ class ChargeRefundUpdatedHandler
         private readonly TransactionLockService $transactionLockService,
         private readonly EventRepositoryInterface $eventRepository,
         private readonly Mailer $mailer,
+        private readonly GroupRefundOrderHandler $groupRefundOrderHandler,
     ) {}
 
     /**
@@ -88,6 +90,7 @@ class ChargeRefundUpdatedHandler
 
             if ($refund->status !== Refund::STATUS_SUCCEEDED) {
                 $this->handleFailure($refund, $order);
+                $this->completeGroupRefund($refund, $order, false);
 
                 return;
             }
@@ -99,6 +102,7 @@ class ChargeRefundUpdatedHandler
             $this->updateOrderStatus($order, $refundedAmount);
             $this->updateEventStatistics($order, $refundedMoney);
             $this->createOrderRefund($refund, $order, $refundedAmount);
+            $this->completeGroupRefund($refund, $order, true);
 
             if ($this->wasBuyerNotificationRequested($refund) && $order->getEmail() !== null) {
                 $this->notifyBuyer($order, $refundedMoney);
@@ -118,6 +122,14 @@ class ChargeRefundUpdatedHandler
                 ),
             );
         });
+    }
+
+    private function completeGroupRefund(Refund $refund, OrderDomainObject $order, bool $succeeded): void
+    {
+        $requestId = $refund->metadata[StripePaymentIntentRefundService::REQUEST_METADATA_KEY] ?? null;
+        if (is_string($requestId) && $requestId !== '') {
+            $this->groupRefundOrderHandler->handleStripeResult($order, $requestId, $succeeded);
+        }
     }
 
     private function lockOrder(int $orderId): void

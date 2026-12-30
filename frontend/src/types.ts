@@ -729,6 +729,7 @@ export interface EventSettings {
 
     // Platform fee settings
     pass_platform_fee_to_buyer?: boolean;
+    resale_refund_include_processing_fee?: boolean;
 
     // Self-service settings
     allow_attendee_self_edit?: boolean;
@@ -1470,12 +1471,15 @@ export interface Order {
     has_ferry_bookings?: boolean;
     total_tax: number;
     total_fee: number;
+    refund_processing_fee?: number | null;
     total_gross: number;
     total_gross_after_refund: number;
     total_refunded: number;
     is_expired: boolean;
     order_items?: OrderItem[];
     attendees?: Attendee[];
+    active_attendees_count?: number;
+    cancelled_attendees_count?: number;
     created_at: string;
     currency: string;
     status: 'RESERVED' | 'CANCELLED' | 'COMPLETED' | 'AWAITING_OFFLINE_PAYMENT' | 'ABANDONED';
@@ -1524,6 +1528,9 @@ export interface OrderItem {
     price_before_discount?: number;
     price: number;
     quantity: number;
+    active_item_count?: number;
+    active_attendees_count?: number;
+    cancelled_attendees_count?: number;
     total_gross?: number;
     event_occurrence_id?: number;
     event_occurrence?: EventOccurrence;

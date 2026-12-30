@@ -105,7 +105,7 @@ msgstr "{0} 預設"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "已送達 {0} · 已開啟 {1} · 已點擊 {2} · 已退回 {3}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:186
+#: src/components/routes/product-widget/Payment/index.tsx:195
 msgid "{0} due after you place your order"
 msgstr "下單後需支付 {0}"
 
@@ -154,7 +154,7 @@ msgstr "{0} 標誌"
 msgid "{0} must now sign in with {providerName}"
 msgstr "{0} 現在必須使用 {providerName} 登入"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:883
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1002
 msgid "{0} of {1}"
 msgstr "{0}/{1}"
 
@@ -243,7 +243,7 @@ msgstr "已將 {0} 個座位移至其他價位區"
 msgid "{0} seats released for sale"
 msgstr "已釋放 {0} 個座位供銷售"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:97
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:145
 msgid "{0} seats remaining"
 msgstr "尚餘 {0} 個座位"
 
@@ -275,7 +275,7 @@ msgstr "{0} 個已售"
 msgid "{0} standing"
 msgstr "{0} 個企位"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:750
+#: src/components/routes/product-widget/CollectInformation/index.tsx:859
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:93
 msgid "{0} tickets"
 msgstr "{0}張門票"
@@ -830,7 +830,7 @@ msgstr "尚需選擇 1 個座位"
 msgid "1 slot"
 msgstr "1 個時段"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:749
+#: src/components/routes/product-widget/CollectInformation/index.tsx:858
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:92
 msgid "1 ticket"
 msgstr "1張門票"
@@ -1025,7 +1025,7 @@ msgstr "放棄銷售"
 msgid "Abandon this sale? A card payment waiting on the reader is cancelled, and its tickets and seats are released."
 msgstr "放棄此銷售？讀卡機上等待中的拍卡付款將被取消，其門票和座位將被釋放。"
 
-#: src/components/common/OrdersTable/index.tsx:384
+#: src/components/common/OrdersTable/index.tsx:390
 msgid "Abandoned"
 msgstr "已放棄"
 
@@ -1228,7 +1228,7 @@ msgstr "需要操作：需提供增值稅資料"
 #: src/components/common/AdminEventsTable/index.tsx:114
 #: src/components/common/AffiliateTable/index.tsx:170
 #: src/components/common/EntityActions/index.tsx:28
-#: src/components/common/OrdersTable/index.tsx:393
+#: src/components/common/OrdersTable/index.tsx:399
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:548
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:555
 #: src/components/common/WaitlistTable/index.tsx:57
@@ -1263,10 +1263,11 @@ msgstr "激活日期"
 #: src/components/common/EmailTemplateSettings/EmailTemplateSettingsBase.tsx:280
 #: src/components/forms/AffiliateForm/index.tsx:21
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:19
+#: src/components/modals/ManageOrderModal/index.tsx:127
 #: src/components/modals/ProductPurchasesModal/index.tsx:246
 #: src/components/routes/event/attendees.tsx:30
-#: src/components/routes/event/CommunityRules/index.tsx:80
-#: src/components/routes/event/CommunityRules/index.tsx:177
+#: src/components/routes/event/CommunityRules/index.tsx:91
+#: src/components/routes/event/CommunityRules/index.tsx:191
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:217
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:20
 #: src/components/routes/organizer/Payments/CapabilityList.tsx:57
@@ -1398,11 +1399,11 @@ msgstr "添加有關與會者的任何備註。這些將不會對與會者可見
 msgid "Add any notes about the attendee..."
 msgstr "添加有關與會者的任何備註..."
 
-#: src/components/modals/ManageOrderModal/index.tsx:301
+#: src/components/modals/ManageOrderModal/index.tsx:307
 msgid "Add any notes about the order. These will not be visible to the customer."
 msgstr "添加關於訂單的備註。這些信息不會對客户可見。"
 
-#: src/components/modals/ManageOrderModal/index.tsx:305
+#: src/components/modals/ManageOrderModal/index.tsx:311
 msgid "Add any notes about the order..."
 msgstr "添加關於訂單的備註..."
 
@@ -1475,10 +1476,6 @@ msgstr "新增活動詳情"
 msgid "Add follow-up question"
 msgstr "新增後續問題"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:716
-msgid "Add individual names/emails for my group"
-msgstr "為我的團體新增每位成員的姓名和電郵"
-
 #: src/components/routes/event/Lineup/ProfileLinksField.tsx:63
 msgid "Add link"
 msgstr "新增連結"
@@ -1493,6 +1490,10 @@ msgstr "新增地點"
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1067
 msgid "Add multiple times if you run several sessions per day."
 msgstr "如果一天舉辦多個場次，可新增多個時間。"
+
+#: src/components/routes/product-widget/CollectInformation/index.tsx:732
+msgid "Add names for each guest"
+msgstr "新增每位賓客的姓名"
 
 #: src/ee/sso/components/SingleSignOn/AccessSettings.tsx:84
 #: src/ee/sso/components/SingleSignOn/AccessSettings.tsx:94
@@ -1520,8 +1521,8 @@ msgstr "新增人員"
 msgid "Add photos"
 msgstr "新增相片"
 
-#: src/components/routes/event/Ferries/index.tsx:47
-#: src/components/routes/event/Ferries/index.tsx:240
+#: src/components/routes/event/Ferries/index.tsx:48
+#: src/components/routes/event/Ferries/index.tsx:252
 msgid "Add Pier"
 msgstr "新增碼頭"
 
@@ -1544,13 +1545,13 @@ msgstr "新增問題"
 msgid "Add reader"
 msgstr "新增讀卡機"
 
-#: src/components/routes/event/CommunityRules/index.tsx:63
-#: src/components/routes/event/CommunityRules/index.tsx:171
+#: src/components/routes/event/CommunityRules/index.tsx:70
+#: src/components/routes/event/CommunityRules/index.tsx:183
 msgid "Add rule"
 msgstr "新增規則"
 
-#: src/components/routes/event/Ferries/index.tsx:114
-#: src/components/routes/event/Ferries/index.tsx:265
+#: src/components/routes/event/Ferries/index.tsx:122
+#: src/components/routes/event/Ferries/index.tsx:277
 msgid "Add Sailing"
 msgstr "新增航班"
 
@@ -1708,7 +1709,7 @@ msgstr "附加信息"
 #: src/components/common/LocationsTable/index.tsx:113
 #: src/components/common/OrderDetails/index.tsx:122
 #: src/components/forms/QuestionForm/questionTypes.ts:31
-#: src/components/modals/ManageOrderModal/index.tsx:210
+#: src/components/modals/ManageOrderModal/index.tsx:216
 #: src/components/routes/organizer/Settings/index.tsx:51
 #: src/components/routes/organizer/Settings/Sections/AddressSettings/index.tsx:103
 msgid "Address"
@@ -1720,8 +1721,8 @@ msgstr "地址第 1 行"
 
 #: src/components/common/LocationPicker/index.tsx:237
 #: src/components/modals/LocationEditModal/index.tsx:144
-#: src/components/routes/product-widget/CollectInformation/index.tsx:674
-#: src/components/routes/product-widget/CollectInformation/index.tsx:675
+#: src/components/routes/product-widget/CollectInformation/index.tsx:782
+#: src/components/routes/product-widget/CollectInformation/index.tsx:783
 msgid "Address Line 1"
 msgstr "地址 1"
 
@@ -1731,8 +1732,8 @@ msgstr "地址第 2 行"
 
 #: src/components/common/LocationPicker/index.tsx:242
 #: src/components/modals/LocationEditModal/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:679
-#: src/components/routes/product-widget/CollectInformation/index.tsx:680
+#: src/components/routes/product-widget/CollectInformation/index.tsx:787
+#: src/components/routes/product-widget/CollectInformation/index.tsx:788
 msgid "Address Line 2"
 msgstr "地址第 2 行"
 
@@ -1888,7 +1889,6 @@ msgid "All areas"
 msgstr "所有區域"
 
 #: src/components/common/MessageList/index.tsx:29
-#: src/components/routes/product-widget/CollectInformation/index.tsx:656
 msgid "All attendees"
 msgstr "所有參與者"
 
@@ -2067,7 +2067,7 @@ msgstr "允許客戶在該產品售罄時加入候補名單。客戶加入的是
 msgid "Allow discounts"
 msgstr "允許折扣"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:141
+#: src/components/routes/event/Ferries/BookingsModal.tsx:143
 msgid "Allow overbooking"
 msgstr "允許超額預訂"
 
@@ -2102,11 +2102,11 @@ msgstr "已有帳戶？<0>{0}</0>"
 msgid "Already in"
 msgstr "已新增"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:38
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:48
 msgid "Already paid?"
 msgstr "已經付款？"
 
-#: src/components/modals/RefundOrderModal/index.tsx:93
+#: src/components/modals/RefundOrderModal/index.tsx:211
 msgid "Already Refunded"
 msgstr "已退款"
 
@@ -2118,11 +2118,7 @@ msgstr "已安排"
 msgid "Already use Stripe on another organizer? Reuse that connection."
 msgstr "已在其他主辦方使用 Stripe？可重用該連線。"
 
-#: src/components/modals/RefundOrderModal/index.tsx:141
-msgid "Also cancel this order"
-msgstr "同時取消此訂單"
-
-#: src/components/modals/CancelOrderModal/index.tsx:75
+#: src/components/modals/CancelOrderModal/index.tsx:81
 msgid "Also refund this order"
 msgstr "同時退款此訂單"
 
@@ -2164,7 +2160,7 @@ msgstr "上午/下午"
 msgid "Amazing, Event, Keywords..."
 msgstr "令人驚歎, 活動, 關鍵詞..."
 
-#: src/components/common/OrdersTable/index.tsx:281
+#: src/components/common/OrdersTable/index.tsx:287
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:213
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:69
 msgid "Amount"
@@ -2230,7 +2226,7 @@ msgstr "顯示在突出產品上的可選訊息，例如「熱賣中 🔥」或�
 msgid "An organizer gives access to all of its events, including new ones."
 msgstr "選擇主辦方即可存取其所有活動，包括新建立的活動。"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:72
+#: src/components/forms/StripeCheckoutForm/index.tsx:97
 msgid "An unexpected error occurred."
 msgstr "出現意外錯誤。"
 
@@ -2343,6 +2339,10 @@ msgstr "產品持有者的任何查詢都將發送到此電子郵件地址。此
 #: src/components/common/CapacityHelp/index.tsx:151
 msgid "Any single date can differ: change its capacity in Edit Date, or a ticket's per-date quantity on that date's Products tab."
 msgstr "任何單一日期都可以不同：在「編輯日期」中更改其容量，或在該日期的「產品」分頁中更改某種票的每日數量。"
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:48
+msgid "Any single seat"
+msgstr ""
 
 #: src/components/common/WidgetEditor/installGuides.ts:31
 msgid "Any website (HTML)"
@@ -2728,27 +2728,27 @@ msgstr "區域設定"
 msgid "Areas"
 msgstr "區域"
 
-#: src/components/routes/event/Ferries/index.tsx:104
+#: src/components/routes/event/Ferries/index.tsx:105
 msgid "Arrival must not be before departure"
 msgstr "抵達時間不可早於出發時間"
 
-#: src/components/routes/event/Ferries/index.tsx:143
+#: src/components/routes/event/Ferries/index.tsx:152
 msgid "Arrival pier"
 msgstr "抵達碼頭"
 
-#: src/components/routes/event/Ferries/index.tsx:145
+#: src/components/routes/event/Ferries/index.tsx:154
 msgid "Arrival time"
 msgstr "抵達時間"
 
 #: src/components/common/AttendeeTicket/index.tsx:140
 #: src/components/common/AttendeeTicket/index.tsx:153
-#: src/components/routes/event/Ferries/BookingsModal.tsx:73
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
-#: src/components/routes/event/Ferries/index.tsx:146
-#: src/components/routes/event/Ferries/index.tsx:277
-#: src/components/routes/event/Ferries/index.tsx:278
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:85
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:89
+#: src/components/routes/event/Ferries/BookingsModal.tsx:75
+#: src/components/routes/event/Ferries/index.tsx:155
+#: src/components/routes/event/Ferries/index.tsx:289
+#: src/components/routes/event/Ferries/index.tsx:290
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:133
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:137
 msgid "Arriving at"
 msgstr "抵達地點"
 
@@ -2871,7 +2871,7 @@ msgstr "位參加者"
 
 #: src/components/common/AttendeeTicket/index.tsx:101
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:98
-#: src/components/routes/product-widget/CollectInformation/index.tsx:780
+#: src/components/routes/product-widget/CollectInformation/index.tsx:889
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:365
 msgid "Attendee"
 msgstr "參加者"
@@ -2958,11 +2958,13 @@ msgstr "位參加者"
 #: src/components/common/StatBoxes/index.tsx:75
 #: src/components/layouts/Event/index.tsx:152
 #: src/components/modals/ManageOccurrenceModal/index.tsx:179
-#: src/components/modals/ManageOrderModal/index.tsx:336
+#: src/components/modals/ManageOrderModal/index.tsx:127
+#: src/components/modals/ManageOrderModal/index.tsx:342
 #: src/components/routes/admin/Dashboard/index.tsx:367
 #: src/components/routes/admin/Messages/index.tsx:90
 #: src/components/routes/admin/Messages/index.tsx:139
 #: src/components/routes/event/attendees.tsx:206
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:35
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:61
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:61
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:122
@@ -3045,11 +3047,11 @@ msgid "available"
 msgstr "可用"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:169
-#: src/components/routes/event/Ferries/index.tsx:284
+#: src/components/routes/event/Ferries/index.tsx:297
 msgid "Available"
 msgstr "可用"
 
-#: src/components/common/AttendeeTicket/index.tsx:190
+#: src/components/common/AttendeeTicket/index.tsx:191
 msgid "Available once payment completes"
 msgstr "付款完成後可使用"
 
@@ -3057,7 +3059,7 @@ msgstr "付款完成後可使用"
 msgid "Available times on {dayName}"
 msgstr "{dayName}的可選時間"
 
-#: src/components/modals/RefundOrderModal/index.tsx:100
+#: src/components/modals/RefundOrderModal/index.tsx:215
 msgid "Available to Refund"
 msgstr "可退款"
 
@@ -3096,7 +3098,7 @@ msgstr "等待付款"
 
 #: src/components/common/AttendeeStatusBadge/index.tsx:29
 #: src/components/common/AttendeeTable/index.tsx:280
-#: src/components/common/OrdersTable/index.tsx:366
+#: src/components/common/OrdersTable/index.tsx:372
 #: src/components/common/OrderStatusBadge/index.tsx:10
 #: src/components/routes/event/attendees.tsx:32
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:69
@@ -3128,11 +3130,11 @@ msgstr "返回"
 msgid "Back to Accounts"
 msgstr "返回帳戶"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:459
-#: src/components/routes/product-widget/CollectInformation/index.tsx:489
-#: src/components/routes/product-widget/CollectInformation/index.tsx:518
-#: src/components/routes/product-widget/CollectInformation/index.tsx:530
+#: src/components/forms/StripeCheckoutForm/index.tsx:170
+#: src/components/routes/product-widget/CollectInformation/index.tsx:568
+#: src/components/routes/product-widget/CollectInformation/index.tsx:598
+#: src/components/routes/product-widget/CollectInformation/index.tsx:627
+#: src/components/routes/product-widget/CollectInformation/index.tsx:639
 msgid "Back to Event"
 msgstr "返回活動"
 
@@ -3185,14 +3187,6 @@ msgstr "返回登錄"
 #: src/components/common/WidgetEditor/AppearancePanel.tsx:82
 msgid "Background"
 msgstr "背景"
-
-#: src/components/routes/event/Ferries/index.tsx
-msgid "Overbooked"
-msgstr "超額預訂"
-
-#: src/components/routes/event/Ferries/index.tsx
-msgid "Overbooked by {over} seat(s): {booked} already booked, only {bookable} bookable."
-msgstr "超額預訂 {over} 個座位：已預訂 {booked} 個，可預訂容量只有 {bookable} 個。"
 
 #: src/components/common/ThemeColorControls/index.tsx:110
 msgid "Background Color"
@@ -3315,7 +3309,7 @@ msgstr "排位"
 msgid "Billing"
 msgstr "級別"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:668
+#: src/components/routes/product-widget/CollectInformation/index.tsx:776
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:336
 msgid "Billing Address"
 msgstr "賬單地址"
@@ -3352,12 +3346,12 @@ msgstr "Bluesky"
 msgid "Blurred cover"
 msgstr "模糊封面"
 
-#: src/components/routes/event/Ferries/index.tsx:147
+#: src/components/routes/event/Ferries/index.tsx:156
 msgid "Boat name"
 msgstr "船名"
 
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:146
-#: src/components/routes/event/CommunityRules/index.tsx:77
+#: src/components/routes/event/CommunityRules/index.tsx:85
 msgid "Body"
 msgstr "內文"
 
@@ -3366,11 +3360,13 @@ msgstr "內文"
 msgid "Body is required"
 msgstr "正文是必需的"
 
-#: src/components/routes/event/Ferries/index.tsx:284
+#: src/components/routes/event/Ferries/index.tsx:159
+#: src/components/routes/event/Ferries/index.tsx:297
 msgid "Bookable capacity"
 msgstr "可預訂容量"
 
-#: src/components/routes/event/Ferries/index.tsx:283
+#: src/components/routes/event/Ferries/index.tsx:159
+#: src/components/routes/event/Ferries/index.tsx:295
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:81
 #: src/components/routes/event/OccurrencesTab/index.tsx:394
 msgid "Booked"
@@ -3380,7 +3376,7 @@ msgstr "已預訂"
 msgid "Booking limit for this date"
 msgstr "此日期的預訂上限"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:125
+#: src/components/routes/event/Ferries/BookingsModal.tsx:127
 msgid "Booking moved"
 msgstr "預訂已轉移"
 
@@ -3388,7 +3384,7 @@ msgstr "預訂已轉移"
 msgid "Booking or service fee"
 msgstr "預訂費或服務費"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:110
+#: src/components/routes/event/Ferries/BookingsModal.tsx:112
 msgid "Booking status"
 msgstr "預訂狀態"
 
@@ -3412,8 +3408,8 @@ msgstr "已退回"
 msgid "box office"
 msgstr "售票處"
 
-#: src/components/common/OrdersTable/index.tsx:219
-#: src/components/modals/ManageOrderModal/index.tsx:159
+#: src/components/common/OrdersTable/index.tsx:220
+#: src/components/modals/ManageOrderModal/index.tsx:165
 #: src/components/routes/admin/FeatureFlags/featureFlagLabels.ts:13
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:157
 #: src/ee/box-office/components/layouts/BoxOffice/StartSession.tsx:106
@@ -3428,7 +3424,7 @@ msgstr "售票處"
 msgid "Box Office"
 msgstr "售票處"
 
-#: src/components/modals/ManageOrderModal/index.tsx:159
+#: src/components/modals/ManageOrderModal/index.tsx:165
 msgid "Box office · {operatorName}"
 msgstr "售票處 · {operatorName}"
 
@@ -3607,8 +3603,8 @@ msgstr "繼續即表示您同意我們的<0>服務條款</0>及<1>私隱政策</
 msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgstr "繼續即表示您同意<0>服務條款</0>及<1>私隱政策</1>。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:944
-#: src/components/routes/product-widget/Payment/index.tsx:192
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1076
+#: src/components/routes/product-widget/Payment/index.tsx:201
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "繼續即表示您同意 <0>{0} 服務條款</0>"
 
@@ -3726,19 +3722,20 @@ msgstr "無法使用驗證器應用程式或復原碼?"
 #: src/components/modals/InviteUserModal/index.tsx:69
 #: src/components/modals/LocationEditModal/index.tsx:162
 #: src/components/modals/ManageAttendeeModal/index.tsx:208
-#: src/components/modals/ManageOrderModal/index.tsx:260
+#: src/components/modals/ManageOrderModal/index.tsx:266
 #: src/components/modals/PublishEventModal/index.tsx:212
+#: src/components/modals/RefundOrderModal/index.tsx:330
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:80
 #: src/components/routes/admin/Accounts/AccountDetail/SuspendAccountModal.tsx:65
 #: src/components/routes/admin/Announcements/index.tsx:500
 #: src/components/routes/admin/Configurations/index.tsx:269
 #: src/components/routes/admin/DeletionRequests/index.tsx:178
-#: src/components/routes/event/CommunityRules/index.tsx:82
-#: src/components/routes/event/CommunityRules/index.tsx:121
-#: src/components/routes/event/Ferries/BookingsModal.tsx:144
-#: src/components/routes/event/Ferries/index.tsx:70
-#: src/components/routes/event/Ferries/index.tsx:156
-#: src/components/routes/event/Ferries/index.tsx:197
+#: src/components/routes/event/CommunityRules/index.tsx:93
+#: src/components/routes/event/CommunityRules/index.tsx:132
+#: src/components/routes/event/Ferries/BookingsModal.tsx:147
+#: src/components/routes/event/Ferries/index.tsx:71
+#: src/components/routes/event/Ferries/index.tsx:167
+#: src/components/routes/event/Ferries/index.tsx:208
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:380
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:221
@@ -3781,9 +3778,10 @@ msgstr "取消"
 msgid "Cancel {count} date(s)"
 msgstr "取消 {count} 個日期"
 
-#: src/components/modals/RefundOrderModal/index.tsx:142
-msgid "Cancel all products and release them back to the pool"
-msgstr "取消所有產品並釋放回可用池"
+#: src/components/modals/RefundOrderModal/index.tsx:296
+#: src/components/modals/RefundOrderModal/index.tsx:325
+msgid "Cancel all tickets"
+msgstr "取消所有門票"
 
 #: src/components/common/BrandingUpsell/PlanIntervalPicker.tsx:47
 msgid "Cancel anytime"
@@ -3822,27 +3820,36 @@ msgstr "取消更改電子郵件"
 msgid "Cancel order"
 msgstr "取消訂單"
 
-#: src/components/modals/CancelOrderModal/index.tsx:84
+#: src/components/modals/CancelOrderModal/index.tsx:93
 msgid "Cancel Order"
 msgstr "取消訂單"
 
-#: src/components/modals/CancelOrderModal/index.tsx:57
+#: src/components/modals/CancelOrderModal/index.tsx:63
 msgid "Cancel Order {0}"
 msgstr "取消訂單 {0}"
+
+#: src/components/modals/RefundOrderModal/index.tsx:295
+#: src/components/modals/RefundOrderModal/index.tsx:324
+msgid "Cancel selected tickets"
+msgstr "取消選定的門票"
 
 #: src/components/routes/settings/Account/index.tsx:112
 msgid "Cancel the account deletion to make changes."
 msgstr "取消帳戶刪除後才能作出變更。"
 
-#: src/components/modals/CancelOrderModal/index.tsx:66
+#: src/components/modals/CancelOrderModal/index.tsx:72
 msgid "Canceling will cancel all attendees associated with this order, and release the tickets back into the available pool."
 msgstr "取消將取消與此訂單關聯的所有參與者，並將門票釋放回可用池。"
 
+#: src/components/common/AttendeeList/index.tsx:74
 #: src/components/common/AttendeeStatusBadge/index.tsx:28
 #: src/components/common/AttendeeTable/index.tsx:286
 #: src/components/common/AttendeeTicket/index.tsx:92
-#: src/components/common/OrdersTable/index.tsx:378
+#: src/components/common/OrdersTable/index.tsx:265
+#: src/components/common/OrdersTable/index.tsx:279
+#: src/components/common/OrdersTable/index.tsx:384
 #: src/components/common/OrderStatusBadge/index.tsx:9
+#: src/components/common/OrderSummary/index.tsx:27
 #: src/components/common/WaitlistTable/index.tsx:29
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:114
 #: src/components/layouts/CheckIn/tabs/SearchTab.tsx:80
@@ -3877,8 +3884,8 @@ msgstr "正在取消 {0} 個日期，可能需要一點時間。"
 #: src/components/common/CapacityHelp/index.tsx:63
 #: src/components/common/CapacityHelp/index.tsx:118
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:42
-#: src/components/routes/event/Ferries/index.tsx:148
-#: src/components/routes/event/Ferries/index.tsx:283
+#: src/components/routes/event/Ferries/index.tsx:157
+#: src/components/routes/event/Ferries/index.tsx:295
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:63
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:512
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1122
@@ -3911,7 +3918,7 @@ msgstr "容量管理"
 msgid "Capacity must be 0 or greater"
 msgstr "容量必須大於或等於 0"
 
-#: src/components/routes/event/Ferries/index.tsx:105
+#: src/components/routes/event/Ferries/index.tsx:106
 msgid "Capacity must be between 1 and 500"
 msgstr "容量必須介乎 1 至 500 之間"
 
@@ -3968,7 +3975,7 @@ msgstr "刷卡銷售須由主辦方在訂單頁退款"
 msgid "Cash"
 msgstr "現金"
 
-#: src/components/modals/ManageOrderModal/index.tsx:168
+#: src/components/modals/ManageOrderModal/index.tsx:174
 msgid "Cash tendered"
 msgstr "收到現金"
 
@@ -4004,7 +4011,8 @@ msgid "Chairs"
 msgstr "椅子"
 
 #: src/components/common/LocationPicker/index.tsx:201
-#: src/components/modals/ManageOrderModal/index.tsx:173
+#: src/components/modals/ManageOrderModal/index.tsx:179
+#: src/components/routes/product-widget/Payment/index.tsx:57
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:268
 #: src/ee/seating/components/AttendeeSeatField/index.tsx:64
 msgid "Change"
@@ -4099,7 +4107,7 @@ msgstr "與場地座位圖的差異"
 
 #: src/components/modals/EditUserModal/index.tsx:50
 #: src/components/routes/event/CommunityRules/index.tsx:32
-#: src/components/routes/event/CommunityRules/index.tsx:103
+#: src/components/routes/event/CommunityRules/index.tsx:114
 msgid "Changes saved"
 msgstr "已儲存變更"
 
@@ -4190,7 +4198,7 @@ msgid "Check your event page"
 msgstr "查看活動頁面"
 
 #: src/components/routes/auth/Login/index.tsx:231
-#: src/components/routes/my-tickets/index.tsx:191
+#: src/components/routes/my-tickets/index.tsx:293
 msgid "Check your inbox! If tickets are associated with this email, you'll receive a link to view them."
 msgstr "請檢查您的收件箱！如果此郵箱有關聯的票，您將收到查看連結。"
 
@@ -4578,17 +4586,21 @@ msgid "Choose your seats"
 msgstr "選擇您的座位"
 
 #: src/components/common/CapacityHelp/index.tsx:53
-#: src/components/routes/event/Ferries/index.tsx:64
+#: src/components/routes/event/Ferries/index.tsx:65
 msgid "Circle"
 msgstr "環形座"
 
 #: src/components/common/CheckoutQuestion/index.tsx:205
 #: src/components/common/LocationPicker/index.tsx:249
 #: src/components/modals/LocationEditModal/index.tsx:148
-#: src/components/routes/product-widget/CollectInformation/index.tsx:688
-#: src/components/routes/product-widget/CollectInformation/index.tsx:689
+#: src/components/routes/product-widget/CollectInformation/index.tsx:796
+#: src/components/routes/product-widget/CollectInformation/index.tsx:797
 msgid "City"
 msgstr "城市"
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:15
+msgid "Claimed"
+msgstr ""
 
 #: src/components/common/CapacityHelp/index.tsx:60
 msgid "Class with a T-shirt add-on"
@@ -4695,10 +4707,12 @@ msgstr "關閉"
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:56
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:86
 #: src/components/layouts/EventHomepage/Sections/GallerySection.tsx:122
+#: src/components/modals/CancelOrderModal/index.tsx:91
 #: src/components/modals/CreateEventModal/index.tsx:288
 #: src/components/modals/JoinWaitlistModal/index.tsx:117
 #: src/components/modals/JoinWaitlistModal/index.tsx:144
-#: src/components/modals/RefundOrderModal/index.tsx:172
+#: src/components/modals/RefundOrderModal/index.tsx:192
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:73
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:892
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1245
 #: src/utilites/confirmationDialog.tsx:44
@@ -4787,7 +4801,7 @@ msgstr "顏色"
 msgid "Color Mode"
 msgstr "顏色模式"
 
-#: src/components/routes/event/Ferries/index.tsx:62
+#: src/components/routes/event/Ferries/index.tsx:63
 msgid "Colour"
 msgstr "顏色"
 
@@ -4824,13 +4838,13 @@ msgstr "以逗號分隔的描述活動的關鍵字。搜索引擎將使用這些
 msgid "Commission"
 msgstr "佣金"
 
-#: src/components/common/AttendeeTicket/index.tsx:171
+#: src/components/common/AttendeeTicket/index.tsx:172
 msgid "Community reminders"
 msgstr "社群提醒"
 
 #: src/components/layouts/Event/index.tsx:164
-#: src/components/routes/event/CommunityRules/index.tsx:162
-#: src/components/routes/event/CommunityRules/index.tsx:168
+#: src/components/routes/event/CommunityRules/index.tsx:174
+#: src/components/routes/event/CommunityRules/index.tsx:180
 msgid "Community Rules"
 msgstr "社群規則"
 
@@ -4873,12 +4887,12 @@ msgstr "公司"
 msgid "complete"
 msgstr "已完成"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:922
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1054
 msgid "Complete Order"
 msgstr "完整訂單"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:469
-#: src/components/routes/product-widget/Payment/index.tsx:182
+#: src/components/routes/product-widget/CollectInformation/index.tsx:578
+#: src/components/routes/product-widget/Payment/index.tsx:191
 msgid "Complete Payment"
 msgstr "完成付款"
 
@@ -4892,21 +4906,21 @@ msgstr "完成銷售"
 msgid "Complete Stripe setup"
 msgstr "完成 Stripe 設定"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:564
+#: src/components/routes/product-widget/CollectInformation/index.tsx:673
 msgid "Complete your order to secure your tickets. This offer is time-limited, so don't wait too long."
 msgstr "完成您的訂單以確保獲得門票。此優惠有時間限制，請盡快完成。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:467
+#: src/components/routes/product-widget/CollectInformation/index.tsx:576
 msgid "Complete your payment to secure your tickets."
 msgstr "完成付款以確保您的門票。"
 
-#: src/components/common/OrdersTable/index.tsx:354
+#: src/components/common/OrdersTable/index.tsx:360
 #: src/components/common/OrderStatusBadge/index.tsx:8
 #: src/components/modals/SendMessageModal/index.tsx:435
 #: src/components/routes/admin/DeletionRequests/index.tsx:86
 #: src/components/routes/event/Ferries/BookingsModal.tsx:19
 #: src/components/routes/event/orders.tsx:31
-#: src/components/routes/my-tickets/index.tsx:35
+#: src/components/routes/my-tickets/index.tsx:37
 msgid "Completed"
 msgstr "已完成"
 
@@ -4995,10 +5009,11 @@ msgstr "確認"
 msgid "Confirm comp"
 msgstr "確認贈票"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:612
-#: src/components/routes/product-widget/CollectInformation/index.tsx:613
-#: src/components/routes/product-widget/CollectInformation/index.tsx:828
-#: src/components/routes/product-widget/CollectInformation/index.tsx:829
+#: src/components/routes/product-widget/CollectInformation/index.tsx:721
+#: src/components/routes/product-widget/CollectInformation/index.tsx:722
+#: src/components/routes/product-widget/CollectInformation/index.tsx:722
+#: src/components/routes/product-widget/CollectInformation/index.tsx:937
+#: src/components/routes/product-widget/CollectInformation/index.tsx:938
 msgid "Confirm Email Address"
 msgstr "確認電子郵件地址"
 
@@ -5056,7 +5071,9 @@ msgstr "驗證碼"
 msgid "Confirmation email sent! Please check your inbox."
 msgstr "確認電郵已發送！請檢查您的收件匣。"
 
-#: src/components/routes/event/CommunityRules/index.tsx:39
+#: src/components/routes/event/CommunityRules/index.tsx:43
+#: src/components/routes/event/CommunityRules/index.tsx:90
+#: src/components/routes/event/CommunityRules/index.tsx:190
 msgid "Confirmation phrase"
 msgstr "確認語句"
 
@@ -5250,7 +5267,7 @@ msgstr "繼續結帳"
 msgid "Continue to Checkout"
 msgstr "繼續結帳"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:921
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1053
 msgid "Continue to community rules"
 msgstr "繼續查看社群守則"
 
@@ -5272,7 +5289,7 @@ msgstr "繼續下一步"
 msgid "Continue to payment"
 msgstr "繼續付款"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:922
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1054
 msgid "Continue to Payment"
 msgstr "繼續付款"
 
@@ -5314,7 +5331,7 @@ msgstr "轉化率"
 msgid "Cookie settings"
 msgstr "Cookie 設定"
 
-#: src/components/common/AttendeeTicket/index.tsx:230
+#: src/components/common/AttendeeTicket/index.tsx:231
 #: src/components/common/CopyButton/index.tsx:14
 #: src/components/common/OfflinePaymentDetails/index.tsx:31
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:84
@@ -5322,7 +5339,7 @@ msgstr "Cookie 設定"
 #: src/components/common/WidgetEditor/InstallPanel.tsx:52
 #: src/components/modals/CheckInListSuccessModal/index.tsx:42
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:75
-#: src/components/modals/ManageOrderModal/index.tsx:227
+#: src/components/modals/ManageOrderModal/index.tsx:233
 #: src/components/modals/ShareModal/index.tsx:255
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:364
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:70
@@ -5333,7 +5350,7 @@ msgstr "Cookie 設定"
 msgid "Copied"
 msgstr "複製的"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:790
+#: src/components/routes/product-widget/CollectInformation/index.tsx:899
 msgid "Copied from above"
 msgstr "從上方複製"
 
@@ -5358,11 +5375,11 @@ msgstr "複製逐步說明，可貼到 ChatGPT、Claude、Cursor 或網站建立
 #: src/components/common/OfflinePaymentDetails/index.tsx:31
 #: src/components/modals/CheckInListSuccessModal/index.tsx:42
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:75
-#: src/components/modals/ManageOrderModal/index.tsx:227
 #: src/components/modals/ManageOrderModal/index.tsx:233
+#: src/components/modals/ManageOrderModal/index.tsx:239
 #: src/components/modals/ShareModal/index.tsx:255
-#: src/components/routes/event/CommunityRules/index.tsx:122
-#: src/components/routes/event/Ferries/index.tsx:198
+#: src/components/routes/event/CommunityRules/index.tsx:133
+#: src/components/routes/event/Ferries/index.tsx:209
 #: src/components/routes/settings/ApiKeys/CodeSnippet.tsx:20
 #: src/ee/box-office/components/modals/BoxOfficePinModal/index.tsx:51
 msgid "Copy"
@@ -5420,16 +5437,16 @@ msgstr "複製指令"
 msgid "Copy customer link"
 msgstr "複製客戶連結"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:632
+#: src/components/routes/product-widget/CollectInformation/index.tsx:763
 msgid "Copy details to first attendee"
 msgstr "將詳情複製到第一位參與者"
 
 #: src/components/common/AttendeeTable/index.tsx:174
-#: src/components/common/OrdersTable/index.tsx:178
+#: src/components/common/OrdersTable/index.tsx:179
 msgid "Copy Email"
 msgstr "複製郵箱"
 
-#: src/components/routes/event/Ferries/index.tsx:174
+#: src/components/routes/event/Ferries/index.tsx:185
 msgid "Copy Ferry Schedule"
 msgstr "複製渡輪時間表"
 
@@ -5437,9 +5454,9 @@ msgstr "複製渡輪時間表"
 msgid "Copy for AI agent"
 msgstr "複製給 AI 代理"
 
-#: src/components/routes/event/CommunityRules/index.tsx:97
-#: src/components/routes/event/CommunityRules/index.tsx:170
-#: src/components/routes/event/Ferries/index.tsx:239
+#: src/components/routes/event/CommunityRules/index.tsx:108
+#: src/components/routes/event/CommunityRules/index.tsx:182
+#: src/components/routes/event/Ferries/index.tsx:251
 msgid "Copy from event"
 msgstr "從活動複製"
 
@@ -5453,14 +5470,10 @@ msgstr "複製金鑰"
 msgid "Copy link"
 msgstr "複製連結"
 
-#: src/components/common/AttendeeTicket/index.tsx:230
+#: src/components/common/AttendeeTicket/index.tsx:231
 #: src/components/modals/ShareModal/index.tsx:171
 msgid "Copy Link"
 msgstr "複製鏈接"
-
-#: src/components/routes/product-widget/CollectInformation/index.tsx:642
-msgid "Copy my details to:"
-msgstr "複製我的資料到："
 
 #: src/components/common/OfflinePaymentDetails/index.tsx:59
 msgid "Copy payment reference"
@@ -5540,7 +5553,7 @@ msgstr "複製您的 API 金鑰"
 msgid "Copy your Okta domain, the client ID and the client secret into the fields below."
 msgstr "將你的 Okta 網域、客戶端 ID 和客戶端密鑰複製到下方欄位。"
 
-#: src/components/routes/event/CommunityRules/index.tsx:109
+#: src/components/routes/event/CommunityRules/index.tsx:120
 msgid "Copying replaces all community rules and settings in this event."
 msgstr "複製會取代此活動的所有社群規則及設定。"
 
@@ -5552,7 +5565,7 @@ msgstr "圓角大小"
 msgid "Could not add to the lineup. Please try again."
 msgstr "無法加入陣容，請重試。"
 
-#: src/components/routes/event/Ferries/index.tsx:183
+#: src/components/routes/event/Ferries/index.tsx:194
 msgid "Could not copy the ferry schedule. Please try again."
 msgstr "無法複製渡輪時間表，請再試一次。"
 
@@ -5568,11 +5581,11 @@ msgstr "無法刪除 {spaceName}"
 msgid "Could not delete location"
 msgstr "無法刪除地點"
 
-#: src/components/routes/event/Ferries/index.tsx:253
+#: src/components/routes/event/Ferries/index.tsx:265
 msgid "Could not delete the pier. Piers in use cannot be deleted."
 msgstr "無法刪除碼頭。使用中的碼頭不能刪除。"
 
-#: src/components/routes/event/Ferries/index.tsx:296
+#: src/components/routes/event/Ferries/index.tsx:311
 msgid "Could not delete the sailing."
 msgstr "無法刪除航班。"
 
@@ -5584,18 +5597,26 @@ msgstr "無法下載範本，請重試。"
 msgid "Could not export the run sheet. Please try again."
 msgstr "無法匯出流程表，請重試。"
 
-#: src/components/routes/event/CommunityRules/index.tsx:163
+#: src/components/routes/my-tickets/index.tsx:131
+msgid "Could not join this ferry waitlist. Please try again."
+msgstr ""
+
+#: src/components/routes/event/CommunityRules/index.tsx:175
 msgid "Could not load community rules. Please try again."
 msgstr "無法載入社群規則，請再試一次。"
 
-#: src/components/routes/event/CommunityRules/index.tsx:110
-#: src/components/routes/event/Ferries/index.tsx:187
+#: src/components/routes/event/CommunityRules/index.tsx:121
+#: src/components/routes/event/Ferries/index.tsx:198
 msgid "Could not load events. Please try again."
 msgstr "無法載入活動，請再試一次。"
 
-#: src/components/routes/event/Ferries/index.tsx:234
+#: src/components/routes/event/Ferries/index.tsx:246
 msgid "Could not load ferry information. Please try again."
 msgstr "無法載入渡輪資料，請再試一次。"
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:28
+msgid "Could not load the waitlist. Please try again."
+msgstr ""
 
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleCalendar.tsx:114
 msgid "Could not move this slot. Please try again."
@@ -5604,6 +5625,10 @@ msgstr "無法移動此時段，請再試一次。"
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:245
 msgid "Could not prepare the bulk update."
 msgstr "無法準備批次更新。"
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:64
+msgid "Could not rejoin the waitlist entry."
+msgstr ""
 
 #: src/components/routes/event/Lineup/LineupPreview.tsx:79
 msgid "Could not remove {name}"
@@ -5621,7 +5646,11 @@ msgstr "無法移除相片"
 msgid "Could not remove the time slot"
 msgstr "無法移除時段"
 
-#: src/components/routes/event/Ferries/index.tsx:226
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:57
+msgid "Could not remove the waitlist entry."
+msgstr ""
+
+#: src/components/routes/event/Ferries/index.tsx:238
 msgid "Could not reorder piers. Please try again."
 msgstr "無法重新排列碼頭，請再試一次。"
 
@@ -5699,7 +5728,7 @@ msgstr "無法傳送驗證電郵，請再試一次。"
 #: src/components/common/CheckoutQuestion/index.tsx:217
 #: src/components/common/LocationPicker/index.tsx:268
 #: src/components/modals/LocationEditModal/index.tsx:157
-#: src/components/routes/product-widget/CollectInformation/index.tsx:708
+#: src/components/routes/product-widget/CollectInformation/index.tsx:816
 msgid "Country"
 msgstr "國家"
 
@@ -6018,7 +6047,7 @@ msgstr "建立您自己的活動"
 msgid "Created"
 msgstr "已建立"
 
-#: src/components/modals/ManageOrderModal/index.tsx:197
+#: src/components/modals/ManageOrderModal/index.tsx:203
 msgid "Created {0}"
 msgstr "建立於 {0}"
 
@@ -6134,7 +6163,7 @@ msgid "Custom template"
 msgstr "自定義範本"
 
 #: src/components/common/AdminOrdersTable/index.tsx:71
-#: src/components/common/OrdersTable/index.tsx:117
+#: src/components/common/OrdersTable/index.tsx:118
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:171
 msgid "Customer"
 msgstr "客户"
@@ -6143,7 +6172,7 @@ msgstr "客户"
 msgid "Customer link copied to clipboard"
 msgstr "客戶連結已複製到剪貼板"
 
-#: src/components/modals/RefundOrderModal/index.tsx:134
+#: src/components/modals/RefundOrderModal/index.tsx:313
 msgid "Customer will receive an email confirming the refund"
 msgstr "客戶將收到確認退款的電子郵件"
 
@@ -6608,7 +6637,7 @@ msgstr "刪除主辦方"
 msgid "Delete Permanently"
 msgstr "永久刪除"
 
-#: src/components/routes/event/Ferries/index.tsx:252
+#: src/components/routes/event/Ferries/index.tsx:264
 msgid "Delete pier"
 msgstr "刪除碼頭"
 
@@ -6620,11 +6649,11 @@ msgstr "刪除檔案"
 msgid "Delete profile everywhere"
 msgstr "在所有地方刪除檔案"
 
-#: src/components/routes/event/CommunityRules/index.tsx:183
+#: src/components/routes/event/CommunityRules/index.tsx:197
 msgid "Delete rule"
 msgstr "刪除規則"
 
-#: src/components/routes/event/Ferries/index.tsx:295
+#: src/components/routes/event/Ferries/index.tsx:310
 msgid "Delete sailing"
 msgstr "刪除航班"
 
@@ -6652,7 +6681,7 @@ msgstr "是否刪除此活動並立即刪除賬戶 {accountLabel}？此操作無
 msgid "Delete this event? It will be marked as spam and removed."
 msgstr "是否刪除此活動？它將被標記為垃圾資訊並被移除。"
 
-#: src/components/routes/event/Ferries/index.tsx:252
+#: src/components/routes/event/Ferries/index.tsx:264
 msgid "Delete this pier?"
 msgstr "刪除此碼頭？"
 
@@ -6668,11 +6697,11 @@ msgstr "刪除此問題及其後續問題？此操作無法復原。"
 msgid "Delete this question? This cannot be undone."
 msgstr "刪除此問題？此操作無法復原。"
 
-#: src/components/routes/event/CommunityRules/index.tsx:183
+#: src/components/routes/event/CommunityRules/index.tsx:197
 msgid "Delete this rule?"
 msgstr "刪除此規則？"
 
-#: src/components/routes/event/Ferries/index.tsx:295
+#: src/components/routes/event/Ferries/index.tsx:310
 msgid "Delete this sailing?"
 msgstr "刪除此航班？"
 
@@ -6721,21 +6750,21 @@ msgstr "已送達"
 
 #: src/components/common/AttendeeTicket/index.tsx:138
 #: src/components/common/AttendeeTicket/index.tsx:140
-#: src/components/routes/event/Ferries/BookingsModal.tsx:72
 #: src/components/routes/event/Ferries/BookingsModal.tsx:73
-#: src/components/routes/event/Ferries/index.tsx:146
-#: src/components/routes/event/Ferries/index.tsx:276
-#: src/components/routes/event/Ferries/index.tsx:277
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:83
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:85
+#: src/components/routes/event/Ferries/BookingsModal.tsx:74
+#: src/components/routes/event/Ferries/index.tsx:155
+#: src/components/routes/event/Ferries/index.tsx:288
+#: src/components/routes/event/Ferries/index.tsx:289
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:131
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:133
 msgid "Departing from"
 msgstr "出發地點"
 
-#: src/components/routes/event/Ferries/index.tsx:143
+#: src/components/routes/event/Ferries/index.tsx:152
 msgid "Departure pier"
 msgstr "出發碼頭"
 
-#: src/components/routes/event/Ferries/index.tsx:144
+#: src/components/routes/event/Ferries/index.tsx:153
 msgid "Departure time"
 msgstr "出發時間"
 
@@ -6752,7 +6781,7 @@ msgstr "深度"
 #: src/components/modals/CreateEventModal/index.tsx:351
 #: src/components/modals/DuplicateEventModal/index.tsx:252
 #: src/components/routes/admin/SpamEvents/index.tsx:317
-#: src/components/routes/event/Ferries/index.tsx:150
+#: src/components/routes/event/Ferries/index.tsx:161
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:206
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:99
@@ -6787,10 +6816,10 @@ msgstr "桌面"
 #: src/components/modals/EditUserModal/index.tsx:85
 #: src/components/modals/InviteUserModal/index.tsx:52
 #: src/components/modals/ManageAttendeeModal/index.tsx:266
-#: src/components/modals/ManageOrderModal/index.tsx:319
+#: src/components/modals/ManageOrderModal/index.tsx:325
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:103
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:417
-#: src/components/routes/product-widget/CollectInformation/index.tsx:548
+#: src/components/routes/product-widget/CollectInformation/index.tsx:657
 #: src/components/routes/product-widget/SelectProducts/index.tsx:578
 msgid "Details"
 msgstr "詳細信息"
@@ -6816,7 +6845,7 @@ msgstr "裝置已移除"
 msgid "Diameter"
 msgstr "直徑"
 
-#: src/components/routes/event/Ferries/index.tsx:65
+#: src/components/routes/event/Ferries/index.tsx:66
 msgid "Diamond"
 msgstr "菱形"
 
@@ -6841,7 +6870,7 @@ msgstr "不同地點"
 msgid "Different phrase per rule"
 msgstr "每條規則使用不同短語"
 
-#: src/components/routes/event/Ferries/index.tsx:140
+#: src/components/routes/event/Ferries/index.tsx:149
 msgid "Direction"
 msgstr "方向"
 
@@ -7046,7 +7075,7 @@ msgid "Download a template with your current lineup"
 msgstr "下載包含目前陣容的範本"
 
 #: src/components/common/DownloadCsvButton/index.tsx:48
-#: src/components/routes/event/Ferries/BookingsModal.tsx:100
+#: src/components/routes/event/Ferries/BookingsModal.tsx:102
 msgid "Download CSV"
 msgstr "下載 CSV"
 
@@ -7246,7 +7275,7 @@ msgstr "例如：新功能：候補名單"
 msgid "e.g. Opening remarks, Lunch, Doors open"
 msgstr "例如：開幕致辭、午餐、開始入場"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:58
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:69
 msgid "e.g. Paid by Acme Ltd, PO 4471"
 msgstr "例如:由 Acme 有限公司支付,採購單 4471"
 
@@ -7459,11 +7488,11 @@ msgstr "編輯成員"
 msgid "Edit Order Details"
 msgstr "編輯訂單詳情"
 
-#: src/components/routes/event/Ferries/index.tsx:251
+#: src/components/routes/event/Ferries/index.tsx:263
 msgid "Edit pier"
 msgstr "編輯碼頭"
 
-#: src/components/routes/event/Ferries/index.tsx:47
+#: src/components/routes/event/Ferries/index.tsx:48
 msgid "Edit Pier"
 msgstr "編輯碼頭"
 
@@ -7484,16 +7513,16 @@ msgstr "編輯促銷代碼"
 msgid "Edit Question"
 msgstr "編輯問題"
 
-#: src/components/routes/event/CommunityRules/index.tsx:63
-#: src/components/routes/event/CommunityRules/index.tsx:182
+#: src/components/routes/event/CommunityRules/index.tsx:70
+#: src/components/routes/event/CommunityRules/index.tsx:196
 msgid "Edit rule"
 msgstr "編輯規則"
 
-#: src/components/routes/event/Ferries/index.tsx:294
+#: src/components/routes/event/Ferries/index.tsx:309
 msgid "Edit sailing"
 msgstr "編輯航班"
 
-#: src/components/routes/event/Ferries/index.tsx:114
+#: src/components/routes/event/Ferries/index.tsx:122
 msgid "Edit Sailing"
 msgstr "編輯航班"
 
@@ -7572,13 +7601,13 @@ msgstr "符合條件的簽到列表"
 #: src/components/modals/InviteUserModal/index.tsx:61
 #: src/components/modals/JoinWaitlistModal/index.tsx:190
 #: src/components/modals/ManageAttendeeModal/index.tsx:174
-#: src/components/modals/ManageOrderModal/index.tsx:141
+#: src/components/modals/ManageOrderModal/index.tsx:147
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:165
 #: src/components/routes/admin/EmailDelivery/index.tsx:95
 #: src/components/routes/auth/ForgotPassword/index.tsx:69
 #: src/components/routes/auth/Login/index.tsx:187
 #: src/components/routes/auth/Register/index.tsx:153
-#: src/components/routes/event/Ferries/BookingsModal.tsx:108
+#: src/components/routes/event/Ferries/BookingsModal.tsx:110
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:36
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:99
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:70
@@ -7604,24 +7633,25 @@ msgstr "電子郵件和模板"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:228
 #: src/components/modals/ManageAttendeeModal/index.tsx:232
-#: src/components/modals/ManageOrderModal/index.tsx:293
+#: src/components/modals/ManageOrderModal/index.tsx:299
 msgid "Email address"
 msgstr "電子郵件地址"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:603
-#: src/components/routes/product-widget/CollectInformation/index.tsx:604
-#: src/components/routes/product-widget/CollectInformation/index.tsx:818
-#: src/components/routes/product-widget/CollectInformation/index.tsx:819
+#: src/components/routes/product-widget/CollectInformation/index.tsx:712
+#: src/components/routes/product-widget/CollectInformation/index.tsx:713
+#: src/components/routes/product-widget/CollectInformation/index.tsx:713
+#: src/components/routes/product-widget/CollectInformation/index.tsx:927
+#: src/components/routes/product-widget/CollectInformation/index.tsx:928
 msgid "Email Address"
 msgstr "電子郵件地址"
 
 #: src/components/common/AttendeeTable/index.tsx:89
-#: src/components/common/OrdersTable/index.tsx:74
+#: src/components/common/OrdersTable/index.tsx:75
 msgid "Email address copied to clipboard"
 msgstr "郵箱地址已複製到剪貼板"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:140
-#: src/components/routes/product-widget/CollectInformation/index.tsx:147
+#: src/components/routes/product-widget/CollectInformation/index.tsx:148
+#: src/components/routes/product-widget/CollectInformation/index.tsx:156
 msgid "Email addresses do not match"
 msgstr "電子郵件地址不匹配"
 
@@ -7877,7 +7907,7 @@ msgstr "英語"
 msgid "Enter a capacity value or choose unlimited."
 msgstr "請輸入容量數值或選擇不限。"
 
-#: src/components/routes/event/Ferries/index.tsx:103
+#: src/components/routes/event/Ferries/index.tsx:104
 msgid "Enter a departure time"
 msgstr "輸入出發時間"
 
@@ -7897,7 +7927,7 @@ msgstr "請輸入標籤，或選擇將它移除。"
 msgid "Enter a message for people who aren't eligible"
 msgstr "請輸入給不符合資格人士的訊息"
 
-#: src/components/routes/event/Ferries/index.tsx:41
+#: src/components/routes/event/Ferries/index.tsx:42
 msgid "Enter a pier name"
 msgstr "輸入碼頭名稱"
 
@@ -7913,15 +7943,19 @@ msgstr "輸入主題和正文以查看預覽"
 msgid "Enter a time to shift by."
 msgstr "請輸入要調整的時間長度。"
 
-#: src/components/routes/event/Ferries/index.tsx:42
+#: src/components/routes/event/Ferries/index.tsx:43
 msgid "Enter a valid hex colour"
 msgstr "輸入有效的十六進位顏色"
 
-#: src/components/routes/event/Ferries/index.tsx:107
+#: src/components/routes/event/Ferries/index.tsx:108
 msgid "Enter a valid price"
 msgstr "輸入有效價格"
 
-#: src/components/routes/event/Ferries/index.tsx:108
+#: src/components/modals/RefundOrderModal/index.tsx:76
+msgid "Enter a valid refund amount"
+msgstr "請輸入有效的退款金額"
+
+#: src/components/routes/event/Ferries/index.tsx:109
 msgid "Enter a valid sort order"
 msgstr "輸入有效的排序次序"
 
@@ -8022,7 +8056,7 @@ msgstr "輸入獨特推廣碼"
 
 #: src/components/common/ContactOrganizerModal/index.tsx:83
 #: src/components/routes/auth/Login/index.tsx:248
-#: src/components/routes/my-tickets/index.tsx:209
+#: src/components/routes/my-tickets/index.tsx:311
 msgid "Enter your email"
 msgstr "輸入您的電郵地址"
 
@@ -8188,7 +8222,7 @@ msgid "Event dashboard"
 msgstr "活動儀表板"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:165
-#: src/components/routes/my-tickets/index.tsx:79
+#: src/components/routes/my-tickets/index.tsx:180
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:29
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:366
 msgid "Event Date"
@@ -8529,6 +8563,10 @@ msgstr "已過期"
 msgid "Expired {0}"
 msgstr "{0}已過期"
 
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:13
+msgid "Expired, kept first"
+msgstr ""
+
 #: src/components/common/PromoCodeTable/index.tsx:76
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:22
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:33
@@ -8561,7 +8599,7 @@ msgstr "匯出答案"
 msgid "Export CSV"
 msgstr "匯出CSV"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:96
+#: src/components/routes/event/Ferries/BookingsModal.tsx:98
 #: src/mutations/useExportAnswers.ts:39
 msgid "Export failed. Please try again."
 msgstr "導出失敗。請重試。"
@@ -8661,7 +8699,7 @@ msgstr "無法取消日期"
 msgid "Failed to cancel message"
 msgstr "取消訊息失敗"
 
-#: src/components/modals/CancelOrderModal/index.tsx:46
+#: src/components/modals/CancelOrderModal/index.tsx:52
 msgid "Failed to cancel order"
 msgstr "取消訂單失敗"
 
@@ -9036,8 +9074,8 @@ msgstr "個別收費已儲存"
 msgid "Fee updated"
 msgstr "費用已更新"
 
-#: src/components/common/InlineOrderSummary/index.tsx:164
-#: src/components/common/OrdersTable/index.tsx:292
+#: src/components/common/InlineOrderSummary/index.tsx:172
+#: src/components/common/OrdersTable/index.tsx:298
 #: src/components/forms/ProductForm/index.tsx:497
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:54
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:88
@@ -9050,22 +9088,31 @@ msgid "Fees Bypassed"
 msgstr "費用已繞過"
 
 #: src/components/layouts/Event/index.tsx:163
-#: src/components/routes/event/Ferries/index.tsx:233
+#: src/components/routes/event/Ferries/index.tsx:245
 msgid "Ferries"
 msgstr "渡輪"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:86
-#: src/components/routes/event/Ferries/index.tsx:292
+#: src/components/routes/event/Ferries/BookingsModal.tsx:88
+#: src/components/routes/event/Ferries/index.tsx:306
 msgid "Ferry bookings"
 msgstr "渡輪預訂"
 
-#: src/components/routes/event/Ferries/index.tsx:180
+#: src/components/routes/event/Ferries/index.tsx:191
 msgid "Ferry schedule copied"
 msgstr "已複製渡輪時間表"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:61
+#: src/components/common/InlineOrderSummary/index.tsx:140
+#: src/components/common/OrderSummary/index.tsx:58
+#: src/components/forms/StripeCheckoutForm/index.tsx:199
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:106
+#: src/components/routes/product-widget/Payment/index.tsx:57
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:73
 msgid "Ferry selections"
 msgstr "渡輪選擇"
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:27
+msgid "Ferry waitlist"
+msgstr ""
 
 #: src/constants/eventCategories.ts:5
 msgid "Festival"
@@ -9085,8 +9132,7 @@ msgstr "減少座位"
 msgid "File is too large. Maximum size is 5MB."
 msgstr "檔案過大。最大大小為 5MB。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:624
-#: src/components/routes/product-widget/CollectInformation/index.tsx:644
+#: src/components/routes/product-widget/CollectInformation/index.tsx:755
 msgid "Fill in your details above first"
 msgstr "請先在上方填寫您的詳細信息"
 
@@ -9180,10 +9226,6 @@ msgstr "首 7 日"
 msgid "First 90 days"
 msgstr "首 90 日"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:655
-msgid "First attendee"
-msgstr "第一位參與者"
-
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:155
 msgid "First day of the week"
 msgstr "每週第一天"
@@ -9194,10 +9236,11 @@ msgstr "第一張發票號碼"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:214
 #: src/components/modals/ManageAttendeeModal/index.tsx:226
-#: src/components/modals/ManageOrderModal/index.tsx:280
+#: src/components/modals/ManageOrderModal/index.tsx:286
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:34
-#: src/components/routes/product-widget/CollectInformation/index.tsx:586
-#: src/components/routes/product-widget/CollectInformation/index.tsx:801
+#: src/components/routes/product-widget/CollectInformation/index.tsx:695
+#: src/components/routes/product-widget/CollectInformation/index.tsx:695
+#: src/components/routes/product-widget/CollectInformation/index.tsx:910
 #: src/components/routes/settings/Profile/index.tsx:199
 #: src/components/routes/settings/Profile/index.tsx:200
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:182
@@ -9210,8 +9253,8 @@ msgstr "姓名"
 #: src/components/modals/JoinWaitlistModal/index.tsx:180
 #: src/components/routes/auth/AcceptInvitation/index.tsx:226
 #: src/components/routes/auth/Register/index.tsx:139
-#: src/components/routes/product-widget/CollectInformation/index.tsx:585
-#: src/components/routes/product-widget/CollectInformation/index.tsx:800
+#: src/components/routes/product-widget/CollectInformation/index.tsx:694
+#: src/components/routes/product-widget/CollectInformation/index.tsx:909
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:55
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:55
 msgid "First Name"
@@ -9362,11 +9405,11 @@ msgstr "第四個"
 msgid "Foyer"
 msgstr "大堂"
 
-#: src/components/common/AttendeeTicket/index.tsx:165
+#: src/components/common/AttendeeTicket/index.tsx:166
 #: src/components/common/Currency/index.tsx:88
 #: src/components/common/Currency/index.tsx:128
-#: src/components/common/OrderSummary/index.tsx:58
-#: src/components/common/OrderSummary/index.tsx:111
+#: src/components/common/OrderSummary/index.tsx:71
+#: src/components/common/OrderSummary/index.tsx:124
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:160
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:170
 #: src/components/forms/ProductForm/index.tsx:296
@@ -9459,7 +9502,7 @@ msgstr "前排企位"
 msgid "Front right"
 msgstr "前區右側"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:97
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:145
 msgid "Full"
 msgstr "已滿"
 
@@ -9475,7 +9518,11 @@ msgstr "資料完全屬於你"
 msgid "Full event"
 msgstr "整個活動"
 
-#: src/components/modals/RefundOrderModal/index.tsx:117
+#: src/components/routes/my-tickets/index.tsx:66
+msgid "Full ferry sailings"
+msgstr ""
+
+#: src/components/modals/RefundOrderModal/index.tsx:253
 msgid "Full refund"
 msgstr "全額退款"
 
@@ -9579,15 +9626,17 @@ msgstr "購票"
 msgid "Get your event ready"
 msgstr "準備好您的活動"
 
-#: src/components/routes/event/Ferries/index.tsx:141
-#: src/components/routes/event/Ferries/index.tsx:264
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:70
+#: src/components/routes/event/Ferries/index.tsx:150
+#: src/components/routes/event/Ferries/index.tsx:276
+#: src/components/routes/my-tickets/index.tsx:89
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:115
 msgid "Getting back"
 msgstr "回程"
 
-#: src/components/routes/event/Ferries/index.tsx:141
-#: src/components/routes/event/Ferries/index.tsx:264
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:70
+#: src/components/routes/event/Ferries/index.tsx:150
+#: src/components/routes/event/Ferries/index.tsx:276
+#: src/components/routes/my-tickets/index.tsx:89
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:115
 msgid "Getting there"
 msgstr "去程"
 
@@ -9646,7 +9695,7 @@ msgstr "返回個人資料"
 msgid "Go back to the app you were connecting and start again."
 msgstr "請返回您正在連接的應用程式並重新開始。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:506
+#: src/components/routes/product-widget/CollectInformation/index.tsx:615
 msgid "Go to Event Page"
 msgstr "前往活動頁面"
 
@@ -9739,10 +9788,14 @@ msgstr "總銷售額"
 msgid "Group by stage or room"
 msgstr "按舞台或房間分組"
 
-#: src/components/routes/event/CommunityRules/index.tsx:79
-#: src/components/routes/event/CommunityRules/index.tsx:178
+#: src/components/routes/event/CommunityRules/index.tsx:87
+#: src/components/routes/event/CommunityRules/index.tsx:192
 msgid "Group only"
 msgstr "只限團體"
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:37
+msgid "Group preference"
+msgstr ""
 
 #: src/components/routes/event/CommunityRules/index.tsx:89
 #: src/components/routes/event/CommunityRules/index.tsx:189
@@ -9757,7 +9810,7 @@ msgstr "群組"
 msgid "Guest"
 msgstr "嘉賓"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:68
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:113
 msgid "Guest {0}"
 msgstr "訪客 {0}"
 
@@ -9844,11 +9897,15 @@ msgstr "hello@awesome-events.com"
 msgid "Help us improve by telling us why you're leaving"
 msgstr "告訴我們您離開的原因，幫助我們改進"
 
+#: src/components/routes/product-widget/CollectInformation/index.tsx:733
+msgid "Helpful if your group is taking different ferries."
+msgstr "如果您的團體乘坐不同的渡輪，此選項會很有用。"
+
 #: src/components/common/CookieConsentBanner/index.tsx:66
 msgid "Helps us understand how the site is used."
 msgstr "幫助我們了解網站的使用情況。"
 
-#: src/components/routes/my-tickets/index.tsx:255
+#: src/components/routes/my-tickets/index.tsx:357
 msgid "Here are all the tickets associated with your email address."
 msgstr "以下是與您郵箱關聯的所有票。"
 
@@ -9893,8 +9950,9 @@ msgstr "Hi.Events 平台費用及每筆交易的增值稅明細"
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:108
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:77
-#: src/components/routes/event/Ferries/index.tsx:153
-#: src/components/routes/event/Ferries/index.tsx:290
+#: src/components/routes/event/Ferries/index.tsx:164
+#: src/components/routes/event/Ferries/index.tsx:304
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:47
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:662
 #: src/components/routes/event/Lineup/LineupPreview.tsx:107
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:319
@@ -9970,7 +10028,7 @@ msgstr "隱藏進階選項"
 msgid "Hide all prices"
 msgstr "隱藏所有價格"
 
-#: src/components/common/AttendeeList/index.tsx:85
+#: src/components/common/AttendeeList/index.tsx:87
 msgid "Hide Answers"
 msgstr "隱藏答案"
 
@@ -10100,7 +10158,7 @@ msgid "Homepage Designer"
 msgstr "首頁設計器"
 
 #: src/components/modals/ManageAttendeeModal/index.tsx:227
-#: src/components/modals/ManageOrderModal/index.tsx:281
+#: src/components/modals/ManageOrderModal/index.tsx:287
 msgid "Homer"
 msgstr "荷馬"
 
@@ -10219,7 +10277,7 @@ msgstr "匈牙利語"
 msgid "I acknowledge my responsibilities as a data controller"
 msgstr "我確認我作為數據控制者的責任"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:888
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1007
 msgid "I agree"
 msgstr "我同意"
 
@@ -10243,11 +10301,15 @@ msgstr "我確認這是與此活動相關的交易訊息"
 msgid "I have saved my recovery codes somewhere safe"
 msgstr "我已將復原碼儲存在安全的地方"
 
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1028
+msgid "I will"
+msgstr "我會的"
+
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:209
 msgid "I've added it, continue"
 msgstr "我已新增,繼續"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:70
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:81
 msgid "I've made the payment"
 msgstr "我已付款"
 
@@ -10270,6 +10332,10 @@ msgstr "如果勾選，此類別將對公眾隱藏。"
 #: src/components/routes/event/Settings/Sections/EmailSettings/GeneralEmailSettings.tsx:77
 msgid "If enabled, the organizer will receive an email notification when a new order is placed"
 msgstr "如果啟用，當有新訂單時，組織者將收到電子郵件通知"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:181
+msgid "If fewer seats open than your group needs, single-seat offers may go to later waitlist entries."
+msgstr ""
 
 #: src/components/common/WidgetEditor/installGuides.ts:42
 msgid "If the widget doesn't appear, a security plugin may be removing scripts. Allow scripts from this site in its settings."
@@ -10434,6 +10500,10 @@ msgstr "包含往期活動分頁"
 msgid "Include connection details for your online event. These details will be shown on the order summary page and attendee ticket page."
 msgstr "包含您的在線活動的連接詳細信息。這些信息將在訂單摘要頁面和參會者門票頁面顯示。"
 
+#: src/components/modals/RefundOrderModal/index.tsx:286
+msgid "Include processing fee in refund"
+msgstr "退款包含處理費"
+
 #: src/components/routes/event/Settings/Sections/MiscSettings/index.tsx:55
 msgid "Include tax and fees in the price"
 msgstr "價格中包含税費"
@@ -10442,8 +10512,9 @@ msgstr "價格中包含税費"
 msgid "Include this reference with your payment so the organizer can match it to your order."
 msgstr "付款時請註明此參考編號,以便主辦方將款項與你的訂單對應。"
 
-#: src/components/routes/event/Ferries/index.tsx:290
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:100
+#: src/components/common/AttendeeTicket/index.tsx:156
+#: src/components/routes/event/Ferries/index.tsx:304
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
 msgid "Included"
@@ -10605,7 +10676,7 @@ msgstr "邀請您的團隊"
 msgid "Invited"
 msgstr "已邀請"
 
-#: src/components/common/OrdersTable/index.tsx:234
+#: src/components/common/OrdersTable/index.tsx:235
 msgid "Invoice"
 msgstr "發票"
 
@@ -10667,16 +10738,16 @@ msgstr "它顯示在你的說明上方,方便你將每筆付款與訂單對應�
 msgid "Italian"
 msgstr "意大利語"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:780
+#: src/components/routes/product-widget/CollectInformation/index.tsx:889
 msgid "Item"
 msgstr "項目"
 
-#: src/components/common/OrdersTable/index.tsx:273
+#: src/components/common/OrdersTable/index.tsx:278
 msgid "item(s)"
 msgstr "項目"
 
-#: src/components/common/OrdersTable/index.tsx:255
-#: src/components/modals/ManageOrderModal/index.tsx:121
+#: src/components/common/OrdersTable/index.tsx:256
+#: src/components/modals/ManageOrderModal/index.tsx:122
 msgid "Items"
 msgstr "項目"
 
@@ -10732,6 +10803,14 @@ msgstr "加入 {0}"
 msgid "Join from anywhere"
 msgstr "隨時隨地加入"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:152
+msgid "Join the waitlist for {sailingDate}"
+msgstr ""
+
+#: src/components/routes/my-tickets/index.tsx:134
+msgid "Join waitlist"
+msgstr ""
+
 #: src/components/common/JoinWaitlistButton/index.tsx:38
 #: src/components/modals/JoinWaitlistModal/index.tsx:208
 msgid "Join Waitlist"
@@ -10744,6 +10823,10 @@ msgstr "加入{productDisplayName}的候補名單"
 #: src/components/common/WaitlistTable/index.tsx:224
 msgid "Joined"
 msgstr "已加入"
+
+#: src/components/routes/my-tickets/index.tsx:129
+msgid "Joined the ferry waitlist"
+msgstr ""
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:84
 msgid "July"
@@ -10769,6 +10852,11 @@ msgstr "剛被他人選走：{lostLabels}。請選擇替代座位。"
 msgid "Just wrapped"
 msgstr "剛剛結束"
 
+#: src/components/modals/RefundOrderModal/index.tsx:294
+#: src/components/modals/RefundOrderModal/index.tsx:323
+msgid "Keep all tickets valid"
+msgstr "保留所有門票有效"
+
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:120
 msgid "Keep connection"
 msgstr "保留連接"
@@ -10783,7 +10871,7 @@ msgstr "繼續編輯"
 msgid "Keep it short — banners show a single line. {0}/200"
 msgstr "請保持簡短 — 橫幅只顯示一行。{0}/200"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:722
+#: src/components/routes/product-widget/CollectInformation/index.tsx:830
 msgid "Keep me updated on news and events from {0}"
 msgstr "讓我隨時了解來自 {0} 的新聞和活動"
 
@@ -10933,7 +11021,7 @@ msgstr "最近活躍"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:221
 #: src/components/modals/ManageAttendeeModal/index.tsx:228
-#: src/components/modals/ManageOrderModal/index.tsx:286
+#: src/components/modals/ManageOrderModal/index.tsx:292
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:35
 #: src/components/routes/settings/Profile/index.tsx:206
 #: src/components/routes/settings/Profile/index.tsx:207
@@ -10947,10 +11035,11 @@ msgstr "姓氏"
 #: src/components/modals/JoinWaitlistModal/index.tsx:185
 #: src/components/routes/auth/AcceptInvitation/index.tsx:232
 #: src/components/routes/auth/Register/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:592
-#: src/components/routes/product-widget/CollectInformation/index.tsx:593
-#: src/components/routes/product-widget/CollectInformation/index.tsx:807
-#: src/components/routes/product-widget/CollectInformation/index.tsx:808
+#: src/components/routes/product-widget/CollectInformation/index.tsx:701
+#: src/components/routes/product-widget/CollectInformation/index.tsx:702
+#: src/components/routes/product-widget/CollectInformation/index.tsx:702
+#: src/components/routes/product-widget/CollectInformation/index.tsx:916
+#: src/components/routes/product-widget/CollectInformation/index.tsx:917
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:62
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:62
 msgid "Last Name"
@@ -11020,7 +11109,7 @@ msgstr "留空以使用默認詞“發票”"
 msgid "Leave both empty to show everything that's on sale."
 msgstr "兩項都留空即可顯示所有發售中的項目。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:936
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1068
 msgid "Leave checkout"
 msgstr "離開結賬"
 
@@ -11052,6 +11141,14 @@ msgstr "保持開啟即可涵蓋活動的所有門票；關閉後可揀選指定
 msgid "Leave on to sell every ticket and product on the event. Turn off to pick specific ones."
 msgstr "保持開啟可銷售活動的所有門票和商品。關閉後可選擇特定項目。"
 
+#: src/components/routes/product-widget/CollectInformation/index.tsx:743
+msgid "Leave unchecked to send all tickets to your email above."
+msgstr "如要將所有門票傳送到上方填寫的電郵地址，請不要勾選。"
+
+#: src/components/routes/my-tickets/index.tsx:111
+msgid "Leave waitlist"
+msgstr ""
+
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:280
 msgid "Leave without saving? Your changes to this seat map will be lost."
 msgstr "不儲存離開?此座位圖的更改將丟失。"
@@ -11064,6 +11161,7 @@ msgstr "確定不儲存就離開嗎？您的設計變更將會遺失。"
 msgid "Leave without saving? Your widget changes will be lost."
 msgstr "不儲存就離開？您對小工具的變更將會遺失。"
 
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:16
 #: src/ee/seating/components/lib/templates.ts:99
 #: src/ee/seating/components/lib/templates.ts:187
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:55
@@ -11220,7 +11318,7 @@ msgstr "連結 {linkNumber}"
 msgid "Link copied"
 msgstr "已複製連結"
 
-#: src/components/routes/my-tickets/index.tsx:177
+#: src/components/routes/my-tickets/index.tsx:279
 msgid "Link Expired or Invalid"
 msgstr "連結已過期或無效"
 
@@ -11340,12 +11438,13 @@ msgstr "正在加載 Webhook"
 
 #: src/components/common/OrganizerReportTable/index.tsx:259
 #: src/components/common/ReportTable/index.tsx:213
-#: src/components/routes/event/CommunityRules/index.tsx:114
-#: src/components/routes/event/CommunityRules/index.tsx:164
-#: src/components/routes/event/Ferries/BookingsModal.tsx:102
-#: src/components/routes/event/Ferries/index.tsx:189
-#: src/components/routes/event/Ferries/index.tsx:243
-#: src/components/routes/event/Ferries/index.tsx:267
+#: src/components/routes/event/CommunityRules/index.tsx:125
+#: src/components/routes/event/CommunityRules/index.tsx:176
+#: src/components/routes/event/Ferries/BookingsModal.tsx:104
+#: src/components/routes/event/Ferries/index.tsx:200
+#: src/components/routes/event/Ferries/index.tsx:255
+#: src/components/routes/event/Ferries/index.tsx:279
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:29
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:89
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:94
 msgid "Loading..."
@@ -11369,7 +11468,7 @@ msgstr "從 {service} 載入內容"
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:474
 #: src/components/routes/event/Settings/index.tsx:64
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:150
-#: src/components/routes/my-tickets/index.tsx:90
+#: src/components/routes/my-tickets/index.tsx:191
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:379
 #: src/components/widget/WidgetSections/index.tsx:109
 #: src/utilites/homepageSections.ts:27
@@ -11685,7 +11784,7 @@ msgstr "使用已驗證網域電郵的成員必須使用 {providerName} 登入�
 
 #: src/components/common/AttendeeTable/index.tsx:164
 #: src/components/common/ContactOrganizerModal/index.tsx:91
-#: src/components/common/OrdersTable/index.tsx:168
+#: src/components/common/OrdersTable/index.tsx:169
 #: src/components/modals/SendMessageModal/index.tsx:455
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:63
 msgid "Message"
@@ -11812,6 +11911,10 @@ msgstr "其他"
 #: src/components/routes/event/Settings/Sections/MiscSettings/index.tsx:70
 msgid "Miscellaneous Settings"
 msgstr "雜項設置"
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:38
+msgid "Missed offers"
+msgstr ""
 
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:234
 msgid "Missing"
@@ -11945,9 +12048,9 @@ msgstr "將所有活動和主辦方頁面轉為草稿，並阻止成員登入。
 msgid "Move attendee"
 msgstr "移動與會者"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:116
-#: src/components/routes/event/Ferries/BookingsModal.tsx:131
-#: src/components/routes/event/Ferries/BookingsModal.tsx:145
+#: src/components/routes/event/Ferries/BookingsModal.tsx:118
+#: src/components/routes/event/Ferries/BookingsModal.tsx:133
+#: src/components/routes/event/Ferries/BookingsModal.tsx:148
 msgid "Move booking"
 msgstr "轉移預訂"
 
@@ -11957,7 +12060,7 @@ msgstr "已取消移動。{label} 已回到原來位置。"
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:202
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:603
-#: src/components/routes/event/CommunityRules/index.tsx:181
+#: src/components/routes/event/CommunityRules/index.tsx:195
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:143
 msgid "Move down"
 msgstr "下移"
@@ -11974,11 +12077,11 @@ msgstr "向左移"
 msgid "Move photo {position} of {total}"
 msgstr "移動第 {position} 張相片（共 {total} 張）"
 
-#: src/components/routes/event/Ferries/index.tsx:250
+#: src/components/routes/event/Ferries/index.tsx:262
 msgid "Move pier down"
 msgstr "向下移動碼頭"
 
-#: src/components/routes/event/Ferries/index.tsx:249
+#: src/components/routes/event/Ferries/index.tsx:261
 msgid "Move pier up"
 msgstr "向上移動碼頭"
 
@@ -11988,7 +12091,7 @@ msgstr "移至區域"
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:195
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:595
-#: src/components/routes/event/CommunityRules/index.tsx:180
+#: src/components/routes/event/CommunityRules/index.tsx:194
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:140
 msgid "Move up"
 msgstr "上移"
@@ -12035,7 +12138,7 @@ msgstr "我的金鑰"
 msgid "My Profile"
 msgstr "我的簡介"
 
-#: src/components/routes/my-tickets/index.tsx:253
+#: src/components/routes/my-tickets/index.tsx:355
 msgid "My Tickets"
 msgstr "我的票"
 
@@ -12051,8 +12154,8 @@ msgstr "我的票"
 #: src/components/forms/TaxAndFeeForm/index.tsx:62
 #: src/components/modals/DuplicateEventModal/index.tsx:223
 #: src/components/routes/admin/Configurations/index.tsx:224
-#: src/components/routes/event/Ferries/BookingsModal.tsx:108
-#: src/components/routes/event/Ferries/index.tsx:60
+#: src/components/routes/event/Ferries/BookingsModal.tsx:110
+#: src/components/routes/event/Ferries/index.tsx:61
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:279
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:71
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:81
@@ -12235,9 +12338,9 @@ msgstr "新合計"
 msgid "New widget"
 msgstr "新增小工具"
 
-#: src/components/routes/event/CommunityRules/index.tsx:118
-#: src/components/routes/event/Ferries/index.tsx:193
-#: src/components/routes/product-widget/CollectInformation/index.tsx:898
+#: src/components/routes/event/CommunityRules/index.tsx:129
+#: src/components/routes/event/Ferries/index.tsx:204
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1023
 #: src/ee/seating/components/SeatPicker/index.tsx:124
 msgid "Next"
 msgstr "下一步"
@@ -12270,16 +12373,16 @@ msgstr "接下來，您將新增門票並設定活動頁面。"
 msgid "Next: {nextFormatted}"
 msgstr "下一場：{nextFormatted}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:119
+#: src/components/routes/product-widget/Payment/index.tsx:127
 msgid "Next: how to pay"
 msgstr "下一步:如何付款"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:550
+#: src/components/routes/product-widget/CollectInformation/index.tsx:659
 msgid "Next: payment"
 msgstr "下一步：付款"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:551
-#: src/components/routes/product-widget/Payment/index.tsx:119
+#: src/components/routes/product-widget/CollectInformation/index.tsx:660
+#: src/components/routes/product-widget/Payment/index.tsx:127
 msgid "Next: review your order"
 msgstr "下一步：核對訂單"
 
@@ -12344,7 +12447,7 @@ msgstr "沒有可顯示的已歸檔活動。"
 msgid "No attendee questions yet"
 msgstr "暫無參與者問題"
 
-#: src/components/common/AttendeeList/index.tsx:23
+#: src/components/common/AttendeeList/index.tsx:25
 msgid "No attendees found for this order."
 msgstr "未找到此訂單的參會者。"
 
@@ -12503,9 +12606,9 @@ msgstr "無電郵"
 #: src/components/common/AdminOrdersTable/index.tsx:111
 #: src/components/common/AttendeeTable/index.tsx:134
 #: src/components/common/OrderDetails/index.tsx:39
-#: src/components/common/OrdersTable/index.tsx:138
+#: src/components/common/OrdersTable/index.tsx:139
 #: src/components/modals/ManageAttendeeModal/index.tsx:177
-#: src/components/modals/ManageOrderModal/index.tsx:144
+#: src/components/modals/ManageOrderModal/index.tsx:150
 msgid "No email provided"
 msgstr "未提供電郵"
 
@@ -12585,7 +12688,7 @@ msgstr "參加者收到的電郵中不包含 Hi.Events 推廣"
 msgid "No instructions have been added yet."
 msgstr "尚未新增任何說明。"
 
-#: src/components/common/OrdersTable/index.tsx:239
+#: src/components/common/OrdersTable/index.tsx:240
 msgid "No invoice"
 msgstr "無發票"
 
@@ -12658,6 +12761,10 @@ msgstr "該日沒有場次"
 msgid "No one has bought this yet."
 msgstr "尚未有人購買。"
 
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:30
+msgid "No one is on this waitlist."
+msgstr ""
+
 #: src/components/routes/event/Questions/QuestionsBuilder.tsx:204
 msgid "No order questions yet"
 msgstr "暫無訂單問題"
@@ -12666,7 +12773,7 @@ msgstr "暫無訂單問題"
 msgid "No orders found"
 msgstr "找不到訂單"
 
-#: src/components/common/OrdersTable/index.tsx:414
+#: src/components/common/OrdersTable/index.tsx:420
 msgid "No orders to show"
 msgstr "無訂單顯示"
 
@@ -12699,7 +12806,7 @@ msgstr "無付費訂單"
 msgid "No past events"
 msgstr "沒有過往活動"
 
-#: src/components/routes/product-widget/Payment/index.tsx:108
+#: src/components/routes/product-widget/Payment/index.tsx:115
 msgid "No payment methods are currently available. Please contact the event organizer for assistance."
 msgstr "當前沒有可用的支付方式。請聯繫活動組織者以獲取幫助。"
 
@@ -12717,7 +12824,7 @@ msgstr "不會記錄任何付款。門票免費發放，訂單總額變為零。
 msgid "No photo"
 msgstr "沒有相片"
 
-#: src/components/routes/event/Ferries/index.tsx:244
+#: src/components/routes/event/Ferries/index.tsx:256
 msgid "No piers yet."
 msgstr "暫無碼頭。"
 
@@ -12800,15 +12907,15 @@ msgid "No results"
 msgstr "無結果"
 
 #: src/components/routes/admin/Announcements/AnnouncementTargetPicker.tsx:62
-#: src/components/routes/event/Ferries/BookingsModal.tsx:104
+#: src/components/routes/event/Ferries/BookingsModal.tsx:106
 msgid "No results found"
 msgstr "找不到結果"
 
-#: src/components/routes/event/CommunityRules/index.tsx:174
+#: src/components/routes/event/CommunityRules/index.tsx:186
 msgid "No rules yet."
 msgstr "暫時沒有規則。"
 
-#: src/components/routes/event/Ferries/index.tsx:268
+#: src/components/routes/event/Ferries/index.tsx:280
 msgid "No sailings yet."
 msgstr "暫無航班。"
 
@@ -12860,7 +12967,7 @@ msgstr "沒有建議"
 msgid "No taxes or fees yet"
 msgstr "尚未有稅項或費用"
 
-#: src/components/routes/my-tickets/index.tsx:237
+#: src/components/routes/my-tickets/index.tsx:339
 msgid "No Tickets Found"
 msgstr "未找到票"
 
@@ -12868,6 +12975,7 @@ msgstr "未找到票"
 msgid "No tickets in this order"
 msgstr "此訂單沒有門票"
 
+#: src/components/modals/RefundOrderModal/index.tsx:79
 #: src/components/routes/event/Questions/QuestionRow.tsx:67
 msgid "No tickets selected"
 msgstr "未選擇門票"
@@ -12963,7 +13071,6 @@ msgstr "未編輯"
 #: src/components/forms/ProductForm/ledgerSummaries.ts:92
 #: src/components/forms/ProductForm/ledgerSummaries.ts:132
 #: src/components/routes/event/Questions/questionTemplates.ts:17
-#: src/components/routes/product-widget/CollectInformation/index.tsx:654
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:50
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:293
 msgid "None"
@@ -13108,7 +13215,7 @@ msgstr "尚未開售"
 msgid "Not you?"
 msgstr "不是您？"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:57
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:68
 msgid "Note for the organizer (optional)"
 msgstr "給主辦方的備註(選填)"
 
@@ -13116,15 +13223,15 @@ msgstr "給主辦方的備註(選填)"
 msgid "Note shown to buyers"
 msgstr "向買家顯示的説明"
 
-#: src/components/modals/ManageOrderModal/index.tsx:189
+#: src/components/modals/ManageOrderModal/index.tsx:195
 msgid "Note: {0}"
 msgstr "備註:{0}"
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:238
 #: src/components/modals/ManageAttendeeModal/index.tsx:249
 #: src/components/modals/ManageAttendeeModal/index.tsx:271
-#: src/components/modals/ManageOrderModal/index.tsx:300
-#: src/components/modals/ManageOrderModal/index.tsx:330
+#: src/components/modals/ManageOrderModal/index.tsx:306
+#: src/components/modals/ManageOrderModal/index.tsx:336
 #: src/components/routes/event/Lineup/RunSheetPrint.tsx:141
 msgid "Notes"
 msgstr "備註"
@@ -13165,9 +13272,14 @@ msgstr "通知設置"
 msgid "Notify attendees and stop sales"
 msgstr "通知參加者並停止售票"
 
-#: src/components/routes/event/Ferries/index.tsx:154
+#: src/components/routes/event/Ferries/index.tsx:165
 msgid "Notify booked guests"
 msgstr "通知已預訂的賓客"
+
+#: src/components/routes/my-tickets/index.tsx:103
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:176
+msgid "Notify me if any single seat becomes available"
+msgstr ""
 
 #: src/components/routes/event/Settings/Sections/EmailSettings/GeneralEmailSettings.tsx:76
 msgid "Notify organizer of new orders"
@@ -13205,7 +13317,7 @@ msgstr "數字"
 #: src/components/common/OrderDetails/index.tsx:57
 #: src/components/forms/CheckInListForm/index.tsx:131
 #: src/components/modals/CreateAttendeeModal/index.tsx:258
-#: src/components/modals/ManageOrderModal/index.tsx:147
+#: src/components/modals/ManageOrderModal/index.tsx:153
 #: src/components/modals/SendMessageModal/index.tsx:363
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:122
 msgid "Occurrence"
@@ -13226,7 +13338,7 @@ msgid "Occurrence Summary"
 msgstr "場次概覽"
 
 #: src/components/common/OrderDetails/index.tsx:57
-#: src/components/modals/ManageOrderModal/index.tsx:147
+#: src/components/modals/ManageOrderModal/index.tsx:153
 msgid "Occurrences"
 msgstr "場次"
 
@@ -13267,6 +13379,10 @@ msgstr "關"
 msgid "Offer"
 msgstr "提供"
 
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:40
+msgid "Offer expires"
+msgstr ""
+
 #: src/components/common/WaitlistTable/index.tsx:72
 msgid "Offer Spot"
 msgstr "提供名額"
@@ -13283,6 +13399,7 @@ msgstr "報價逾時"
 
 #: src/components/common/WaitlistStats/index.tsx:13
 #: src/components/common/WaitlistTable/index.tsx:27
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:12
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:117
 msgid "Offered"
 msgstr "已提供"
@@ -13292,7 +13409,7 @@ msgstr "已提供"
 msgid "Offers expire after {timeoutHours} hours."
 msgstr "報價將在 {timeoutHours} 小時後過期。"
 
-#: src/components/common/OrdersTable/index.tsx:328
+#: src/components/common/OrdersTable/index.tsx:334
 #: src/components/layouts/CheckIn/index.tsx:191
 #: src/components/layouts/CheckIn/index.tsx:193
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:196
@@ -13302,7 +13419,7 @@ msgstr "報價將在 {timeoutHours} 小時後過期。"
 msgid "Offline"
 msgstr "離線"
 
-#: src/components/routes/product-widget/Payment/index.tsx:98
+#: src/components/routes/product-widget/Payment/index.tsx:105
 msgid "Offline payment failed. Please try again or contact the event organizer."
 msgstr "線下支付失敗。請重試或聯繫活動組織者。"
 
@@ -13409,7 +13526,7 @@ msgstr "創建事件後，您就可以在這裏看到它。"
 msgid "Once you start collecting data, you'll see it here."
 msgstr "一旦開始收集數據，您將在這裏看到。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:53
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:64
 msgid "Once you've sent the payment, let the organizer know so they can look out for it. Your order stays unpaid until they confirm it."
 msgstr "付款後，請通知主辦單位以便其留意。在主辦單位確認之前，你的訂單仍為未付款狀態。"
 
@@ -13445,7 +13562,7 @@ msgstr "持續進行"
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:32
 #: src/components/routes/event/OccurrencesTab/index.tsx:341
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:482
-#: src/components/routes/my-tickets/index.tsx:56
+#: src/components/routes/my-tickets/index.tsx:157
 #: src/components/routes/product-widget/OccurrenceSelector/index.tsx:393
 #: src/ee/box-office/components/layouts/BoxOffice/ReaderPicker.tsx:16
 #: src/ee/box-office/components/routes/organizer/Payments/TerminalReaders/index.tsx:37
@@ -13529,6 +13646,11 @@ msgstr "只有在您剛從此電腦上的應用程式（如 Claude Code 或 Curs
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:181
 msgid "Only members who can manage payments can change these instructions."
 msgstr "只有可以管理付款的成員才能更改這些說明。"
+
+#: src/components/routes/my-tickets/index.tsx:104
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:177
+msgid "Only notify me when enough seats are available for the whole group"
+msgstr ""
 
 #: src/ee/sso/components/SingleSignOn/SsoSetupDrawer.tsx:148
 msgid "Only people with an email on a verified domain can be added automatically or required to use single sign-on."
@@ -13764,8 +13886,9 @@ msgstr "張訂單"
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:261
 #: src/components/modals/ManageAttendeeModal/index.tsx:159
-#: src/components/routes/event/Ferries/BookingsModal.tsx:109
-#: src/components/routes/my-tickets/index.tsx:70
+#: src/components/routes/event/Ferries/BookingsModal.tsx:111
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:36
+#: src/components/routes/my-tickets/index.tsx:171
 msgid "Order"
 msgstr "訂購"
 
@@ -13793,7 +13916,8 @@ msgstr "訂單及發票記錄會以匿名形式保留作稅務用途。個人資
 msgid "Order answers"
 msgstr "訂單答案"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:486
+#: src/components/modals/CancelOrderModal/index.tsx:47
+#: src/components/routes/product-widget/CollectInformation/index.tsx:595
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:420
 msgid "Order cancelled"
 msgstr "訂單已取消"
@@ -13803,7 +13927,7 @@ msgid "Order Cancelled"
 msgstr "取消訂單"
 
 #: src/components/layouts/Checkout/index.tsx:376
-#: src/components/routes/product-widget/CollectInformation/index.tsx:476
+#: src/components/routes/product-widget/CollectInformation/index.tsx:585
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:430
 msgid "Order complete"
 msgstr "訂單完成"
@@ -13829,16 +13953,16 @@ msgstr "訂購日期"
 msgid "Order details"
 msgstr "訂單詳情"
 
-#: src/components/common/OrdersTable/index.tsx:192
+#: src/components/common/OrdersTable/index.tsx:193
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:688
 msgid "Order Details"
 msgstr "訂購詳情"
 
-#: src/components/modals/CancelOrderModal/index.tsx:40
+#: src/components/modals/CancelOrderModal/index.tsx:45
 msgid "Order has been canceled and refunded. The order owner has been notified."
 msgstr "訂單已取消並退款。訂單所有者已收到通知。"
 
-#: src/components/modals/CancelOrderModal/index.tsx:41
+#: src/components/modals/CancelOrderModal/index.tsx:46
 msgid "Order has been canceled and the order owner has been notified."
 msgstr "訂單已取消，並已通知訂單所有者。"
 
@@ -13863,7 +13987,7 @@ msgstr "訂單已標記為已支付"
 msgid "Order Marked as Paid"
 msgstr "訂單標記為已支付"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:501
+#: src/components/routes/product-widget/CollectInformation/index.tsx:610
 msgid "Order not found"
 msgstr "未找到訂單"
 
@@ -13907,7 +14031,7 @@ msgstr "訂購參考"
 msgid "Order Refunded"
 msgstr "訂單已退款"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:109
+#: src/components/routes/event/Ferries/BookingsModal.tsx:111
 msgid "Order status"
 msgstr "訂單狀態"
 
@@ -13920,7 +14044,7 @@ msgid "Order statuses"
 msgstr "訂單狀態"
 
 #: src/components/common/InlineOrderSummary/index.tsx:66
-#: src/components/modals/ManageOrderModal/index.tsx:324
+#: src/components/modals/ManageOrderModal/index.tsx:330
 msgid "Order Summary"
 msgstr "訂單摘要"
 
@@ -13932,7 +14056,7 @@ msgstr "訂單超時"
 msgid "Order total"
 msgstr "訂單總額"
 
-#: src/components/modals/RefundOrderModal/index.tsx:86
+#: src/components/modals/RefundOrderModal/index.tsx:207
 msgid "Order Total"
 msgstr "訂單總額"
 
@@ -13944,7 +14068,7 @@ msgstr "訂單已更新"
 msgid "Order updated successfully"
 msgstr "訂單更新成功"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:456
+#: src/components/routes/product-widget/CollectInformation/index.tsx:565
 msgid "Order was cancelled"
 msgstr "訂單已被取消"
 
@@ -14102,7 +14226,7 @@ msgstr "主辦方（包括其所有活動）"
 msgid "Organizers and events"
 msgstr "主辦方及活動"
 
-#: src/components/common/OrdersTable/index.tsx:333
+#: src/components/common/OrdersTable/index.tsx:339
 #: src/components/routes/admin/EmailDelivery/index.tsx:31
 #: src/components/routes/event/Questions/questionTemplates.ts:17
 #: src/components/routes/event/Questions/questionTemplates.ts:55
@@ -14137,6 +14261,14 @@ msgstr "戶外"
 #: src/components/routes/admin/Messages/index.tsx:107
 msgid "Outgoing Messages"
 msgstr "發出的訊息"
+
+#: src/components/routes/event/Ferries/index.tsx:298
+msgid "Overbooked"
+msgstr "超額預訂"
+
+#: src/components/routes/event/Ferries/index.tsx:160
+msgid "Overbooked by {over} seat(s): {committedSeats} booked or waitlist-held, only {bookable} bookable."
+msgstr ""
 
 #: src/components/common/ThemeColorControls/index.tsx:110
 msgid "Overlay Color"
@@ -14188,7 +14320,7 @@ msgstr "頁面地址"
 msgid "Page layout"
 msgstr "頁面版面"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:143
+#: src/components/forms/StripeCheckoutForm/index.tsx:168
 msgid "Page no longer available"
 msgstr "頁面不再可用"
 
@@ -14234,10 +14366,6 @@ msgstr "已在別處支付"
 msgid "Paid organizer gone quiet"
 msgstr "已付費主辦方不再活躍"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:99
-msgid "Paid sailings are not supported in checkout yet"
-msgstr "結帳暫未支援付費航程"
-
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:124
 msgid "Paid sales before tax, after refunds, across every organizer on this install. At the end of each licence year, send that year's sales to licence@hi.events."
 msgstr "此安裝中所有主辦單位的已付款銷售額，以稅前及扣除退款後計算。每個授權年度結束時，請將該年度的銷售額發送至 licence@hi.events。"
@@ -14262,7 +14390,7 @@ msgstr "紙張"
 msgid "Paragraph"
 msgstr "段落"
 
-#: src/components/modals/RefundOrderModal/index.tsx:117
+#: src/components/modals/RefundOrderModal/index.tsx:254
 msgid "Partial refund"
 msgstr "部分退款"
 
@@ -14276,7 +14404,7 @@ msgstr "部分退款"
 msgid "Partially Refunded"
 msgstr "部分退款"
 
-#: src/components/common/OrdersTable/index.tsx:297
+#: src/components/common/OrdersTable/index.tsx:303
 msgid "Partially refunded: {0}"
 msgstr "部分退款：{0}"
 
@@ -14391,11 +14519,12 @@ msgstr "patrick@acme.com"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:141
 #: src/components/forms/WebhookForm/index.tsx:28
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:14
 #: src/components/routes/settings/Billing/index.tsx:36
 msgid "Paused"
 msgstr "已暫停"
 
-#: src/components/routes/product-widget/Payment/index.tsx:180
+#: src/components/routes/product-widget/Payment/index.tsx:189
 msgid "Pay"
 msgstr "付款"
 
@@ -14407,15 +14536,15 @@ msgstr "付款期限"
 msgid "Pay by {0}"
 msgstr "請於 {0} 前付款"
 
-#: src/components/routes/product-widget/Payment/index.tsx:118
+#: src/components/routes/product-widget/Payment/index.tsx:126
 msgid "Pay for this order"
 msgstr "為此訂單付款"
 
-#: src/components/routes/product-widget/Payment/index.tsx:152
+#: src/components/routes/product-widget/Payment/index.tsx:161
 msgid "Pay later"
 msgstr "稍後付款"
 
-#: src/components/routes/product-widget/Payment/index.tsx:144
+#: src/components/routes/product-widget/Payment/index.tsx:153
 msgid "Pay now"
 msgstr "立即付款"
 
@@ -14432,9 +14561,9 @@ msgstr "隨心付"
 msgid "Payload"
 msgstr "負載數據"
 
-#: src/components/common/OrdersTable/index.tsx:308
+#: src/components/common/OrdersTable/index.tsx:314
 #: src/components/common/ProgressStepper/index.tsx:19
-#: src/components/routes/product-widget/Payment/index.tsx:119
+#: src/components/routes/product-widget/Payment/index.tsx:127
 msgid "Payment"
 msgstr "付款方式"
 
@@ -14471,7 +14600,7 @@ msgstr "付款失敗"
 msgid "Payment Failed"
 msgstr "付款失敗"
 
-#: src/components/modals/ManageOrderModal/index.tsx:194
+#: src/components/modals/ManageOrderModal/index.tsx:200
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:57
 msgid "Payment link"
 msgstr "付款連結"
@@ -14480,7 +14609,7 @@ msgstr "付款連結"
 msgid "Payment link created"
 msgstr "已建立付款連結"
 
-#: src/components/routes/product-widget/Payment/index.tsx:135
+#: src/components/routes/product-widget/Payment/index.tsx:144
 msgid "Payment method"
 msgstr "付款方式"
 
@@ -14497,11 +14626,11 @@ msgid "Payment processing"
 msgstr "付款處理中"
 
 #: src/components/common/OrderDetails/index.tsx:102
-#: src/components/modals/ManageOrderModal/index.tsx:164
+#: src/components/modals/ManageOrderModal/index.tsx:170
 msgid "Payment provider"
 msgstr "支付提供商"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:131
+#: src/components/forms/StripeCheckoutForm/index.tsx:156
 msgid "Payment received"
 msgstr "已收到付款"
 
@@ -14514,12 +14643,12 @@ msgstr "已收到付款"
 msgid "Payment reference"
 msgstr "付款參考編號"
 
-#: src/components/common/OrdersTable/index.tsx:372
+#: src/components/common/OrdersTable/index.tsx:378
 #: src/components/common/OrderStatusBadge/index.tsx:12
 msgid "Payment reported"
 msgstr "已報告付款"
 
-#: src/components/modals/ManageOrderModal/index.tsx:183
+#: src/components/modals/ManageOrderModal/index.tsx:189
 msgid "Payment reported by buyer"
 msgstr "買家已報告付款"
 
@@ -14535,7 +14664,7 @@ msgstr "付款請求：{0}"
 msgid "Payment Status"
 msgstr "支付狀態"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:97
+#: src/components/forms/StripeCheckoutForm/index.tsx:122
 msgid "Payment succeeded!"
 msgstr "付款成功！"
 
@@ -14543,7 +14672,7 @@ msgstr "付款成功！"
 msgid "Payment Terms"
 msgstr "付款條款"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:49
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:52
 msgid "Payments not available"
 msgstr "付款不可用"
 
@@ -14802,19 +14931,19 @@ msgstr "選擇你旁邊的讀卡機，或僅收現金"
 msgid "Picked up {label}, position {current} of {total}."
 msgstr "已拿起 {label}，目前位於第 {current} 個位置（共 {total} 個）。"
 
-#: src/components/routes/event/Ferries/index.tsx:54
+#: src/components/routes/event/Ferries/index.tsx:55
 msgid "Pier added"
 msgstr "已新增碼頭"
 
-#: src/components/routes/event/Ferries/index.tsx:54
+#: src/components/routes/event/Ferries/index.tsx:55
 msgid "Pier updated"
 msgstr "已更新碼頭"
 
-#: src/components/routes/event/Ferries/index.tsx:237
+#: src/components/routes/event/Ferries/index.tsx:249
 msgid "Piers"
 msgstr "碼頭"
 
-#: src/components/routes/event/Ferries/index.tsx:186
+#: src/components/routes/event/Ferries/index.tsx:197
 msgid "Piers and sailings will be added to this event."
 msgstr "碼頭及航班將新增至此活動。"
 
@@ -14836,7 +14965,7 @@ msgstr "將小工具固定於某一日期，或讓訪客自行選擇。"
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:177
+#: src/components/routes/product-widget/Payment/index.tsx:186
 msgid "Place order"
 msgstr "提交訂單"
 
@@ -14849,7 +14978,7 @@ msgid "Place your order. Your places are held and your tickets are issued, marke
 msgstr "提交訂單。你的名額會被保留,門票會以未付款狀態發出。"
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:269
-#: src/components/modals/ManageOrderModal/index.tsx:129
+#: src/components/modals/ManageOrderModal/index.tsx:135
 msgid "Placed"
 msgstr "已落單"
 
@@ -14957,7 +15086,7 @@ msgstr "請輸入5位數驗證碼"
 msgid "Please enter your VAT number"
 msgstr "請輸入您的增值稅號碼"
 
-#: src/components/modals/CancelOrderModal/index.tsx:65
+#: src/components/modals/CancelOrderModal/index.tsx:71
 msgid "Please Note"
 msgstr "請注意"
 
@@ -14973,7 +15102,7 @@ msgstr "請為我在 {0} 的報名支付 {amount}。付款資料和參考編號�
 msgid "Please provide an image."
 msgstr "請提供圖片。"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:65
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:69
 msgid "Please restart the checkout process."
 msgstr "請重新開始結賬流程。"
 
@@ -15048,6 +15177,7 @@ msgstr "直向"
 msgid "Portuguese"
 msgstr "葡萄牙語"
 
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:34
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:987
 msgid "Position"
 msgstr "排序位置"
@@ -15115,8 +15245,8 @@ msgstr "預覽活動頁面"
 msgid "Preview with sample data"
 msgstr "使用範例資料預覽"
 
-#: src/components/routes/event/CommunityRules/index.tsx:117
-#: src/components/routes/event/Ferries/index.tsx:192
+#: src/components/routes/event/CommunityRules/index.tsx:128
+#: src/components/routes/event/Ferries/index.tsx:203
 msgid "Previous"
 msgstr "上一頁"
 
@@ -15132,11 +15262,11 @@ msgstr "上個月"
 msgid "Previous photo"
 msgstr "上一張相片"
 
-#: src/components/common/AttendeeTicket/index.tsx:164
+#: src/components/common/AttendeeTicket/index.tsx:165
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
-#: src/components/routes/event/Ferries/index.tsx:151
+#: src/components/routes/event/Ferries/index.tsx:162
 msgid "Price"
 msgstr "價格"
 
@@ -15207,11 +15337,11 @@ msgid "Print Ticket"
 msgstr "列印門票"
 
 #: src/components/layouts/Checkout/index.tsx:438
-#: src/components/routes/my-tickets/index.tsx:136
+#: src/components/routes/my-tickets/index.tsx:237
 msgid "Print Tickets"
 msgstr "打印票"
 
-#: src/components/common/AttendeeTicket/index.tsx:219
+#: src/components/common/AttendeeTicket/index.tsx:220
 msgid "Print to PDF"
 msgstr "列印為PDF"
 
@@ -15228,9 +15358,17 @@ msgstr "列印於 {0}"
 msgid "Privacy Policy"
 msgstr "私隱政策"
 
-#: src/components/modals/RefundOrderModal/index.tsx:160
+#: src/components/modals/RefundOrderModal/index.tsx:333
 msgid "Process Refund"
 msgstr "處理退款"
+
+#: src/components/modals/RefundOrderModal/index.tsx:230
+msgid "Processing fee (included)"
+msgstr "處理費（已包含）"
+
+#: src/components/modals/RefundOrderModal/index.tsx:231
+msgid "Processing fee (retained)"
+msgstr "處理費（已保留）"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:439
 msgid "Processing order"
@@ -15372,7 +15510,7 @@ msgstr "已使用促銷 {promo_code} 代碼"
 #: src/components/common/OrderDetails/index.tsx:112
 #: src/components/common/WidgetEditor/ContentFields.tsx:139
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:107
-#: src/components/modals/ManageOrderModal/index.tsx:202
+#: src/components/modals/ManageOrderModal/index.tsx:208
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1233
 msgid "Promo code"
 msgstr "優惠碼"
@@ -15473,7 +15611,7 @@ msgstr "發布後，您的活動頁面將公開並開放報名。"
 #: src/components/common/WaitlistStats/index.tsx:14
 #: src/components/common/WaitlistTable/index.tsx:28
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:118
-#: src/components/routes/my-tickets/index.tsx:111
+#: src/components/routes/my-tickets/index.tsx:212
 msgid "Purchased"
 msgstr "已購買"
 
@@ -15565,7 +15703,7 @@ msgid "Questions"
 msgstr "問題"
 
 #: src/components/modals/ManageAttendeeModal/index.tsx:283
-#: src/components/modals/ManageOrderModal/index.tsx:347
+#: src/components/modals/ManageOrderModal/index.tsx:353
 msgid "Questions & Answers"
 msgstr "問與答"
 
@@ -15755,7 +15893,7 @@ msgstr "收件人在訊息發送後可用"
 msgid "Recommended"
 msgstr "建議"
 
-#: src/components/modals/RefundOrderModal/index.tsx:160
+#: src/components/modals/RefundOrderModal/index.tsx:333
 msgid "Record Refund"
 msgstr "記錄退款"
 
@@ -15812,7 +15950,7 @@ msgstr "正在重定向到 Stripe..."
 msgid "Redo"
 msgstr "重做"
 
-#: src/components/modals/ManageOrderModal/index.tsx:179
+#: src/components/modals/ManageOrderModal/index.tsx:185
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:140
 msgid "Reference"
 msgstr "備註"
@@ -15840,11 +15978,16 @@ msgstr "為這些日期的所有訂單退款"
 msgid "Refund all orders for this date"
 msgstr "為此日期的所有訂單退款"
 
-#: src/components/modals/RefundOrderModal/index.tsx:115
+#: src/components/modals/RefundOrderModal/index.tsx:267
+#: src/components/modals/RefundOrderModal/index.tsx:317
 msgid "Refund amount"
 msgstr "退款金額"
 
-#: src/components/common/OrdersTable/index.tsx:299
+#: src/components/modals/RefundOrderModal/index.tsx:223
+msgid "Refund excluding processing fee"
+msgstr "不含處理費的退款"
+
+#: src/components/common/OrdersTable/index.tsx:305
 #: src/components/modals/ProductPurchasesModal/index.tsx:67
 msgid "Refund failed"
 msgstr "退款失敗"
@@ -15853,15 +15996,16 @@ msgstr "退款失敗"
 msgid "Refund Failed"
 msgstr "退款失敗"
 
+#: src/components/modals/RefundOrderModal/index.tsx:243
 #: src/hooks/useOrderActions.tsx:137
 msgid "Refund order"
 msgstr "退款訂單"
 
-#: src/components/modals/RefundOrderModal/index.tsx:197
+#: src/components/modals/RefundOrderModal/index.tsx:182
 msgid "Refund Order {0}"
 msgstr "退款訂單 {0}"
 
-#: src/components/common/OrdersTable/index.tsx:298
+#: src/components/common/OrdersTable/index.tsx:304
 #: src/components/modals/ProductPurchasesModal/index.tsx:65
 msgid "Refund pending"
 msgstr "退款待處理"
@@ -15871,7 +16015,7 @@ msgstr "退款待處理"
 msgid "Refund Pending"
 msgstr "退款處理中"
 
-#: src/components/modals/RefundOrderModal/index.tsx:60
+#: src/components/modals/RefundOrderModal/index.tsx:161
 msgid "Refund recorded successfully."
 msgstr "退款記錄成功。"
 
@@ -15885,7 +16029,7 @@ msgid "Refund, cancel with a refund, and mark orders as paid."
 msgstr "退款、取消並退款，以及將訂單標記為已付款。"
 
 #: src/components/common/OrderStatusBadge/index.tsx:16
-#: src/components/common/OrderSummary/index.tsx:92
+#: src/components/common/OrderSummary/index.tsx:105
 #: src/components/common/StatBoxes/index.tsx:89
 #: src/components/modals/ProductPurchasesModal/index.tsx:61
 #: src/components/modals/ProductPurchasesModal/index.tsx:248
@@ -15897,7 +16041,7 @@ msgstr "退款、取消並退款，以及將訂單標記為已付款。"
 msgid "Refunded"
 msgstr "退款"
 
-#: src/components/common/OrdersTable/index.tsx:296
+#: src/components/common/OrdersTable/index.tsx:302
 msgid "Refunded: {0}"
 msgstr "已退款：{0}"
 
@@ -15919,6 +16063,10 @@ msgstr "註冊問題"
 msgid "Reject all"
 msgstr "全部拒絕"
 
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:66
+msgid "Rejoin at back"
+msgstr ""
+
 #: src/ee/seating/components/routes/event/SeatingSales/index.tsx:218
 msgid "Release {0} seats"
 msgstr "釋放 {0} 個座位"
@@ -15937,8 +16085,12 @@ msgstr "按順序釋放價格檔位"
 msgid "Remaining"
 msgstr "餘下"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:76
-#: src/components/routes/event/Ferries/BookingsModal.tsx:140
+#: src/components/modals/RefundOrderModal/index.tsx:219
+msgid "Remaining amount excluding processing fee"
+msgstr "不含處理費的剩餘金額"
+
+#: src/components/routes/event/Ferries/BookingsModal.tsx:77
+#: src/components/routes/event/Ferries/BookingsModal.tsx:142
 msgid "Remaining seats"
 msgstr "剩餘座位"
 
@@ -15955,6 +16107,7 @@ msgstr "去除"
 #: src/components/common/TeamAccessPanel/index.tsx:165
 #: src/components/common/WaitlistTable/index.tsx:81
 #: src/components/common/WaitlistTable/index.tsx:117
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:59
 #: src/components/routes/event/Lineup/LineupPreview.tsx:81
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:148
 #: src/components/routes/event/Lineup/ProfileImagesField.tsx:92
@@ -16201,7 +16354,7 @@ msgstr "未找到報告"
 msgid "Reports"
 msgstr "報告"
 
-#: src/components/routes/my-tickets/index.tsx:186
+#: src/components/routes/my-tickets/index.tsx:288
 msgid "Request a new link"
 msgstr "請求新連結"
 
@@ -16242,10 +16395,11 @@ msgstr "要求啟用雙重驗證"
 
 #: src/components/forms/QuestionForm/index.tsx:265
 #: src/components/routes/event/CommunityRules/index.tsx:26
-#: src/components/routes/event/CommunityRules/index.tsx:57
-#: src/components/routes/event/CommunityRules/index.tsx:58
-#: src/components/routes/event/CommunityRules/index.tsx:59
-#: src/components/routes/event/Ferries/index.tsx:102
+#: src/components/routes/event/CommunityRules/index.tsx:63
+#: src/components/routes/event/CommunityRules/index.tsx:64
+#: src/components/routes/event/CommunityRules/index.tsx:65
+#: src/components/routes/event/CommunityRules/index.tsx:66
+#: src/components/routes/event/Ferries/index.tsx:103
 #: src/components/routes/event/Questions/QuestionRow.tsx:127
 #: src/ee/sso/components/SingleSignOn/index.tsx:69
 msgid "Required"
@@ -16265,9 +16419,6 @@ msgstr "必填問題未回答"
 
 #: src/components/routes/settings/Team/MemberRow.tsx:173
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:130
-msgid "Resend updated email to guest"
-msgstr "重新向賓客發送更新後的電郵"
-
 msgid "Resend"
 msgstr "重新傳送"
 
@@ -16321,7 +16472,11 @@ msgstr "重新發送門票"
 msgid "Resend ticket email"
 msgstr "重新發送門票電郵"
 
-#: src/components/common/OrdersTable/index.tsx:360
+#: src/components/routes/event/Ferries/BookingsModal.tsx:145
+msgid "Resend updated email to guest"
+msgstr "重新向賓客發送更新後的電郵"
+
+#: src/components/common/OrdersTable/index.tsx:366
 #: src/components/routes/event/Ferries/BookingsModal.tsx:21
 msgid "Reserved"
 msgstr "已預留"
@@ -16338,7 +16493,7 @@ msgstr "預留座位"
 msgid "Reserved seating"
 msgstr "預留座位"
 
-#: src/components/common/OrdersTable/index.tsx:245
+#: src/components/common/OrdersTable/index.tsx:246
 msgid "Reserved until"
 msgstr "保留至"
 
@@ -16449,8 +16604,8 @@ msgstr "重試任務"
 msgid "Return"
 msgstr "回程"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:52
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:67
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:55
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:73
 msgid "Return to Event"
 msgstr "返回活動"
 
@@ -16516,7 +16671,7 @@ msgstr "審核被自動檢查標記為疑似垃圾內容的活動"
 msgid "Review security settings"
 msgstr "檢視保安設定"
 
-#: src/components/routes/product-widget/Payment/index.tsx:118
+#: src/components/routes/product-widget/Payment/index.tsx:126
 msgid "Review the order, then choose how to pay"
 msgstr "請查看訂單，然後選擇付款方式"
 
@@ -16611,12 +16766,12 @@ msgstr "行需修正"
 msgid "Rows to show"
 msgstr "要顯示的行"
 
-#: src/components/routes/event/CommunityRules/index.tsx:70
+#: src/components/routes/event/CommunityRules/index.tsx:78
 #: src/ee/seating/components/routes/event/Seating/SeatingRulesCard.tsx:32
 msgid "Rules saved"
 msgstr "規則已儲存"
 
-#: src/components/routes/event/CommunityRules/index.tsx:40
+#: src/components/routes/event/CommunityRules/index.tsx:45
 msgid "Rules version: {rulesVersion}"
 msgstr "規則版本：{rulesVersion}"
 
@@ -16640,15 +16795,15 @@ msgstr "持續時間"
 msgid "Runs events: products, orders, attendees, messages and check-in."
 msgstr "管理活動：產品、訂單、參加者、訊息及簽到。"
 
-#: src/components/routes/event/Ferries/index.tsx:134
+#: src/components/routes/event/Ferries/index.tsx:143
 msgid "Sailing added"
 msgstr "已新增航班"
 
-#: src/components/routes/event/Ferries/index.tsx:285
+#: src/components/routes/event/Ferries/index.tsx:298
 msgid "Sailing occupancy"
 msgstr "航班載客情況"
 
-#: src/components/routes/event/Ferries/index.tsx:134
+#: src/components/routes/event/Ferries/index.tsx:143
 msgid "Sailing updated"
 msgstr "已更新航班"
 
@@ -16780,7 +16935,7 @@ msgstr "與活動相同"
 msgid "Same as the event"
 msgstr "與活動相同"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:63
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:108
 msgid "Same boats for everyone in my group"
 msgstr "我的團體所有人乘搭相同的船隻"
 
@@ -16810,9 +16965,9 @@ msgstr "星期六"
 #: src/components/common/PlatformFeesSettings/index.tsx:252
 #: src/components/common/QuestionAndAnswerList/index.tsx:119
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:215
-#: src/components/routes/event/CommunityRules/index.tsx:83
-#: src/components/routes/event/Ferries/index.tsx:71
-#: src/components/routes/event/Ferries/index.tsx:157
+#: src/components/routes/event/CommunityRules/index.tsx:94
+#: src/components/routes/event/Ferries/index.tsx:72
+#: src/components/routes/event/Ferries/index.tsx:168
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:98
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:273
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:313
@@ -16865,7 +17020,7 @@ msgstr "儲存變更"
 #: src/components/modals/EditWebhookModal/index.tsx:88
 #: src/components/modals/LocationEditModal/index.tsx:164
 #: src/components/modals/ManageAttendeeModal/index.tsx:211
-#: src/components/modals/ManageOrderModal/index.tsx:263
+#: src/components/modals/ManageOrderModal/index.tsx:269
 #: src/components/routes/admin/Announcements/index.tsx:506
 #: src/components/routes/admin/Configurations/index.tsx:274
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:564
@@ -16894,7 +17049,7 @@ msgstr "儲存規則"
 msgid "Save schedule"
 msgstr "儲存日程"
 
-#: src/components/routes/event/CommunityRules/index.tsx:41
+#: src/components/routes/event/CommunityRules/index.tsx:46
 msgid "Save settings"
 msgstr "儲存設定"
 
@@ -17087,7 +17242,7 @@ msgstr "排程時間"
 #: src/components/layouts/CheckIn/index.tsx:77
 #: src/components/modals/CreateEventModal/ChipSelect.tsx:128
 #: src/components/modals/CreateEventModal/ChipSelect.tsx:129
-#: src/components/routes/event/Ferries/BookingsModal.tsx:89
+#: src/components/routes/event/Ferries/BookingsModal.tsx:91
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/ScanTab.tsx:42
 msgid "Search"
 msgstr "搜尋"
@@ -17195,8 +17350,8 @@ msgstr "搜尋日期…"
 msgid "Search engine"
 msgstr "搜尋引擎"
 
-#: src/components/routes/event/CommunityRules/index.tsx:111
-#: src/components/routes/event/Ferries/index.tsx:188
+#: src/components/routes/event/CommunityRules/index.tsx:122
+#: src/components/routes/event/Ferries/index.tsx:199
 msgid "Search events"
 msgstr "搜尋活動"
 
@@ -17410,7 +17565,7 @@ msgstr "{label} 的區塊設定"
 msgid "Sections"
 msgstr "區塊"
 
-#: src/components/common/InlineOrderSummary/index.tsx:237
+#: src/components/common/InlineOrderSummary/index.tsx:245
 msgid "Secure Checkout"
 msgstr "安全結帳"
 
@@ -17460,6 +17615,10 @@ msgstr "選擇類別"
 msgid "Select a date"
 msgstr "選擇日期"
 
+#: src/components/routes/my-tickets/index.tsx:90
+msgid "Select a full sailing"
+msgstr ""
+
 #: src/components/routes/event/messages.tsx:350
 msgid "Select a message to view its contents"
 msgstr "選擇一則訊息查看其內容"
@@ -17481,8 +17640,8 @@ msgstr "全選"
 msgid "Select all on {0}"
 msgstr "全選 {0} 當日"
 
-#: src/components/routes/event/CommunityRules/index.tsx:114
-#: src/components/routes/event/Ferries/index.tsx:189
+#: src/components/routes/event/CommunityRules/index.tsx:125
+#: src/components/routes/event/Ferries/index.tsx:200
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
 msgid "Select an event"
 msgstr "選擇活動"
@@ -17569,6 +17728,7 @@ msgid "Select Ticket"
 msgstr "選擇機票"
 
 #: src/components/forms/CheckInListForm/index.tsx:121
+#: src/components/modals/RefundOrderModal/index.tsx:300
 #: src/components/modals/SendMessageModal/index.tsx:413
 msgid "Select tickets"
 msgstr "選擇票"
@@ -17686,7 +17846,7 @@ msgid "Sells every product"
 msgstr "銷售所有商品"
 
 #: src/components/routes/auth/Login/index.tsx:258
-#: src/components/routes/my-tickets/index.tsx:219
+#: src/components/routes/my-tickets/index.tsx:321
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:152
 msgid "Send"
 msgstr "發送"
@@ -17702,6 +17862,10 @@ msgstr "傳送付款連結"
 #: src/components/modals/SendMessageModal/index.tsx:571
 msgid "Send as test"
 msgstr "作為測試發送"
+
+#: src/components/modals/CancelOrderModal/index.tsx:89
+msgid "Send cancellation notification emails"
+msgstr "發送取消通知電郵"
 
 #: src/components/routes/event/messages.tsx:332
 msgid "Send emails to attendees, ticket holders, or order owners. Messages can be sent immediately or scheduled for later."
@@ -17736,7 +17900,7 @@ msgstr "發送訂單確認和票務電子郵件"
 msgid "Send real-time order and attendee data to your external systems."
 msgstr "將即時訂單和參與者資料傳送到您的外部系統。"
 
-#: src/components/modals/RefundOrderModal/index.tsx:133
+#: src/components/modals/RefundOrderModal/index.tsx:312
 msgid "Send refund notification email"
 msgstr "發送退款通知郵件"
 
@@ -17759,6 +17923,10 @@ msgstr "把此連結發給付款人,例如你的財務部門。對方會看到�
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:111
 msgid "Send this link to whoever is paying, such as your finance team. They'll see the amount due, the payment reference and how to pay. Your tickets aren't shown to them."
 msgstr "把此連結發給付款人,例如你的財務部門。對方會看到應付金額、付款參考編號和付款方式。不會向對方顯示你的門票。"
+
+#: src/components/routes/product-widget/CollectInformation/index.tsx:742
+msgid "Send tickets to each guest's own email"
+msgstr "將門票傳送到每位賓客各自的電郵地址"
 
 #: src/components/modals/SendMessageModal/index.tsx:364
 msgid "Send to all occurrences, or choose a specific one"
@@ -18066,7 +18234,7 @@ msgstr "分享付款資料"
 msgid "Shared Capacity Management"
 msgstr "共享容量管理"
 
-#: src/components/routes/event/Ferries/index.tsx:195
+#: src/components/routes/event/Ferries/index.tsx:206
 msgid "Shift dates by days"
 msgstr "按日數調整日期"
 
@@ -18082,11 +18250,11 @@ msgstr "已調整 {count} 個日期的時間"
 msgid "Short answer"
 msgstr "簡短回答"
 
-#: src/components/routes/event/Ferries/index.tsx:61
+#: src/components/routes/event/Ferries/index.tsx:62
 msgid "Short description"
 msgstr "簡短描述"
 
-#: src/components/routes/event/CommunityRules/index.tsx:78
+#: src/components/routes/event/CommunityRules/index.tsx:86
 msgid "Short reminder"
 msgstr "簡短提示"
 
@@ -18466,7 +18634,7 @@ msgid "Simple and widely used, with optional cloud sync"
 msgstr "簡單且廣泛使用,可選雲端同步"
 
 #: src/components/modals/ManageAttendeeModal/index.tsx:229
-#: src/components/modals/ManageOrderModal/index.tsx:287
+#: src/components/modals/ManageOrderModal/index.tsx:293
 msgid "Simpson"
 msgstr "辛普森"
 
@@ -18576,7 +18744,7 @@ msgstr "已售出"
 msgid "Sold by"
 msgstr "銷售人員"
 
-#: src/components/common/OrdersTable/index.tsx:220
+#: src/components/common/OrdersTable/index.tsx:221
 msgid "Sold by {operatorName}"
 msgstr "由 {operatorName} 銷售"
 
@@ -18622,7 +18790,7 @@ msgstr "已售座位"
 msgid "Sold to {0}"
 msgstr "已售給 {0}"
 
-#: src/components/modals/ManageOrderModal/index.tsx:158
+#: src/components/modals/ManageOrderModal/index.tsx:164
 msgid "Sold via"
 msgstr "銷售渠道"
 
@@ -18675,11 +18843,13 @@ msgid "Something that tells you where it's used, like \"Zapier\" or \"Website sy
 msgstr "能讓您知道它用在哪裡的名稱，例如「Zapier」或「網站同步」。"
 
 #: src/components/common/ErrorDisplay/index.tsx:15
+#: src/components/modals/RefundOrderModal/index.tsx:131
+#: src/components/modals/RefundOrderModal/index.tsx:136
 #: src/components/routes/auth/AcceptInvitation/index.tsx:61
-#: src/components/routes/product-widget/CollectInformation/index.tsx:280
-#: src/components/routes/product-widget/CollectInformation/index.tsx:515
-#: src/components/routes/product-widget/CollectInformation/index.tsx:527
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:64
+#: src/components/routes/product-widget/CollectInformation/index.tsx:324
+#: src/components/routes/product-widget/CollectInformation/index.tsx:624
+#: src/components/routes/product-widget/CollectInformation/index.tsx:636
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:68
 msgid "Something went wrong"
 msgstr "出了點問題"
 
@@ -18696,7 +18866,7 @@ msgstr "出現問題，請重試，或在問題持續時聯繫客服"
 msgid "Something went wrong! Please try again"
 msgstr "出錯了！請重試"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:106
+#: src/components/forms/StripeCheckoutForm/index.tsx:131
 msgid "Something went wrong."
 msgstr "出問題了"
 
@@ -18705,6 +18875,9 @@ msgid "Something went wrong. Please try again later."
 msgstr "出了點問題。請稍後再試。"
 
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:30
+#: src/components/forms/StripeCheckoutForm/index.tsx:68
+#: src/components/forms/StripeCheckoutForm/index.tsx:77
+#: src/components/forms/StripeCheckoutForm/index.tsx:80
 #: src/components/layouts/Event/index.tsx:104
 #: src/components/layouts/OrganizerLayout/index.tsx:146
 #: src/components/routes/admin/DeletionRequests/index.tsx:64
@@ -18713,14 +18886,15 @@ msgstr "出了點問題。請稍後再試。"
 #: src/components/routes/auth/AcceptInvitation/index.tsx:107
 #: src/components/routes/auth/Login/index.tsx:132
 #: src/components/routes/auth/Register/index.tsx:81
-#: src/components/routes/event/CommunityRules/index.tsx:106
-#: src/components/routes/event/CommunityRules/index.tsx:145
-#: src/components/routes/event/CommunityRules/index.tsx:157
-#: src/components/routes/event/CommunityRules/index.tsx:184
-#: src/components/routes/event/Ferries/BookingsModal.tsx:128
-#: src/components/routes/my-tickets/index.tsx:162
+#: src/components/routes/event/CommunityRules/index.tsx:117
+#: src/components/routes/event/CommunityRules/index.tsx:156
+#: src/components/routes/event/CommunityRules/index.tsx:169
+#: src/components/routes/event/CommunityRules/index.tsx:198
+#: src/components/routes/event/Ferries/BookingsModal.tsx:130
+#: src/components/routes/my-tickets/index.tsx:264
 #: src/components/routes/oauth/Connect/index.tsx:65
 #: src/components/routes/oauth/Connect/index.tsx:72
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:69
 #: src/components/routes/product-widget/SelectProducts/index.tsx:383
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:79
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:30
@@ -18751,7 +18925,7 @@ msgstr "出錯了。請重試。"
 msgid "Sorry, this promo code is not recognized"
 msgstr "對不起，此優惠代碼不可用"
 
-#: src/components/routes/event/Ferries/index.tsx:152
+#: src/components/routes/event/Ferries/index.tsx:163
 msgid "Sort order"
 msgstr "排序次序"
 
@@ -18763,8 +18937,8 @@ msgstr "調音台、贊助商座位……"
 msgid "Source"
 msgstr "來源"
 
-#: src/components/routes/event/CommunityRules/index.tsx:114
-#: src/components/routes/event/Ferries/index.tsx:189
+#: src/components/routes/event/CommunityRules/index.tsx:125
+#: src/components/routes/event/Ferries/index.tsx:200
 msgid "Source event"
 msgstr "來源活動"
 
@@ -18833,7 +19007,7 @@ msgstr "體育"
 msgid "Spotify, YouTube, SoundCloud, Instagram, LinkedIn, a website and more. Each link gets the right icon automatically."
 msgstr "支援 Spotify、YouTube、SoundCloud、Instagram、LinkedIn、網站等。每個連結會自動配上相應圖示。"
 
-#: src/components/routes/event/Ferries/index.tsx:65
+#: src/components/routes/event/Ferries/index.tsx:66
 msgid "Square"
 msgstr "正方形"
 
@@ -18863,12 +19037,12 @@ msgstr "工作人員可在銷售時修改商品價格"
 msgid "Staff can't sign in until a PIN is set"
 msgstr "設定 PIN 碼前工作人員無法登入"
 
-#: src/components/routes/event/Ferries/index.tsx:149
-#: src/components/routes/event/Ferries/index.tsx:283
+#: src/components/routes/event/Ferries/index.tsx:158
+#: src/components/routes/event/Ferries/index.tsx:295
 msgid "Staff hold"
 msgstr "員工預留座位"
 
-#: src/components/routes/event/Ferries/index.tsx:106
+#: src/components/routes/event/Ferries/index.tsx:107
 msgid "Staff hold must be between 0 and capacity"
 msgstr "員工預留座位數必須介乎 0 至容量之間"
 
@@ -18967,7 +19141,7 @@ msgstr "企位區和夾層。"
 msgid "Standing gallery"
 msgstr "企位樓廊"
 
-#: src/components/routes/event/Ferries/index.tsx:66
+#: src/components/routes/event/Ferries/index.tsx:67
 msgid "Star"
 msgstr "星形"
 
@@ -19072,8 +19246,8 @@ msgstr "明天開始"
 #: src/components/common/CheckoutQuestion/index.tsx:208
 #: src/components/common/LocationPicker/index.tsx:254
 #: src/components/modals/LocationEditModal/index.tsx:149
-#: src/components/routes/product-widget/CollectInformation/index.tsx:694
-#: src/components/routes/product-widget/CollectInformation/index.tsx:695
+#: src/components/routes/product-widget/CollectInformation/index.tsx:802
+#: src/components/routes/product-widget/CollectInformation/index.tsx:803
 msgid "State or Region"
 msgstr "州或地區"
 
@@ -19095,7 +19269,7 @@ msgstr "統計"
 #: src/components/common/AttendeeTable/index.tsx:265
 #: src/components/common/CheckInListTable/index.tsx:167
 #: src/components/common/OrderDetails/index.tsx:73
-#: src/components/common/OrdersTable/index.tsx:342
+#: src/components/common/OrdersTable/index.tsx:348
 #: src/components/common/OrganizerWebhookTable/index.tsx:244
 #: src/components/common/ProductsTable/index.tsx:100
 #: src/components/common/WaitlistTable/index.tsx:208
@@ -19104,13 +19278,14 @@ msgstr "統計"
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:56
 #: src/components/forms/WebhookForm/index.tsx:164
 #: src/components/modals/ManageAttendeeModal/index.tsx:151
-#: src/components/modals/ManageOrderModal/index.tsx:125
+#: src/components/modals/ManageOrderModal/index.tsx:131
 #: src/components/routes/admin/Announcements/index.tsx:159
 #: src/components/routes/admin/Announcements/index.tsx:469
 #: src/components/routes/admin/DeletionRequests/index.tsx:122
 #: src/components/routes/admin/Messages/index.tsx:120
 #: src/components/routes/admin/Messages/index.tsx:167
 #: src/components/routes/admin/Messages/index.tsx:294
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:39
 #: src/components/routes/event/OccurrencesTab/index.tsx:351
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:51
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:88
@@ -19194,7 +19369,7 @@ msgstr "故事"
 msgid "Straight rows, central aisle."
 msgstr "筆直排列，中央通道。"
 
-#: src/components/common/OrdersTable/index.tsx:323
+#: src/components/common/OrdersTable/index.tsx:329
 #: src/components/routes/admin/Dashboard/index.tsx:397
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:107
 msgid "Stripe"
@@ -19240,7 +19415,7 @@ msgstr "Stripe未連接"
 msgid "Stripe Payment ID"
 msgstr "Stripe 付款 ID"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:50
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:53
 msgid "Stripe payments are not enabled for this event."
 msgstr "此活動未啟用 Stripe 支付。"
 
@@ -19290,8 +19465,9 @@ msgstr "主題："
 msgid "Subscription"
 msgstr "訂閱"
 
-#: src/components/common/InlineOrderSummary/index.tsx:156
-#: src/components/common/OrderSummary/index.tsx:53
+#: src/components/common/InlineOrderSummary/index.tsx:164
+#: src/components/common/OrderSummary/index.tsx:66
+#: src/components/modals/RefundOrderModal/index.tsx:203
 msgid "Subtotal"
 msgstr "小計"
 
@@ -19394,7 +19570,7 @@ msgstr "成功更新位置"
 msgid "Successfully Updated Misc Settings"
 msgstr "成功更新雜項設置"
 
-#: src/components/modals/ManageOrderModal/index.tsx:92
+#: src/components/modals/ManageOrderModal/index.tsx:93
 msgid "Successfully updated order"
 msgstr "訂單更新成功"
 
@@ -19524,7 +19700,7 @@ msgstr "切換至深色模式"
 msgid "Switch to light mode"
 msgstr "切換至淺色模式"
 
-#: src/components/routes/event/Ferries/index.tsx:63
+#: src/components/routes/event/Ferries/index.tsx:64
 msgid "Symbol"
 msgstr "符號"
 
@@ -19587,7 +19763,7 @@ msgstr "在 {readerLabel} 上拍卡、插卡或刷卡"
 msgid "Target accounts"
 msgstr "目標帳戶"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:132
+#: src/components/routes/event/Ferries/BookingsModal.tsx:134
 msgid "Target sailing"
 msgstr "目標航班"
 
@@ -19600,7 +19776,7 @@ msgid "Targeting attendees across {0} selected sessions."
 msgstr "會針對所選 {0} 個場次的參加者。"
 
 #: src/components/common/AdminOrdersTable/index.tsx:84
-#: src/components/common/OrdersTable/index.tsx:291
+#: src/components/common/OrdersTable/index.tsx:297
 #: src/components/forms/TaxAndFeeForm/index.tsx:21
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:89
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:91
@@ -19640,7 +19816,7 @@ msgstr "稅務摘要"
 msgid "Tax updated"
 msgstr "稅項已更新"
 
-#: src/components/common/InlineOrderSummary/index.tsx:195
+#: src/components/common/InlineOrderSummary/index.tsx:203
 #: src/components/forms/ProductForm/index.tsx:494
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:48
 #: src/components/routes/settings/TaxesAndFees/index.tsx:123
@@ -19665,9 +19841,9 @@ msgid "Taxes and Fees"
 msgstr "税費"
 
 #: src/components/common/AttendeeTicket/index.tsx:151
-#: src/components/routes/event/Ferries/index.tsx:247
-#: src/components/routes/event/Ferries/index.tsx:277
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:87
+#: src/components/routes/event/Ferries/index.tsx:259
+#: src/components/routes/event/Ferries/index.tsx:289
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:135
 msgid "TBC"
 msgstr "待確認"
 
@@ -19742,7 +19918,7 @@ msgstr "範本"
 msgid "Tenant ID"
 msgstr "租戶 ID"
 
-#: src/components/modals/ManageOrderModal/index.tsx:161
+#: src/components/modals/ManageOrderModal/index.tsx:167
 msgid "Tender"
 msgstr "付款方式"
 
@@ -19931,7 +20107,7 @@ msgstr "您查找的活動目前不可用。它可能已被刪除、過期或 UR
 msgid "The first photo is used on the lineup. Square or portrait photos at least 600px wide look best."
 msgstr "第一張相片將用於陣容展示。闊度至少 600px 的正方形或直向相片效果最佳。"
 
-#: src/components/modals/CancelOrderModal/index.tsx:78
+#: src/components/modals/CancelOrderModal/index.tsx:84
 msgid "The full order amount will be refunded to the customer's original payment method."
 msgstr "訂單全額將退款至客戶的原始付款方式。"
 
@@ -19984,7 +20160,7 @@ msgstr "訂單未有準時付款，名額已不再保留。請通知登記人，
 msgid "The order was not paid in time, so your places have been released. Return to the event page to start a new order."
 msgstr "訂單未有準時付款，你的名額已被釋出。請返回活動頁面重新下單。"
 
-#: src/components/modals/CancelOrderModal/index.tsx:77
+#: src/components/modals/CancelOrderModal/index.tsx:83
 msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
 msgstr "訂單將被標記為已退款。您需要自行將款項退還給客戶。"
 
@@ -19992,7 +20168,7 @@ msgstr "訂單將被標記為已退款。您需要自行將款項退還給客戶
 msgid "The organizer confirms your order once your payment arrives."
 msgstr "主辦方收到你的付款後會確認訂單。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:44
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:54
 msgid "The organizer knows you've paid"
 msgstr "主辦單位已知道你已付款"
 
@@ -20202,7 +20378,7 @@ msgstr "此類別中沒有可用產品"
 msgid "There are no upcoming dates for this event"
 msgstr "此活動沒有即將舉行的日期"
 
-#: src/components/modals/RefundOrderModal/index.tsx:180
+#: src/components/modals/RefundOrderModal/index.tsx:189
 msgid "There is a refund pending. Please wait for it to complete before requesting another refund."
 msgstr "退款正在處理中。請等待退款完成後再申請退款。"
 
@@ -20297,7 +20473,7 @@ msgstr "此答案太長，請縮短後再儲存。"
 
 #: src/components/common/CheckoutQuestion/index.tsx:285
 #: src/components/forms/QuestionForm/index.tsx:44
-#: src/components/routes/product-widget/CollectInformation/index.tsx:929
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1061
 msgid "This answer means you can't register for this event."
 msgstr "選擇此答案將無法登記參加此活動。"
 
@@ -20571,7 +20747,7 @@ msgstr "這通常是暫時性的。請稍後再試。"
 msgid "This licence expires on {0}. Renew before then to avoid interruption."
 msgstr "此授權將於 {0} 到期。請在此之前續期以免中斷。"
 
-#: src/components/routes/my-tickets/index.tsx:179
+#: src/components/routes/my-tickets/index.tsx:281
 msgid "This link is invalid or has expired."
 msgstr "此連結無效或已過期。"
 
@@ -20599,11 +20775,11 @@ msgstr "此名稱對最終用戶可見"
 msgid "This occurrence is at capacity"
 msgstr "此場次已滿額"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:132
+#: src/components/forms/StripeCheckoutForm/index.tsx:157
 msgid "This order has already been paid."
 msgstr "此訂單已付款。"
 
-#: src/components/modals/RefundOrderModal/index.tsx:184
+#: src/components/modals/RefundOrderModal/index.tsx:190
 msgid "This order has already been refunded."
 msgstr "此訂單已退款。"
 
@@ -20611,7 +20787,7 @@ msgstr "此訂單已退款。"
 msgid "This order has been cancelled."
 msgstr "此訂單已取消。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:444
+#: src/components/routes/product-widget/CollectInformation/index.tsx:553
 msgid "This order has expired. Please start again."
 msgstr "此訂單已過期。請重新開始。"
 
@@ -20623,19 +20799,19 @@ msgstr "此訂單正在處理中。"
 msgid "This order is complete."
 msgstr "此訂單已完成。"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:144
+#: src/components/forms/StripeCheckoutForm/index.tsx:169
 msgid "This order page is no longer available."
 msgstr "此訂購頁面已不可用。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:457
+#: src/components/routes/product-widget/CollectInformation/index.tsx:566
 msgid "This order was abandoned. You can start a new order anytime."
 msgstr "此訂單已被放棄。您可以隨時開始新的訂單。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:487
+#: src/components/routes/product-widget/CollectInformation/index.tsx:596
 msgid "This order was cancelled. You can start a new order anytime."
 msgstr "此訂單已被取消。您可以隨時開始新訂單。"
 
-#: src/components/modals/RefundOrderModal/index.tsx:80
+#: src/components/modals/RefundOrderModal/index.tsx:198
 msgid "This order was paid offline. Refunding it will only update your reporting — you will need to return the payment to the customer yourself."
 msgstr "此訂單為線下付款。退款僅會更新您的報表 — 您需要自行將款項退還給客戶。"
 
@@ -20724,7 +20900,7 @@ msgstr "此登入方式無法使用"
 msgid "This space is reserved for wheelchair users and guests with access needs."
 msgstr "此空間為輪椅使用者及有無障礙需求的賓客保留。"
 
-#: src/components/common/AttendeeTicket/index.tsx:190
+#: src/components/common/AttendeeTicket/index.tsx:191
 msgid "This ticket is no longer valid"
 msgstr "此門票已失效"
 
@@ -20786,7 +20962,7 @@ msgstr "星期四"
 msgid "Tick \"Trust this device\" when you sign in to skip the code on that browser for 30 days."
 msgstr "登錄時剔選\"信任此裝置\",即可在該瀏覽器上 30 天內免輸驗證碼。"
 
-#: src/components/routes/my-tickets/index.tsx:102
+#: src/components/routes/my-tickets/index.tsx:203
 #: src/hooks/useAttendeeActions.tsx:116
 msgid "ticket"
 msgstr "入場券"
@@ -20798,7 +20974,7 @@ msgstr "入場券"
 #: src/components/modals/CreateAttendeeModal/index.tsx:247
 #: src/components/modals/ManageAttendeeModal/index.tsx:147
 #: src/components/modals/ManageAttendeeModal/index.tsx:277
-#: src/components/routes/event/Ferries/BookingsModal.tsx:110
+#: src/components/routes/event/Ferries/BookingsModal.tsx:112
 msgid "Ticket"
 msgstr "門票"
 
@@ -20836,7 +21012,7 @@ msgstr "票務持有人"
 msgid "Ticket Holders"
 msgstr "票務持有人"
 
-#: src/components/common/AttendeeTicket/index.tsx:204
+#: src/components/common/AttendeeTicket/index.tsx:205
 msgid "Ticket ID"
 msgstr "門票 ID"
 
@@ -20885,7 +21061,7 @@ msgstr "門票類型"
 msgid "Ticketing & Sales"
 msgstr "票務與銷售"
 
-#: src/components/routes/my-tickets/index.tsx:102
+#: src/components/routes/my-tickets/index.tsx:203
 msgid "tickets"
 msgstr "門票"
 
@@ -20894,8 +21070,10 @@ msgstr "門票"
 #: src/components/common/WidgetEditor/TypePicker.tsx:7
 #: src/components/forms/ProductForm/buildPreviewEvent.ts:139
 #: src/components/layouts/EventHomepage/index.tsx:173
+#: src/components/modals/RefundOrderModal/index.tsx:288
+#: src/components/modals/RefundOrderModal/index.tsx:321
 #: src/components/routes/admin/Dashboard/index.tsx:263
-#: src/components/routes/my-tickets/index.tsx:101
+#: src/components/routes/my-tickets/index.tsx:202
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:111
 #: src/utilites/homepageSections.ts:19
 msgid "Tickets"
@@ -21068,7 +21246,7 @@ msgstr "為頁面背後的模糊封面圖片著色"
 
 #: src/components/routes/admin/Announcements/index.tsx:157
 #: src/components/routes/admin/Announcements/index.tsx:381
-#: src/components/routes/event/CommunityRules/index.tsx:76
+#: src/components/routes/event/CommunityRules/index.tsx:84
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:156
 msgid "Title"
 msgstr "標題"
@@ -21090,7 +21268,7 @@ msgstr "至"
 msgid "To"
 msgstr "收件人"
 
-#: src/components/routes/event/Ferries/index.tsx:68
+#: src/components/routes/event/Ferries/index.tsx:69
 msgid "To be confirmed"
 msgstr "待確認"
 
@@ -21154,10 +21332,10 @@ msgid "total"
 msgstr "總計"
 
 #: src/components/common/AdminOrdersTable/index.tsx:81
-#: src/components/common/InlineOrderSummary/index.tsx:225
-#: src/components/common/OrderSummary/index.tsx:104
+#: src/components/common/InlineOrderSummary/index.tsx:233
+#: src/components/common/OrderSummary/index.tsx:117
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:99
-#: src/components/modals/ManageOrderModal/index.tsx:117
+#: src/components/modals/ManageOrderModal/index.tsx:118
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:359
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:93
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:114
@@ -21209,8 +21387,12 @@ msgstr "訂單總額"
 msgid "Total orders"
 msgstr "訂單總計"
 
+#: src/components/modals/RefundOrderModal/index.tsx:237
+msgid "Total refund"
+msgstr "退款總額"
+
 #: src/components/common/OrderDetails/index.tsx:91
-#: src/components/modals/ManageOrderModal/index.tsx:206
+#: src/components/modals/ManageOrderModal/index.tsx:212
 msgid "Total refunded"
 msgstr "退款總額"
 
@@ -21257,7 +21439,7 @@ msgstr "會視為一人。多人之間請用分號分隔。"
 msgid "Trial"
 msgstr "試用"
 
-#: src/components/routes/event/Ferries/index.tsx:64
+#: src/components/routes/event/Ferries/index.tsx:65
 msgid "Triangle"
 msgstr "三角形"
 
@@ -21302,7 +21484,7 @@ msgid "Try again"
 msgstr "重試"
 
 #: src/components/routes/auth/Login/index.tsx:239
-#: src/components/routes/my-tickets/index.tsx:200
+#: src/components/routes/my-tickets/index.tsx:302
 msgid "Try another email"
 msgstr "嘗試其他郵箱"
 
@@ -21468,7 +21650,8 @@ msgstr "輸入賬戶名稱以確認"
 msgid "Type the code your authenticator app shows for {0}."
 msgstr "請輸入驗證器應用程式中為 {0} 顯示的驗證碼。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:903
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1018
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1034
 msgid "Type the confirmation phrase: {0}"
 msgstr "輸入確認短語：{0}"
 
@@ -21655,8 +21838,8 @@ msgstr "未知參會者"
 msgid "Unknown device"
 msgstr "未知裝置"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:73
-#: src/components/routes/event/Ferries/index.tsx:277
+#: src/components/routes/event/Ferries/BookingsModal.tsx:74
+#: src/components/routes/event/Ferries/index.tsx:289
 msgid "Unknown pier"
 msgstr "未知碼頭"
 
@@ -21704,7 +21887,7 @@ msgid "Unnamed venue"
 msgstr "未命名場地"
 
 #: src/components/common/AttendeeTicket/index.tsx:92
-#: src/components/modals/ManageOrderModal/index.tsx:162
+#: src/components/modals/ManageOrderModal/index.tsx:168
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:26
 msgid "Unpaid"
 msgstr "未付款"
@@ -22355,7 +22538,7 @@ msgstr "查看所有往期活動"
 msgid "View and download reports across all your events. Only completed orders are included."
 msgstr "查看和下載所有活動的報告。僅包含已完成的訂單。"
 
-#: src/components/common/AttendeeList/index.tsx:85
+#: src/components/common/AttendeeList/index.tsx:87
 msgid "View Answers"
 msgstr "查看答案"
 
@@ -22363,7 +22546,7 @@ msgstr "查看答案"
 msgid "View attendee"
 msgstr "查看與會者"
 
-#: src/components/common/AttendeeList/index.tsx:104
+#: src/components/common/AttendeeList/index.tsx:106
 msgid "View Attendee Details"
 msgstr "查看參會者詳情"
 
@@ -22429,12 +22612,12 @@ msgstr "僅供查看"
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:57
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:72
 #: src/components/common/WaitlistTable/index.tsx:63
-#: src/components/routes/my-tickets/index.tsx:127
+#: src/components/routes/my-tickets/index.tsx:228
 msgid "View Order"
 msgstr "查看訂單"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:133
-#: src/components/routes/product-widget/CollectInformation/index.tsx:479
+#: src/components/forms/StripeCheckoutForm/index.tsx:158
+#: src/components/routes/product-widget/CollectInformation/index.tsx:588
 msgid "View Order Details"
 msgstr "查看訂單詳情"
 
@@ -22537,11 +22720,12 @@ msgstr "已作廢"
 #: src/components/common/WaitlistStats/index.tsx:12
 #: src/components/common/WaitlistTable/index.tsx:26
 #: src/components/modals/OfferWaitlistModal/index.tsx:168
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:11
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:116
 msgid "Waiting"
 msgstr "等待中"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:466
+#: src/components/routes/product-widget/CollectInformation/index.tsx:575
 msgid "Waiting for payment"
 msgstr "等待付款"
 
@@ -22556,6 +22740,7 @@ msgstr "正在等待 Stripe 確認您的付款…"
 #: src/components/forms/ProductForm/index.tsx:466
 #: src/components/layouts/AuthLayout/AuthShell.tsx:16
 #: src/components/layouts/Event/index.tsx:156
+#: src/components/routes/event/Ferries/index.tsx:307
 #: src/components/routes/event/Settings/index.tsx:100
 #: src/components/routes/event/Settings/Sections/WaitlistSettings/index.tsx:55
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:73
@@ -22568,7 +22753,23 @@ msgstr "候補名單"
 msgid "Waitlist Enabled"
 msgstr "候補名單已啟用"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:501
+#: src/components/routes/event/Ferries/index.tsx:296
+msgid "Waitlist entries"
+msgstr ""
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:63
+msgid "Waitlist entry rejoined"
+msgstr ""
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:56
+msgid "Waitlist entry removed"
+msgstr ""
+
+#: src/components/routes/event/Ferries/index.tsx:295
+msgid "Waitlist hold"
+msgstr ""
+
+#: src/components/routes/product-widget/CollectInformation/index.tsx:610
 msgid "Waitlist offer expired"
 msgstr "候補名單報價已過期"
 
@@ -22609,7 +22810,7 @@ msgstr "我們無法刪除該類別。請再試一次。"
 msgid "We couldn't disconnect this Stripe account. Please try again."
 msgstr "無法中斷此 Stripe 帳戶的連接。請重試。"
 
-#: src/components/routes/my-tickets/index.tsx:239
+#: src/components/routes/my-tickets/index.tsx:341
 msgid "We couldn't find any orders associated with this email address."
 msgstr "我們找不到與此郵箱關聯的訂單。"
 
@@ -22637,7 +22838,7 @@ msgstr "我們找不到您要查找的訂單。連結可能已過期或訂單詳
 msgid "We couldn't find the ticket you're looking for. The link may have expired or the ticket details may have changed."
 msgstr "我們找不到您要查找的門票。連結可能已過期或門票詳情可能已更改。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:504
+#: src/components/routes/product-widget/CollectInformation/index.tsx:613
 msgid "We couldn't find this order. It may have been removed."
 msgstr "我們找不到此訂單。它可能已被刪除。"
 
@@ -22650,7 +22851,7 @@ msgid "We couldn't load the check-in lists. Please try again."
 msgstr "我們無法載入簽到名單，請再試一次。"
 
 #: src/components/common/ErrorLoadingMessage/index.tsx:13
-#: src/components/routes/event/Ferries/BookingsModal.tsx:103
+#: src/components/routes/event/Ferries/BookingsModal.tsx:105
 msgid "We couldn't load the data. Please try again."
 msgstr "我們無法加載數據。請重試。"
 
@@ -22691,7 +22892,7 @@ msgstr "無法讀取你的剪貼簿。請改按 Ctrl+V 或 ⌘+V 貼上。"
 msgid "We couldn't reorder the categories. Please try again."
 msgstr "我們無法重新排序類別。請再試一次。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:31
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:41
 msgid "We couldn't send your message. Please try again."
 msgstr "無法傳送你的訊息，請重試。"
 
@@ -22703,8 +22904,8 @@ msgstr "我們無法讓您登入"
 msgid "We couldn't sign you in with {providerName}"
 msgstr "我們無法透過 {providerName} 讓您登入"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:516
-#: src/components/routes/product-widget/CollectInformation/index.tsx:528
+#: src/components/routes/product-widget/CollectInformation/index.tsx:625
+#: src/components/routes/product-widget/CollectInformation/index.tsx:637
 msgid "We hit a snag loading this page. Please try again."
 msgstr "載入此頁面時遇到問題。請重試。"
 
@@ -22766,7 +22967,7 @@ msgstr "如果{productDisplayName}有空位，我們將通過電郵通知您。"
 msgid "We'll open a message composer with a pre-filled template after saving. You review and send it — nothing is sent automatically."
 msgstr "儲存後我們會開啟一個已填好範本的訊息編輯器。由你確認並傳送 — 不會自動發出任何內容。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:578
+#: src/components/routes/product-widget/CollectInformation/index.tsx:687
 msgid "We'll send your tickets to this email"
 msgstr "我們將把您的門票發送到此郵箱"
 
@@ -23138,6 +23339,10 @@ msgstr "出場人員"
 msgid "Whole account"
 msgstr "整個帳戶"
 
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:48
+msgid "Whole group"
+msgstr ""
+
 #: src/components/routes/event/HomepageDesigner/LayoutPicker/index.tsx:13
 msgid "Wide cover, tickets alongside"
 msgstr "闊幅封面，門票在旁"
@@ -23275,13 +23480,9 @@ msgstr "瑜伽課"
 msgid "You"
 msgstr "你"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:900
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1025
 msgid "You agree for yourself, and you are responsible for sharing these rules with everyone in your group."
 msgstr "你代表自己同意，並有責任向組內所有人分享這些規則。"
-
-#: src/components/routes/product-widget/CollectInformation/index.tsx:990
-msgid "I will"
-msgstr "我會的"
 
 #: src/components/routes/sso/Callback/SsoErrorState.tsx:141
 msgid "You already have an account"
@@ -23306,10 +23507,6 @@ msgstr "您正在將電子郵件更改為 <0>{0}</0>。"
 #: src/components/common/ImpersonationBanner/index.tsx:40
 msgid "You are impersonating <0>{0}</0> ({1})"
 msgstr "您正在模擬 <0>{0}</0> ({1})"
-
-#: src/components/modals/RefundOrderModal/index.tsx:149
-msgid "You are issuing a partial refund. The customer will be refunded {0} {1}."
-msgstr "您正在發出部分退款。客戶將獲得 {0} {1} 的退款。"
 
 #: src/hooks/useCheckInController.tsx:212
 #: src/hooks/useCheckInController.tsx:238
@@ -23515,7 +23712,7 @@ msgstr "您目前無需密碼即可登入。請加入密碼作為後備登入方
 msgid "You signed in as {0}. Use the account the invitation was sent to."
 msgstr "您已以 {0} 身份登入。請使用收到邀請的帳戶。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:46
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:56
 msgid "You told them on {0}. They'll confirm the order once the payment arrives, and a confirmation email will be sent to {1}."
 msgstr "你已於 {0} 通知主辦單位。主辦單位將在收到付款後確認訂單，確認電郵將傳送至 {1}。"
 
@@ -23534,6 +23731,10 @@ msgstr "您將無法再使用 {0} 登入。已登入您帳戶的其他裝置將�
 #: src/components/routes/emails/Unsubscribe/index.tsx:21
 msgid "You won't receive any more of these emails. Emails about your orders and account will still be sent."
 msgstr "你將不會再收到此類電郵。有關訂單及帳戶的電郵仍會照常發送。"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:164
+msgid "You’ll be notified by email if a seat opens up. Once notified, you’ll have 12 hours to claim it."
+msgstr ""
 
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:175
 msgid "You'll be signed out and will need to sign in again with {providerName}."
@@ -23570,6 +23771,10 @@ msgstr "下一個畫面會顯示付款方式和應付金額。"
 #: src/components/modals/CreateEventModal/index.tsx:374
 msgid "You'll set the dates and schedule after the event is created."
 msgstr "建立活動後，您將設定日期及時間表。"
+
+#: src/components/routes/my-tickets/index.tsx:109
+msgid "You're #{0} on this waitlist."
+msgstr ""
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:255
 msgid "You're changing session times"
@@ -23619,7 +23824,7 @@ msgstr "您已獲邀請"
 msgid "You've been invited to join a team. Open the invitation email we sent you to finish joining. If the link has expired, ask the person who invited you to send a new one."
 msgstr "您已獲邀加入一個團隊。請打開我們寄給您的邀請電郵以完成加入。如果連結已過期，請要求邀請您的人重新發送。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:561
+#: src/components/routes/product-widget/CollectInformation/index.tsx:670
 msgid "You've been offered a spot!"
 msgstr "您已獲得一個名額！"
 
@@ -23715,7 +23920,7 @@ msgstr "你目前的復原碼將立即失效。請輸入驗證器應用程式中
 msgid "Your details"
 msgstr "您的資料"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:575
+#: src/components/routes/product-widget/CollectInformation/index.tsx:684
 msgid "Your Details"
 msgstr "您的詳細信息"
 
@@ -23832,7 +24037,7 @@ msgstr "您的訂單正在等待付款"
 msgid "Your orders have been exported successfully."
 msgstr "您的訂單已成功導出。"
 
-#: src/components/common/OrdersTable/index.tsx:417
+#: src/components/common/OrdersTable/index.tsx:423
 msgid "Your orders will appear here once they start rolling in."
 msgstr "您的訂單一旦開始滾動，就會出現在這裏。"
 
@@ -23879,11 +24084,11 @@ msgstr "您的密碼"
 msgid "Your password was reset. Sign in with your new password."
 msgstr "您的密碼已重設。請使用新密碼登入。"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:100
+#: src/components/forms/StripeCheckoutForm/index.tsx:125
 msgid "Your payment is processing."
 msgstr "您的付款正在處理中。"
 
-#: src/components/common/InlineOrderSummary/index.tsx:239
+#: src/components/common/InlineOrderSummary/index.tsx:247
 msgid "Your payment is protected with bank-level encryption"
 msgstr "您的付款受到銀行級加密保護"
 
@@ -23900,11 +24105,11 @@ msgstr "你的付款連結已過期"
 msgid "Your payment link is ready"
 msgstr "你的付款連結已準備就緒"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:103
+#: src/components/forms/StripeCheckoutForm/index.tsx:128
 msgid "Your payment was not successful, please try again."
 msgstr "您的付款未成功，請重試。"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:169
+#: src/components/forms/StripeCheckoutForm/index.tsx:194
 msgid "Your payment was unsuccessful. Please try again."
 msgstr "您的付款未成功。請重試。"
 
@@ -23932,7 +24137,8 @@ msgstr "您的問題"
 msgid "Your recovery codes and trusted devices will be removed."
 msgstr "您的復原碼和信任的裝置將會被移除。"
 
-#: src/components/modals/RefundOrderModal/index.tsx:60
+#: src/components/modals/CancelOrderModal/index.tsx:42
+#: src/components/modals/RefundOrderModal/index.tsx:161
 msgid "Your refund is processing."
 msgstr "您的退款正在處理中。"
 
@@ -23976,7 +24182,7 @@ msgstr "您的入場券"
 msgid "Your ticket is still valid — no action is needed unless the new time doesn't work for you. Please reply to this email if you have any questions."
 msgstr "你的門票仍然有效 — 除非新時間不合適，否則毋須任何操作。如有疑問，請回覆此電郵。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:477
+#: src/components/routes/product-widget/CollectInformation/index.tsx:586
 msgid "Your tickets have been confirmed."
 msgstr "您的門票已確認。"
 
@@ -23992,7 +24198,7 @@ msgstr "您的增值稅號碼已排隊等待驗證"
 msgid "Your VAT number will be validated when you save"
 msgstr "保存時將驗證您的增值稅號碼"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:503
+#: src/components/routes/product-widget/CollectInformation/index.tsx:612
 msgid "Your waitlist offer has expired and we were unable to complete your order. Please rejoin the waitlist to be notified when more spots become available."
 msgstr "您的候補名單報價已過期，我們無法完成您的訂單。請重新加入候補名單，以便在更多空位可用時收到通知。"
 
@@ -24005,7 +24211,7 @@ msgstr "your-website.com"
 msgid "YouTube"
 msgstr "YouTube"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:702
+#: src/components/routes/product-widget/CollectInformation/index.tsx:810
 msgid "ZIP / Postal Code"
 msgstr "郵政編碼"
 
@@ -24015,7 +24221,7 @@ msgstr "郵政編碼"
 msgid "Zip or Postal Code"
 msgstr "郵政編碼"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:703
+#: src/components/routes/product-widget/CollectInformation/index.tsx:811
 msgid "ZIP or Postal Code"
 msgstr "郵政編碼"
 

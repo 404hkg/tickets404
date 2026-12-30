@@ -105,7 +105,7 @@ msgstr "Mặc định {0}"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "{0} đã gửi tới · {1} đã mở · {2} đã nhấp · {3} bị trả lại"
 
-#: src/components/routes/product-widget/Payment/index.tsx:186
+#: src/components/routes/product-widget/Payment/index.tsx:195
 msgid "{0} due after you place your order"
 msgstr "{0} cần thanh toán sau khi bạn đặt hàng"
 
@@ -154,7 +154,7 @@ msgstr "Logo {0}"
 msgid "{0} must now sign in with {providerName}"
 msgstr "{0} giờ phải đăng nhập bằng {providerName}"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:883
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1002
 msgid "{0} of {1}"
 msgstr "{0} trên {1}"
 
@@ -243,7 +243,7 @@ msgstr "Đã chuyển {0} ghế sang hạng giá khác"
 msgid "{0} seats released for sale"
 msgstr "Đã mở bán lại {0} ghế"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:97
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:145
 msgid "{0} seats remaining"
 msgstr "Còn {0} chỗ"
 
@@ -275,7 +275,7 @@ msgstr "{0} đã bán"
 msgid "{0} standing"
 msgstr "{0} chỗ đứng"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:750
+#: src/components/routes/product-widget/CollectInformation/index.tsx:859
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:93
 msgid "{0} tickets"
 msgstr "{0} vé"
@@ -830,7 +830,7 @@ msgstr "Còn 1 ghế cần chọn"
 msgid "1 slot"
 msgstr "1 khung giờ"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:749
+#: src/components/routes/product-widget/CollectInformation/index.tsx:858
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:92
 msgid "1 ticket"
 msgstr "1 vé"
@@ -1025,7 +1025,7 @@ msgstr "Bỏ giao dịch"
 msgid "Abandon this sale? A card payment waiting on the reader is cancelled, and its tickets and seats are released."
 msgstr "Bỏ giao dịch này? Khoản thanh toán thẻ đang chờ trên máy đọc sẽ bị hủy, vé và chỗ ngồi của giao dịch sẽ được giải phóng."
 
-#: src/components/common/OrdersTable/index.tsx:384
+#: src/components/common/OrdersTable/index.tsx:390
 msgid "Abandoned"
 msgstr "Đã bỏ"
 
@@ -1228,7 +1228,7 @@ msgstr "Cần hành động: Cần thông tin VAT"
 #: src/components/common/AdminEventsTable/index.tsx:114
 #: src/components/common/AffiliateTable/index.tsx:170
 #: src/components/common/EntityActions/index.tsx:28
-#: src/components/common/OrdersTable/index.tsx:393
+#: src/components/common/OrdersTable/index.tsx:399
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:548
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:555
 #: src/components/common/WaitlistTable/index.tsx:57
@@ -1263,10 +1263,11 @@ msgstr "Ngày kích hoạt"
 #: src/components/common/EmailTemplateSettings/EmailTemplateSettingsBase.tsx:280
 #: src/components/forms/AffiliateForm/index.tsx:21
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:19
+#: src/components/modals/ManageOrderModal/index.tsx:127
 #: src/components/modals/ProductPurchasesModal/index.tsx:246
 #: src/components/routes/event/attendees.tsx:30
-#: src/components/routes/event/CommunityRules/index.tsx:80
-#: src/components/routes/event/CommunityRules/index.tsx:177
+#: src/components/routes/event/CommunityRules/index.tsx:91
+#: src/components/routes/event/CommunityRules/index.tsx:191
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:217
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:20
 #: src/components/routes/organizer/Payments/CapabilityList.tsx:57
@@ -1398,11 +1399,11 @@ msgstr "Thêm bất kỳ ghi chú nào về người tham dự. Những ghi chú
 msgid "Add any notes about the attendee..."
 msgstr "Thêm bất kỳ ghi chú nào về người tham dự ..."
 
-#: src/components/modals/ManageOrderModal/index.tsx:301
+#: src/components/modals/ManageOrderModal/index.tsx:307
 msgid "Add any notes about the order. These will not be visible to the customer."
 msgstr "Thêm bất kỳ ghi chú nào về đơn hàng. Những ghi chú này sẽ không hiển thị cho khách hàng."
 
-#: src/components/modals/ManageOrderModal/index.tsx:305
+#: src/components/modals/ManageOrderModal/index.tsx:311
 msgid "Add any notes about the order..."
 msgstr "Thêm bất kỳ ghi chú nào về đơn hàng ..."
 
@@ -1475,10 +1476,6 @@ msgstr "Thêm chi tiết sự kiện"
 msgid "Add follow-up question"
 msgstr "Thêm câu hỏi tiếp theo"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:716
-msgid "Add individual names/emails for my group"
-msgstr "Thêm tên và email riêng cho từng người trong nhóm"
-
 #: src/components/routes/event/Lineup/ProfileLinksField.tsx:63
 msgid "Add link"
 msgstr "Thêm liên kết"
@@ -1493,6 +1490,10 @@ msgstr "Thêm địa điểm"
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1067
 msgid "Add multiple times if you run several sessions per day."
 msgstr "Thêm nhiều giờ nếu bạn tổ chức nhiều buổi mỗi ngày."
+
+#: src/components/routes/product-widget/CollectInformation/index.tsx:732
+msgid "Add names for each guest"
+msgstr "Thêm tên cho từng khách"
 
 #: src/ee/sso/components/SingleSignOn/AccessSettings.tsx:84
 #: src/ee/sso/components/SingleSignOn/AccessSettings.tsx:94
@@ -1520,8 +1521,8 @@ msgstr "Thêm người"
 msgid "Add photos"
 msgstr "Thêm ảnh"
 
-#: src/components/routes/event/Ferries/index.tsx:47
-#: src/components/routes/event/Ferries/index.tsx:240
+#: src/components/routes/event/Ferries/index.tsx:48
+#: src/components/routes/event/Ferries/index.tsx:252
 msgid "Add Pier"
 msgstr "Thêm bến tàu"
 
@@ -1544,13 +1545,13 @@ msgstr "Thêm câu hỏi"
 msgid "Add reader"
 msgstr "Thêm máy đọc"
 
-#: src/components/routes/event/CommunityRules/index.tsx:63
-#: src/components/routes/event/CommunityRules/index.tsx:171
+#: src/components/routes/event/CommunityRules/index.tsx:70
+#: src/components/routes/event/CommunityRules/index.tsx:183
 msgid "Add rule"
 msgstr "Thêm quy tắc"
 
-#: src/components/routes/event/Ferries/index.tsx:114
-#: src/components/routes/event/Ferries/index.tsx:265
+#: src/components/routes/event/Ferries/index.tsx:122
+#: src/components/routes/event/Ferries/index.tsx:277
 msgid "Add Sailing"
 msgstr "Thêm chuyến"
 
@@ -1708,7 +1709,7 @@ msgstr "Thông tin bổ sung"
 #: src/components/common/LocationsTable/index.tsx:113
 #: src/components/common/OrderDetails/index.tsx:122
 #: src/components/forms/QuestionForm/questionTypes.ts:31
-#: src/components/modals/ManageOrderModal/index.tsx:210
+#: src/components/modals/ManageOrderModal/index.tsx:216
 #: src/components/routes/organizer/Settings/index.tsx:51
 #: src/components/routes/organizer/Settings/Sections/AddressSettings/index.tsx:103
 msgid "Address"
@@ -1720,8 +1721,8 @@ msgstr "Dòng địa chỉ 1"
 
 #: src/components/common/LocationPicker/index.tsx:237
 #: src/components/modals/LocationEditModal/index.tsx:144
-#: src/components/routes/product-widget/CollectInformation/index.tsx:674
-#: src/components/routes/product-widget/CollectInformation/index.tsx:675
+#: src/components/routes/product-widget/CollectInformation/index.tsx:782
+#: src/components/routes/product-widget/CollectInformation/index.tsx:783
 msgid "Address Line 1"
 msgstr "Dòng địa chỉ 1"
 
@@ -1731,8 +1732,8 @@ msgstr "Dòng địa chỉ 2"
 
 #: src/components/common/LocationPicker/index.tsx:242
 #: src/components/modals/LocationEditModal/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:679
-#: src/components/routes/product-widget/CollectInformation/index.tsx:680
+#: src/components/routes/product-widget/CollectInformation/index.tsx:787
+#: src/components/routes/product-widget/CollectInformation/index.tsx:788
 msgid "Address Line 2"
 msgstr "Dòng địa chỉ 2"
 
@@ -1888,7 +1889,6 @@ msgid "All areas"
 msgstr "Tất cả khu vực"
 
 #: src/components/common/MessageList/index.tsx:29
-#: src/components/routes/product-widget/CollectInformation/index.tsx:656
 msgid "All attendees"
 msgstr "Tất cả người tham dự"
 
@@ -2067,7 +2067,7 @@ msgstr "Cho phép khách hàng tham gia danh sách chờ khi sản phẩm này �
 msgid "Allow discounts"
 msgstr "Cho phép giảm giá"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:141
+#: src/components/routes/event/Ferries/BookingsModal.tsx:143
 msgid "Allow overbooking"
 msgstr "Cho phép đặt vượt sức chứa"
 
@@ -2102,11 +2102,11 @@ msgstr "Đã có tài khoản? <0>{0}</0>"
 msgid "Already in"
 msgstr "Đã có sẵn"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:38
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:48
 msgid "Already paid?"
 msgstr "Đã thanh toán?"
 
-#: src/components/modals/RefundOrderModal/index.tsx:93
+#: src/components/modals/RefundOrderModal/index.tsx:211
 msgid "Already Refunded"
 msgstr "Đã hoàn tiền"
 
@@ -2118,11 +2118,7 @@ msgstr "Đã được lên lịch"
 msgid "Already use Stripe on another organizer? Reuse that connection."
 msgstr "Bạn đã dùng Stripe ở một nhà tổ chức khác? Hãy dùng lại kết nối đó."
 
-#: src/components/modals/RefundOrderModal/index.tsx:141
-msgid "Also cancel this order"
-msgstr "Cũng hủy đơn hàng này"
-
-#: src/components/modals/CancelOrderModal/index.tsx:75
+#: src/components/modals/CancelOrderModal/index.tsx:81
 msgid "Also refund this order"
 msgstr "Cũng hoàn tiền đơn hàng này"
 
@@ -2164,7 +2160,7 @@ msgstr "SA/CH"
 msgid "Amazing, Event, Keywords..."
 msgstr "Tuyệt vời, sự kiện, từ khóa ..."
 
-#: src/components/common/OrdersTable/index.tsx:281
+#: src/components/common/OrdersTable/index.tsx:287
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:213
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:69
 msgid "Amount"
@@ -2230,7 +2226,7 @@ msgstr "Thông báo tùy chọn để hiển thị trên sản phẩm nổi bậ
 msgid "An organizer gives access to all of its events, including new ones."
 msgstr "Một nhà tổ chức cấp quyền truy cập vào tất cả sự kiện của họ, kể cả sự kiện mới."
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:72
+#: src/components/forms/StripeCheckoutForm/index.tsx:97
 msgid "An unexpected error occurred."
 msgstr "Đã xảy ra lỗi không mong muốn."
 
@@ -2343,6 +2339,10 @@ msgstr "Mọi thắc mắc từ chủ sở hữu sản phẩm sẽ được gử
 #: src/components/common/CapacityHelp/index.tsx:151
 msgid "Any single date can differ: change its capacity in Edit Date, or a ticket's per-date quantity on that date's Products tab."
 msgstr "Bất kỳ ngày nào cũng có thể khác: thay đổi sức chứa trong Sửa ngày, hoặc số lượng theo ngày của vé trong tab Sản phẩm của ngày đó."
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:48
+msgid "Any single seat"
+msgstr ""
 
 #: src/components/common/WidgetEditor/installGuides.ts:31
 msgid "Any website (HTML)"
@@ -2728,27 +2728,27 @@ msgstr "Tùy chọn khu vực"
 msgid "Areas"
 msgstr "Khu vực"
 
-#: src/components/routes/event/Ferries/index.tsx:104
+#: src/components/routes/event/Ferries/index.tsx:105
 msgid "Arrival must not be before departure"
 msgstr "Thời gian đến không được trước thời gian khởi hành"
 
-#: src/components/routes/event/Ferries/index.tsx:143
+#: src/components/routes/event/Ferries/index.tsx:152
 msgid "Arrival pier"
 msgstr "Bến đến"
 
-#: src/components/routes/event/Ferries/index.tsx:145
+#: src/components/routes/event/Ferries/index.tsx:154
 msgid "Arrival time"
 msgstr "Giờ đến"
 
 #: src/components/common/AttendeeTicket/index.tsx:140
 #: src/components/common/AttendeeTicket/index.tsx:153
-#: src/components/routes/event/Ferries/BookingsModal.tsx:73
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
-#: src/components/routes/event/Ferries/index.tsx:146
-#: src/components/routes/event/Ferries/index.tsx:277
-#: src/components/routes/event/Ferries/index.tsx:278
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:85
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:89
+#: src/components/routes/event/Ferries/BookingsModal.tsx:75
+#: src/components/routes/event/Ferries/index.tsx:155
+#: src/components/routes/event/Ferries/index.tsx:289
+#: src/components/routes/event/Ferries/index.tsx:290
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:133
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:137
 msgid "Arriving at"
 msgstr "Đến"
 
@@ -2871,7 +2871,7 @@ msgstr "người tham dự"
 
 #: src/components/common/AttendeeTicket/index.tsx:101
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:98
-#: src/components/routes/product-widget/CollectInformation/index.tsx:780
+#: src/components/routes/product-widget/CollectInformation/index.tsx:889
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:365
 msgid "Attendee"
 msgstr "Người tham dự"
@@ -2958,11 +2958,13 @@ msgstr "người tham dự"
 #: src/components/common/StatBoxes/index.tsx:75
 #: src/components/layouts/Event/index.tsx:152
 #: src/components/modals/ManageOccurrenceModal/index.tsx:179
-#: src/components/modals/ManageOrderModal/index.tsx:336
+#: src/components/modals/ManageOrderModal/index.tsx:127
+#: src/components/modals/ManageOrderModal/index.tsx:342
 #: src/components/routes/admin/Dashboard/index.tsx:367
 #: src/components/routes/admin/Messages/index.tsx:90
 #: src/components/routes/admin/Messages/index.tsx:139
 #: src/components/routes/event/attendees.tsx:206
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:35
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:61
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:61
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:122
@@ -3045,11 +3047,11 @@ msgid "available"
 msgstr "còn trống"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:169
-#: src/components/routes/event/Ferries/index.tsx:284
+#: src/components/routes/event/Ferries/index.tsx:297
 msgid "Available"
 msgstr "Còn chỗ"
 
-#: src/components/common/AttendeeTicket/index.tsx:190
+#: src/components/common/AttendeeTicket/index.tsx:191
 msgid "Available once payment completes"
 msgstr "Có sẵn sau khi hoàn tất thanh toán"
 
@@ -3057,7 +3059,7 @@ msgstr "Có sẵn sau khi hoàn tất thanh toán"
 msgid "Available times on {dayName}"
 msgstr "Các giờ còn trống vào {dayName}"
 
-#: src/components/modals/RefundOrderModal/index.tsx:100
+#: src/components/modals/RefundOrderModal/index.tsx:215
 msgid "Available to Refund"
 msgstr "Có thể hoàn tiền"
 
@@ -3096,7 +3098,7 @@ msgstr "Đang chờ thanh toán"
 
 #: src/components/common/AttendeeStatusBadge/index.tsx:29
 #: src/components/common/AttendeeTable/index.tsx:280
-#: src/components/common/OrdersTable/index.tsx:366
+#: src/components/common/OrdersTable/index.tsx:372
 #: src/components/common/OrderStatusBadge/index.tsx:10
 #: src/components/routes/event/attendees.tsx:32
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:69
@@ -3128,11 +3130,11 @@ msgstr "Quay lại"
 msgid "Back to Accounts"
 msgstr "Quay lại tài khoản"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:459
-#: src/components/routes/product-widget/CollectInformation/index.tsx:489
-#: src/components/routes/product-widget/CollectInformation/index.tsx:518
-#: src/components/routes/product-widget/CollectInformation/index.tsx:530
+#: src/components/forms/StripeCheckoutForm/index.tsx:170
+#: src/components/routes/product-widget/CollectInformation/index.tsx:568
+#: src/components/routes/product-widget/CollectInformation/index.tsx:598
+#: src/components/routes/product-widget/CollectInformation/index.tsx:627
+#: src/components/routes/product-widget/CollectInformation/index.tsx:639
 msgid "Back to Event"
 msgstr "Quay lại sự kiện"
 
@@ -3185,14 +3187,6 @@ msgstr "Quay lại đăng nhập"
 #: src/components/common/WidgetEditor/AppearancePanel.tsx:82
 msgid "Background"
 msgstr "Nền"
-
-#: src/components/routes/event/Ferries/index.tsx
-msgid "Overbooked"
-msgstr "Đặt quá chỗ"
-
-#: src/components/routes/event/Ferries/index.tsx
-msgid "Overbooked by {over} seat(s): {booked} already booked, only {bookable} bookable."
-msgstr "Đặt quá {over} chỗ: đã đặt {booked} chỗ, chỉ có thể đặt {bookable} chỗ."
 
 #: src/components/common/ThemeColorControls/index.tsx:110
 msgid "Background Color"
@@ -3315,7 +3309,7 @@ msgstr "Thứ tự xuất hiện"
 msgid "Billing"
 msgstr "Thứ hạng"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:668
+#: src/components/routes/product-widget/CollectInformation/index.tsx:776
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:336
 msgid "Billing Address"
 msgstr "Địa chỉ thanh toán"
@@ -3352,12 +3346,12 @@ msgstr "Bluesky"
 msgid "Blurred cover"
 msgstr "Ảnh bìa làm mờ"
 
-#: src/components/routes/event/Ferries/index.tsx:147
+#: src/components/routes/event/Ferries/index.tsx:156
 msgid "Boat name"
 msgstr "Tên tàu"
 
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:146
-#: src/components/routes/event/CommunityRules/index.tsx:77
+#: src/components/routes/event/CommunityRules/index.tsx:85
 msgid "Body"
 msgstr "Nội dung"
 
@@ -3366,11 +3360,13 @@ msgstr "Nội dung"
 msgid "Body is required"
 msgstr "Nội dung là bắt buộc"
 
-#: src/components/routes/event/Ferries/index.tsx:284
+#: src/components/routes/event/Ferries/index.tsx:159
+#: src/components/routes/event/Ferries/index.tsx:297
 msgid "Bookable capacity"
 msgstr "Sức chứa có thể đặt"
 
-#: src/components/routes/event/Ferries/index.tsx:283
+#: src/components/routes/event/Ferries/index.tsx:159
+#: src/components/routes/event/Ferries/index.tsx:295
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:81
 #: src/components/routes/event/OccurrencesTab/index.tsx:394
 msgid "Booked"
@@ -3380,7 +3376,7 @@ msgstr "Đã đặt"
 msgid "Booking limit for this date"
 msgstr "Giới hạn đặt chỗ cho ngày này"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:125
+#: src/components/routes/event/Ferries/BookingsModal.tsx:127
 msgid "Booking moved"
 msgstr "Đã chuyển đặt chỗ"
 
@@ -3388,7 +3384,7 @@ msgstr "Đã chuyển đặt chỗ"
 msgid "Booking or service fee"
 msgstr "Phí đặt chỗ hoặc phí dịch vụ"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:110
+#: src/components/routes/event/Ferries/BookingsModal.tsx:112
 msgid "Booking status"
 msgstr "Trạng thái đặt chỗ"
 
@@ -3412,8 +3408,8 @@ msgstr "Bị trả lại"
 msgid "box office"
 msgstr "quầy bán vé"
 
-#: src/components/common/OrdersTable/index.tsx:219
-#: src/components/modals/ManageOrderModal/index.tsx:159
+#: src/components/common/OrdersTable/index.tsx:220
+#: src/components/modals/ManageOrderModal/index.tsx:165
 #: src/components/routes/admin/FeatureFlags/featureFlagLabels.ts:13
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:157
 #: src/ee/box-office/components/layouts/BoxOffice/StartSession.tsx:106
@@ -3428,7 +3424,7 @@ msgstr "Quầy vé"
 msgid "Box Office"
 msgstr "Quầy vé"
 
-#: src/components/modals/ManageOrderModal/index.tsx:159
+#: src/components/modals/ManageOrderModal/index.tsx:165
 msgid "Box office · {operatorName}"
 msgstr "Quầy vé · {operatorName}"
 
@@ -3607,8 +3603,8 @@ msgstr "Bằng việc tiếp tục, bạn đồng ý với <0>Điều khoản d�
 msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgstr "Bằng việc tiếp tục, bạn đồng ý với <0>Điều khoản dịch vụ</0> và <1>Chính sách quyền riêng tư</1>."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:944
-#: src/components/routes/product-widget/Payment/index.tsx:192
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1076
+#: src/components/routes/product-widget/Payment/index.tsx:201
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "Bằng cách tiếp tục, bạn đồng ý với <0>Điều khoản dịch vụ của {0}</0>"
 
@@ -3726,19 +3722,20 @@ msgstr "Không dùng được ứng dụng xác thực hoặc mã khôi phục?"
 #: src/components/modals/InviteUserModal/index.tsx:69
 #: src/components/modals/LocationEditModal/index.tsx:162
 #: src/components/modals/ManageAttendeeModal/index.tsx:208
-#: src/components/modals/ManageOrderModal/index.tsx:260
+#: src/components/modals/ManageOrderModal/index.tsx:266
 #: src/components/modals/PublishEventModal/index.tsx:212
+#: src/components/modals/RefundOrderModal/index.tsx:330
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:80
 #: src/components/routes/admin/Accounts/AccountDetail/SuspendAccountModal.tsx:65
 #: src/components/routes/admin/Announcements/index.tsx:500
 #: src/components/routes/admin/Configurations/index.tsx:269
 #: src/components/routes/admin/DeletionRequests/index.tsx:178
-#: src/components/routes/event/CommunityRules/index.tsx:82
-#: src/components/routes/event/CommunityRules/index.tsx:121
-#: src/components/routes/event/Ferries/BookingsModal.tsx:144
-#: src/components/routes/event/Ferries/index.tsx:70
-#: src/components/routes/event/Ferries/index.tsx:156
-#: src/components/routes/event/Ferries/index.tsx:197
+#: src/components/routes/event/CommunityRules/index.tsx:93
+#: src/components/routes/event/CommunityRules/index.tsx:132
+#: src/components/routes/event/Ferries/BookingsModal.tsx:147
+#: src/components/routes/event/Ferries/index.tsx:71
+#: src/components/routes/event/Ferries/index.tsx:167
+#: src/components/routes/event/Ferries/index.tsx:208
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:380
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:221
@@ -3781,9 +3778,10 @@ msgstr "Hủy"
 msgid "Cancel {count} date(s)"
 msgstr "Hủy {count} ngày"
 
-#: src/components/modals/RefundOrderModal/index.tsx:142
-msgid "Cancel all products and release them back to the pool"
-msgstr "Hủy tất cả sản phẩm và trả lại pool có sẵn"
+#: src/components/modals/RefundOrderModal/index.tsx:296
+#: src/components/modals/RefundOrderModal/index.tsx:325
+msgid "Cancel all tickets"
+msgstr "Hủy tất cả vé"
 
 #: src/components/common/BrandingUpsell/PlanIntervalPicker.tsx:47
 msgid "Cancel anytime"
@@ -3822,27 +3820,36 @@ msgstr "Hủy thay đổi email"
 msgid "Cancel order"
 msgstr "Hủy đơn hàng"
 
-#: src/components/modals/CancelOrderModal/index.tsx:84
+#: src/components/modals/CancelOrderModal/index.tsx:93
 msgid "Cancel Order"
 msgstr "Hủy đơn hàng"
 
-#: src/components/modals/CancelOrderModal/index.tsx:57
+#: src/components/modals/CancelOrderModal/index.tsx:63
 msgid "Cancel Order {0}"
 msgstr "Hủy đơn hàng {0}"
+
+#: src/components/modals/RefundOrderModal/index.tsx:295
+#: src/components/modals/RefundOrderModal/index.tsx:324
+msgid "Cancel selected tickets"
+msgstr "Hủy các vé đã chọn"
 
 #: src/components/routes/settings/Account/index.tsx:112
 msgid "Cancel the account deletion to make changes."
 msgstr "Hủy yêu cầu xóa tài khoản để thực hiện thay đổi."
 
-#: src/components/modals/CancelOrderModal/index.tsx:66
+#: src/components/modals/CancelOrderModal/index.tsx:72
 msgid "Canceling will cancel all attendees associated with this order, and release the tickets back into the available pool."
 msgstr "Hủy sẽ hủy tất cả người tham dự liên quan đến đơn hàng này và trả vé về pool có sẵn."
 
+#: src/components/common/AttendeeList/index.tsx:74
 #: src/components/common/AttendeeStatusBadge/index.tsx:28
 #: src/components/common/AttendeeTable/index.tsx:286
 #: src/components/common/AttendeeTicket/index.tsx:92
-#: src/components/common/OrdersTable/index.tsx:378
+#: src/components/common/OrdersTable/index.tsx:265
+#: src/components/common/OrdersTable/index.tsx:279
+#: src/components/common/OrdersTable/index.tsx:384
 #: src/components/common/OrderStatusBadge/index.tsx:9
+#: src/components/common/OrderSummary/index.tsx:27
 #: src/components/common/WaitlistTable/index.tsx:29
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:114
 #: src/components/layouts/CheckIn/tabs/SearchTab.tsx:80
@@ -3877,8 +3884,8 @@ msgstr "Đang hủy {0} ngày. Có thể mất một lát."
 #: src/components/common/CapacityHelp/index.tsx:63
 #: src/components/common/CapacityHelp/index.tsx:118
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:42
-#: src/components/routes/event/Ferries/index.tsx:148
-#: src/components/routes/event/Ferries/index.tsx:283
+#: src/components/routes/event/Ferries/index.tsx:157
+#: src/components/routes/event/Ferries/index.tsx:295
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:63
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:512
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1122
@@ -3911,7 +3918,7 @@ msgstr "Quản lý sức chứa"
 msgid "Capacity must be 0 or greater"
 msgstr "Sức chứa phải bằng 0 hoặc lớn hơn"
 
-#: src/components/routes/event/Ferries/index.tsx:105
+#: src/components/routes/event/Ferries/index.tsx:106
 msgid "Capacity must be between 1 and 500"
 msgstr "Sức chứa phải từ 1 đến 500"
 
@@ -3968,7 +3975,7 @@ msgstr "Giao dịch thẻ được ban tổ chức hoàn tiền từ mục Đơn
 msgid "Cash"
 msgstr "Tiền mặt"
 
-#: src/components/modals/ManageOrderModal/index.tsx:168
+#: src/components/modals/ManageOrderModal/index.tsx:174
 msgid "Cash tendered"
 msgstr "Tiền mặt đã nhận"
 
@@ -4004,7 +4011,8 @@ msgid "Chairs"
 msgstr "Ghế"
 
 #: src/components/common/LocationPicker/index.tsx:201
-#: src/components/modals/ManageOrderModal/index.tsx:173
+#: src/components/modals/ManageOrderModal/index.tsx:179
+#: src/components/routes/product-widget/Payment/index.tsx:57
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:268
 #: src/ee/seating/components/AttendeeSeatField/index.tsx:64
 msgid "Change"
@@ -4099,7 +4107,7 @@ msgstr "Thay đổi so với sơ đồ chỗ ngồi của địa điểm"
 
 #: src/components/modals/EditUserModal/index.tsx:50
 #: src/components/routes/event/CommunityRules/index.tsx:32
-#: src/components/routes/event/CommunityRules/index.tsx:103
+#: src/components/routes/event/CommunityRules/index.tsx:114
 msgid "Changes saved"
 msgstr "Đã lưu thay đổi"
 
@@ -4190,7 +4198,7 @@ msgid "Check your event page"
 msgstr "Kiểm tra trang sự kiện"
 
 #: src/components/routes/auth/Login/index.tsx:231
-#: src/components/routes/my-tickets/index.tsx:191
+#: src/components/routes/my-tickets/index.tsx:293
 msgid "Check your inbox! If tickets are associated with this email, you'll receive a link to view them."
 msgstr "Kiểm tra hộp thư của bạn! Nếu có vé liên kết với email này, bạn sẽ nhận được liên kết để xem."
 
@@ -4578,17 +4586,21 @@ msgid "Choose your seats"
 msgstr "Chọn ghế của bạn"
 
 #: src/components/common/CapacityHelp/index.tsx:53
-#: src/components/routes/event/Ferries/index.tsx:64
+#: src/components/routes/event/Ferries/index.tsx:65
 msgid "Circle"
 msgstr "Tầng lửng"
 
 #: src/components/common/CheckoutQuestion/index.tsx:205
 #: src/components/common/LocationPicker/index.tsx:249
 #: src/components/modals/LocationEditModal/index.tsx:148
-#: src/components/routes/product-widget/CollectInformation/index.tsx:688
-#: src/components/routes/product-widget/CollectInformation/index.tsx:689
+#: src/components/routes/product-widget/CollectInformation/index.tsx:796
+#: src/components/routes/product-widget/CollectInformation/index.tsx:797
 msgid "City"
 msgstr "Thành phố"
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:15
+msgid "Claimed"
+msgstr ""
 
 #: src/components/common/CapacityHelp/index.tsx:60
 msgid "Class with a T-shirt add-on"
@@ -4695,10 +4707,12 @@ msgstr "đóng"
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:56
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:86
 #: src/components/layouts/EventHomepage/Sections/GallerySection.tsx:122
+#: src/components/modals/CancelOrderModal/index.tsx:91
 #: src/components/modals/CreateEventModal/index.tsx:288
 #: src/components/modals/JoinWaitlistModal/index.tsx:117
 #: src/components/modals/JoinWaitlistModal/index.tsx:144
-#: src/components/modals/RefundOrderModal/index.tsx:172
+#: src/components/modals/RefundOrderModal/index.tsx:192
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:73
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:892
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1245
 #: src/utilites/confirmationDialog.tsx:44
@@ -4787,7 +4801,7 @@ msgstr "Màu sắc"
 msgid "Color Mode"
 msgstr "Chế độ màu"
 
-#: src/components/routes/event/Ferries/index.tsx:62
+#: src/components/routes/event/Ferries/index.tsx:63
 msgid "Colour"
 msgstr "Màu sắc"
 
@@ -4824,13 +4838,13 @@ msgstr "Các từ khóa mô tả sự kiện, được phân tách bằng dấu 
 msgid "Commission"
 msgstr "Hoa hồng"
 
-#: src/components/common/AttendeeTicket/index.tsx:171
+#: src/components/common/AttendeeTicket/index.tsx:172
 msgid "Community reminders"
 msgstr "Lời nhắc cộng đồng"
 
 #: src/components/layouts/Event/index.tsx:164
-#: src/components/routes/event/CommunityRules/index.tsx:162
-#: src/components/routes/event/CommunityRules/index.tsx:168
+#: src/components/routes/event/CommunityRules/index.tsx:174
+#: src/components/routes/event/CommunityRules/index.tsx:180
 msgid "Community Rules"
 msgstr "Quy tắc cộng đồng"
 
@@ -4873,12 +4887,12 @@ msgstr "Công ty"
 msgid "complete"
 msgstr "hoàn tất"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:922
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1054
 msgid "Complete Order"
 msgstr "Hoàn tất đơn hàng"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:469
-#: src/components/routes/product-widget/Payment/index.tsx:182
+#: src/components/routes/product-widget/CollectInformation/index.tsx:578
+#: src/components/routes/product-widget/Payment/index.tsx:191
 msgid "Complete Payment"
 msgstr "Hoàn tất thanh toán"
 
@@ -4892,21 +4906,21 @@ msgstr "Hoàn tất giao dịch"
 msgid "Complete Stripe setup"
 msgstr "Hoàn tất thiết lập Stripe"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:564
+#: src/components/routes/product-widget/CollectInformation/index.tsx:673
 msgid "Complete your order to secure your tickets. This offer is time-limited, so don't wait too long."
 msgstr "Hoàn tất đơn hàng để đảm bảo vé của bạn. Ưu đãi này có thời hạn, vì vậy đừng chờ đợi quá lâu."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:467
+#: src/components/routes/product-widget/CollectInformation/index.tsx:576
 msgid "Complete your payment to secure your tickets."
 msgstr "Hoàn tất thanh toán để đảm bảo vé của bạn."
 
-#: src/components/common/OrdersTable/index.tsx:354
+#: src/components/common/OrdersTable/index.tsx:360
 #: src/components/common/OrderStatusBadge/index.tsx:8
 #: src/components/modals/SendMessageModal/index.tsx:435
 #: src/components/routes/admin/DeletionRequests/index.tsx:86
 #: src/components/routes/event/Ferries/BookingsModal.tsx:19
 #: src/components/routes/event/orders.tsx:31
-#: src/components/routes/my-tickets/index.tsx:35
+#: src/components/routes/my-tickets/index.tsx:37
 msgid "Completed"
 msgstr "Hoàn thành"
 
@@ -4995,10 +5009,11 @@ msgstr "Xác nhận"
 msgid "Confirm comp"
 msgstr "Xác nhận miễn phí"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:612
-#: src/components/routes/product-widget/CollectInformation/index.tsx:613
-#: src/components/routes/product-widget/CollectInformation/index.tsx:828
-#: src/components/routes/product-widget/CollectInformation/index.tsx:829
+#: src/components/routes/product-widget/CollectInformation/index.tsx:721
+#: src/components/routes/product-widget/CollectInformation/index.tsx:722
+#: src/components/routes/product-widget/CollectInformation/index.tsx:722
+#: src/components/routes/product-widget/CollectInformation/index.tsx:937
+#: src/components/routes/product-widget/CollectInformation/index.tsx:938
 msgid "Confirm Email Address"
 msgstr "Xác nhận địa chỉ email"
 
@@ -5056,7 +5071,9 @@ msgstr "Mã xác nhận"
 msgid "Confirmation email sent! Please check your inbox."
 msgstr "Email xác nhận đã được gửi! Vui lòng kiểm tra hộp thư đến của bạn."
 
-#: src/components/routes/event/CommunityRules/index.tsx:39
+#: src/components/routes/event/CommunityRules/index.tsx:43
+#: src/components/routes/event/CommunityRules/index.tsx:90
+#: src/components/routes/event/CommunityRules/index.tsx:190
 msgid "Confirmation phrase"
 msgstr "Cụm từ xác nhận"
 
@@ -5250,7 +5267,7 @@ msgstr "Tiếp tục thanh toán"
 msgid "Continue to Checkout"
 msgstr "Tiếp tục đến thanh toán"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:921
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1053
 msgid "Continue to community rules"
 msgstr "Tiếp tục đến quy tắc cộng đồng"
 
@@ -5272,7 +5289,7 @@ msgstr "Tiếp tục bước tiếp theo"
 msgid "Continue to payment"
 msgstr "Tiếp tục thanh toán"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:922
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1054
 msgid "Continue to Payment"
 msgstr "Tiếp tục thanh toán"
 
@@ -5314,7 +5331,7 @@ msgstr "Tỷ lệ chuyển đổi"
 msgid "Cookie settings"
 msgstr "Cài đặt cookie"
 
-#: src/components/common/AttendeeTicket/index.tsx:230
+#: src/components/common/AttendeeTicket/index.tsx:231
 #: src/components/common/CopyButton/index.tsx:14
 #: src/components/common/OfflinePaymentDetails/index.tsx:31
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:84
@@ -5322,7 +5339,7 @@ msgstr "Cài đặt cookie"
 #: src/components/common/WidgetEditor/InstallPanel.tsx:52
 #: src/components/modals/CheckInListSuccessModal/index.tsx:42
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:75
-#: src/components/modals/ManageOrderModal/index.tsx:227
+#: src/components/modals/ManageOrderModal/index.tsx:233
 #: src/components/modals/ShareModal/index.tsx:255
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:364
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:70
@@ -5333,7 +5350,7 @@ msgstr "Cài đặt cookie"
 msgid "Copied"
 msgstr "Đã Sao chép"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:790
+#: src/components/routes/product-widget/CollectInformation/index.tsx:899
 msgid "Copied from above"
 msgstr "Đã sao chép từ trên"
 
@@ -5358,11 +5375,11 @@ msgstr "Sao chép hướng dẫn từng bước để dán vào ChatGPT, Claude,
 #: src/components/common/OfflinePaymentDetails/index.tsx:31
 #: src/components/modals/CheckInListSuccessModal/index.tsx:42
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:75
-#: src/components/modals/ManageOrderModal/index.tsx:227
 #: src/components/modals/ManageOrderModal/index.tsx:233
+#: src/components/modals/ManageOrderModal/index.tsx:239
 #: src/components/modals/ShareModal/index.tsx:255
-#: src/components/routes/event/CommunityRules/index.tsx:122
-#: src/components/routes/event/Ferries/index.tsx:198
+#: src/components/routes/event/CommunityRules/index.tsx:133
+#: src/components/routes/event/Ferries/index.tsx:209
 #: src/components/routes/settings/ApiKeys/CodeSnippet.tsx:20
 #: src/ee/box-office/components/modals/BoxOfficePinModal/index.tsx:51
 msgid "Copy"
@@ -5420,16 +5437,16 @@ msgstr "Sao chép lệnh"
 msgid "Copy customer link"
 msgstr "Sao chép liên kết khách hàng"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:632
+#: src/components/routes/product-widget/CollectInformation/index.tsx:763
 msgid "Copy details to first attendee"
 msgstr "Sao chép chi tiết cho người tham dự đầu tiên"
 
 #: src/components/common/AttendeeTable/index.tsx:174
-#: src/components/common/OrdersTable/index.tsx:178
+#: src/components/common/OrdersTable/index.tsx:179
 msgid "Copy Email"
 msgstr "Sao chép Email"
 
-#: src/components/routes/event/Ferries/index.tsx:174
+#: src/components/routes/event/Ferries/index.tsx:185
 msgid "Copy Ferry Schedule"
 msgstr "Sao chép lịch phà"
 
@@ -5437,9 +5454,9 @@ msgstr "Sao chép lịch phà"
 msgid "Copy for AI agent"
 msgstr "Sao chép cho trợ lý AI"
 
-#: src/components/routes/event/CommunityRules/index.tsx:97
-#: src/components/routes/event/CommunityRules/index.tsx:170
-#: src/components/routes/event/Ferries/index.tsx:239
+#: src/components/routes/event/CommunityRules/index.tsx:108
+#: src/components/routes/event/CommunityRules/index.tsx:182
+#: src/components/routes/event/Ferries/index.tsx:251
 msgid "Copy from event"
 msgstr "Sao chép từ sự kiện"
 
@@ -5453,14 +5470,10 @@ msgstr "Sao chép khóa"
 msgid "Copy link"
 msgstr "Sao chép liên kết"
 
-#: src/components/common/AttendeeTicket/index.tsx:230
+#: src/components/common/AttendeeTicket/index.tsx:231
 #: src/components/modals/ShareModal/index.tsx:171
 msgid "Copy Link"
 msgstr "Sao chép Link"
-
-#: src/components/routes/product-widget/CollectInformation/index.tsx:642
-msgid "Copy my details to:"
-msgstr "Sao chép thông tin của tôi cho:"
 
 #: src/components/common/OfflinePaymentDetails/index.tsx:59
 msgid "Copy payment reference"
@@ -5540,7 +5553,7 @@ msgstr "Sao chép khóa API của bạn"
 msgid "Copy your Okta domain, the client ID and the client secret into the fields below."
 msgstr "Sao chép miền Okta, ID ứng dụng khách và khóa bí mật của ứng dụng khách vào các trường bên dưới."
 
-#: src/components/routes/event/CommunityRules/index.tsx:109
+#: src/components/routes/event/CommunityRules/index.tsx:120
 msgid "Copying replaces all community rules and settings in this event."
 msgstr "Việc sao chép sẽ thay thế tất cả quy tắc cộng đồng và cài đặt của sự kiện này."
 
@@ -5552,7 +5565,7 @@ msgstr "Bo góc"
 msgid "Could not add to the lineup. Please try again."
 msgstr "Không thể thêm vào đội hình. Vui lòng thử lại."
 
-#: src/components/routes/event/Ferries/index.tsx:183
+#: src/components/routes/event/Ferries/index.tsx:194
 msgid "Could not copy the ferry schedule. Please try again."
 msgstr "Không thể sao chép lịch phà. Vui lòng thử lại."
 
@@ -5568,11 +5581,11 @@ msgstr "Không thể xóa {spaceName}"
 msgid "Could not delete location"
 msgstr "Không thể xóa địa điểm"
 
-#: src/components/routes/event/Ferries/index.tsx:253
+#: src/components/routes/event/Ferries/index.tsx:265
 msgid "Could not delete the pier. Piers in use cannot be deleted."
 msgstr "Không thể xóa bến tàu. Không thể xóa bến đang được sử dụng."
 
-#: src/components/routes/event/Ferries/index.tsx:296
+#: src/components/routes/event/Ferries/index.tsx:311
 msgid "Could not delete the sailing."
 msgstr "Không thể xóa chuyến."
 
@@ -5584,18 +5597,26 @@ msgstr "Không thể tải xuống mẫu. Vui lòng thử lại."
 msgid "Could not export the run sheet. Please try again."
 msgstr "Không thể xuất bảng chương trình. Vui lòng thử lại."
 
-#: src/components/routes/event/CommunityRules/index.tsx:163
+#: src/components/routes/my-tickets/index.tsx:131
+msgid "Could not join this ferry waitlist. Please try again."
+msgstr ""
+
+#: src/components/routes/event/CommunityRules/index.tsx:175
 msgid "Could not load community rules. Please try again."
 msgstr "Không thể tải quy tắc cộng đồng. Vui lòng thử lại."
 
-#: src/components/routes/event/CommunityRules/index.tsx:110
-#: src/components/routes/event/Ferries/index.tsx:187
+#: src/components/routes/event/CommunityRules/index.tsx:121
+#: src/components/routes/event/Ferries/index.tsx:198
 msgid "Could not load events. Please try again."
 msgstr "Không thể tải sự kiện. Vui lòng thử lại."
 
-#: src/components/routes/event/Ferries/index.tsx:234
+#: src/components/routes/event/Ferries/index.tsx:246
 msgid "Could not load ferry information. Please try again."
 msgstr "Không thể tải thông tin phà. Vui lòng thử lại."
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:28
+msgid "Could not load the waitlist. Please try again."
+msgstr ""
 
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleCalendar.tsx:114
 msgid "Could not move this slot. Please try again."
@@ -5604,6 +5625,10 @@ msgstr "Không thể di chuyển khung giờ này. Vui lòng thử lại."
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:245
 msgid "Could not prepare the bulk update."
 msgstr "Không thể chuẩn bị cập nhật hàng loạt."
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:64
+msgid "Could not rejoin the waitlist entry."
+msgstr ""
 
 #: src/components/routes/event/Lineup/LineupPreview.tsx:79
 msgid "Could not remove {name}"
@@ -5621,7 +5646,11 @@ msgstr "Không thể gỡ ảnh"
 msgid "Could not remove the time slot"
 msgstr "Không thể gỡ khung giờ"
 
-#: src/components/routes/event/Ferries/index.tsx:226
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:57
+msgid "Could not remove the waitlist entry."
+msgstr ""
+
+#: src/components/routes/event/Ferries/index.tsx:238
 msgid "Could not reorder piers. Please try again."
 msgstr "Không thể sắp xếp lại các bến tàu. Vui lòng thử lại."
 
@@ -5699,7 +5728,7 @@ msgstr "Không gửi được email xác minh. Vui lòng thử lại."
 #: src/components/common/CheckoutQuestion/index.tsx:217
 #: src/components/common/LocationPicker/index.tsx:268
 #: src/components/modals/LocationEditModal/index.tsx:157
-#: src/components/routes/product-widget/CollectInformation/index.tsx:708
+#: src/components/routes/product-widget/CollectInformation/index.tsx:816
 msgid "Country"
 msgstr "Quốc gia"
 
@@ -6018,7 +6047,7 @@ msgstr "Tạo sự kiện của riêng bạn"
 msgid "Created"
 msgstr "Đã tạo"
 
-#: src/components/modals/ManageOrderModal/index.tsx:197
+#: src/components/modals/ManageOrderModal/index.tsx:203
 msgid "Created {0}"
 msgstr "Đã tạo {0}"
 
@@ -6134,7 +6163,7 @@ msgid "Custom template"
 msgstr "Mẫu tùy chỉnh"
 
 #: src/components/common/AdminOrdersTable/index.tsx:71
-#: src/components/common/OrdersTable/index.tsx:117
+#: src/components/common/OrdersTable/index.tsx:118
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:171
 msgid "Customer"
 msgstr "Khách hàng"
@@ -6143,7 +6172,7 @@ msgstr "Khách hàng"
 msgid "Customer link copied to clipboard"
 msgstr "Đã sao chép liên kết khách hàng vào clipboard"
 
-#: src/components/modals/RefundOrderModal/index.tsx:134
+#: src/components/modals/RefundOrderModal/index.tsx:313
 msgid "Customer will receive an email confirming the refund"
 msgstr "Khách hàng sẽ nhận email xác nhận hoàn tiền"
 
@@ -6608,7 +6637,7 @@ msgstr "Xóa ban tổ chức"
 msgid "Delete Permanently"
 msgstr "Xóa vĩnh viễn"
 
-#: src/components/routes/event/Ferries/index.tsx:252
+#: src/components/routes/event/Ferries/index.tsx:264
 msgid "Delete pier"
 msgstr "Xóa bến tàu"
 
@@ -6620,11 +6649,11 @@ msgstr "Xóa hồ sơ"
 msgid "Delete profile everywhere"
 msgstr "Xóa hồ sơ ở mọi nơi"
 
-#: src/components/routes/event/CommunityRules/index.tsx:183
+#: src/components/routes/event/CommunityRules/index.tsx:197
 msgid "Delete rule"
 msgstr "Xóa quy tắc"
 
-#: src/components/routes/event/Ferries/index.tsx:295
+#: src/components/routes/event/Ferries/index.tsx:310
 msgid "Delete sailing"
 msgstr "Xóa chuyến"
 
@@ -6652,7 +6681,7 @@ msgstr "Xóa sự kiện này và xóa ngay tài khoản {accountLabel}? Hành �
 msgid "Delete this event? It will be marked as spam and removed."
 msgstr "Xóa sự kiện này? Sự kiện sẽ bị đánh dấu là spam và bị gỡ bỏ."
 
-#: src/components/routes/event/Ferries/index.tsx:252
+#: src/components/routes/event/Ferries/index.tsx:264
 msgid "Delete this pier?"
 msgstr "Xóa bến tàu này?"
 
@@ -6668,11 +6697,11 @@ msgstr "Xóa câu hỏi này và các câu hỏi tiếp theo của nó? Hành đ
 msgid "Delete this question? This cannot be undone."
 msgstr "Xóa câu hỏi này? Hành động này không thể hoàn tác."
 
-#: src/components/routes/event/CommunityRules/index.tsx:183
+#: src/components/routes/event/CommunityRules/index.tsx:197
 msgid "Delete this rule?"
 msgstr "Xóa quy tắc này?"
 
-#: src/components/routes/event/Ferries/index.tsx:295
+#: src/components/routes/event/Ferries/index.tsx:310
 msgid "Delete this sailing?"
 msgstr "Xóa chuyến này?"
 
@@ -6721,21 +6750,21 @@ msgstr "Đã gửi tới"
 
 #: src/components/common/AttendeeTicket/index.tsx:138
 #: src/components/common/AttendeeTicket/index.tsx:140
-#: src/components/routes/event/Ferries/BookingsModal.tsx:72
 #: src/components/routes/event/Ferries/BookingsModal.tsx:73
-#: src/components/routes/event/Ferries/index.tsx:146
-#: src/components/routes/event/Ferries/index.tsx:276
-#: src/components/routes/event/Ferries/index.tsx:277
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:83
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:85
+#: src/components/routes/event/Ferries/BookingsModal.tsx:74
+#: src/components/routes/event/Ferries/index.tsx:155
+#: src/components/routes/event/Ferries/index.tsx:288
+#: src/components/routes/event/Ferries/index.tsx:289
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:131
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:133
 msgid "Departing from"
 msgstr "Khởi hành từ"
 
-#: src/components/routes/event/Ferries/index.tsx:143
+#: src/components/routes/event/Ferries/index.tsx:152
 msgid "Departure pier"
 msgstr "Bến khởi hành"
 
-#: src/components/routes/event/Ferries/index.tsx:144
+#: src/components/routes/event/Ferries/index.tsx:153
 msgid "Departure time"
 msgstr "Giờ khởi hành"
 
@@ -6752,7 +6781,7 @@ msgstr "Chiều sâu"
 #: src/components/modals/CreateEventModal/index.tsx:351
 #: src/components/modals/DuplicateEventModal/index.tsx:252
 #: src/components/routes/admin/SpamEvents/index.tsx:317
-#: src/components/routes/event/Ferries/index.tsx:150
+#: src/components/routes/event/Ferries/index.tsx:161
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:206
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:99
@@ -6787,10 +6816,10 @@ msgstr "Máy tính"
 #: src/components/modals/EditUserModal/index.tsx:85
 #: src/components/modals/InviteUserModal/index.tsx:52
 #: src/components/modals/ManageAttendeeModal/index.tsx:266
-#: src/components/modals/ManageOrderModal/index.tsx:319
+#: src/components/modals/ManageOrderModal/index.tsx:325
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:103
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:417
-#: src/components/routes/product-widget/CollectInformation/index.tsx:548
+#: src/components/routes/product-widget/CollectInformation/index.tsx:657
 #: src/components/routes/product-widget/SelectProducts/index.tsx:578
 msgid "Details"
 msgstr "Chi tiết"
@@ -6816,7 +6845,7 @@ msgstr "Đã xóa thiết bị"
 msgid "Diameter"
 msgstr "Đường kính"
 
-#: src/components/routes/event/Ferries/index.tsx:65
+#: src/components/routes/event/Ferries/index.tsx:66
 msgid "Diamond"
 msgstr "Hình thoi"
 
@@ -6841,7 +6870,7 @@ msgstr "Địa điểm khác"
 msgid "Different phrase per rule"
 msgstr "Cụm từ khác nhau cho từng quy tắc"
 
-#: src/components/routes/event/Ferries/index.tsx:140
+#: src/components/routes/event/Ferries/index.tsx:149
 msgid "Direction"
 msgstr "Hướng"
 
@@ -7046,7 +7075,7 @@ msgid "Download a template with your current lineup"
 msgstr "Tải xuống mẫu kèm đội hình hiện tại"
 
 #: src/components/common/DownloadCsvButton/index.tsx:48
-#: src/components/routes/event/Ferries/BookingsModal.tsx:100
+#: src/components/routes/event/Ferries/BookingsModal.tsx:102
 msgid "Download CSV"
 msgstr "Tải xuống CSV"
 
@@ -7246,7 +7275,7 @@ msgstr "VD: Tính năng mới: Danh sách chờ"
 msgid "e.g. Opening remarks, Lunch, Doors open"
 msgstr "VD: Phát biểu khai mạc, Ăn trưa, Mở cửa"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:58
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:69
 msgid "e.g. Paid by Acme Ltd, PO 4471"
 msgstr "vd: Công ty Acme thanh toán, PO 4471"
 
@@ -7459,11 +7488,11 @@ msgstr "Chỉnh sửa thành viên"
 msgid "Edit Order Details"
 msgstr "Chỉnh sửa thông tin đơn hàng"
 
-#: src/components/routes/event/Ferries/index.tsx:251
+#: src/components/routes/event/Ferries/index.tsx:263
 msgid "Edit pier"
 msgstr "Chỉnh sửa bến tàu"
 
-#: src/components/routes/event/Ferries/index.tsx:47
+#: src/components/routes/event/Ferries/index.tsx:48
 msgid "Edit Pier"
 msgstr "Chỉnh sửa bến tàu"
 
@@ -7484,16 +7513,16 @@ msgstr "Chỉnh sửa mã khuyến mãi"
 msgid "Edit Question"
 msgstr "Chỉnh sửa câu hỏi"
 
-#: src/components/routes/event/CommunityRules/index.tsx:63
-#: src/components/routes/event/CommunityRules/index.tsx:182
+#: src/components/routes/event/CommunityRules/index.tsx:70
+#: src/components/routes/event/CommunityRules/index.tsx:196
 msgid "Edit rule"
 msgstr "Sửa quy tắc"
 
-#: src/components/routes/event/Ferries/index.tsx:294
+#: src/components/routes/event/Ferries/index.tsx:309
 msgid "Edit sailing"
 msgstr "Chỉnh sửa chuyến"
 
-#: src/components/routes/event/Ferries/index.tsx:114
+#: src/components/routes/event/Ferries/index.tsx:122
 msgid "Edit Sailing"
 msgstr "Chỉnh sửa chuyến"
 
@@ -7572,13 +7601,13 @@ msgstr "Danh Sách Đăng Ký Đủ Điều Kiện"
 #: src/components/modals/InviteUserModal/index.tsx:61
 #: src/components/modals/JoinWaitlistModal/index.tsx:190
 #: src/components/modals/ManageAttendeeModal/index.tsx:174
-#: src/components/modals/ManageOrderModal/index.tsx:141
+#: src/components/modals/ManageOrderModal/index.tsx:147
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:165
 #: src/components/routes/admin/EmailDelivery/index.tsx:95
 #: src/components/routes/auth/ForgotPassword/index.tsx:69
 #: src/components/routes/auth/Login/index.tsx:187
 #: src/components/routes/auth/Register/index.tsx:153
-#: src/components/routes/event/Ferries/BookingsModal.tsx:108
+#: src/components/routes/event/Ferries/BookingsModal.tsx:110
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:36
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:99
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:70
@@ -7604,24 +7633,25 @@ msgstr "Email & Mẫu"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:228
 #: src/components/modals/ManageAttendeeModal/index.tsx:232
-#: src/components/modals/ManageOrderModal/index.tsx:293
+#: src/components/modals/ManageOrderModal/index.tsx:299
 msgid "Email address"
 msgstr "Địa chỉ email"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:603
-#: src/components/routes/product-widget/CollectInformation/index.tsx:604
-#: src/components/routes/product-widget/CollectInformation/index.tsx:818
-#: src/components/routes/product-widget/CollectInformation/index.tsx:819
+#: src/components/routes/product-widget/CollectInformation/index.tsx:712
+#: src/components/routes/product-widget/CollectInformation/index.tsx:713
+#: src/components/routes/product-widget/CollectInformation/index.tsx:713
+#: src/components/routes/product-widget/CollectInformation/index.tsx:927
+#: src/components/routes/product-widget/CollectInformation/index.tsx:928
 msgid "Email Address"
 msgstr "Địa chỉ Email"
 
 #: src/components/common/AttendeeTable/index.tsx:89
-#: src/components/common/OrdersTable/index.tsx:74
+#: src/components/common/OrdersTable/index.tsx:75
 msgid "Email address copied to clipboard"
 msgstr "Đã sao chép địa chỉ email vào clipboard"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:140
-#: src/components/routes/product-widget/CollectInformation/index.tsx:147
+#: src/components/routes/product-widget/CollectInformation/index.tsx:148
+#: src/components/routes/product-widget/CollectInformation/index.tsx:156
 msgid "Email addresses do not match"
 msgstr "Địa chỉ email không khớp"
 
@@ -7877,7 +7907,7 @@ msgstr "Tiếng Anh"
 msgid "Enter a capacity value or choose unlimited."
 msgstr "Nhập giá trị sức chứa hoặc chọn không giới hạn."
 
-#: src/components/routes/event/Ferries/index.tsx:103
+#: src/components/routes/event/Ferries/index.tsx:104
 msgid "Enter a departure time"
 msgstr "Nhập giờ khởi hành"
 
@@ -7897,7 +7927,7 @@ msgstr "Nhập nhãn hoặc chọn xóa nhãn."
 msgid "Enter a message for people who aren't eligible"
 msgstr "Nhập thông báo cho người không đủ điều kiện"
 
-#: src/components/routes/event/Ferries/index.tsx:41
+#: src/components/routes/event/Ferries/index.tsx:42
 msgid "Enter a pier name"
 msgstr "Nhập tên bến tàu"
 
@@ -7913,15 +7943,19 @@ msgstr "Nhập tiêu đề và nội dung để xem trước"
 msgid "Enter a time to shift by."
 msgstr "Nhập khoảng thời gian cần dời."
 
-#: src/components/routes/event/Ferries/index.tsx:42
+#: src/components/routes/event/Ferries/index.tsx:43
 msgid "Enter a valid hex colour"
 msgstr "Nhập mã màu hex hợp lệ"
 
-#: src/components/routes/event/Ferries/index.tsx:107
+#: src/components/routes/event/Ferries/index.tsx:108
 msgid "Enter a valid price"
 msgstr "Nhập giá hợp lệ"
 
-#: src/components/routes/event/Ferries/index.tsx:108
+#: src/components/modals/RefundOrderModal/index.tsx:76
+msgid "Enter a valid refund amount"
+msgstr "Nhập số tiền hoàn hợp lệ"
+
+#: src/components/routes/event/Ferries/index.tsx:109
 msgid "Enter a valid sort order"
 msgstr "Nhập thứ tự sắp xếp hợp lệ"
 
@@ -8022,7 +8056,7 @@ msgstr "Nhập mã đối tác duy nhất"
 
 #: src/components/common/ContactOrganizerModal/index.tsx:83
 #: src/components/routes/auth/Login/index.tsx:248
-#: src/components/routes/my-tickets/index.tsx:209
+#: src/components/routes/my-tickets/index.tsx:311
 msgid "Enter your email"
 msgstr "Nhập email của bạn"
 
@@ -8188,7 +8222,7 @@ msgid "Event dashboard"
 msgstr "Bảng điều khiển sự kiện"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:165
-#: src/components/routes/my-tickets/index.tsx:79
+#: src/components/routes/my-tickets/index.tsx:180
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:29
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:366
 msgid "Event Date"
@@ -8529,6 +8563,10 @@ msgstr "Đã hết hạn"
 msgid "Expired {0}"
 msgstr "Đã hết hạn {0}"
 
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:13
+msgid "Expired, kept first"
+msgstr ""
+
 #: src/components/common/PromoCodeTable/index.tsx:76
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:22
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:33
@@ -8561,7 +8599,7 @@ msgstr "Xuất câu trả lời"
 msgid "Export CSV"
 msgstr "Xuất CSV"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:96
+#: src/components/routes/event/Ferries/BookingsModal.tsx:98
 #: src/mutations/useExportAnswers.ts:39
 msgid "Export failed. Please try again."
 msgstr "Xuất thất bại. Vui lòng thử lại."
@@ -8661,7 +8699,7 @@ msgstr "Không hủy được các ngày"
 msgid "Failed to cancel message"
 msgstr "Không thể hủy tin nhắn"
 
-#: src/components/modals/CancelOrderModal/index.tsx:46
+#: src/components/modals/CancelOrderModal/index.tsx:52
 msgid "Failed to cancel order"
 msgstr "Không thể hủy đơn hàng"
 
@@ -9036,8 +9074,8 @@ msgstr "Đã lưu phí tùy chỉnh"
 msgid "Fee updated"
 msgstr "Đã cập nhật phí"
 
-#: src/components/common/InlineOrderSummary/index.tsx:164
-#: src/components/common/OrdersTable/index.tsx:292
+#: src/components/common/InlineOrderSummary/index.tsx:172
+#: src/components/common/OrdersTable/index.tsx:298
 #: src/components/forms/ProductForm/index.tsx:497
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:54
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:88
@@ -9050,22 +9088,31 @@ msgid "Fees Bypassed"
 msgstr "Phí đã bỏ qua"
 
 #: src/components/layouts/Event/index.tsx:163
-#: src/components/routes/event/Ferries/index.tsx:233
+#: src/components/routes/event/Ferries/index.tsx:245
 msgid "Ferries"
 msgstr "Phà"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:86
-#: src/components/routes/event/Ferries/index.tsx:292
+#: src/components/routes/event/Ferries/BookingsModal.tsx:88
+#: src/components/routes/event/Ferries/index.tsx:306
 msgid "Ferry bookings"
 msgstr "Đặt chỗ phà"
 
-#: src/components/routes/event/Ferries/index.tsx:180
+#: src/components/routes/event/Ferries/index.tsx:191
 msgid "Ferry schedule copied"
 msgstr "Đã sao chép lịch phà"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:61
+#: src/components/common/InlineOrderSummary/index.tsx:140
+#: src/components/common/OrderSummary/index.tsx:58
+#: src/components/forms/StripeCheckoutForm/index.tsx:199
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:106
+#: src/components/routes/product-widget/Payment/index.tsx:57
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:73
 msgid "Ferry selections"
 msgstr "Lựa chọn phà"
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:27
+msgid "Ferry waitlist"
+msgstr ""
 
 #: src/constants/eventCategories.ts:5
 msgid "Festival"
@@ -9085,8 +9132,7 @@ msgstr "Ít ghế hơn"
 msgid "File is too large. Maximum size is 5MB."
 msgstr "Tệp quá lớn. Kích thước tối đa là 5MB."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:624
-#: src/components/routes/product-widget/CollectInformation/index.tsx:644
+#: src/components/routes/product-widget/CollectInformation/index.tsx:755
 msgid "Fill in your details above first"
 msgstr "Vui lòng điền thông tin của bạn ở trên trước"
 
@@ -9180,10 +9226,6 @@ msgstr "7 ngày đầu"
 msgid "First 90 days"
 msgstr "90 ngày đầu"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:655
-msgid "First attendee"
-msgstr "Người tham dự đầu tiên"
-
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:155
 msgid "First day of the week"
 msgstr "Ngày đầu tuần"
@@ -9194,10 +9236,11 @@ msgstr "Số hóa đơn đầu tiên"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:214
 #: src/components/modals/ManageAttendeeModal/index.tsx:226
-#: src/components/modals/ManageOrderModal/index.tsx:280
+#: src/components/modals/ManageOrderModal/index.tsx:286
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:34
-#: src/components/routes/product-widget/CollectInformation/index.tsx:586
-#: src/components/routes/product-widget/CollectInformation/index.tsx:801
+#: src/components/routes/product-widget/CollectInformation/index.tsx:695
+#: src/components/routes/product-widget/CollectInformation/index.tsx:695
+#: src/components/routes/product-widget/CollectInformation/index.tsx:910
 #: src/components/routes/settings/Profile/index.tsx:199
 #: src/components/routes/settings/Profile/index.tsx:200
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:182
@@ -9210,8 +9253,8 @@ msgstr "Tên"
 #: src/components/modals/JoinWaitlistModal/index.tsx:180
 #: src/components/routes/auth/AcceptInvitation/index.tsx:226
 #: src/components/routes/auth/Register/index.tsx:139
-#: src/components/routes/product-widget/CollectInformation/index.tsx:585
-#: src/components/routes/product-widget/CollectInformation/index.tsx:800
+#: src/components/routes/product-widget/CollectInformation/index.tsx:694
+#: src/components/routes/product-widget/CollectInformation/index.tsx:909
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:55
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:55
 msgid "First Name"
@@ -9362,11 +9405,11 @@ msgstr "Lần 4"
 msgid "Foyer"
 msgstr "Tiền sảnh"
 
-#: src/components/common/AttendeeTicket/index.tsx:165
+#: src/components/common/AttendeeTicket/index.tsx:166
 #: src/components/common/Currency/index.tsx:88
 #: src/components/common/Currency/index.tsx:128
-#: src/components/common/OrderSummary/index.tsx:58
-#: src/components/common/OrderSummary/index.tsx:111
+#: src/components/common/OrderSummary/index.tsx:71
+#: src/components/common/OrderSummary/index.tsx:124
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:160
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:170
 #: src/components/forms/ProductForm/index.tsx:296
@@ -9459,7 +9502,7 @@ msgstr "Khu đứng phía trước"
 msgid "Front right"
 msgstr "Phía trước bên phải"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:97
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:145
 msgid "Full"
 msgstr "Đã kín chỗ"
 
@@ -9475,7 +9518,11 @@ msgstr "Toàn quyền sở hữu dữ liệu"
 msgid "Full event"
 msgstr "Toàn bộ sự kiện"
 
-#: src/components/modals/RefundOrderModal/index.tsx:117
+#: src/components/routes/my-tickets/index.tsx:66
+msgid "Full ferry sailings"
+msgstr ""
+
+#: src/components/modals/RefundOrderModal/index.tsx:253
 msgid "Full refund"
 msgstr "Hoàn tiền toàn bộ"
 
@@ -9579,15 +9626,17 @@ msgstr "Lấy vé"
 msgid "Get your event ready"
 msgstr "Chuẩn bị sự kiện của bạn"
 
-#: src/components/routes/event/Ferries/index.tsx:141
-#: src/components/routes/event/Ferries/index.tsx:264
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:70
+#: src/components/routes/event/Ferries/index.tsx:150
+#: src/components/routes/event/Ferries/index.tsx:276
+#: src/components/routes/my-tickets/index.tsx:89
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:115
 msgid "Getting back"
 msgstr "Lượt về"
 
-#: src/components/routes/event/Ferries/index.tsx:141
-#: src/components/routes/event/Ferries/index.tsx:264
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:70
+#: src/components/routes/event/Ferries/index.tsx:150
+#: src/components/routes/event/Ferries/index.tsx:276
+#: src/components/routes/my-tickets/index.tsx:89
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:115
 msgid "Getting there"
 msgstr "Lượt đi"
 
@@ -9646,7 +9695,7 @@ msgstr "Quay trở lại hồ sơ"
 msgid "Go back to the app you were connecting and start again."
 msgstr "Hãy quay lại ứng dụng bạn đang kết nối và bắt đầu lại."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:506
+#: src/components/routes/product-widget/CollectInformation/index.tsx:615
 msgid "Go to Event Page"
 msgstr "Đến trang sự kiện"
 
@@ -9739,10 +9788,14 @@ msgstr "Doanh thu gộp"
 msgid "Group by stage or room"
 msgstr "Nhóm theo sân khấu hoặc phòng"
 
-#: src/components/routes/event/CommunityRules/index.tsx:79
-#: src/components/routes/event/CommunityRules/index.tsx:178
+#: src/components/routes/event/CommunityRules/index.tsx:87
+#: src/components/routes/event/CommunityRules/index.tsx:192
 msgid "Group only"
 msgstr "Chỉ dành cho nhóm"
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:37
+msgid "Group preference"
+msgstr ""
 
 #: src/components/routes/event/CommunityRules/index.tsx:89
 #: src/components/routes/event/CommunityRules/index.tsx:189
@@ -9757,7 +9810,7 @@ msgstr "Nhóm"
 msgid "Guest"
 msgstr "Khách"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:68
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:113
 msgid "Guest {0}"
 msgstr "Khách {0}"
 
@@ -9844,11 +9897,15 @@ msgstr "hello@awesome-events.com"
 msgid "Help us improve by telling us why you're leaving"
 msgstr "Hãy giúp chúng tôi cải thiện bằng cách cho biết lý do bạn rời đi"
 
+#: src/components/routes/product-widget/CollectInformation/index.tsx:733
+msgid "Helpful if your group is taking different ferries."
+msgstr "Hữu ích nếu nhóm của bạn đi các chuyến phà khác nhau."
+
 #: src/components/common/CookieConsentBanner/index.tsx:66
 msgid "Helps us understand how the site is used."
 msgstr "Giúp chúng tôi hiểu cách trang web được sử dụng."
 
-#: src/components/routes/my-tickets/index.tsx:255
+#: src/components/routes/my-tickets/index.tsx:357
 msgid "Here are all the tickets associated with your email address."
 msgstr "Đây là tất cả các vé liên kết với địa chỉ email của bạn."
 
@@ -9893,8 +9950,9 @@ msgstr "Phí nền tảng Hi.Events và phân tích VAT theo giao dịch"
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:108
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:77
-#: src/components/routes/event/Ferries/index.tsx:153
-#: src/components/routes/event/Ferries/index.tsx:290
+#: src/components/routes/event/Ferries/index.tsx:164
+#: src/components/routes/event/Ferries/index.tsx:304
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:47
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:662
 #: src/components/routes/event/Lineup/LineupPreview.tsx:107
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:319
@@ -9970,7 +10028,7 @@ msgstr "Ẩn tùy chọn nâng cao"
 msgid "Hide all prices"
 msgstr "Ẩn tất cả giá"
 
-#: src/components/common/AttendeeList/index.tsx:85
+#: src/components/common/AttendeeList/index.tsx:87
 msgid "Hide Answers"
 msgstr "Ẩn câu trả lời"
 
@@ -10100,7 +10158,7 @@ msgid "Homepage Designer"
 msgstr "Thiết kế trang chủ"
 
 #: src/components/modals/ManageAttendeeModal/index.tsx:227
-#: src/components/modals/ManageOrderModal/index.tsx:281
+#: src/components/modals/ManageOrderModal/index.tsx:287
 msgid "Homer"
 msgstr "Homer"
 
@@ -10219,7 +10277,7 @@ msgstr "Tiếng Hungary"
 msgid "I acknowledge my responsibilities as a data controller"
 msgstr "Tôi thừa nhận trách nhiệm của mình với tư cách là người kiểm soát dữ liệu"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:888
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1007
 msgid "I agree"
 msgstr "Tôi đồng ý"
 
@@ -10243,11 +10301,15 @@ msgstr "Tôi xác nhận đây là tin nhắn giao dịch liên quan đến sự
 msgid "I have saved my recovery codes somewhere safe"
 msgstr "Tôi đã lưu mã khôi phục ở nơi an toàn"
 
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1028
+msgid "I will"
+msgstr "Tôi sẽ làm"
+
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:209
 msgid "I've added it, continue"
 msgstr "Tôi đã thêm xong, tiếp tục"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:70
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:81
 msgid "I've made the payment"
 msgstr "Tôi đã thanh toán"
 
@@ -10270,6 +10332,10 @@ msgstr "Nếu được chọn, danh mục này sẽ bị ẩn khỏi công chún
 #: src/components/routes/event/Settings/Sections/EmailSettings/GeneralEmailSettings.tsx:77
 msgid "If enabled, the organizer will receive an email notification when a new order is placed"
 msgstr "Nếu được bật, người tổ chức sẽ nhận được thông báo email khi có đơn hàng mới"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:181
+msgid "If fewer seats open than your group needs, single-seat offers may go to later waitlist entries."
+msgstr ""
 
 #: src/components/common/WidgetEditor/installGuides.ts:42
 msgid "If the widget doesn't appear, a security plugin may be removing scripts. Allow scripts from this site in its settings."
@@ -10434,6 +10500,10 @@ msgstr "Thêm tab Sự kiện đã qua"
 msgid "Include connection details for your online event. These details will be shown on the order summary page and attendee ticket page."
 msgstr "Bao gồm thông tin kết nối cho sự kiện trực tuyến của bạn. Những chi tiết này sẽ được hiển thị trên trang tóm tắt đơn hàng và trang vé của người tham dự."
 
+#: src/components/modals/RefundOrderModal/index.tsx:286
+msgid "Include processing fee in refund"
+msgstr "Bao gồm phí xử lý trong khoản hoàn"
+
 #: src/components/routes/event/Settings/Sections/MiscSettings/index.tsx:55
 msgid "Include tax and fees in the price"
 msgstr "Bao gồm thuế và phí trong giá"
@@ -10442,8 +10512,9 @@ msgstr "Bao gồm thuế và phí trong giá"
 msgid "Include this reference with your payment so the organizer can match it to your order."
 msgstr "Ghi mã này trong nội dung thanh toán để ban tổ chức có thể đối chiếu với đơn hàng của bạn."
 
-#: src/components/routes/event/Ferries/index.tsx:290
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:100
+#: src/components/common/AttendeeTicket/index.tsx:156
+#: src/components/routes/event/Ferries/index.tsx:304
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
 msgid "Included"
@@ -10605,7 +10676,7 @@ msgstr "Mời nhóm của bạn"
 msgid "Invited"
 msgstr "Đã mời"
 
-#: src/components/common/OrdersTable/index.tsx:234
+#: src/components/common/OrdersTable/index.tsx:235
 msgid "Invoice"
 msgstr "Hóa đơn"
 
@@ -10667,16 +10738,16 @@ msgstr "Mã này hiển thị phía trên hướng dẫn của bạn để bạn
 msgid "Italian"
 msgstr "Tiếng Ý"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:780
+#: src/components/routes/product-widget/CollectInformation/index.tsx:889
 msgid "Item"
 msgstr "Mục"
 
-#: src/components/common/OrdersTable/index.tsx:273
+#: src/components/common/OrdersTable/index.tsx:278
 msgid "item(s)"
 msgstr "mục"
 
-#: src/components/common/OrdersTable/index.tsx:255
-#: src/components/modals/ManageOrderModal/index.tsx:121
+#: src/components/common/OrdersTable/index.tsx:256
+#: src/components/modals/ManageOrderModal/index.tsx:122
 msgid "Items"
 msgstr "Mục"
 
@@ -10732,6 +10803,14 @@ msgstr "Tham gia {0}"
 msgid "Join from anywhere"
 msgstr "Tham gia từ bất cứ đâu"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:152
+msgid "Join the waitlist for {sailingDate}"
+msgstr ""
+
+#: src/components/routes/my-tickets/index.tsx:134
+msgid "Join waitlist"
+msgstr ""
+
 #: src/components/common/JoinWaitlistButton/index.tsx:38
 #: src/components/modals/JoinWaitlistModal/index.tsx:208
 msgid "Join Waitlist"
@@ -10744,6 +10823,10 @@ msgstr "Tham gia danh sách chờ cho {productDisplayName}"
 #: src/components/common/WaitlistTable/index.tsx:224
 msgid "Joined"
 msgstr "Đã tham gia"
+
+#: src/components/routes/my-tickets/index.tsx:129
+msgid "Joined the ferry waitlist"
+msgstr ""
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:84
 msgid "July"
@@ -10769,6 +10852,11 @@ msgstr "Vừa bị người khác lấy: {lostLabels}. Hãy chọn ghế thay th
 msgid "Just wrapped"
 msgstr "Vừa kết thúc"
 
+#: src/components/modals/RefundOrderModal/index.tsx:294
+#: src/components/modals/RefundOrderModal/index.tsx:323
+msgid "Keep all tickets valid"
+msgstr "Giữ hiệu lực tất cả vé"
+
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:120
 msgid "Keep connection"
 msgstr "Giữ kết nối"
@@ -10783,7 +10871,7 @@ msgstr "Tiếp tục sửa"
 msgid "Keep it short — banners show a single line. {0}/200"
 msgstr "Hãy ngắn gọn — banner chỉ hiển thị một dòng. {0}/200"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:722
+#: src/components/routes/product-widget/CollectInformation/index.tsx:830
 msgid "Keep me updated on news and events from {0}"
 msgstr "Giữ cho tôi cập nhật tin tức và sự kiện từ {0}"
 
@@ -10933,7 +11021,7 @@ msgstr "Hoạt động gần nhất"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:221
 #: src/components/modals/ManageAttendeeModal/index.tsx:228
-#: src/components/modals/ManageOrderModal/index.tsx:286
+#: src/components/modals/ManageOrderModal/index.tsx:292
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:35
 #: src/components/routes/settings/Profile/index.tsx:206
 #: src/components/routes/settings/Profile/index.tsx:207
@@ -10947,10 +11035,11 @@ msgstr "Họ"
 #: src/components/modals/JoinWaitlistModal/index.tsx:185
 #: src/components/routes/auth/AcceptInvitation/index.tsx:232
 #: src/components/routes/auth/Register/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:592
-#: src/components/routes/product-widget/CollectInformation/index.tsx:593
-#: src/components/routes/product-widget/CollectInformation/index.tsx:807
-#: src/components/routes/product-widget/CollectInformation/index.tsx:808
+#: src/components/routes/product-widget/CollectInformation/index.tsx:701
+#: src/components/routes/product-widget/CollectInformation/index.tsx:702
+#: src/components/routes/product-widget/CollectInformation/index.tsx:702
+#: src/components/routes/product-widget/CollectInformation/index.tsx:916
+#: src/components/routes/product-widget/CollectInformation/index.tsx:917
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:62
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:62
 msgid "Last Name"
@@ -11020,7 +11109,7 @@ msgstr "Để trống để sử dụng từ mặc định \"Hóa đơn\""
 msgid "Leave both empty to show everything that's on sale."
 msgstr "Để trống cả hai để hiển thị mọi thứ đang bán."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:936
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1068
 msgid "Leave checkout"
 msgstr "Rời khỏi thanh toán"
 
@@ -11052,6 +11141,14 @@ msgstr "Để bật để bao gồm mọi vé của sự kiện. Tắt để ch�
 msgid "Leave on to sell every ticket and product on the event. Turn off to pick specific ones."
 msgstr "Bật để bán mọi vé và sản phẩm của sự kiện. Tắt để chọn cụ thể."
 
+#: src/components/routes/product-widget/CollectInformation/index.tsx:743
+msgid "Leave unchecked to send all tickets to your email above."
+msgstr "Bỏ chọn để gửi tất cả vé đến địa chỉ email của bạn ở trên."
+
+#: src/components/routes/my-tickets/index.tsx:111
+msgid "Leave waitlist"
+msgstr ""
+
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:280
 msgid "Leave without saving? Your changes to this seat map will be lost."
 msgstr "Rời khỏi mà không lưu? Các thay đổi của bạn với sơ đồ chỗ ngồi này sẽ bị mất."
@@ -11064,6 +11161,7 @@ msgstr "Rời đi mà không lưu? Các thay đổi thiết kế của bạn s�
 msgid "Leave without saving? Your widget changes will be lost."
 msgstr "Rời đi mà không lưu? Các thay đổi widget sẽ bị mất."
 
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:16
 #: src/ee/seating/components/lib/templates.ts:99
 #: src/ee/seating/components/lib/templates.ts:187
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:55
@@ -11220,7 +11318,7 @@ msgstr "Liên kết {linkNumber}"
 msgid "Link copied"
 msgstr "Đã sao chép liên kết"
 
-#: src/components/routes/my-tickets/index.tsx:177
+#: src/components/routes/my-tickets/index.tsx:279
 msgid "Link Expired or Invalid"
 msgstr "Liên kết hết hạn hoặc không hợp lệ"
 
@@ -11340,12 +11438,13 @@ msgstr "Đang tải Webhooks"
 
 #: src/components/common/OrganizerReportTable/index.tsx:259
 #: src/components/common/ReportTable/index.tsx:213
-#: src/components/routes/event/CommunityRules/index.tsx:114
-#: src/components/routes/event/CommunityRules/index.tsx:164
-#: src/components/routes/event/Ferries/BookingsModal.tsx:102
-#: src/components/routes/event/Ferries/index.tsx:189
-#: src/components/routes/event/Ferries/index.tsx:243
-#: src/components/routes/event/Ferries/index.tsx:267
+#: src/components/routes/event/CommunityRules/index.tsx:125
+#: src/components/routes/event/CommunityRules/index.tsx:176
+#: src/components/routes/event/Ferries/BookingsModal.tsx:104
+#: src/components/routes/event/Ferries/index.tsx:200
+#: src/components/routes/event/Ferries/index.tsx:255
+#: src/components/routes/event/Ferries/index.tsx:279
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:29
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:89
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:94
 msgid "Loading..."
@@ -11369,7 +11468,7 @@ msgstr "Tải nội dung từ {service}"
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:474
 #: src/components/routes/event/Settings/index.tsx:64
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:150
-#: src/components/routes/my-tickets/index.tsx:90
+#: src/components/routes/my-tickets/index.tsx:191
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:379
 #: src/components/widget/WidgetSections/index.tsx:109
 #: src/utilites/homepageSections.ts:27
@@ -11685,7 +11784,7 @@ msgstr "Thành viên có email thuộc miền đã xác minh phải đăng nhậ
 
 #: src/components/common/AttendeeTable/index.tsx:164
 #: src/components/common/ContactOrganizerModal/index.tsx:91
-#: src/components/common/OrdersTable/index.tsx:168
+#: src/components/common/OrdersTable/index.tsx:169
 #: src/components/modals/SendMessageModal/index.tsx:455
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:63
 msgid "Message"
@@ -11812,6 +11911,10 @@ msgstr "Linh tinh"
 #: src/components/routes/event/Settings/Sections/MiscSettings/index.tsx:70
 msgid "Miscellaneous Settings"
 msgstr "Cài đặt linh tinh"
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:38
+msgid "Missed offers"
+msgstr ""
 
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:234
 msgid "Missing"
@@ -11945,9 +12048,9 @@ msgstr "Chuyển tất cả sự kiện và trang nhà tổ chức về bản nh
 msgid "Move attendee"
 msgstr "Chuyển người tham dự"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:116
-#: src/components/routes/event/Ferries/BookingsModal.tsx:131
-#: src/components/routes/event/Ferries/BookingsModal.tsx:145
+#: src/components/routes/event/Ferries/BookingsModal.tsx:118
+#: src/components/routes/event/Ferries/BookingsModal.tsx:133
+#: src/components/routes/event/Ferries/BookingsModal.tsx:148
 msgid "Move booking"
 msgstr "Chuyển đặt chỗ"
 
@@ -11957,7 +12060,7 @@ msgstr "Đã hủy di chuyển. {label} đã trở về vị trí ban đầu."
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:202
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:603
-#: src/components/routes/event/CommunityRules/index.tsx:181
+#: src/components/routes/event/CommunityRules/index.tsx:195
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:143
 msgid "Move down"
 msgstr "Di chuyển xuống"
@@ -11974,11 +12077,11 @@ msgstr "Di chuyển sang trái"
 msgid "Move photo {position} of {total}"
 msgstr "Di chuyển ảnh {position} trên {total}"
 
-#: src/components/routes/event/Ferries/index.tsx:250
+#: src/components/routes/event/Ferries/index.tsx:262
 msgid "Move pier down"
 msgstr "Di chuyển bến xuống"
 
-#: src/components/routes/event/Ferries/index.tsx:249
+#: src/components/routes/event/Ferries/index.tsx:261
 msgid "Move pier up"
 msgstr "Di chuyển bến lên"
 
@@ -11988,7 +12091,7 @@ msgstr "Chuyển đến khu vực"
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:195
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:595
-#: src/components/routes/event/CommunityRules/index.tsx:180
+#: src/components/routes/event/CommunityRules/index.tsx:194
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:140
 msgid "Move up"
 msgstr "Di chuyển lên"
@@ -12035,7 +12138,7 @@ msgstr "Khóa của tôi"
 msgid "My Profile"
 msgstr "Hồ sơ của tôi"
 
-#: src/components/routes/my-tickets/index.tsx:253
+#: src/components/routes/my-tickets/index.tsx:355
 msgid "My Tickets"
 msgstr "Vé Của Tôi"
 
@@ -12051,8 +12154,8 @@ msgstr "Vé Của Tôi"
 #: src/components/forms/TaxAndFeeForm/index.tsx:62
 #: src/components/modals/DuplicateEventModal/index.tsx:223
 #: src/components/routes/admin/Configurations/index.tsx:224
-#: src/components/routes/event/Ferries/BookingsModal.tsx:108
-#: src/components/routes/event/Ferries/index.tsx:60
+#: src/components/routes/event/Ferries/BookingsModal.tsx:110
+#: src/components/routes/event/Ferries/index.tsx:61
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:279
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:71
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:81
@@ -12235,9 +12338,9 @@ msgstr "Tổng mới"
 msgid "New widget"
 msgstr "Widget mới"
 
-#: src/components/routes/event/CommunityRules/index.tsx:118
-#: src/components/routes/event/Ferries/index.tsx:193
-#: src/components/routes/product-widget/CollectInformation/index.tsx:898
+#: src/components/routes/event/CommunityRules/index.tsx:129
+#: src/components/routes/event/Ferries/index.tsx:204
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1023
 #: src/ee/seating/components/SeatPicker/index.tsx:124
 msgid "Next"
 msgstr "Tiếp theo"
@@ -12270,16 +12373,16 @@ msgstr "Tiếp theo, bạn sẽ thêm vé và thiết lập trang sự kiện."
 msgid "Next: {nextFormatted}"
 msgstr "Kế tiếp: {nextFormatted}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:119
+#: src/components/routes/product-widget/Payment/index.tsx:127
 msgid "Next: how to pay"
 msgstr "Tiếp theo: cách thanh toán"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:550
+#: src/components/routes/product-widget/CollectInformation/index.tsx:659
 msgid "Next: payment"
 msgstr "Tiếp theo: thanh toán"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:551
-#: src/components/routes/product-widget/Payment/index.tsx:119
+#: src/components/routes/product-widget/CollectInformation/index.tsx:660
+#: src/components/routes/product-widget/Payment/index.tsx:127
 msgid "Next: review your order"
 msgstr "Tiếp theo: xem lại đơn hàng"
 
@@ -12344,7 +12447,7 @@ msgstr "Không có sự kiện lưu trữ để hiển thị."
 msgid "No attendee questions yet"
 msgstr "Chưa có câu hỏi cho người tham dự"
 
-#: src/components/common/AttendeeList/index.tsx:23
+#: src/components/common/AttendeeList/index.tsx:25
 msgid "No attendees found for this order."
 msgstr "Không có người tham dự tìm thấy cho đơn hàng này."
 
@@ -12503,9 +12606,9 @@ msgstr "Không có email"
 #: src/components/common/AdminOrdersTable/index.tsx:111
 #: src/components/common/AttendeeTable/index.tsx:134
 #: src/components/common/OrderDetails/index.tsx:39
-#: src/components/common/OrdersTable/index.tsx:138
+#: src/components/common/OrdersTable/index.tsx:139
 #: src/components/modals/ManageAttendeeModal/index.tsx:177
-#: src/components/modals/ManageOrderModal/index.tsx:144
+#: src/components/modals/ManageOrderModal/index.tsx:150
 msgid "No email provided"
 msgstr "Không có email"
 
@@ -12585,7 +12688,7 @@ msgstr "Không quảng bá Hi.Events trong email người tham dự nhận đư�
 msgid "No instructions have been added yet."
 msgstr "Chưa có hướng dẫn nào được thêm."
 
-#: src/components/common/OrdersTable/index.tsx:239
+#: src/components/common/OrdersTable/index.tsx:240
 msgid "No invoice"
 msgstr "Không có hóa đơn"
 
@@ -12658,6 +12761,10 @@ msgstr "Không có ngày nào vào hôm này"
 msgid "No one has bought this yet."
 msgstr "Chưa có ai mua sản phẩm này."
 
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:30
+msgid "No one is on this waitlist."
+msgstr ""
+
 #: src/components/routes/event/Questions/QuestionsBuilder.tsx:204
 msgid "No order questions yet"
 msgstr "Chưa có câu hỏi đơn hàng"
@@ -12666,7 +12773,7 @@ msgstr "Chưa có câu hỏi đơn hàng"
 msgid "No orders found"
 msgstr "Không tìm thấy đơn hàng"
 
-#: src/components/common/OrdersTable/index.tsx:414
+#: src/components/common/OrdersTable/index.tsx:420
 msgid "No orders to show"
 msgstr "Không có đơn hàng nào để hiển thị"
 
@@ -12699,7 +12806,7 @@ msgstr "Không có đơn hàng đã thanh toán"
 msgid "No past events"
 msgstr "Không có sự kiện trước đó"
 
-#: src/components/routes/product-widget/Payment/index.tsx:108
+#: src/components/routes/product-widget/Payment/index.tsx:115
 msgid "No payment methods are currently available. Please contact the event organizer for assistance."
 msgstr "Hiện không có phương thức thanh toán. Vui lòng liên hệ ban tổ chức sự kiện để được hỗ trợ."
 
@@ -12717,7 +12824,7 @@ msgstr "Sẽ không ghi nhận thanh toán. Vé được phát miễn phí và t
 msgid "No photo"
 msgstr "Không có ảnh"
 
-#: src/components/routes/event/Ferries/index.tsx:244
+#: src/components/routes/event/Ferries/index.tsx:256
 msgid "No piers yet."
 msgstr "Chưa có bến tàu."
 
@@ -12800,15 +12907,15 @@ msgid "No results"
 msgstr "Không có kết quả"
 
 #: src/components/routes/admin/Announcements/AnnouncementTargetPicker.tsx:62
-#: src/components/routes/event/Ferries/BookingsModal.tsx:104
+#: src/components/routes/event/Ferries/BookingsModal.tsx:106
 msgid "No results found"
 msgstr "Không tìm thấy kết quả"
 
-#: src/components/routes/event/CommunityRules/index.tsx:174
+#: src/components/routes/event/CommunityRules/index.tsx:186
 msgid "No rules yet."
 msgstr "Chưa có quy tắc nào."
 
-#: src/components/routes/event/Ferries/index.tsx:268
+#: src/components/routes/event/Ferries/index.tsx:280
 msgid "No sailings yet."
 msgstr "Chưa có chuyến nào."
 
@@ -12860,7 +12967,7 @@ msgstr "Không có gợi ý"
 msgid "No taxes or fees yet"
 msgstr "Chưa có thuế hoặc phí nào"
 
-#: src/components/routes/my-tickets/index.tsx:237
+#: src/components/routes/my-tickets/index.tsx:339
 msgid "No Tickets Found"
 msgstr "Không tìm thấy vé"
 
@@ -12868,6 +12975,7 @@ msgstr "Không tìm thấy vé"
 msgid "No tickets in this order"
 msgstr "Đơn hàng này không có vé"
 
+#: src/components/modals/RefundOrderModal/index.tsx:79
 #: src/components/routes/event/Questions/QuestionRow.tsx:67
 msgid "No tickets selected"
 msgstr "Chưa chọn vé nào"
@@ -12963,7 +13071,6 @@ msgstr "chưa sửa"
 #: src/components/forms/ProductForm/ledgerSummaries.ts:92
 #: src/components/forms/ProductForm/ledgerSummaries.ts:132
 #: src/components/routes/event/Questions/questionTemplates.ts:17
-#: src/components/routes/product-widget/CollectInformation/index.tsx:654
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:50
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:293
 msgid "None"
@@ -13108,7 +13215,7 @@ msgstr "Chưa mở bán"
 msgid "Not you?"
 msgstr "Không phải bạn?"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:57
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:68
 msgid "Note for the organizer (optional)"
 msgstr "Ghi chú cho ban tổ chức (không bắt buộc)"
 
@@ -13116,15 +13223,15 @@ msgstr "Ghi chú cho ban tổ chức (không bắt buộc)"
 msgid "Note shown to buyers"
 msgstr "Ghi chú hiển thị cho người mua"
 
-#: src/components/modals/ManageOrderModal/index.tsx:189
+#: src/components/modals/ManageOrderModal/index.tsx:195
 msgid "Note: {0}"
 msgstr "Ghi chú: {0}"
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:238
 #: src/components/modals/ManageAttendeeModal/index.tsx:249
 #: src/components/modals/ManageAttendeeModal/index.tsx:271
-#: src/components/modals/ManageOrderModal/index.tsx:300
-#: src/components/modals/ManageOrderModal/index.tsx:330
+#: src/components/modals/ManageOrderModal/index.tsx:306
+#: src/components/modals/ManageOrderModal/index.tsx:336
 #: src/components/routes/event/Lineup/RunSheetPrint.tsx:141
 msgid "Notes"
 msgstr "Ghi chú"
@@ -13165,9 +13272,14 @@ msgstr "Cài đặt thông báo"
 msgid "Notify attendees and stop sales"
 msgstr "Thông báo cho người tham dự và ngừng bán"
 
-#: src/components/routes/event/Ferries/index.tsx:154
+#: src/components/routes/event/Ferries/index.tsx:165
 msgid "Notify booked guests"
 msgstr "Thông báo cho khách đã đặt chỗ"
+
+#: src/components/routes/my-tickets/index.tsx:103
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:176
+msgid "Notify me if any single seat becomes available"
+msgstr ""
 
 #: src/components/routes/event/Settings/Sections/EmailSettings/GeneralEmailSettings.tsx:76
 msgid "Notify organizer of new orders"
@@ -13205,7 +13317,7 @@ msgstr "Số"
 #: src/components/common/OrderDetails/index.tsx:57
 #: src/components/forms/CheckInListForm/index.tsx:131
 #: src/components/modals/CreateAttendeeModal/index.tsx:258
-#: src/components/modals/ManageOrderModal/index.tsx:147
+#: src/components/modals/ManageOrderModal/index.tsx:153
 #: src/components/modals/SendMessageModal/index.tsx:363
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:122
 msgid "Occurrence"
@@ -13226,7 +13338,7 @@ msgid "Occurrence Summary"
 msgstr "Tóm tắt ngày"
 
 #: src/components/common/OrderDetails/index.tsx:57
-#: src/components/modals/ManageOrderModal/index.tsx:147
+#: src/components/modals/ManageOrderModal/index.tsx:153
 msgid "Occurrences"
 msgstr "Các ngày"
 
@@ -13267,6 +13379,10 @@ msgstr "Tắt"
 msgid "Offer"
 msgstr "Cung cấp"
 
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:40
+msgid "Offer expires"
+msgstr ""
+
 #: src/components/common/WaitlistTable/index.tsx:72
 msgid "Offer Spot"
 msgstr "Cung cấp suất"
@@ -13283,6 +13399,7 @@ msgstr "Thời hạn đề nghị"
 
 #: src/components/common/WaitlistStats/index.tsx:13
 #: src/components/common/WaitlistTable/index.tsx:27
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:12
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:117
 msgid "Offered"
 msgstr "Đã đề nghị"
@@ -13292,7 +13409,7 @@ msgstr "Đã đề nghị"
 msgid "Offers expire after {timeoutHours} hours."
 msgstr "Đề nghị hết hạn sau {timeoutHours} giờ."
 
-#: src/components/common/OrdersTable/index.tsx:328
+#: src/components/common/OrdersTable/index.tsx:334
 #: src/components/layouts/CheckIn/index.tsx:191
 #: src/components/layouts/CheckIn/index.tsx:193
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:196
@@ -13302,7 +13419,7 @@ msgstr "Đề nghị hết hạn sau {timeoutHours} giờ."
 msgid "Offline"
 msgstr "Ngoại tuyến"
 
-#: src/components/routes/product-widget/Payment/index.tsx:98
+#: src/components/routes/product-widget/Payment/index.tsx:105
 msgid "Offline payment failed. Please try again or contact the event organizer."
 msgstr "Thanh toán offline không thành công. Vui lòng thử loại hoặc liên hệ với ban tổ chức sự kiện."
 
@@ -13409,7 +13526,7 @@ msgstr "Khi bạn tạo một sự kiện, bạn sẽ thấy nó ở đây."
 msgid "Once you start collecting data, you'll see it here."
 msgstr "Khi bạn bắt đầu thu thập dữ liệu, bạn sẽ thấy nó ở đây."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:53
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:64
 msgid "Once you've sent the payment, let the organizer know so they can look out for it. Your order stays unpaid until they confirm it."
 msgstr "Sau khi gửi thanh toán, hãy báo cho ban tổ chức để họ theo dõi. Đơn hàng của bạn vẫn ở trạng thái chưa thanh toán cho đến khi họ xác nhận."
 
@@ -13445,7 +13562,7 @@ msgstr "Đang diễn ra"
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:32
 #: src/components/routes/event/OccurrencesTab/index.tsx:341
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:482
-#: src/components/routes/my-tickets/index.tsx:56
+#: src/components/routes/my-tickets/index.tsx:157
 #: src/components/routes/product-widget/OccurrenceSelector/index.tsx:393
 #: src/ee/box-office/components/layouts/BoxOffice/ReaderPicker.tsx:16
 #: src/ee/box-office/components/routes/organizer/Payments/TerminalReaders/index.tsx:37
@@ -13529,6 +13646,11 @@ msgstr "Chỉ tiếp tục nếu bạn vừa bắt đầu kết nối từ một
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:181
 msgid "Only members who can manage payments can change these instructions."
 msgstr "Chỉ những thành viên có quyền quản lý thanh toán mới có thể thay đổi các hướng dẫn này."
+
+#: src/components/routes/my-tickets/index.tsx:104
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:177
+msgid "Only notify me when enough seats are available for the whole group"
+msgstr ""
 
 #: src/ee/sso/components/SingleSignOn/SsoSetupDrawer.tsx:148
 msgid "Only people with an email on a verified domain can be added automatically or required to use single sign-on."
@@ -13764,8 +13886,9 @@ msgstr "đơn hàng"
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:261
 #: src/components/modals/ManageAttendeeModal/index.tsx:159
-#: src/components/routes/event/Ferries/BookingsModal.tsx:109
-#: src/components/routes/my-tickets/index.tsx:70
+#: src/components/routes/event/Ferries/BookingsModal.tsx:111
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:36
+#: src/components/routes/my-tickets/index.tsx:171
 msgid "Order"
 msgstr "Đơn hàng"
 
@@ -13793,7 +13916,8 @@ msgstr "Hồ sơ đơn hàng và hóa đơn được lưu giữ ở dạng ẩn 
 msgid "Order answers"
 msgstr "Câu trả lời đơn hàng"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:486
+#: src/components/modals/CancelOrderModal/index.tsx:47
+#: src/components/routes/product-widget/CollectInformation/index.tsx:595
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:420
 msgid "Order cancelled"
 msgstr "Đơn hàng đã hủy"
@@ -13803,7 +13927,7 @@ msgid "Order Cancelled"
 msgstr "Đơn hàng bị hủy"
 
 #: src/components/layouts/Checkout/index.tsx:376
-#: src/components/routes/product-widget/CollectInformation/index.tsx:476
+#: src/components/routes/product-widget/CollectInformation/index.tsx:585
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:430
 msgid "Order complete"
 msgstr "Đơn hàng hoàn tất"
@@ -13829,16 +13953,16 @@ msgstr "Ngày đơn hàng"
 msgid "Order details"
 msgstr "Chi tiết đơn hàng"
 
-#: src/components/common/OrdersTable/index.tsx:192
+#: src/components/common/OrdersTable/index.tsx:193
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:688
 msgid "Order Details"
 msgstr "Chi tiết đơn hàng"
 
-#: src/components/modals/CancelOrderModal/index.tsx:40
+#: src/components/modals/CancelOrderModal/index.tsx:45
 msgid "Order has been canceled and refunded. The order owner has been notified."
 msgstr "Đơn hàng đã được hủy và hoàn tiền. Chủ đơn hàng đã được thông báo."
 
-#: src/components/modals/CancelOrderModal/index.tsx:41
+#: src/components/modals/CancelOrderModal/index.tsx:46
 msgid "Order has been canceled and the order owner has been notified."
 msgstr "Đơn hàng đã bị hủy và chủ sở hữu đơn hàng đã được thông báo."
 
@@ -13863,7 +13987,7 @@ msgstr "Đơn hàng được đánh dấu là đã thanh toán"
 msgid "Order Marked as Paid"
 msgstr "Đơn hàng được đánh dấu là đã trả"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:501
+#: src/components/routes/product-widget/CollectInformation/index.tsx:610
 msgid "Order not found"
 msgstr "Không tìm thấy đơn hàng"
 
@@ -13907,7 +14031,7 @@ msgstr "Mã đơn hàng"
 msgid "Order Refunded"
 msgstr "Đơn hàng đã hoàn lại"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:109
+#: src/components/routes/event/Ferries/BookingsModal.tsx:111
 msgid "Order status"
 msgstr "Trạng thái đơn hàng"
 
@@ -13920,7 +14044,7 @@ msgid "Order statuses"
 msgstr "Trạng thái đơn hàng"
 
 #: src/components/common/InlineOrderSummary/index.tsx:66
-#: src/components/modals/ManageOrderModal/index.tsx:324
+#: src/components/modals/ManageOrderModal/index.tsx:330
 msgid "Order Summary"
 msgstr "Tóm tắt đơn hàng"
 
@@ -13932,7 +14056,7 @@ msgstr "Thời gian chờ đơn hàng"
 msgid "Order total"
 msgstr "Tổng đơn hàng"
 
-#: src/components/modals/RefundOrderModal/index.tsx:86
+#: src/components/modals/RefundOrderModal/index.tsx:207
 msgid "Order Total"
 msgstr "Tổng đơn hàng"
 
@@ -13944,7 +14068,7 @@ msgstr "Đơn hàng cập nhật"
 msgid "Order updated successfully"
 msgstr "Đơn hàng đã được cập nhật thành công"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:456
+#: src/components/routes/product-widget/CollectInformation/index.tsx:565
 msgid "Order was cancelled"
 msgstr "Đơn hàng đã bị hủy"
 
@@ -14102,7 +14226,7 @@ msgstr "Nhà tổ chức (bao gồm tất cả sự kiện của họ)"
 msgid "Organizers and events"
 msgstr "Nhà tổ chức và sự kiện"
 
-#: src/components/common/OrdersTable/index.tsx:333
+#: src/components/common/OrdersTable/index.tsx:339
 #: src/components/routes/admin/EmailDelivery/index.tsx:31
 #: src/components/routes/event/Questions/questionTemplates.ts:17
 #: src/components/routes/event/Questions/questionTemplates.ts:55
@@ -14137,6 +14261,14 @@ msgstr "Ngoài trời"
 #: src/components/routes/admin/Messages/index.tsx:107
 msgid "Outgoing Messages"
 msgstr "Tin nhắn đi"
+
+#: src/components/routes/event/Ferries/index.tsx:298
+msgid "Overbooked"
+msgstr "Đặt quá chỗ"
+
+#: src/components/routes/event/Ferries/index.tsx:160
+msgid "Overbooked by {over} seat(s): {committedSeats} booked or waitlist-held, only {bookable} bookable."
+msgstr ""
 
 #: src/components/common/ThemeColorControls/index.tsx:110
 msgid "Overlay Color"
@@ -14188,7 +14320,7 @@ msgstr "Địa chỉ trang"
 msgid "Page layout"
 msgstr "Bố cục trang"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:143
+#: src/components/forms/StripeCheckoutForm/index.tsx:168
 msgid "Page no longer available"
 msgstr "Trang không còn khả dụng"
 
@@ -14234,10 +14366,6 @@ msgstr "Đã trả ở nơi khác"
 msgid "Paid organizer gone quiet"
 msgstr "Nhà tổ chức trả phí đã ngừng hoạt động"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:99
-msgid "Paid sailings are not supported in checkout yet"
-msgstr "Thanh toán hiện chưa hỗ trợ các chuyến đi có thu phí"
-
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:124
 msgid "Paid sales before tax, after refunds, across every organizer on this install. At the end of each licence year, send that year's sales to licence@hi.events."
 msgstr "Doanh thu đã thanh toán trước thuế, sau hoàn tiền, của mọi nhà tổ chức trên bản cài đặt này. Vào cuối mỗi năm giấy phép, hãy gửi doanh thu của năm đó đến licence@hi.events."
@@ -14262,7 +14390,7 @@ msgstr "Giấy"
 msgid "Paragraph"
 msgstr "Đoạn văn"
 
-#: src/components/modals/RefundOrderModal/index.tsx:117
+#: src/components/modals/RefundOrderModal/index.tsx:254
 msgid "Partial refund"
 msgstr "Hoàn tiền một phần"
 
@@ -14276,7 +14404,7 @@ msgstr "Hoàn tiền một phần"
 msgid "Partially Refunded"
 msgstr "Hoàn lại tiền một phần"
 
-#: src/components/common/OrdersTable/index.tsx:297
+#: src/components/common/OrdersTable/index.tsx:303
 msgid "Partially refunded: {0}"
 msgstr "Hoàn tiền một phần: {0}"
 
@@ -14391,11 +14519,12 @@ msgstr "patrick@acme.com"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:141
 #: src/components/forms/WebhookForm/index.tsx:28
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:14
 #: src/components/routes/settings/Billing/index.tsx:36
 msgid "Paused"
 msgstr "Tạm dừng"
 
-#: src/components/routes/product-widget/Payment/index.tsx:180
+#: src/components/routes/product-widget/Payment/index.tsx:189
 msgid "Pay"
 msgstr "Thanh toán"
 
@@ -14407,15 +14536,15 @@ msgstr "Thanh toán trước"
 msgid "Pay by {0}"
 msgstr "Thanh toán trước {0}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:118
+#: src/components/routes/product-widget/Payment/index.tsx:126
 msgid "Pay for this order"
 msgstr "Thanh toán đơn hàng này"
 
-#: src/components/routes/product-widget/Payment/index.tsx:152
+#: src/components/routes/product-widget/Payment/index.tsx:161
 msgid "Pay later"
 msgstr "Thanh toán sau"
 
-#: src/components/routes/product-widget/Payment/index.tsx:144
+#: src/components/routes/product-widget/Payment/index.tsx:153
 msgid "Pay now"
 msgstr "Thanh toán ngay"
 
@@ -14432,9 +14561,9 @@ msgstr "Trả tùy tâm"
 msgid "Payload"
 msgstr "Tải trọng"
 
-#: src/components/common/OrdersTable/index.tsx:308
+#: src/components/common/OrdersTable/index.tsx:314
 #: src/components/common/ProgressStepper/index.tsx:19
-#: src/components/routes/product-widget/Payment/index.tsx:119
+#: src/components/routes/product-widget/Payment/index.tsx:127
 msgid "Payment"
 msgstr "Thanh toán"
 
@@ -14471,7 +14600,7 @@ msgstr "Thanh toán thất bại"
 msgid "Payment Failed"
 msgstr "Thanh toán thất bại"
 
-#: src/components/modals/ManageOrderModal/index.tsx:194
+#: src/components/modals/ManageOrderModal/index.tsx:200
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:57
 msgid "Payment link"
 msgstr "Liên kết thanh toán"
@@ -14480,7 +14609,7 @@ msgstr "Liên kết thanh toán"
 msgid "Payment link created"
 msgstr "Đã tạo liên kết thanh toán"
 
-#: src/components/routes/product-widget/Payment/index.tsx:135
+#: src/components/routes/product-widget/Payment/index.tsx:144
 msgid "Payment method"
 msgstr "Phương thức thanh toán"
 
@@ -14497,11 +14626,11 @@ msgid "Payment processing"
 msgstr "Đang xử lý thanh toán"
 
 #: src/components/common/OrderDetails/index.tsx:102
-#: src/components/modals/ManageOrderModal/index.tsx:164
+#: src/components/modals/ManageOrderModal/index.tsx:170
 msgid "Payment provider"
 msgstr "Nhà cung cấp Thanh toán"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:131
+#: src/components/forms/StripeCheckoutForm/index.tsx:156
 msgid "Payment received"
 msgstr "Đã nhận thanh toán"
 
@@ -14514,12 +14643,12 @@ msgstr "Thanh toán đã nhận"
 msgid "Payment reference"
 msgstr "Nội dung chuyển khoản"
 
-#: src/components/common/OrdersTable/index.tsx:372
+#: src/components/common/OrdersTable/index.tsx:378
 #: src/components/common/OrderStatusBadge/index.tsx:12
 msgid "Payment reported"
 msgstr "Đã báo thanh toán"
 
-#: src/components/modals/ManageOrderModal/index.tsx:183
+#: src/components/modals/ManageOrderModal/index.tsx:189
 msgid "Payment reported by buyer"
 msgstr "Người mua đã báo thanh toán"
 
@@ -14535,7 +14664,7 @@ msgstr "Yêu cầu thanh toán: {0}"
 msgid "Payment Status"
 msgstr "Tình trạng thanh toán"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:97
+#: src/components/forms/StripeCheckoutForm/index.tsx:122
 msgid "Payment succeeded!"
 msgstr "Thanh toán thành công!"
 
@@ -14543,7 +14672,7 @@ msgstr "Thanh toán thành công!"
 msgid "Payment Terms"
 msgstr "Điều khoản thanh toán"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:49
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:52
 msgid "Payments not available"
 msgstr "Thanh toán không khả dụng"
 
@@ -14802,19 +14931,19 @@ msgstr "Chọn máy đọc bên cạnh bạn, hoặc chỉ bán tiền mặt"
 msgid "Picked up {label}, position {current} of {total}."
 msgstr "Đã nhấc {label}, vị trí {current} trên {total}."
 
-#: src/components/routes/event/Ferries/index.tsx:54
+#: src/components/routes/event/Ferries/index.tsx:55
 msgid "Pier added"
 msgstr "Đã thêm bến tàu"
 
-#: src/components/routes/event/Ferries/index.tsx:54
+#: src/components/routes/event/Ferries/index.tsx:55
 msgid "Pier updated"
 msgstr "Đã cập nhật bến tàu"
 
-#: src/components/routes/event/Ferries/index.tsx:237
+#: src/components/routes/event/Ferries/index.tsx:249
 msgid "Piers"
 msgstr "Bến tàu"
 
-#: src/components/routes/event/Ferries/index.tsx:186
+#: src/components/routes/event/Ferries/index.tsx:197
 msgid "Piers and sailings will be added to this event."
 msgstr "Các bến tàu và chuyến sẽ được thêm vào sự kiện này."
 
@@ -14836,7 +14965,7 @@ msgstr "Cố định widget vào một ngày hoặc để khách truy cập tự
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:177
+#: src/components/routes/product-widget/Payment/index.tsx:186
 msgid "Place order"
 msgstr "Đặt hàng"
 
@@ -14849,7 +14978,7 @@ msgid "Place your order. Your places are held and your tickets are issued, marke
 msgstr "Đặt hàng. Chỗ của bạn được giữ và vé được phát hành, đánh dấu là chưa thanh toán."
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:269
-#: src/components/modals/ManageOrderModal/index.tsx:129
+#: src/components/modals/ManageOrderModal/index.tsx:135
 msgid "Placed"
 msgstr "Đã đặt"
 
@@ -14957,7 +15086,7 @@ msgstr "Vui lòng nhập mã 5 chữ số"
 msgid "Please enter your VAT number"
 msgstr "Vui lòng nhập mã số VAT của bạn"
 
-#: src/components/modals/CancelOrderModal/index.tsx:65
+#: src/components/modals/CancelOrderModal/index.tsx:71
 msgid "Please Note"
 msgstr "Xin lưu ý"
 
@@ -14973,7 +15102,7 @@ msgstr "Vui lòng thanh toán {amount} cho đăng ký của tôi tại {0}. Thô
 msgid "Please provide an image."
 msgstr "Vui lòng cung cấp một hình ảnh."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:65
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:69
 msgid "Please restart the checkout process."
 msgstr "Vui lòng bắt đầu lại quy trình thanh toán."
 
@@ -15048,6 +15177,7 @@ msgstr "Dọc"
 msgid "Portuguese"
 msgstr "Tiếng Bồ Đào Nha"
 
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:34
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:987
 msgid "Position"
 msgstr "Vị trí"
@@ -15115,8 +15245,8 @@ msgstr "Xem trước trang sự kiện"
 msgid "Preview with sample data"
 msgstr "Xem trước với dữ liệu mẫu"
 
-#: src/components/routes/event/CommunityRules/index.tsx:117
-#: src/components/routes/event/Ferries/index.tsx:192
+#: src/components/routes/event/CommunityRules/index.tsx:128
+#: src/components/routes/event/Ferries/index.tsx:203
 msgid "Previous"
 msgstr "Trước"
 
@@ -15132,11 +15262,11 @@ msgstr "Tháng trước"
 msgid "Previous photo"
 msgstr "Ảnh trước"
 
-#: src/components/common/AttendeeTicket/index.tsx:164
+#: src/components/common/AttendeeTicket/index.tsx:165
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
-#: src/components/routes/event/Ferries/index.tsx:151
+#: src/components/routes/event/Ferries/index.tsx:162
 msgid "Price"
 msgstr "Giá"
 
@@ -15207,11 +15337,11 @@ msgid "Print Ticket"
 msgstr "In vé"
 
 #: src/components/layouts/Checkout/index.tsx:438
-#: src/components/routes/my-tickets/index.tsx:136
+#: src/components/routes/my-tickets/index.tsx:237
 msgid "Print Tickets"
 msgstr "In vé"
 
-#: src/components/common/AttendeeTicket/index.tsx:219
+#: src/components/common/AttendeeTicket/index.tsx:220
 msgid "Print to PDF"
 msgstr "In ra PDF"
 
@@ -15228,9 +15358,17 @@ msgstr "In lúc {0}"
 msgid "Privacy Policy"
 msgstr "Chính sách quyền riêng tư"
 
-#: src/components/modals/RefundOrderModal/index.tsx:160
+#: src/components/modals/RefundOrderModal/index.tsx:333
 msgid "Process Refund"
 msgstr "Xử lý hoàn tiền"
+
+#: src/components/modals/RefundOrderModal/index.tsx:230
+msgid "Processing fee (included)"
+msgstr "Phí xử lý (đã bao gồm)"
+
+#: src/components/modals/RefundOrderModal/index.tsx:231
+msgid "Processing fee (retained)"
+msgstr "Phí xử lý (giữ lại)"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:439
 msgid "Processing order"
@@ -15372,7 +15510,7 @@ msgstr "Mã {promo_code} đã được áp dụng"
 #: src/components/common/OrderDetails/index.tsx:112
 #: src/components/common/WidgetEditor/ContentFields.tsx:139
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:107
-#: src/components/modals/ManageOrderModal/index.tsx:202
+#: src/components/modals/ManageOrderModal/index.tsx:208
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1233
 msgid "Promo code"
 msgstr "Mã khuyến mãi"
@@ -15473,7 +15611,7 @@ msgstr "Khi xuất bản, trang sự kiện của bạn sẽ công khai và mở
 #: src/components/common/WaitlistStats/index.tsx:14
 #: src/components/common/WaitlistTable/index.tsx:28
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:118
-#: src/components/routes/my-tickets/index.tsx:111
+#: src/components/routes/my-tickets/index.tsx:212
 msgid "Purchased"
 msgstr "Đã mua"
 
@@ -15565,7 +15703,7 @@ msgid "Questions"
 msgstr "Câu hỏi"
 
 #: src/components/modals/ManageAttendeeModal/index.tsx:283
-#: src/components/modals/ManageOrderModal/index.tsx:347
+#: src/components/modals/ManageOrderModal/index.tsx:353
 msgid "Questions & Answers"
 msgstr "Câu hỏi"
 
@@ -15755,7 +15893,7 @@ msgstr "Người nhận sẽ có sau khi tin nhắn được gửi"
 msgid "Recommended"
 msgstr "Được đề xuất"
 
-#: src/components/modals/RefundOrderModal/index.tsx:160
+#: src/components/modals/RefundOrderModal/index.tsx:333
 msgid "Record Refund"
 msgstr "Ghi nhận hoàn tiền"
 
@@ -15812,7 +15950,7 @@ msgstr "Đang chuyển hướng đến Stripe..."
 msgid "Redo"
 msgstr "Làm lại"
 
-#: src/components/modals/ManageOrderModal/index.tsx:179
+#: src/components/modals/ManageOrderModal/index.tsx:185
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:140
 msgid "Reference"
 msgstr "Tham chiếu"
@@ -15840,11 +15978,16 @@ msgstr "Hoàn tiền toàn bộ đơn hàng của những ngày này"
 msgid "Refund all orders for this date"
 msgstr "Hoàn tiền toàn bộ đơn hàng của ngày này"
 
-#: src/components/modals/RefundOrderModal/index.tsx:115
+#: src/components/modals/RefundOrderModal/index.tsx:267
+#: src/components/modals/RefundOrderModal/index.tsx:317
 msgid "Refund amount"
 msgstr "Số tiền hoàn lại"
 
-#: src/components/common/OrdersTable/index.tsx:299
+#: src/components/modals/RefundOrderModal/index.tsx:223
+msgid "Refund excluding processing fee"
+msgstr "Tiền hoàn không bao gồm phí xử lý"
+
+#: src/components/common/OrdersTable/index.tsx:305
 #: src/components/modals/ProductPurchasesModal/index.tsx:67
 msgid "Refund failed"
 msgstr "Hoàn tiền thất bại"
@@ -15853,15 +15996,16 @@ msgstr "Hoàn tiền thất bại"
 msgid "Refund Failed"
 msgstr "Hoàn tiền không thành công"
 
+#: src/components/modals/RefundOrderModal/index.tsx:243
 #: src/hooks/useOrderActions.tsx:137
 msgid "Refund order"
 msgstr "Lệnh hoàn trả"
 
-#: src/components/modals/RefundOrderModal/index.tsx:197
+#: src/components/modals/RefundOrderModal/index.tsx:182
 msgid "Refund Order {0}"
 msgstr "Hoàn tiền đơn hàng {0}"
 
-#: src/components/common/OrdersTable/index.tsx:298
+#: src/components/common/OrdersTable/index.tsx:304
 #: src/components/modals/ProductPurchasesModal/index.tsx:65
 msgid "Refund pending"
 msgstr "Hoàn tiền đang chờ"
@@ -15871,7 +16015,7 @@ msgstr "Hoàn tiền đang chờ"
 msgid "Refund Pending"
 msgstr "Hoàn tiền chờ xử lý"
 
-#: src/components/modals/RefundOrderModal/index.tsx:60
+#: src/components/modals/RefundOrderModal/index.tsx:161
 msgid "Refund recorded successfully."
 msgstr "Đã ghi nhận hoàn tiền thành công."
 
@@ -15885,7 +16029,7 @@ msgid "Refund, cancel with a refund, and mark orders as paid."
 msgstr "Hoàn tiền, hủy kèm hoàn tiền và đánh dấu đơn hàng đã thanh toán."
 
 #: src/components/common/OrderStatusBadge/index.tsx:16
-#: src/components/common/OrderSummary/index.tsx:92
+#: src/components/common/OrderSummary/index.tsx:105
 #: src/components/common/StatBoxes/index.tsx:89
 #: src/components/modals/ProductPurchasesModal/index.tsx:61
 #: src/components/modals/ProductPurchasesModal/index.tsx:248
@@ -15897,7 +16041,7 @@ msgstr "Hoàn tiền, hủy kèm hoàn tiền và đánh dấu đơn hàng đã 
 msgid "Refunded"
 msgstr "Đã hoàn lại"
 
-#: src/components/common/OrdersTable/index.tsx:296
+#: src/components/common/OrdersTable/index.tsx:302
 msgid "Refunded: {0}"
 msgstr "Đã hoàn tiền: {0}"
 
@@ -15919,6 +16063,10 @@ msgstr "Câu hỏi đăng ký"
 msgid "Reject all"
 msgstr "Từ chối tất cả"
 
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:66
+msgid "Rejoin at back"
+msgstr ""
+
 #: src/ee/seating/components/routes/event/SeatingSales/index.tsx:218
 msgid "Release {0} seats"
 msgstr "Mở bán lại {0} ghế"
@@ -15937,8 +16085,12 @@ msgstr "Mở bán các bậc theo thứ tự"
 msgid "Remaining"
 msgstr "Còn lại"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:76
-#: src/components/routes/event/Ferries/BookingsModal.tsx:140
+#: src/components/modals/RefundOrderModal/index.tsx:219
+msgid "Remaining amount excluding processing fee"
+msgstr "Số tiền còn lại không bao gồm phí xử lý"
+
+#: src/components/routes/event/Ferries/BookingsModal.tsx:77
+#: src/components/routes/event/Ferries/BookingsModal.tsx:142
 msgid "Remaining seats"
 msgstr "Số chỗ còn lại"
 
@@ -15955,6 +16107,7 @@ msgstr "Loại bỏ"
 #: src/components/common/TeamAccessPanel/index.tsx:165
 #: src/components/common/WaitlistTable/index.tsx:81
 #: src/components/common/WaitlistTable/index.tsx:117
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:59
 #: src/components/routes/event/Lineup/LineupPreview.tsx:81
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:148
 #: src/components/routes/event/Lineup/ProfileImagesField.tsx:92
@@ -16201,7 +16354,7 @@ msgstr "Không tìm thấy báo cáo"
 msgid "Reports"
 msgstr "Báo cáo"
 
-#: src/components/routes/my-tickets/index.tsx:186
+#: src/components/routes/my-tickets/index.tsx:288
 msgid "Request a new link"
 msgstr "Yêu cầu liên kết mới"
 
@@ -16242,10 +16395,11 @@ msgstr "Bắt buộc xác thực hai yếu tố"
 
 #: src/components/forms/QuestionForm/index.tsx:265
 #: src/components/routes/event/CommunityRules/index.tsx:26
-#: src/components/routes/event/CommunityRules/index.tsx:57
-#: src/components/routes/event/CommunityRules/index.tsx:58
-#: src/components/routes/event/CommunityRules/index.tsx:59
-#: src/components/routes/event/Ferries/index.tsx:102
+#: src/components/routes/event/CommunityRules/index.tsx:63
+#: src/components/routes/event/CommunityRules/index.tsx:64
+#: src/components/routes/event/CommunityRules/index.tsx:65
+#: src/components/routes/event/CommunityRules/index.tsx:66
+#: src/components/routes/event/Ferries/index.tsx:103
 #: src/components/routes/event/Questions/QuestionRow.tsx:127
 #: src/ee/sso/components/SingleSignOn/index.tsx:69
 msgid "Required"
@@ -16265,9 +16419,6 @@ msgstr "Chưa trả lời câu hỏi bắt buộc"
 
 #: src/components/routes/settings/Team/MemberRow.tsx:173
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:130
-msgid "Resend updated email to guest"
-msgstr "Gửi lại email đã cập nhật cho khách"
-
 msgid "Resend"
 msgstr "Gửi lại"
 
@@ -16321,7 +16472,11 @@ msgstr "Gửi lại vé"
 msgid "Resend ticket email"
 msgstr "Gửi lại email vé"
 
-#: src/components/common/OrdersTable/index.tsx:360
+#: src/components/routes/event/Ferries/BookingsModal.tsx:145
+msgid "Resend updated email to guest"
+msgstr "Gửi lại email đã cập nhật cho khách"
+
+#: src/components/common/OrdersTable/index.tsx:366
 #: src/components/routes/event/Ferries/BookingsModal.tsx:21
 msgid "Reserved"
 msgstr "Đã đặt chỗ"
@@ -16338,7 +16493,7 @@ msgstr "chỗ ngồi đặt trước"
 msgid "Reserved seating"
 msgstr "Chỗ ngồi đặt trước"
 
-#: src/components/common/OrdersTable/index.tsx:245
+#: src/components/common/OrdersTable/index.tsx:246
 msgid "Reserved until"
 msgstr "Đặt trước đến"
 
@@ -16449,8 +16604,8 @@ msgstr "Thử lại công việc"
 msgid "Return"
 msgstr "Chiều về"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:52
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:67
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:55
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:73
 msgid "Return to Event"
 msgstr "Quay lại sự kiện"
 
@@ -16516,7 +16671,7 @@ msgstr "Xem xét các sự kiện bị kiểm tra tự động gắn cờ là sp
 msgid "Review security settings"
 msgstr "Xem lại cài đặt bảo mật"
 
-#: src/components/routes/product-widget/Payment/index.tsx:118
+#: src/components/routes/product-widget/Payment/index.tsx:126
 msgid "Review the order, then choose how to pay"
 msgstr "Xem lại đơn hàng, sau đó chọn cách thanh toán"
 
@@ -16611,12 +16766,12 @@ msgstr "dòng cần sửa"
 msgid "Rows to show"
 msgstr "Hàng cần hiển thị"
 
-#: src/components/routes/event/CommunityRules/index.tsx:70
+#: src/components/routes/event/CommunityRules/index.tsx:78
 #: src/ee/seating/components/routes/event/Seating/SeatingRulesCard.tsx:32
 msgid "Rules saved"
 msgstr "Đã lưu quy tắc"
 
-#: src/components/routes/event/CommunityRules/index.tsx:40
+#: src/components/routes/event/CommunityRules/index.tsx:45
 msgid "Rules version: {rulesVersion}"
 msgstr "Phiên bản quy tắc: {rulesVersion}"
 
@@ -16640,15 +16795,15 @@ msgstr "Thời gian chạy"
 msgid "Runs events: products, orders, attendees, messages and check-in."
 msgstr "Điều hành sự kiện: sản phẩm, đơn hàng, người tham dự, tin nhắn và check-in."
 
-#: src/components/routes/event/Ferries/index.tsx:134
+#: src/components/routes/event/Ferries/index.tsx:143
 msgid "Sailing added"
 msgstr "Đã thêm chuyến"
 
-#: src/components/routes/event/Ferries/index.tsx:285
+#: src/components/routes/event/Ferries/index.tsx:298
 msgid "Sailing occupancy"
 msgstr "Tình trạng lấp đầy chuyến phà"
 
-#: src/components/routes/event/Ferries/index.tsx:134
+#: src/components/routes/event/Ferries/index.tsx:143
 msgid "Sailing updated"
 msgstr "Đã cập nhật chuyến"
 
@@ -16780,7 +16935,7 @@ msgstr "Giống sự kiện"
 msgid "Same as the event"
 msgstr "Giống sự kiện"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:63
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:108
 msgid "Same boats for everyone in my group"
 msgstr "Cùng thuyền cho mọi người trong nhóm của tôi"
 
@@ -16810,9 +16965,9 @@ msgstr "Thứ Bảy"
 #: src/components/common/PlatformFeesSettings/index.tsx:252
 #: src/components/common/QuestionAndAnswerList/index.tsx:119
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:215
-#: src/components/routes/event/CommunityRules/index.tsx:83
-#: src/components/routes/event/Ferries/index.tsx:71
-#: src/components/routes/event/Ferries/index.tsx:157
+#: src/components/routes/event/CommunityRules/index.tsx:94
+#: src/components/routes/event/Ferries/index.tsx:72
+#: src/components/routes/event/Ferries/index.tsx:168
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:98
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:273
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:313
@@ -16865,7 +17020,7 @@ msgstr "Lưu thay đổi"
 #: src/components/modals/EditWebhookModal/index.tsx:88
 #: src/components/modals/LocationEditModal/index.tsx:164
 #: src/components/modals/ManageAttendeeModal/index.tsx:211
-#: src/components/modals/ManageOrderModal/index.tsx:263
+#: src/components/modals/ManageOrderModal/index.tsx:269
 #: src/components/routes/admin/Announcements/index.tsx:506
 #: src/components/routes/admin/Configurations/index.tsx:274
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:564
@@ -16894,7 +17049,7 @@ msgstr "Lưu quy tắc"
 msgid "Save schedule"
 msgstr "Lưu lịch trình"
 
-#: src/components/routes/event/CommunityRules/index.tsx:41
+#: src/components/routes/event/CommunityRules/index.tsx:46
 msgid "Save settings"
 msgstr "Lưu cài đặt"
 
@@ -17087,7 +17242,7 @@ msgstr "Thời gian đã lên lịch"
 #: src/components/layouts/CheckIn/index.tsx:77
 #: src/components/modals/CreateEventModal/ChipSelect.tsx:128
 #: src/components/modals/CreateEventModal/ChipSelect.tsx:129
-#: src/components/routes/event/Ferries/BookingsModal.tsx:89
+#: src/components/routes/event/Ferries/BookingsModal.tsx:91
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/ScanTab.tsx:42
 msgid "Search"
 msgstr "Tìm kiếm"
@@ -17195,8 +17350,8 @@ msgstr "Tìm ngày…"
 msgid "Search engine"
 msgstr "Công cụ tìm kiếm"
 
-#: src/components/routes/event/CommunityRules/index.tsx:111
-#: src/components/routes/event/Ferries/index.tsx:188
+#: src/components/routes/event/CommunityRules/index.tsx:122
+#: src/components/routes/event/Ferries/index.tsx:199
 msgid "Search events"
 msgstr "Tìm sự kiện"
 
@@ -17410,7 +17565,7 @@ msgstr "Cài đặt mục {label}"
 msgid "Sections"
 msgstr "Các mục"
 
-#: src/components/common/InlineOrderSummary/index.tsx:237
+#: src/components/common/InlineOrderSummary/index.tsx:245
 msgid "Secure Checkout"
 msgstr "Thanh toán an toàn"
 
@@ -17460,6 +17615,10 @@ msgstr "Chọn danh mục"
 msgid "Select a date"
 msgstr "Chọn ngày"
 
+#: src/components/routes/my-tickets/index.tsx:90
+msgid "Select a full sailing"
+msgstr ""
+
 #: src/components/routes/event/messages.tsx:350
 msgid "Select a message to view its contents"
 msgstr "Chọn một tin nhắn để xem nội dung"
@@ -17481,8 +17640,8 @@ msgstr "Chọn tất cả"
 msgid "Select all on {0}"
 msgstr "Chọn tất cả vào {0}"
 
-#: src/components/routes/event/CommunityRules/index.tsx:114
-#: src/components/routes/event/Ferries/index.tsx:189
+#: src/components/routes/event/CommunityRules/index.tsx:125
+#: src/components/routes/event/Ferries/index.tsx:200
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
 msgid "Select an event"
 msgstr "Chọn một sự kiện"
@@ -17569,6 +17728,7 @@ msgid "Select Ticket"
 msgstr "Chọn Vé"
 
 #: src/components/forms/CheckInListForm/index.tsx:121
+#: src/components/modals/RefundOrderModal/index.tsx:300
 #: src/components/modals/SendMessageModal/index.tsx:413
 msgid "Select tickets"
 msgstr "Chọn Vé"
@@ -17686,7 +17846,7 @@ msgid "Sells every product"
 msgstr "Bán mọi sản phẩm"
 
 #: src/components/routes/auth/Login/index.tsx:258
-#: src/components/routes/my-tickets/index.tsx:219
+#: src/components/routes/my-tickets/index.tsx:321
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:152
 msgid "Send"
 msgstr "Gửi"
@@ -17702,6 +17862,10 @@ msgstr "Gửi liên kết thanh toán"
 #: src/components/modals/SendMessageModal/index.tsx:571
 msgid "Send as test"
 msgstr "Gửi thử"
+
+#: src/components/modals/CancelOrderModal/index.tsx:89
+msgid "Send cancellation notification emails"
+msgstr "Gửi email thông báo hủy"
 
 #: src/components/routes/event/messages.tsx:332
 msgid "Send emails to attendees, ticket holders, or order owners. Messages can be sent immediately or scheduled for later."
@@ -17736,7 +17900,7 @@ msgstr "Gửi email xác nhận và vé"
 msgid "Send real-time order and attendee data to your external systems."
 msgstr "Gửi dữ liệu đơn hàng và người tham dự theo thời gian thực đến hệ thống bên ngoài của bạn."
 
-#: src/components/modals/RefundOrderModal/index.tsx:133
+#: src/components/modals/RefundOrderModal/index.tsx:312
 msgid "Send refund notification email"
 msgstr "Gửi email thông báo hoàn tiền"
 
@@ -17759,6 +17923,10 @@ msgstr "Gửi liên kết này cho người thanh toán, chẳng hạn bộ ph�
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:111
 msgid "Send this link to whoever is paying, such as your finance team. They'll see the amount due, the payment reference and how to pay. Your tickets aren't shown to them."
 msgstr "Gửi liên kết này cho người thanh toán, chẳng hạn bộ phận tài chính. Họ sẽ thấy số tiền, nội dung chuyển khoản và cách thanh toán. Vé của bạn không được hiển thị cho họ."
+
+#: src/components/routes/product-widget/CollectInformation/index.tsx:742
+msgid "Send tickets to each guest's own email"
+msgstr "Gửi vé đến email riêng của từng khách"
 
 #: src/components/modals/SendMessageModal/index.tsx:364
 msgid "Send to all occurrences, or choose a specific one"
@@ -18066,7 +18234,7 @@ msgstr "Chia sẻ thông tin thanh toán"
 msgid "Shared Capacity Management"
 msgstr "Quản lý sức chứa chung"
 
-#: src/components/routes/event/Ferries/index.tsx:195
+#: src/components/routes/event/Ferries/index.tsx:206
 msgid "Shift dates by days"
 msgstr "Dịch ngày theo số ngày"
 
@@ -18082,11 +18250,11 @@ msgstr "Đã dời giờ cho {count} ngày"
 msgid "Short answer"
 msgstr "Trả lời ngắn"
 
-#: src/components/routes/event/Ferries/index.tsx:61
+#: src/components/routes/event/Ferries/index.tsx:62
 msgid "Short description"
 msgstr "Mô tả ngắn"
 
-#: src/components/routes/event/CommunityRules/index.tsx:78
+#: src/components/routes/event/CommunityRules/index.tsx:86
 msgid "Short reminder"
 msgstr "Lời nhắc ngắn"
 
@@ -18466,7 +18634,7 @@ msgid "Simple and widely used, with optional cloud sync"
 msgstr "Đơn giản, được dùng rộng rãi, có đồng bộ đám mây tùy chọn"
 
 #: src/components/modals/ManageAttendeeModal/index.tsx:229
-#: src/components/modals/ManageOrderModal/index.tsx:287
+#: src/components/modals/ManageOrderModal/index.tsx:293
 msgid "Simpson"
 msgstr "Simpson"
 
@@ -18576,7 +18744,7 @@ msgstr "Đã bán"
 msgid "Sold by"
 msgstr "Người bán"
 
-#: src/components/common/OrdersTable/index.tsx:220
+#: src/components/common/OrdersTable/index.tsx:221
 msgid "Sold by {operatorName}"
 msgstr "Bán bởi {operatorName}"
 
@@ -18622,7 +18790,7 @@ msgstr "Ghế đã bán"
 msgid "Sold to {0}"
 msgstr "Đã bán cho {0}"
 
-#: src/components/modals/ManageOrderModal/index.tsx:158
+#: src/components/modals/ManageOrderModal/index.tsx:164
 msgid "Sold via"
 msgstr "Bán qua"
 
@@ -18675,11 +18843,13 @@ msgid "Something that tells you where it's used, like \"Zapier\" or \"Website sy
 msgstr "Tên giúp bạn biết khóa được dùng ở đâu, như \"Zapier\" hoặc \"Đồng bộ website\"."
 
 #: src/components/common/ErrorDisplay/index.tsx:15
+#: src/components/modals/RefundOrderModal/index.tsx:131
+#: src/components/modals/RefundOrderModal/index.tsx:136
 #: src/components/routes/auth/AcceptInvitation/index.tsx:61
-#: src/components/routes/product-widget/CollectInformation/index.tsx:280
-#: src/components/routes/product-widget/CollectInformation/index.tsx:515
-#: src/components/routes/product-widget/CollectInformation/index.tsx:527
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:64
+#: src/components/routes/product-widget/CollectInformation/index.tsx:324
+#: src/components/routes/product-widget/CollectInformation/index.tsx:624
+#: src/components/routes/product-widget/CollectInformation/index.tsx:636
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:68
 msgid "Something went wrong"
 msgstr "Đã xảy ra lỗi"
 
@@ -18696,7 +18866,7 @@ msgstr "Có gì đó không ổn, vui lòng thử lại hoặc liên hệ với 
 msgid "Something went wrong! Please try again"
 msgstr "Có gì đó không ổn! Vui lòng thử lại"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:106
+#: src/components/forms/StripeCheckoutForm/index.tsx:131
 msgid "Something went wrong."
 msgstr "Có gì đó không ổn."
 
@@ -18705,6 +18875,9 @@ msgid "Something went wrong. Please try again later."
 msgstr "Đã xảy ra lỗi. Vui lòng thử lại sau."
 
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:30
+#: src/components/forms/StripeCheckoutForm/index.tsx:68
+#: src/components/forms/StripeCheckoutForm/index.tsx:77
+#: src/components/forms/StripeCheckoutForm/index.tsx:80
 #: src/components/layouts/Event/index.tsx:104
 #: src/components/layouts/OrganizerLayout/index.tsx:146
 #: src/components/routes/admin/DeletionRequests/index.tsx:64
@@ -18713,14 +18886,15 @@ msgstr "Đã xảy ra lỗi. Vui lòng thử lại sau."
 #: src/components/routes/auth/AcceptInvitation/index.tsx:107
 #: src/components/routes/auth/Login/index.tsx:132
 #: src/components/routes/auth/Register/index.tsx:81
-#: src/components/routes/event/CommunityRules/index.tsx:106
-#: src/components/routes/event/CommunityRules/index.tsx:145
-#: src/components/routes/event/CommunityRules/index.tsx:157
-#: src/components/routes/event/CommunityRules/index.tsx:184
-#: src/components/routes/event/Ferries/BookingsModal.tsx:128
-#: src/components/routes/my-tickets/index.tsx:162
+#: src/components/routes/event/CommunityRules/index.tsx:117
+#: src/components/routes/event/CommunityRules/index.tsx:156
+#: src/components/routes/event/CommunityRules/index.tsx:169
+#: src/components/routes/event/CommunityRules/index.tsx:198
+#: src/components/routes/event/Ferries/BookingsModal.tsx:130
+#: src/components/routes/my-tickets/index.tsx:264
 #: src/components/routes/oauth/Connect/index.tsx:65
 #: src/components/routes/oauth/Connect/index.tsx:72
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:69
 #: src/components/routes/product-widget/SelectProducts/index.tsx:383
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:79
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:30
@@ -18751,7 +18925,7 @@ msgstr "Có gì đó không ổn. Vui lòng thử lại"
 msgid "Sorry, this promo code is not recognized"
 msgstr "Xin lỗi, mã khuyến mãi này không được công nhận"
 
-#: src/components/routes/event/Ferries/index.tsx:152
+#: src/components/routes/event/Ferries/index.tsx:163
 msgid "Sort order"
 msgstr "Thứ tự sắp xếp"
 
@@ -18763,8 +18937,8 @@ msgstr "Bàn âm thanh, ghế nhà tài trợ…"
 msgid "Source"
 msgstr "Nguồn"
 
-#: src/components/routes/event/CommunityRules/index.tsx:114
-#: src/components/routes/event/Ferries/index.tsx:189
+#: src/components/routes/event/CommunityRules/index.tsx:125
+#: src/components/routes/event/Ferries/index.tsx:200
 msgid "Source event"
 msgstr "Sự kiện nguồn"
 
@@ -18833,7 +19007,7 @@ msgstr "Thể thao"
 msgid "Spotify, YouTube, SoundCloud, Instagram, LinkedIn, a website and more. Each link gets the right icon automatically."
 msgstr "Spotify, YouTube, SoundCloud, Instagram, LinkedIn, trang web và nhiều hơn nữa. Mỗi liên kết tự động có biểu tượng phù hợp."
 
-#: src/components/routes/event/Ferries/index.tsx:65
+#: src/components/routes/event/Ferries/index.tsx:66
 msgid "Square"
 msgstr "Hình vuông"
 
@@ -18863,12 +19037,12 @@ msgstr "Nhân viên có thể đổi giá mục trong lúc bán"
 msgid "Staff can't sign in until a PIN is set"
 msgstr "Nhân viên không thể đăng nhập cho đến khi đặt PIN"
 
-#: src/components/routes/event/Ferries/index.tsx:149
-#: src/components/routes/event/Ferries/index.tsx:283
+#: src/components/routes/event/Ferries/index.tsx:158
+#: src/components/routes/event/Ferries/index.tsx:295
 msgid "Staff hold"
 msgstr "Chỗ dành cho nhân viên"
 
-#: src/components/routes/event/Ferries/index.tsx:106
+#: src/components/routes/event/Ferries/index.tsx:107
 msgid "Staff hold must be between 0 and capacity"
 msgstr "Số chỗ dành cho nhân viên phải từ 0 đến sức chứa"
 
@@ -18967,7 +19141,7 @@ msgstr "Khu vực đứng và gác lửng."
 msgid "Standing gallery"
 msgstr "Khu đứng trên cao"
 
-#: src/components/routes/event/Ferries/index.tsx:66
+#: src/components/routes/event/Ferries/index.tsx:67
 msgid "Star"
 msgstr "Ngôi sao"
 
@@ -19072,8 +19246,8 @@ msgstr "Bắt đầu vào ngày mai"
 #: src/components/common/CheckoutQuestion/index.tsx:208
 #: src/components/common/LocationPicker/index.tsx:254
 #: src/components/modals/LocationEditModal/index.tsx:149
-#: src/components/routes/product-widget/CollectInformation/index.tsx:694
-#: src/components/routes/product-widget/CollectInformation/index.tsx:695
+#: src/components/routes/product-widget/CollectInformation/index.tsx:802
+#: src/components/routes/product-widget/CollectInformation/index.tsx:803
 msgid "State or Region"
 msgstr "Nhà nước hoặc khu vực"
 
@@ -19095,7 +19269,7 @@ msgstr "Thống kê"
 #: src/components/common/AttendeeTable/index.tsx:265
 #: src/components/common/CheckInListTable/index.tsx:167
 #: src/components/common/OrderDetails/index.tsx:73
-#: src/components/common/OrdersTable/index.tsx:342
+#: src/components/common/OrdersTable/index.tsx:348
 #: src/components/common/OrganizerWebhookTable/index.tsx:244
 #: src/components/common/ProductsTable/index.tsx:100
 #: src/components/common/WaitlistTable/index.tsx:208
@@ -19104,13 +19278,14 @@ msgstr "Thống kê"
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:56
 #: src/components/forms/WebhookForm/index.tsx:164
 #: src/components/modals/ManageAttendeeModal/index.tsx:151
-#: src/components/modals/ManageOrderModal/index.tsx:125
+#: src/components/modals/ManageOrderModal/index.tsx:131
 #: src/components/routes/admin/Announcements/index.tsx:159
 #: src/components/routes/admin/Announcements/index.tsx:469
 #: src/components/routes/admin/DeletionRequests/index.tsx:122
 #: src/components/routes/admin/Messages/index.tsx:120
 #: src/components/routes/admin/Messages/index.tsx:167
 #: src/components/routes/admin/Messages/index.tsx:294
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:39
 #: src/components/routes/event/OccurrencesTab/index.tsx:351
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:51
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:88
@@ -19194,7 +19369,7 @@ msgstr "Câu chuyện"
 msgid "Straight rows, central aisle."
 msgstr "Hàng ghế thẳng, lối đi giữa."
 
-#: src/components/common/OrdersTable/index.tsx:323
+#: src/components/common/OrdersTable/index.tsx:329
 #: src/components/routes/admin/Dashboard/index.tsx:397
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:107
 msgid "Stripe"
@@ -19240,7 +19415,7 @@ msgstr "Stripe chưa kết nối"
 msgid "Stripe Payment ID"
 msgstr "ID thanh toán Stripe"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:50
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:53
 msgid "Stripe payments are not enabled for this event."
 msgstr "Thanh toán Stripe không được kích hoạt cho sự kiện này."
 
@@ -19290,8 +19465,9 @@ msgstr "Tiêu đề:"
 msgid "Subscription"
 msgstr "Gói đăng ký"
 
-#: src/components/common/InlineOrderSummary/index.tsx:156
-#: src/components/common/OrderSummary/index.tsx:53
+#: src/components/common/InlineOrderSummary/index.tsx:164
+#: src/components/common/OrderSummary/index.tsx:66
+#: src/components/modals/RefundOrderModal/index.tsx:203
 msgid "Subtotal"
 msgstr "Tổng phụ"
 
@@ -19394,7 +19570,7 @@ msgstr "Vị trí cập nhật thành công"
 msgid "Successfully Updated Misc Settings"
 msgstr "Cài đặt linh tinh được cập nhật thành công"
 
-#: src/components/modals/ManageOrderModal/index.tsx:92
+#: src/components/modals/ManageOrderModal/index.tsx:93
 msgid "Successfully updated order"
 msgstr "Đơn hàng cập nhật thành công"
 
@@ -19524,7 +19700,7 @@ msgstr "Chuyển sang chế độ tối"
 msgid "Switch to light mode"
 msgstr "Chuyển sang chế độ sáng"
 
-#: src/components/routes/event/Ferries/index.tsx:63
+#: src/components/routes/event/Ferries/index.tsx:64
 msgid "Symbol"
 msgstr "Biểu tượng"
 
@@ -19587,7 +19763,7 @@ msgstr "Chạm, cắm hoặc quẹt thẻ trên {readerLabel}"
 msgid "Target accounts"
 msgstr "Tài khoản mục tiêu"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:132
+#: src/components/routes/event/Ferries/BookingsModal.tsx:134
 msgid "Target sailing"
 msgstr "Chuyến phà đích"
 
@@ -19600,7 +19776,7 @@ msgid "Targeting attendees across {0} selected sessions."
 msgstr "Nhắm tới người tham dự thuộc {0} buổi đã chọn."
 
 #: src/components/common/AdminOrdersTable/index.tsx:84
-#: src/components/common/OrdersTable/index.tsx:291
+#: src/components/common/OrdersTable/index.tsx:297
 #: src/components/forms/TaxAndFeeForm/index.tsx:21
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:89
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:91
@@ -19640,7 +19816,7 @@ msgstr "Tóm tắt thuế"
 msgid "Tax updated"
 msgstr "Đã cập nhật thuế"
 
-#: src/components/common/InlineOrderSummary/index.tsx:195
+#: src/components/common/InlineOrderSummary/index.tsx:203
 #: src/components/forms/ProductForm/index.tsx:494
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:48
 #: src/components/routes/settings/TaxesAndFees/index.tsx:123
@@ -19665,9 +19841,9 @@ msgid "Taxes and Fees"
 msgstr "Thuế và phí"
 
 #: src/components/common/AttendeeTicket/index.tsx:151
-#: src/components/routes/event/Ferries/index.tsx:247
-#: src/components/routes/event/Ferries/index.tsx:277
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:87
+#: src/components/routes/event/Ferries/index.tsx:259
+#: src/components/routes/event/Ferries/index.tsx:289
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:135
 msgid "TBC"
 msgstr "Chưa xác nhận"
 
@@ -19742,7 +19918,7 @@ msgstr "Mẫu"
 msgid "Tenant ID"
 msgstr "ID tenant"
 
-#: src/components/modals/ManageOrderModal/index.tsx:161
+#: src/components/modals/ManageOrderModal/index.tsx:167
 msgid "Tender"
 msgstr "Hình thức thanh toán"
 
@@ -19931,7 +20107,7 @@ msgstr "Sự kiện bạn đang tìm kiếm hiện không khả dụng. Nó có 
 msgid "The first photo is used on the lineup. Square or portrait photos at least 600px wide look best."
 msgstr "Ảnh đầu tiên được dùng trong đội hình. Ảnh vuông hoặc dọc rộng ít nhất 600px trông đẹp nhất."
 
-#: src/components/modals/CancelOrderModal/index.tsx:78
+#: src/components/modals/CancelOrderModal/index.tsx:84
 msgid "The full order amount will be refunded to the customer's original payment method."
 msgstr "Toàn bộ số tiền đơn hàng sẽ được hoàn lại phương thức thanh toán gốc của khách hàng."
 
@@ -19984,7 +20160,7 @@ msgstr "Đơn hàng không được thanh toán kịp thời nên chỗ không c
 msgid "The order was not paid in time, so your places have been released. Return to the event page to start a new order."
 msgstr "Đơn hàng không được thanh toán kịp thời nên chỗ của bạn đã được giải phóng. Quay lại trang sự kiện để bắt đầu đơn hàng mới."
 
-#: src/components/modals/CancelOrderModal/index.tsx:77
+#: src/components/modals/CancelOrderModal/index.tsx:83
 msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
 msgstr "Đơn hàng sẽ được đánh dấu là đã hoàn tiền. Bạn sẽ cần tự hoàn trả khoản thanh toán cho khách hàng."
 
@@ -19992,7 +20168,7 @@ msgstr "Đơn hàng sẽ được đánh dấu là đã hoàn tiền. Bạn sẽ
 msgid "The organizer confirms your order once your payment arrives."
 msgstr "Ban tổ chức xác nhận đơn hàng khi nhận được thanh toán của bạn."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:44
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:54
 msgid "The organizer knows you've paid"
 msgstr "Ban tổ chức biết bạn đã thanh toán"
 
@@ -20202,7 +20378,7 @@ msgstr "Không có sản phẩm nào trong danh mục này"
 msgid "There are no upcoming dates for this event"
 msgstr "Sự kiện này không có ngày nào sắp tới"
 
-#: src/components/modals/RefundOrderModal/index.tsx:180
+#: src/components/modals/RefundOrderModal/index.tsx:189
 msgid "There is a refund pending. Please wait for it to complete before requesting another refund."
 msgstr "Có một khoản hoàn tiền đang chờ xử lý. Vui lòng đợi hoàn tất trước khi yêu cầu hoàn tiền khác."
 
@@ -20297,7 +20473,7 @@ msgstr "Câu trả lời này quá dài. Hãy rút gọn trước khi lưu."
 
 #: src/components/common/CheckoutQuestion/index.tsx:285
 #: src/components/forms/QuestionForm/index.tsx:44
-#: src/components/routes/product-widget/CollectInformation/index.tsx:929
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1061
 msgid "This answer means you can't register for this event."
 msgstr "Với câu trả lời này, bạn không thể đăng ký sự kiện này."
 
@@ -20571,7 +20747,7 @@ msgstr "Đây thường chỉ là sự cố tạm thời. Hãy thử lại sau g
 msgid "This licence expires on {0}. Renew before then to avoid interruption."
 msgstr "Giấy phép này hết hạn vào {0}. Hãy gia hạn trước ngày đó để tránh gián đoạn."
 
-#: src/components/routes/my-tickets/index.tsx:179
+#: src/components/routes/my-tickets/index.tsx:281
 msgid "This link is invalid or has expired."
 msgstr "Liên kết này không hợp lệ hoặc đã hết hạn."
 
@@ -20599,11 +20775,11 @@ msgstr "Tên này hiển thị cho người dùng cuối"
 msgid "This occurrence is at capacity"
 msgstr "Ngày này đã kín chỗ"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:132
+#: src/components/forms/StripeCheckoutForm/index.tsx:157
 msgid "This order has already been paid."
 msgstr "Đơn hàng này đã được thanh toán."
 
-#: src/components/modals/RefundOrderModal/index.tsx:184
+#: src/components/modals/RefundOrderModal/index.tsx:190
 msgid "This order has already been refunded."
 msgstr "Đơn hàng này đã được hoàn trả."
 
@@ -20611,7 +20787,7 @@ msgstr "Đơn hàng này đã được hoàn trả."
 msgid "This order has been cancelled."
 msgstr "Đơn hàng này đã bị hủy bỏ."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:444
+#: src/components/routes/product-widget/CollectInformation/index.tsx:553
 msgid "This order has expired. Please start again."
 msgstr "Đơn hàng này đã hết hạn. Vui lòng bắt đầu lại."
 
@@ -20623,19 +20799,19 @@ msgstr "Đơn hàng này đang được xử lý."
 msgid "This order is complete."
 msgstr "Đơn hàng này đã hoàn tất."
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:144
+#: src/components/forms/StripeCheckoutForm/index.tsx:169
 msgid "This order page is no longer available."
 msgstr "Trang Đơn hàng này không còn có sẵn."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:457
+#: src/components/routes/product-widget/CollectInformation/index.tsx:566
 msgid "This order was abandoned. You can start a new order anytime."
 msgstr "Đơn hàng này đã bị bỏ. Bạn có thể bắt đầu đơn hàng mới bất cứ lúc nào."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:487
+#: src/components/routes/product-widget/CollectInformation/index.tsx:596
 msgid "This order was cancelled. You can start a new order anytime."
 msgstr "Đơn hàng này đã bị hủy. Bạn có thể bắt đầu đơn hàng mới bất cứ lúc nào."
 
-#: src/components/modals/RefundOrderModal/index.tsx:80
+#: src/components/modals/RefundOrderModal/index.tsx:198
 msgid "This order was paid offline. Refunding it will only update your reporting — you will need to return the payment to the customer yourself."
 msgstr "Đơn hàng này được thanh toán offline. Việc hoàn tiền chỉ cập nhật báo cáo của bạn — bạn sẽ cần tự hoàn trả khoản thanh toán cho khách hàng."
 
@@ -20724,7 +20900,7 @@ msgstr "Tùy chọn đăng nhập này không khả dụng"
 msgid "This space is reserved for wheelchair users and guests with access needs."
 msgstr "Vị trí này được dành riêng cho người dùng xe lăn và khách có nhu cầu tiếp cận đặc biệt."
 
-#: src/components/common/AttendeeTicket/index.tsx:190
+#: src/components/common/AttendeeTicket/index.tsx:191
 msgid "This ticket is no longer valid"
 msgstr "Vé này không còn hiệu lực"
 
@@ -20786,7 +20962,7 @@ msgstr "Thứ Năm"
 msgid "Tick \"Trust this device\" when you sign in to skip the code on that browser for 30 days."
 msgstr "Chọn \"Tin cậy thiết bị này\" khi đăng nhập để bỏ qua bước nhập mã trên trình duyệt đó trong 30 ngày."
 
-#: src/components/routes/my-tickets/index.tsx:102
+#: src/components/routes/my-tickets/index.tsx:203
 #: src/hooks/useAttendeeActions.tsx:116
 msgid "ticket"
 msgstr "vé"
@@ -20798,7 +20974,7 @@ msgstr "vé"
 #: src/components/modals/CreateAttendeeModal/index.tsx:247
 #: src/components/modals/ManageAttendeeModal/index.tsx:147
 #: src/components/modals/ManageAttendeeModal/index.tsx:277
-#: src/components/routes/event/Ferries/BookingsModal.tsx:110
+#: src/components/routes/event/Ferries/BookingsModal.tsx:112
 msgid "Ticket"
 msgstr "Vé"
 
@@ -20836,7 +21012,7 @@ msgstr "Người sở hữu vé"
 msgid "Ticket Holders"
 msgstr "Người giữ vé"
 
-#: src/components/common/AttendeeTicket/index.tsx:204
+#: src/components/common/AttendeeTicket/index.tsx:205
 msgid "Ticket ID"
 msgstr "ID vé"
 
@@ -20885,7 +21061,7 @@ msgstr "Loại vé"
 msgid "Ticketing & Sales"
 msgstr "Bán vé"
 
-#: src/components/routes/my-tickets/index.tsx:102
+#: src/components/routes/my-tickets/index.tsx:203
 msgid "tickets"
 msgstr "vé"
 
@@ -20894,8 +21070,10 @@ msgstr "vé"
 #: src/components/common/WidgetEditor/TypePicker.tsx:7
 #: src/components/forms/ProductForm/buildPreviewEvent.ts:139
 #: src/components/layouts/EventHomepage/index.tsx:173
+#: src/components/modals/RefundOrderModal/index.tsx:288
+#: src/components/modals/RefundOrderModal/index.tsx:321
 #: src/components/routes/admin/Dashboard/index.tsx:263
-#: src/components/routes/my-tickets/index.tsx:101
+#: src/components/routes/my-tickets/index.tsx:202
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:111
 #: src/utilites/homepageSections.ts:19
 msgid "Tickets"
@@ -21068,7 +21246,7 @@ msgstr "Phủ màu lên ảnh bìa làm mờ phía sau trang của bạn"
 
 #: src/components/routes/admin/Announcements/index.tsx:157
 #: src/components/routes/admin/Announcements/index.tsx:381
-#: src/components/routes/event/CommunityRules/index.tsx:76
+#: src/components/routes/event/CommunityRules/index.tsx:84
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:156
 msgid "Title"
 msgstr "Tiêu đề"
@@ -21090,7 +21268,7 @@ msgstr "đến"
 msgid "To"
 msgstr "Đến"
 
-#: src/components/routes/event/Ferries/index.tsx:68
+#: src/components/routes/event/Ferries/index.tsx:69
 msgid "To be confirmed"
 msgstr "Sẽ được xác nhận"
 
@@ -21154,10 +21332,10 @@ msgid "total"
 msgstr "tổng"
 
 #: src/components/common/AdminOrdersTable/index.tsx:81
-#: src/components/common/InlineOrderSummary/index.tsx:225
-#: src/components/common/OrderSummary/index.tsx:104
+#: src/components/common/InlineOrderSummary/index.tsx:233
+#: src/components/common/OrderSummary/index.tsx:117
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:99
-#: src/components/modals/ManageOrderModal/index.tsx:117
+#: src/components/modals/ManageOrderModal/index.tsx:118
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:359
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:93
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:114
@@ -21209,8 +21387,12 @@ msgstr "Tổng tiền đơn hàng"
 msgid "Total orders"
 msgstr "Tổng số đơn hàng"
 
+#: src/components/modals/RefundOrderModal/index.tsx:237
+msgid "Total refund"
+msgstr "Tổng tiền hoàn"
+
 #: src/components/common/OrderDetails/index.tsx:91
-#: src/components/modals/ManageOrderModal/index.tsx:206
+#: src/components/modals/ManageOrderModal/index.tsx:212
 msgid "Total refunded"
 msgstr "Tổng đã hoàn lại"
 
@@ -21257,7 +21439,7 @@ msgstr "Được coi là một người. Phân tách nhiều người bằng d�
 msgid "Trial"
 msgstr "Dùng thử"
 
-#: src/components/routes/event/Ferries/index.tsx:64
+#: src/components/routes/event/Ferries/index.tsx:65
 msgid "Triangle"
 msgstr "Hình tam giác"
 
@@ -21302,7 +21484,7 @@ msgid "Try again"
 msgstr "Thử lại"
 
 #: src/components/routes/auth/Login/index.tsx:239
-#: src/components/routes/my-tickets/index.tsx:200
+#: src/components/routes/my-tickets/index.tsx:302
 msgid "Try another email"
 msgstr "Thử email khác"
 
@@ -21468,7 +21650,8 @@ msgstr "Nhập tên tài khoản để xác nhận"
 msgid "Type the code your authenticator app shows for {0}."
 msgstr "Nhập mã mà ứng dụng xác thực hiển thị cho {0}."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:903
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1018
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1034
 msgid "Type the confirmation phrase: {0}"
 msgstr "Nhập cụm từ xác nhận: {0}"
 
@@ -21655,8 +21838,8 @@ msgstr "Người tham dự không xác định"
 msgid "Unknown device"
 msgstr "Thiết bị không xác định"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:73
-#: src/components/routes/event/Ferries/index.tsx:277
+#: src/components/routes/event/Ferries/BookingsModal.tsx:74
+#: src/components/routes/event/Ferries/index.tsx:289
 msgid "Unknown pier"
 msgstr "Bến tàu không xác định"
 
@@ -21704,7 +21887,7 @@ msgid "Unnamed venue"
 msgstr "Địa điểm chưa đặt tên"
 
 #: src/components/common/AttendeeTicket/index.tsx:92
-#: src/components/modals/ManageOrderModal/index.tsx:162
+#: src/components/modals/ManageOrderModal/index.tsx:168
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:26
 msgid "Unpaid"
 msgstr "Chưa thanh toán"
@@ -22355,7 +22538,7 @@ msgstr "Xem tất cả sự kiện đã qua"
 msgid "View and download reports across all your events. Only completed orders are included."
 msgstr "Xem và tải xuống báo cáo cho tất cả sự kiện của bạn. Chỉ bao gồm đơn hàng đã hoàn thành."
 
-#: src/components/common/AttendeeList/index.tsx:85
+#: src/components/common/AttendeeList/index.tsx:87
 msgid "View Answers"
 msgstr "Xem câu trả lời"
 
@@ -22363,7 +22546,7 @@ msgstr "Xem câu trả lời"
 msgid "View attendee"
 msgstr "Xem người tham dự"
 
-#: src/components/common/AttendeeList/index.tsx:104
+#: src/components/common/AttendeeList/index.tsx:106
 msgid "View Attendee Details"
 msgstr "Xem chi tiết người tham dự"
 
@@ -22429,12 +22612,12 @@ msgstr "Chỉ xem"
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:57
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:72
 #: src/components/common/WaitlistTable/index.tsx:63
-#: src/components/routes/my-tickets/index.tsx:127
+#: src/components/routes/my-tickets/index.tsx:228
 msgid "View Order"
 msgstr "Xem đơn hàng"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:133
-#: src/components/routes/product-widget/CollectInformation/index.tsx:479
+#: src/components/forms/StripeCheckoutForm/index.tsx:158
+#: src/components/routes/product-widget/CollectInformation/index.tsx:588
 msgid "View Order Details"
 msgstr "Xem chi tiết đơn hàng"
 
@@ -22537,11 +22720,12 @@ msgstr "Đã hủy"
 #: src/components/common/WaitlistStats/index.tsx:12
 #: src/components/common/WaitlistTable/index.tsx:26
 #: src/components/modals/OfferWaitlistModal/index.tsx:168
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:11
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:116
 msgid "Waiting"
 msgstr "Đang chờ"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:466
+#: src/components/routes/product-widget/CollectInformation/index.tsx:575
 msgid "Waiting for payment"
 msgstr "Đang chờ thanh toán"
 
@@ -22556,6 +22740,7 @@ msgstr "Đang chờ Stripe xác nhận thanh toán…"
 #: src/components/forms/ProductForm/index.tsx:466
 #: src/components/layouts/AuthLayout/AuthShell.tsx:16
 #: src/components/layouts/Event/index.tsx:156
+#: src/components/routes/event/Ferries/index.tsx:307
 #: src/components/routes/event/Settings/index.tsx:100
 #: src/components/routes/event/Settings/Sections/WaitlistSettings/index.tsx:55
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:73
@@ -22568,7 +22753,23 @@ msgstr "Danh sách chờ"
 msgid "Waitlist Enabled"
 msgstr "Danh sách chờ đã bật"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:501
+#: src/components/routes/event/Ferries/index.tsx:296
+msgid "Waitlist entries"
+msgstr ""
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:63
+msgid "Waitlist entry rejoined"
+msgstr ""
+
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:56
+msgid "Waitlist entry removed"
+msgstr ""
+
+#: src/components/routes/event/Ferries/index.tsx:295
+msgid "Waitlist hold"
+msgstr ""
+
+#: src/components/routes/product-widget/CollectInformation/index.tsx:610
 msgid "Waitlist offer expired"
 msgstr "Ưu đãi danh sách chờ đã hết hạn"
 
@@ -22609,7 +22810,7 @@ msgstr "Chúng tôi không thể xóa danh mục. Vui lòng thử lại."
 msgid "We couldn't disconnect this Stripe account. Please try again."
 msgstr "Không thể ngắt kết nối tài khoản Stripe này. Vui lòng thử lại."
 
-#: src/components/routes/my-tickets/index.tsx:239
+#: src/components/routes/my-tickets/index.tsx:341
 msgid "We couldn't find any orders associated with this email address."
 msgstr "Chúng tôi không tìm thấy đơn hàng nào liên kết với địa chỉ email này."
 
@@ -22637,7 +22838,7 @@ msgstr "Chúng tôi không thể tìm thấy đơn hàng bạn đang tìm kiếm
 msgid "We couldn't find the ticket you're looking for. The link may have expired or the ticket details may have changed."
 msgstr "Chúng tôi không thể tìm thấy vé bạn đang tìm kiếm. Liên kết có thể đã hết hạn hoặc chi tiết vé có thể đã thay đổi."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:504
+#: src/components/routes/product-widget/CollectInformation/index.tsx:613
 msgid "We couldn't find this order. It may have been removed."
 msgstr "Chúng tôi không thể tìm thấy đơn hàng này. Nó có thể đã bị xóa."
 
@@ -22650,7 +22851,7 @@ msgid "We couldn't load the check-in lists. Please try again."
 msgstr "Chúng tôi không tải được danh sách check-in. Vui lòng thử lại."
 
 #: src/components/common/ErrorLoadingMessage/index.tsx:13
-#: src/components/routes/event/Ferries/BookingsModal.tsx:103
+#: src/components/routes/event/Ferries/BookingsModal.tsx:105
 msgid "We couldn't load the data. Please try again."
 msgstr "Chúng tôi không thể tải dữ liệu. Vui lòng thử lại."
 
@@ -22691,7 +22892,7 @@ msgstr "Chúng tôi không thể đọc bộ nhớ tạm của bạn. Hãy nhấ
 msgid "We couldn't reorder the categories. Please try again."
 msgstr "Chúng tôi không thể sắp xếp lại các danh mục. Vui lòng thử lại."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:31
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:41
 msgid "We couldn't send your message. Please try again."
 msgstr "Không thể gửi tin nhắn của bạn. Vui lòng thử lại."
 
@@ -22703,8 +22904,8 @@ msgstr "Chúng tôi không thể đăng nhập cho bạn"
 msgid "We couldn't sign you in with {providerName}"
 msgstr "Chúng tôi không thể đăng nhập cho bạn bằng {providerName}"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:516
-#: src/components/routes/product-widget/CollectInformation/index.tsx:528
+#: src/components/routes/product-widget/CollectInformation/index.tsx:625
+#: src/components/routes/product-widget/CollectInformation/index.tsx:637
 msgid "We hit a snag loading this page. Please try again."
 msgstr "Đã xảy ra sự cố khi tải trang này. Vui lòng thử lại."
 
@@ -22766,7 +22967,7 @@ msgstr "Chúng tôi sẽ thông báo cho bạn qua email nếu có chỗ trống
 msgid "We'll open a message composer with a pre-filled template after saving. You review and send it — nothing is sent automatically."
 msgstr "Sau khi lưu, chúng tôi sẽ mở trình soạn tin nhắn với mẫu điền sẵn. Bạn xem lại rồi gửi — không có gì được gửi tự động."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:578
+#: src/components/routes/product-widget/CollectInformation/index.tsx:687
 msgid "We'll send your tickets to this email"
 msgstr "Chúng tôi sẽ gửi vé đến email này"
 
@@ -23138,6 +23339,10 @@ msgstr "Ai biểu diễn?"
 msgid "Whole account"
 msgstr "Toàn bộ tài khoản"
 
+#: src/components/routes/event/Ferries/WaitlistModal.tsx:48
+msgid "Whole group"
+msgstr ""
+
 #: src/components/routes/event/HomepageDesigner/LayoutPicker/index.tsx:13
 msgid "Wide cover, tickets alongside"
 msgstr "Ảnh bìa rộng, vé bên cạnh"
@@ -23275,13 +23480,9 @@ msgstr "Lớp yoga"
 msgid "You"
 msgstr "Bạn"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:900
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1025
 msgid "You agree for yourself, and you are responsible for sharing these rules with everyone in your group."
 msgstr "Bạn đồng ý cho bản thân và chịu trách nhiệm chia sẻ các quy tắc này với mọi người trong nhóm."
-
-#: src/components/routes/product-widget/CollectInformation/index.tsx:990
-msgid "I will"
-msgstr "Tôi sẽ làm"
 
 #: src/components/routes/sso/Callback/SsoErrorState.tsx:141
 msgid "You already have an account"
@@ -23306,10 +23507,6 @@ msgstr "Bạn đang thay đổi email của mình thành <0>{0}</0>."
 #: src/components/common/ImpersonationBanner/index.tsx:40
 msgid "You are impersonating <0>{0}</0> ({1})"
 msgstr "Bạn đang mạo danh <0>{0}</0> ({1})"
-
-#: src/components/modals/RefundOrderModal/index.tsx:149
-msgid "You are issuing a partial refund. The customer will be refunded {0} {1}."
-msgstr "Bạn đang thực hiện hoàn tiền một phần. Khách hàng sẽ được hoàn lại {0} {1}."
 
 #: src/hooks/useCheckInController.tsx:212
 #: src/hooks/useCheckInController.tsx:238
@@ -23515,7 +23712,7 @@ msgstr "Bạn đang đăng nhập mà không cần mật khẩu. Hãy thêm mậ
 msgid "You signed in as {0}. Use the account the invitation was sent to."
 msgstr "Bạn đã đăng nhập bằng {0}. Hãy dùng tài khoản đã nhận lời mời."
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:46
+#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:56
 msgid "You told them on {0}. They'll confirm the order once the payment arrives, and a confirmation email will be sent to {1}."
 msgstr "Bạn đã báo cho họ vào {0}. Họ sẽ xác nhận đơn hàng khi nhận được thanh toán và email xác nhận sẽ được gửi tới {1}."
 
@@ -23534,6 +23731,10 @@ msgstr "Bạn sẽ không thể đăng nhập bằng {0} nữa. Các thiết b�
 #: src/components/routes/emails/Unsubscribe/index.tsx:21
 msgid "You won't receive any more of these emails. Emails about your orders and account will still be sent."
 msgstr "Bạn sẽ không nhận được những email này nữa. Email về đơn hàng và tài khoản của bạn vẫn sẽ được gửi."
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:164
+msgid "You’ll be notified by email if a seat opens up. Once notified, you’ll have 12 hours to claim it."
+msgstr ""
 
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:175
 msgid "You'll be signed out and will need to sign in again with {providerName}."
@@ -23570,6 +23771,10 @@ msgstr "Ở màn hình tiếp theo bạn sẽ thấy cách thanh toán và số 
 #: src/components/modals/CreateEventModal/index.tsx:374
 msgid "You'll set the dates and schedule after the event is created."
 msgstr "Bạn sẽ thiết lập ngày và lịch sau khi tạo sự kiện."
+
+#: src/components/routes/my-tickets/index.tsx:109
+msgid "You're #{0} on this waitlist."
+msgstr ""
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:255
 msgid "You're changing session times"
@@ -23619,7 +23824,7 @@ msgstr "Bạn đã được mời"
 msgid "You've been invited to join a team. Open the invitation email we sent you to finish joining. If the link has expired, ask the person who invited you to send a new one."
 msgstr "Bạn đã được mời tham gia một nhóm. Hãy mở email mời mà chúng tôi đã gửi để hoàn tất việc tham gia. Nếu liên kết đã hết hạn, hãy nhờ người đã mời bạn gửi lời mời mới."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:561
+#: src/components/routes/product-widget/CollectInformation/index.tsx:670
 msgid "You've been offered a spot!"
 msgstr "Bạn đã được mời một suất!"
 
@@ -23715,7 +23920,7 @@ msgstr "Các mã khôi phục hiện tại của bạn sẽ ngừng hoạt độ
 msgid "Your details"
 msgstr "Thông tin của bạn"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:575
+#: src/components/routes/product-widget/CollectInformation/index.tsx:684
 msgid "Your Details"
 msgstr "Thông tin của bạn"
 
@@ -23832,7 +24037,7 @@ msgstr "Đơn hàng của bạn đang chờ thanh toán"
 msgid "Your orders have been exported successfully."
 msgstr "Đơn hàng của bạn đã được xuất thành công."
 
-#: src/components/common/OrdersTable/index.tsx:417
+#: src/components/common/OrdersTable/index.tsx:423
 msgid "Your orders will appear here once they start rolling in."
 msgstr "Đơn hàng của bạn sẽ xuất hiện ở đây sau khi chúng bắt đầu tham gia."
 
@@ -23879,11 +24084,11 @@ msgstr "Mật khẩu của bạn"
 msgid "Your password was reset. Sign in with your new password."
 msgstr "Mật khẩu của bạn đã được đặt lại. Hãy đăng nhập bằng mật khẩu mới."
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:100
+#: src/components/forms/StripeCheckoutForm/index.tsx:125
 msgid "Your payment is processing."
 msgstr "Thanh toán của bạn đang xử lý."
 
-#: src/components/common/InlineOrderSummary/index.tsx:239
+#: src/components/common/InlineOrderSummary/index.tsx:247
 msgid "Your payment is protected with bank-level encryption"
 msgstr "Thanh toán của bạn được bảo vệ bằng mã hóa cấp ngân hàng"
 
@@ -23900,11 +24105,11 @@ msgstr "Liên kết thanh toán của bạn đã hết hạn"
 msgid "Your payment link is ready"
 msgstr "Liên kết thanh toán của bạn đã sẵn sàng"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:103
+#: src/components/forms/StripeCheckoutForm/index.tsx:128
 msgid "Your payment was not successful, please try again."
 msgstr "Thanh toán của bạn không thành công, vui lòng thử lại."
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:169
+#: src/components/forms/StripeCheckoutForm/index.tsx:194
 msgid "Your payment was unsuccessful. Please try again."
 msgstr "Thanh toán của bạn không thành công. Vui lòng thử lại."
 
@@ -23932,7 +24137,8 @@ msgstr "Câu hỏi của bạn"
 msgid "Your recovery codes and trusted devices will be removed."
 msgstr "Mã khôi phục và thiết bị tin cậy của bạn sẽ bị xóa."
 
-#: src/components/modals/RefundOrderModal/index.tsx:60
+#: src/components/modals/CancelOrderModal/index.tsx:42
+#: src/components/modals/RefundOrderModal/index.tsx:161
 msgid "Your refund is processing."
 msgstr "Hoàn lại tiền của bạn đang xử lý."
 
@@ -23976,7 +24182,7 @@ msgstr "Vé của bạn cho"
 msgid "Your ticket is still valid — no action is needed unless the new time doesn't work for you. Please reply to this email if you have any questions."
 msgstr "Vé của bạn vẫn còn hiệu lực — bạn không cần làm gì trừ khi giờ mới không phù hợp. Vui lòng trả lời email này nếu bạn có thắc mắc."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:477
+#: src/components/routes/product-widget/CollectInformation/index.tsx:586
 msgid "Your tickets have been confirmed."
 msgstr "Vé của bạn đã được xác nhận."
 
@@ -23992,7 +24198,7 @@ msgstr "Số VAT của bạn đang trong hàng đợi để xác thực"
 msgid "Your VAT number will be validated when you save"
 msgstr "Số VAT của bạn sẽ được xác thực khi bạn lưu"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:503
+#: src/components/routes/product-widget/CollectInformation/index.tsx:612
 msgid "Your waitlist offer has expired and we were unable to complete your order. Please rejoin the waitlist to be notified when more spots become available."
 msgstr "Ưu đãi danh sách chờ của bạn đã hết hạn và chúng tôi không thể hoàn tất đơn hàng. Vui lòng tham gia lại danh sách chờ để được thông báo khi có thêm chỗ trống."
 
@@ -24005,7 +24211,7 @@ msgstr "trang-web-cua-ban.com"
 msgid "YouTube"
 msgstr "YouTube"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:702
+#: src/components/routes/product-widget/CollectInformation/index.tsx:810
 msgid "ZIP / Postal Code"
 msgstr "mã zip / bưu điện"
 
@@ -24015,7 +24221,7 @@ msgstr "mã zip / bưu điện"
 msgid "Zip or Postal Code"
 msgstr "mã zip hoặc bưu điện"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:703
+#: src/components/routes/product-widget/CollectInformation/index.tsx:811
 msgid "ZIP or Postal Code"
 msgstr "mã zip hoặc bưu điện"
 

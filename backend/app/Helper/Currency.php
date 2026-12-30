@@ -25,6 +25,16 @@ class Currency
         'XPF',
     ];
 
+    private const THREE_DECIMAL_CURRENCIES = [
+        'BHD',
+        'IQD',
+        'JOD',
+        'KWD',
+        'LYD',
+        'OMR',
+        'TND',
+    ];
+
     public static function isZeroDecimalCurrency(string $currencyCode): bool
     {
         return in_array(strtoupper($currencyCode), self::ZERO_DECIMAL_CURRENCIES, true);
@@ -40,7 +50,14 @@ class Currency
 
     public static function fromMinorUnits(int $minorUnits, string $currencyCode): float
     {
-        return $minorUnits / (self::isZeroDecimalCurrency($currencyCode) ? 1 : 100);
+        $currencyCode = strtoupper($currencyCode);
+        $factor = match (true) {
+            self::isZeroDecimalCurrency($currencyCode) => 1,
+            in_array($currencyCode, self::THREE_DECIMAL_CURRENCIES, true) => 1000,
+            default => 100,
+        };
+
+        return $minorUnits / $factor;
     }
 
     public static function round(float $value, $precision = 2): float

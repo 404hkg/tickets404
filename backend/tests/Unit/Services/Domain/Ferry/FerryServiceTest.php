@@ -6,6 +6,7 @@ use HiEvents\Repository\Interfaces\FerryRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Ferry\FerryHandler;
 use HiEvents\Services\Domain\Ferry\FerrySailingChangeNotificationService;
 use HiEvents\Services\Domain\Ferry\FerryService;
+use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Mockery;
@@ -18,6 +19,7 @@ class FerryServiceTest extends TestCase
         $service = new FerryService(
             Mockery::mock(FerryRepositoryInterface::class),
             Mockery::mock(FerrySailingChangeNotificationService::class),
+            Mockery::mock(FerryWaitlistService::class),
         );
 
         $this->assertSame('2030-03-02 23:45:00', $service->shiftDate('2030-02-28 23:45:00', 2));
@@ -50,7 +52,7 @@ class FerryServiceTest extends TestCase
 
         $this->expectException(ValidationException::class);
 
-        (new FerryService($repository, Mockery::mock(FerrySailingChangeNotificationService::class)))->deleteSailing(1, 2);
+        (new FerryService($repository, Mockery::mock(FerrySailingChangeNotificationService::class), Mockery::mock(FerryWaitlistService::class)))->deleteSailing(1, 2);
     }
 
     public function test_schedule_changes_register_a_notification_after_commit(): void
@@ -71,7 +73,7 @@ class FerryServiceTest extends TestCase
             changed: ['departs_at' => '2030-06-01 11:00:00'],
         );
 
-        (new FerryService($repository, $notification))->saveSailing(1, $this->sailingInput(), 2, true);
+        (new FerryService($repository, $notification, $this->waitlistForSavedSailing()))->saveSailing(1, $this->sailingInput(), 2, true);
     }
 
     public function test_direction_changes_register_a_notification_after_commit(): void
@@ -87,7 +89,7 @@ class FerryServiceTest extends TestCase
 
         (new FerryService($this->sailingRepository(
             changed: ['direction' => 'RETURN'],
-        ), $notification))->saveSailing(1, $this->sailingInput(), 2, true);
+        ), $notification, $this->waitlistForSavedSailing()))->saveSailing(1, $this->sailingInput(), 2, true);
     }
 
     public function test_non_schedule_edits_do_not_register_notifications(): void
@@ -96,7 +98,7 @@ class FerryServiceTest extends TestCase
         $notification = Mockery::mock(FerrySailingChangeNotificationService::class);
         $notification->shouldNotReceive('queueAfterCommit');
 
-        (new FerryService($this->sailingRepository(['description' => 'Corrected typo']), $notification))
+        (new FerryService($this->sailingRepository(['description' => 'Corrected typo']), $notification, $this->waitlistForSavedSailing()))
             ->saveSailing(1, $this->sailingInput(), 2, true);
     }
 
@@ -106,7 +108,7 @@ class FerryServiceTest extends TestCase
         $notification = Mockery::mock(FerrySailingChangeNotificationService::class);
         $notification->shouldNotReceive('queueAfterCommit');
 
-        (new FerryService($this->sailingRepository(['departs_at' => '2030-06-01 11:00:00']), $notification))
+        (new FerryService($this->sailingRepository(['departs_at' => '2030-06-01 11:00:00']), $notification, $this->waitlistForSavedSailing()))
             ->saveSailing(1, $this->sailingInput(), 2, false);
     }
 
@@ -116,7 +118,7 @@ class FerryServiceTest extends TestCase
         $notification = Mockery::mock(FerrySailingChangeNotificationService::class);
         $notification->shouldNotReceive('queueAfterCommit');
 
-        (new FerryService($this->sailingRepository(['departs_at' => '2030-06-01 11:00:00']), $notification))
+        (new FerryService($this->sailingRepository(['departs_at' => '2030-06-01 11:00:00']), $notification, $this->waitlistForSavedSailing()))
             ->saveSailing(1, $this->sailingInput(), 2);
     }
 
@@ -150,6 +152,21 @@ class FerryServiceTest extends TestCase
             'notify_guests' => false,
             'change_note' => ' Schedule updated ',
         ], 2);
+    }
+
+    private function waitlistForSavedSailing(): FerryWaitlistService
+    {
+        $waitlist = Mockery::mock(FerryWaitlistService::class);
+        $waitlist->shouldReceive('capacitySnapshot')->twice()->with(1, 2)->andReturn([
+            'active_booked_seats' => 0,
+            'active_waitlist_holds' => 0,
+            'bookable_capacity' => 20,
+            'public_available' => 20,
+        ]);
+        $waitlist->shouldReceive('processAvailableSeats')->once()->with(1, 2);
+        $waitlist->shouldReceive('waitingCount')->once()->with(2)->andReturn(0);
+
+        return $waitlist;
     }
 
     private function sailingRepository(array $changed = []): FerryRepositoryInterface

@@ -16,9 +16,14 @@ const ZERO_DECIMAL_CURRENCIES = [
 
 export const isZeroDecimalCurrency = (currency: string): boolean => ZERO_DECIMAL_CURRENCIES.includes(currency.toUpperCase());
 
-export const plainAmount = (value: number | string, currency: string): string => Number(value).toFixed(isZeroDecimalCurrency(currency) ? 0 : 2);
+export const currencyDecimalScale = (currency: string): number => new Intl.NumberFormat('en', {
+    style: 'currency',
+    currency,
+}).resolvedOptions().maximumFractionDigits ?? 2;
 
-export const minorUnitFactor = (currency: string): number => isZeroDecimalCurrency(currency) ? 1 : 100;
+export const plainAmount = (value: number | string, currency: string): string => Number(value).toFixed(currencyDecimalScale(currency));
+
+export const minorUnitFactor = (currency: string): number => 10 ** currencyDecimalScale(currency);
 
 export const getCurrencySymbol = (currencyCode: string): string => {
     const currencySymbols: { [key: string]: string } = {

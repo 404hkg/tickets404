@@ -17,6 +17,7 @@ class FerryCheckoutService
     public function __construct(
         private readonly FerryBookingRepository $bookings,
         private readonly CommunityRuleAgreementVerifier $agreementVerifier,
+        private readonly FerryWaitlistService $waitlist,
     ) {}
 
     public function requirements(int $eventId, ?int $orderId = null): array
@@ -35,7 +36,7 @@ class FerryCheckoutService
                 'boat_name' => $sailing->boat_name,
                 'capacity' => (int) $sailing->capacity,
                 'staff_hold' => (int) $sailing->staff_hold,
-                'remaining_seats' => $this->remainingSeats($eventId, $sailing) + ($orderId === null ? 0 : $this->bookings->activeBookings($eventId)
+                'remaining_seats' => $this->waitlist->availableSeats($eventId, (int) $sailing->id) + ($orderId === null ? 0 : $this->bookings->activeBookings($eventId)
                     ->where('attendee_ferry_bookings.order_id', $orderId)
                     ->where('attendee_ferry_bookings.ferry_sailing_id', $sailing->id)
                     ->count()),
@@ -147,6 +148,7 @@ class FerryCheckoutService
             ->keyBy('short_id');
         $count = $attendees->count();
         $selectedByDirection = ['OUTBOUND' => [], 'RETURN' => []];
+        $waitlistSelections = ['OUTBOUND' => [], 'RETURN' => []];
 
         foreach ($createdProductData as $productData) {
             if ($productData->shortId === null) {
@@ -159,11 +161,22 @@ class FerryCheckoutService
                 ]);
             }
             $selections = $productData->productRequestData->ferry_sailings ?? [];
+            $waitlist = $productData->productRequestData->ferry_waitlist ?? [];
             foreach (['OUTBOUND', 'RETURN'] as $direction) {
                 $selectedByDirection[$direction][] = [
                     'attendee' => $attendee,
                     'sailing_id' => $selections[$direction] ?? null,
                 ];
+                $waitlistSelection = $waitlist[$direction] ?? null;
+                if ($waitlistSelection !== null) {
+                    $key = (int) $waitlistSelection['sailing_id'].':'.$waitlistSelection['preference'];
+                    $waitlistSelections[$direction][$key] ??= [
+                        'sailing_id' => (int) $waitlistSelection['sailing_id'],
+                        'preference' => $waitlistSelection['preference'],
+                        'attendee_ids' => [],
+                    ];
+                    $waitlistSelections[$direction][$key]['attendee_ids'][] = (int) $attendee->id;
+                }
             }
         }
 
@@ -219,7 +232,19 @@ class FerryCheckoutService
         $existingBookings = DB::table('attendee_ferry_bookings')->where('order_id', $order->getId())
             ->whereIn('status', self::BOOKING_ACTIVE)->get()
             ->keyBy(fn ($booking) => $booking->attendee_id.':'.$booking->direction);
-        DB::table('attendee_ferry_bookings')->where('order_id', $order->getId())->delete();
+        $previousSailingIds = $existingBookings->pluck('ferry_sailing_id')->map(fn ($id) => (int) $id)->unique()->all();
+        $retainedIds = collect($selectedByDirection)->flatMap(
+            fn ($selections, $direction) => collect($selections)->map(function ($selection) use ($existingBookings, $direction) {
+                $previous = $existingBookings->get($selection['attendee']->id.':'.$direction);
+
+                return $selection['sailing_id'] !== null && $previous
+                    && (int) $previous->ferry_sailing_id === (int) $selection['sailing_id']
+                    ? $previous->id : null;
+            }),
+        )->filter()->all();
+        DB::table('attendee_ferry_bookings')->where('order_id', $order->getId())
+            ->whereIn('status', self::BOOKING_ACTIVE)->whereNotIn('id', $retainedIds)
+            ->update(['status' => 'RELEASED', 'updated_at' => now()]);
         foreach (['OUTBOUND', 'RETURN'] as $direction) {
             foreach ($selectedByDirection[$direction] as $selection) {
                 if ($selection['sailing_id'] === null) {
@@ -231,22 +256,29 @@ class FerryCheckoutService
                         'products' => __('Please select a sailing for each attendee.'),
                     ]);
                 }
-                if ($this->remainingSeats($order->getEventId(), $sailing) < 1) {
+                $previous = $existingBookings->get($selection['attendee']->id.':'.$direction);
+                if ($previous && in_array($previous->id, $retainedIds, true)) {
+                    DB::table('attendee_ferry_bookings')->where('id', $previous->id)->update([
+                        'price' => filter_var($previous->price_fixed, FILTER_VALIDATE_BOOLEAN) ? $previous->price : $sailing->price,
+                        'status' => 'RESERVED',
+                        'updated_at' => now(),
+                    ]);
+
+                    continue;
+                }
+                if ($this->waitlist->availableSeats($order->getEventId(), (int) $sailing->id) < 1) {
                     throw ValidationException::withMessages([
                         'products' => __('The selected ferry sailing is full.'),
                     ]);
                 }
-                $previous = $existingBookings->get($selection['attendee']->id.':'.$direction);
-                $fixedPrice = $previous && filter_var($previous->price_fixed, FILTER_VALIDATE_BOOLEAN)
-                    && (int) $previous->ferry_sailing_id === (int) $sailing->id;
                 DB::table('attendee_ferry_bookings')->insert([
                     'event_id' => $order->getEventId(),
                     'order_id' => $order->getId(),
                     'attendee_id' => $selection['attendee']->id,
                     'direction' => $direction,
                     'ferry_sailing_id' => $sailing->id,
-                    'price' => $fixedPrice ? $previous->price : $sailing->price,
-                    'price_fixed' => (bool) $fixedPrice,
+                    'price' => $sailing->price,
+                    'price_fixed' => false,
                     'status' => 'RESERVED',
                     'created_at' => now(),
                     'updated_at' => now(),
@@ -256,6 +288,20 @@ class FerryCheckoutService
 
         $this->saveCommunityRuleAgreement($order, $communityRules, $count);
         $this->assertCheckoutRequirementsMet($order);
+        foreach ($waitlistSelections as $directionSelections) {
+            foreach ($directionSelections as $selection) {
+                $this->waitlist->joinFromCheckout(
+                    $order->getEventId(),
+                    $selection['sailing_id'],
+                    $order->getId(),
+                    $selection['attendee_ids'],
+                    $selection['preference'],
+                );
+            }
+        }
+        foreach ($previousSailingIds as $previousSailingId) {
+            $this->waitlist->processAvailableSeats($order->getEventId(), $previousSailingId);
+        }
     }
 
     public function assertCheckoutRequirementsMet(OrderDomainObject $order): void
@@ -304,7 +350,11 @@ class FerryCheckoutService
                                 ->whereIn('orders.payment_status', ['PAYMENT_RECEIVED', 'NO_PAYMENT_REQUIRED'])
                                 ->where(function ($refund) {
                                     $refund->whereNull('orders.refund_status')
-                                        ->orWhere('orders.refund_status', '!=', 'REFUNDED');
+                                        ->orWhere('orders.refund_status', '!=', 'REFUNDED')
+                                        ->orWhereExists(fn ($requests) => $requests->selectRaw('1')->from('order_refund_requests')
+                                            ->whereColumn('order_refund_requests.order_id', 'orders.id')
+                                            ->where('order_refund_requests.status', 'COMPLETED')
+                                            ->where('order_refund_requests.keeps_ferry_bookings', true));
                                 });
                         });
                 })
@@ -395,12 +445,15 @@ class FerryCheckoutService
 
     public function releaseInactiveBookings(int $eventId): void
     {
-        DB::table('attendee_ferry_bookings')
-            ->where('event_id', $eventId)
-            ->whereIn('status', self::BOOKING_ACTIVE)
-            ->whereIn('order_id', DB::table('orders')->select('id')->where(function ($query) {
+        DB::transaction(function () use ($eventId) {
+            DB::table('events')->where('id', $eventId)->lockForUpdate()->first() ?? abort(404);
+            $inactiveOrders = DB::table('orders')->select('id')->where(function ($query) {
                 $query->whereIn('status', ['CANCELLED', 'ABANDONED'])
-                    ->orWhere('refund_status', 'REFUNDED')
+                    ->orWhere(fn ($refunded) => $refunded->where('refund_status', 'REFUNDED')
+                        ->whereNotExists(fn ($requests) => $requests->selectRaw('1')->from('order_refund_requests')
+                            ->whereColumn('order_refund_requests.order_id', 'orders.id')
+                            ->where('order_refund_requests.status', 'COMPLETED')
+                            ->where('order_refund_requests.keeps_ferry_bookings', true)))
                     ->orWhere(function ($reserved) {
                         $reserved->where('status', 'RESERVED')
                             ->where(function ($expired) {
@@ -408,11 +461,46 @@ class FerryCheckoutService
                                     ->orWhere('reserved_until', '<=', now());
                             });
                     });
-            }))
-            ->update([
-                'status' => 'RELEASED',
-                'updated_at' => now(),
-            ]);
+            });
+            $releasedSailingIds = DB::table('attendee_ferry_bookings')
+                ->where('event_id', $eventId)
+                ->whereIn('status', self::BOOKING_ACTIVE)
+                ->whereIn('order_id', clone $inactiveOrders)
+                ->pluck('ferry_sailing_id')
+                ->map(fn ($id) => (int) $id)
+                ->unique()
+                ->sort()
+                ->values();
+            $cancelledWaitlistEntryIds = DB::table('ferry_waitlist_entries')
+                ->where('event_id', $eventId)
+                ->whereIn('order_id', clone $inactiveOrders)
+                ->whereIn('status', ['WAITING', 'OFFERED', 'EXPIRED_KEPT_FIRST', 'PAUSED'])
+                ->pluck('id');
+            $waitlistSailingIds = DB::table('ferry_waitlist_entries')
+                ->whereIn('id', $cancelledWaitlistEntryIds)
+                ->pluck('ferry_sailing_id')
+                ->map(fn ($id) => (int) $id);
+
+            DB::table('attendee_ferry_bookings')
+                ->where('event_id', $eventId)
+                ->whereIn('status', self::BOOKING_ACTIVE)
+                ->whereIn('order_id', clone $inactiveOrders)
+                ->update(['status' => 'RELEASED', 'updated_at' => now()]);
+
+            if ($cancelledWaitlistEntryIds->isNotEmpty()) {
+                DB::table('ferry_waitlist_offers')
+                    ->whereIn('ferry_waitlist_entry_id', $cancelledWaitlistEntryIds)
+                    ->where('status', 'OFFERED')
+                    ->update(['status' => 'RELEASED', 'updated_at' => now()]);
+                DB::table('ferry_waitlist_entries')
+                    ->whereIn('id', $cancelledWaitlistEntryIds)
+                    ->update(['status' => 'LEFT', 'updated_at' => now()]);
+            }
+
+            foreach ($releasedSailingIds->merge($waitlistSailingIds)->unique()->sort()->values() as $sailingId) {
+                $this->waitlist->processAvailableSeats($eventId, $sailingId);
+            }
+        });
     }
 
     private function saveCommunityRuleAgreement(OrderDomainObject $order, ?array $input, int $attendeeCount): void
@@ -518,12 +606,5 @@ class FerryCheckoutService
                 'event_ferry_piers.is_tbc as departure_pier_is_tbc',
                 'event_ferry_piers.short_description as departure_pier_short_description',
             ]);
-    }
-
-    private function remainingSeats(int $eventId, object $sailing): int
-    {
-        $booked = $this->bookings->count($eventId, (int) $sailing->id);
-
-        return max(0, (int) $sailing->capacity - (int) $sailing->staff_hold - $booked);
     }
 }

@@ -246,6 +246,7 @@ use HiEvents\Http\Actions\Ferry\CopyFerriesAction;
 use HiEvents\Http\Actions\Ferry\FerryBookingAction;
 use HiEvents\Http\Actions\Ferry\FerryPierAction;
 use HiEvents\Http\Actions\Ferry\FerrySailingAction;
+use HiEvents\Http\Actions\Ferry\Public\FerryWaitlistActionPublic;
 use HiEvents\Http\Actions\Images\CreateImageAction;
 use HiEvents\Http\Actions\Images\DeleteImageAction;
 use HiEvents\Http\Actions\LifecycleEmails\UnsubscribeFromLifecycleEmailsAction;
@@ -811,7 +812,9 @@ $router->middleware(['auth:api,sanctum'])->group(
         $router->get('/events/{event_id}/ferry/sailings/grouped', [FerrySailingAction::class, 'grouped']);
         $router->get('/events/{event_id}/ferry/sailings/{sailing_id}/bookings', [FerryBookingAction::class, 'index']);
         $router->get('/events/{event_id}/ferry/sailings/{sailing_id}/bookings/export', [FerryBookingAction::class, 'export']);
+        $router->get('/events/{event_id}/ferry/sailings/{sailing_id}/waitlist', [FerryBookingAction::class, 'waitlist']);
         $router->put('/events/{event_id}/ferry/bookings/{booking_id}/move', [FerryBookingAction::class, 'move']);
+        $router->put('/events/{event_id}/ferry/waitlist/{entry_id}', [FerryBookingAction::class, 'updateWaitlist']);
         $router->post('/events/{event_id}/ferry/sailings', [FerrySailingAction::class, 'create']);
         $router->get('/events/{event_id}/ferry/sailings/{sailing_id}', [FerrySailingAction::class, 'show']);
         $router->put('/events/{event_id}/ferry/sailings/{sailing_id}', [FerrySailingAction::class, 'update']);
@@ -1023,6 +1026,18 @@ $router->prefix('/public')->group(
 
         // Attendees
         $router->get('/events/{event_id}/attendees/{attendee_short_id}', GetAttendeeActionPublic::class);
+
+        // Ferry waitlist
+        $router->get('/events/{event_id}/ferry/waitlist-sailings', [FerryWaitlistActionPublic::class, 'sailings'])
+            ->middleware('throttle:60,1,public-ferry-waitlist-sailings');
+        $router->post('/events/{event_id}/ferry/sailings/{sailing_id}/waitlist', [FerryWaitlistActionPublic::class, 'join'])
+            ->middleware('throttle:10,1,public-ferry-waitlist');
+        $router->match(['get', 'post'], '/events/{event_id}/ferry/waitlist/{token}/leave', [FerryWaitlistActionPublic::class, 'leave'])
+            ->middleware('throttle:10,1,public-ferry-waitlist');
+        $router->match(['get', 'post'], '/events/{event_id}/ferry/waitlist/{token}/rejoin', [FerryWaitlistActionPublic::class, 'rejoin'])
+            ->middleware('throttle:10,1,public-ferry-waitlist');
+        $router->match(['get', 'post'], '/events/{event_id}/ferry/waitlist/{token}/confirm', [FerryWaitlistActionPublic::class, 'confirm'])
+            ->middleware('throttle:10,1,public-ferry-waitlist');
 
         // Waitlist
         $router->post('/events/{event_id}/waitlist', CreateWaitlistEntryActionPublic::class)

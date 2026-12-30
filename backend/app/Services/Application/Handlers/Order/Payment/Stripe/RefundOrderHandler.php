@@ -114,6 +114,13 @@ class RefundOrderHandler
 
         $this->validateRefundability($order);
 
+        if ($amount->toMinorUnit() > MoneyValue::fromFloat(
+            max(0, $order->getTotalGross() - $order->getTotalRefunded()),
+            $order->getCurrency(),
+        )->toMinorUnit()) {
+            throw new RefundNotPossibleException(__('The refund amount cannot exceed the amount available to refund.'));
+        }
+
         if ($refundOrderDTO->cancel_order) {
             $this->orderCancelService->cancelOrder($order);
         }
