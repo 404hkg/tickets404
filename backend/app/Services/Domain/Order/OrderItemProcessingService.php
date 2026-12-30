@@ -259,6 +259,9 @@ class OrderItemProcessingService
             'product_type' => $product->getProductType(),
             'product_id' => $product->getId(),
             'product_price_id' => $productPriceDetails->price_id,
+            'is_bundle' => $line->product->getProductPrices()
+                ->first(fn (ProductPriceDomainObject $price) => $price->getId() === $productPriceDetails->price_id)
+                ?->getIsBundle() ?? false,
             'quantity' => $productPriceDetails->quantity,
             'price_before_discount' => $priceBeforeDiscount,
             'total_before_additions' => Currency::round($itemTotalWithDiscount),

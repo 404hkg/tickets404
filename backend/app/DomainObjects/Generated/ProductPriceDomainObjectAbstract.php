@@ -25,6 +25,7 @@ abstract class ProductPriceDomainObjectAbstract extends \HiEvents\DomainObjects\
     final public const ORDER = 'order';
     final public const QUANTITY_AVAILABLE = 'quantity_available';
     final public const QUANTITY_APPLIES_TO = 'quantity_applies_to';
+    final public const IS_BUNDLE = 'is_bundle';
 
     protected int $id;
     protected int $product_id;
@@ -41,6 +42,7 @@ abstract class ProductPriceDomainObjectAbstract extends \HiEvents\DomainObjects\
     protected int $order = 1;
     protected ?int $quantity_available = null;
     protected string $quantity_applies_to = 'OCCURRENCE';
+    protected bool $is_bundle = false;
 
     public function toArray(): array
     {
@@ -60,6 +62,7 @@ abstract class ProductPriceDomainObjectAbstract extends \HiEvents\DomainObjects\
                     'order' => $this->order ?? null,
                     'quantity_available' => $this->quantity_available ?? null,
                     'quantity_applies_to' => $this->quantity_applies_to ?? null,
+                    'is_bundle' => $this->is_bundle ?? null,
                 ];
     }
 
@@ -226,5 +229,16 @@ abstract class ProductPriceDomainObjectAbstract extends \HiEvents\DomainObjects\
     public function getQuantityAppliesTo(): string
     {
         return $this->quantity_applies_to;
+    }
+
+    public function setIsBundle(bool $is_bundle): self
+    {
+        $this->is_bundle = $is_bundle;
+        return $this;
+    }
+
+    public function getIsBundle(): bool
+    {
+        return $this->is_bundle;
     }
 }

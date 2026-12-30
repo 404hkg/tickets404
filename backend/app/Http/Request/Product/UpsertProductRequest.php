@@ -30,6 +30,7 @@ class UpsertProductRequest extends BaseRequest
             'prices.*.sale_end_date' => 'date|nullable|after:prices.*.sale_start_date',
             'prices.*.initial_quantity_available' => [...RulesHelper::INTEGER, 'nullable', 'min:0'],
             'prices.*.is_hidden' => ['boolean'],
+            'prices.*.is_bundle' => ['boolean'],
             'prices.*.quantity_applies_to' => ['nullable', Rule::in(ProductQuantityAppliesTo::valuesArray())],
             'description' => 'string|nullable',
             'min_per_order' => [...RulesHelper::INTEGER, 'nullable'],

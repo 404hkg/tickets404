@@ -37,6 +37,7 @@ class CreateProductHandler
             ProductPriceDomainObjectAbstract::INITIAL_QUANTITY_AVAILABLE => $price->initial_quantity_available,
             ProductPriceDomainObjectAbstract::QUANTITY_APPLIES_TO => ($price->quantity_applies_to ?? ProductQuantityAppliesTo::defaultFor($productsData->product_type))->name,
             ProductPriceDomainObjectAbstract::IS_HIDDEN => $price->is_hidden,
+            ProductPriceDomainObjectAbstract::IS_BUNDLE => $price->is_bundle ?? false,
         ]));
 
         $category = $this->getProductCategoryService->getCategory(

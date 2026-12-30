@@ -28,6 +28,7 @@ abstract class OrderItemDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
     final public const PRODUCT_TYPE = 'product_type';
     final public const BAND_KEY = 'band_key';
     final public const FEE_PRICING_SNAPSHOT = 'fee_pricing_snapshot';
+    final public const IS_BUNDLE = 'is_bundle';
 
     protected int $id;
     protected int $order_id;
@@ -47,6 +48,7 @@ abstract class OrderItemDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
     protected string $product_type = 'TICKET';
     protected ?string $band_key = null;
     protected array|string|null $fee_pricing_snapshot = null;
+    protected bool $is_bundle = false;
 
     public function toArray(): array
     {
@@ -69,6 +71,7 @@ abstract class OrderItemDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
                     'product_type' => $this->product_type ?? null,
                     'band_key' => $this->band_key ?? null,
                     'fee_pricing_snapshot' => $this->fee_pricing_snapshot ?? null,
+                    'is_bundle' => $this->is_bundle ?? null,
                 ];
     }
 
@@ -268,5 +271,16 @@ abstract class OrderItemDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
     public function getFeePricingSnapshot(): array|string|null
     {
         return $this->fee_pricing_snapshot;
+    }
+
+    public function setIsBundle(bool $is_bundle): self
+    {
+        $this->is_bundle = $is_bundle;
+        return $this;
+    }
+
+    public function getIsBundle(): bool
+    {
+        return $this->is_bundle;
     }
 }
