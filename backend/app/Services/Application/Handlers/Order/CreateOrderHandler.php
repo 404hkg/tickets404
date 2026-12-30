@@ -102,6 +102,7 @@ class CreateOrderHandler
                 productsOrderDetails: $createOrderPublicDTO->products,
                 event: $event,
                 promoCode: $promoCode,
+                selectLowestPricePaymentProvider: true,
             );
 
             $this->seatClaimService->claimForOrderItems($order, $orderItems, enforceSelectionRules: true);

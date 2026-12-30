@@ -2,6 +2,7 @@
 
 namespace HiEvents\Http\Request\TaxOrFee;
 
+use HiEvents\DomainObjects\Enums\PaymentMethodFeeScope;
 use HiEvents\DomainObjects\Enums\TaxCalculationType;
 use HiEvents\DomainObjects\Enums\TaxType;
 use HiEvents\Http\Request\BaseRequest;
@@ -20,6 +21,7 @@ class CreateTaxOrFeeRequest extends BaseRequest
             'is_active' => 'required|boolean',
             'is_default' => 'required|boolean',
             'description' => 'nullable|string',
+            'payment_method_scope' => ['sometimes', Rule::enum(PaymentMethodFeeScope::class)],
         ];
     }
 }

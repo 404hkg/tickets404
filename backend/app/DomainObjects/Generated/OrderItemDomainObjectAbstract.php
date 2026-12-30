@@ -27,6 +27,7 @@ abstract class OrderItemDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
     final public const TAXES_AND_FEES_ROLLUP = 'taxes_and_fees_rollup';
     final public const PRODUCT_TYPE = 'product_type';
     final public const BAND_KEY = 'band_key';
+    final public const FEE_PRICING_SNAPSHOT = 'fee_pricing_snapshot';
 
     protected int $id;
     protected int $order_id;
@@ -45,6 +46,7 @@ abstract class OrderItemDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
     protected array|string|null $taxes_and_fees_rollup = null;
     protected string $product_type = 'TICKET';
     protected ?string $band_key = null;
+    protected array|string|null $fee_pricing_snapshot = null;
 
     public function toArray(): array
     {
@@ -66,6 +68,7 @@ abstract class OrderItemDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
                     'taxes_and_fees_rollup' => $this->taxes_and_fees_rollup ?? null,
                     'product_type' => $this->product_type ?? null,
                     'band_key' => $this->band_key ?? null,
+                    'fee_pricing_snapshot' => $this->fee_pricing_snapshot ?? null,
                 ];
     }
 
@@ -254,5 +257,16 @@ abstract class OrderItemDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
     public function getBandKey(): ?string
     {
         return $this->band_key;
+    }
+
+    public function setFeePricingSnapshot(array|string|null $fee_pricing_snapshot): self
+    {
+        $this->fee_pricing_snapshot = $fee_pricing_snapshot;
+        return $this;
+    }
+
+    public function getFeePricingSnapshot(): array|string|null
+    {
+        return $this->fee_pricing_snapshot;
     }
 }

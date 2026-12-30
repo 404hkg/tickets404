@@ -4,6 +4,7 @@ namespace HiEvents\Services\Domain\Product;
 
 use HiEvents\Constants;
 use HiEvents\DomainObjects\CapacityAssignmentDomainObject;
+use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\EventSeatMapBandProductDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrganizerConfigurationDomainObject;
@@ -36,6 +37,8 @@ class ProductFilterService
 
     private bool $applyPlatformFee = true;
 
+    private bool $selectLowestPricePaymentProvider = false;
+
     public function __construct(
         private readonly TaxAndFeeCalculationService $taxCalculationService,
         private readonly ProductPriceService $productPriceService,
@@ -57,6 +60,7 @@ class ProductFilterService
         ?int $eventOccurrenceId = null,
         bool $hideHiddenCategories = true,
         ?ProductFilterEventContextDTO $eventContext = null,
+        bool $selectLowestPricePaymentProvider = false,
     ): Collection {
         if ($productsCategories->isEmpty()) {
             return $productsCategories;
@@ -79,6 +83,7 @@ class ProductFilterService
             hideSoldOutProducts: $hideSoldOutProducts,
             eventOccurrenceId: $eventOccurrenceId,
             eventContext: $eventContext,
+            selectLowestPricePaymentProvider: $selectLowestPricePaymentProvider,
         );
 
         return $filteredCategories
@@ -101,12 +106,14 @@ class ProductFilterService
         bool $allowPastOccurrence = false,
         bool $applyPlatformFee = true,
         ?ProductFilterEventContextDTO $eventContext = null,
+        bool $selectLowestPricePaymentProvider = false,
     ): Collection {
         if ($products->isEmpty()) {
             return $products;
         }
 
         $this->applyPlatformFee = $applyPlatformFee;
+        $this->selectLowestPricePaymentProvider = $selectLowestPricePaymentProvider;
         $eventId = $products->first()->getEventId();
         $this->loadAccountConfiguration($eventId, $eventContext);
 
@@ -284,12 +291,15 @@ class ProductFilterService
 
     private function processProductPrice(ProductDomainObject $product, ProductPriceDomainObject $price): void
     {
+        $price->setPriceDisplayPaymentProvider(null);
+
         if (! $price->isFree()) {
             $taxAndFees = $this->taxAndFeeTotals($product, $price->getPrice());
 
             $price
                 ->setTaxTotal(Currency::round($taxAndFees->taxTotal))
-                ->setFeeTotal(Currency::round($taxAndFees->feeTotal));
+                ->setFeeTotal(Currency::round($taxAndFees->feeTotal))
+                ->setPriceDisplayPaymentProvider($taxAndFees->paymentProvider);
         }
 
         $price->setIsAvailable($this->getPriceAvailability($price, $product));
@@ -297,14 +307,59 @@ class ProductFilterService
 
     private function taxAndFeeTotals(ProductDomainObject $product, float $price): TaxCalculationResponse
     {
-        $taxAndFees = $this->taxCalculationService->calculateTaxAndFeesForProduct($product, $price);
+        if (! $this->selectLowestPricePaymentProvider) {
+            $taxAndFees = $this->taxCalculationService->calculateTaxAndFeesForProduct($product, $price);
+            $platformFee = $this->applyPlatformFee
+                ? $this->calculatePlatformFee($price + $taxAndFees->feeTotal + $taxAndFees->taxTotal)
+                : 0.0;
 
-        $platformFee = $this->applyPlatformFee
-            ? $this->calculatePlatformFee($price + $taxAndFees->feeTotal + $taxAndFees->taxTotal)
-            : 0.0;
+            if ($platformFee <= 0) {
+                return $taxAndFees;
+            }
+
+            $this->addPlatformFeeToProduct($product);
+
+            return new TaxCalculationResponse(
+                feeTotal: $taxAndFees->feeTotal + $platformFee,
+                taxTotal: $taxAndFees->taxTotal,
+                rollUp: $taxAndFees->rollUp,
+            );
+        }
+
+        $providers = collect($this->eventSettings?->getPaymentProviders() ?? [])
+            ->map(fn (string $provider) => PaymentProviders::tryFrom($provider))
+            ->filter()
+            ->values();
+        if ($providers->isEmpty()) {
+            $providers = collect([PaymentProviders::STRIPE]);
+        }
+
+        $candidates = $providers->map(function (PaymentProviders $provider) use ($product, $price) {
+            $taxAndFees = $this->taxCalculationService->calculateTaxAndFeesForProduct($product, $price, paymentProvider: $provider);
+            $platformFee = $this->applyPlatformFee
+                ? $this->calculatePlatformFee($price + $taxAndFees->feeTotal + $taxAndFees->taxTotal)
+                : 0.0;
+
+            return [
+                'taxes_and_fees' => $taxAndFees,
+                'platform_fee' => $platformFee,
+                'total' => $price + $taxAndFees->feeTotal + $taxAndFees->taxTotal + $platformFee,
+                'provider' => $provider,
+            ];
+        });
+
+        $candidate = $candidates->sortBy('total')->first();
+        $taxAndFees = $candidate['taxes_and_fees'];
+        $platformFee = $candidate['platform_fee'];
+        $provider = $candidate['provider'];
 
         if ($platformFee <= 0) {
-            return $taxAndFees;
+            return new TaxCalculationResponse(
+                feeTotal: $taxAndFees->feeTotal,
+                taxTotal: $taxAndFees->taxTotal,
+                rollUp: $taxAndFees->rollUp,
+                paymentProvider: $provider,
+            );
         }
 
         $this->addPlatformFeeToProduct($product);
@@ -313,6 +368,7 @@ class ProductFilterService
             feeTotal: $taxAndFees->feeTotal + $platformFee,
             taxTotal: $taxAndFees->taxTotal,
             rollUp: $taxAndFees->rollUp,
+            paymentProvider: $provider,
         );
     }
 

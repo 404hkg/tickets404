@@ -3,7 +3,7 @@ import {NumberInput, Radio, SegmentedControl, Switch, Textarea, TextInput} from 
 import {IconCash, IconReceiptTax} from "@tabler/icons-react";
 import {t} from "@lingui/macro";
 import {useId} from "react";
-import {TaxAndFee, TaxAndFeeCalculationType, TaxAndFeeType} from "../../../types.ts";
+import {PaymentMethodFeeScope, TaxAndFee, TaxAndFeeCalculationType, TaxAndFeeType} from "../../../types.ts";
 import classes from "./TaxAndFeeForm.module.scss";
 
 const EXAMPLE_PRICE = 50;
@@ -108,6 +108,20 @@ export const TaxAndFeeForm = ({form}: { form: UseFormReturnType<TaxAndFee> }) =>
                 autosize
                 minRows={2}
             />
+
+            {!isTax && (
+                <SegmentedControl
+                    value={form.values.payment_method_scope ?? PaymentMethodFeeScope.All}
+                    onChange={(value) => form.setFieldValue('payment_method_scope', value as PaymentMethodFeeScope)}
+                    data={[
+                        {value: PaymentMethodFeeScope.All, label: t`All payment methods`},
+                        {value: PaymentMethodFeeScope.StripeOnly, label: t`Card only`},
+                        {value: PaymentMethodFeeScope.OfflineOnly, label: t`Offline only`},
+                    ]}
+                    aria-label={t`Payment method scope`}
+                    fullWidth
+                />
+            )}
 
             <div className={classes.defaultToggle}>
                 <label className={classes.defaultText} htmlFor={defaultSwitchId}>

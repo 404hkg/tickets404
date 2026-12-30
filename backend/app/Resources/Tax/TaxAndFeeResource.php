@@ -22,6 +22,7 @@ class TaxAndFeeResource extends BaseResource
             'is_active' => $this->getIsActive(),
             'is_default' => $this->getIsDefault(),
             'type' => $this->getType(),
+            'payment_method_scope' => $this->getPaymentMethodScope(),
         ];
     }
 }

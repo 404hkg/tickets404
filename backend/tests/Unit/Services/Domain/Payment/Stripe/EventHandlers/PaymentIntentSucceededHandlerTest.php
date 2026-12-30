@@ -174,6 +174,26 @@ class PaymentIntentSucceededHandlerTest extends TestCase
         $this->assertFerryPaymentRefunded(false);
     }
 
+    public function test_card_payment_with_an_outdated_order_amount_is_refunded_before_fulfilment(): void
+    {
+        $order = (new OrderDomainObject)->setShortId('o_test')->setId(1)
+            ->setEventId(1)->setStatus(OrderStatus::RESERVED->name)
+            ->setPaymentStatus(OrderPaymentStatus::AWAITING_PAYMENT->name)
+            ->setReservedUntil(now()->addHour()->toDateTimeString())
+            ->setCurrency('EUR')->setTotalGross(20)->setOrderItems(collect());
+        $this->givenStripePaymentFor($order);
+        $this->ferryCheckoutService->shouldReceive('hasBookings')->with(1)->andReturnFalse();
+        $this->orderRepository->shouldNotReceive('updateFromArray');
+
+        try {
+            $this->handler->handleEvent($this->paymentIntent(1000));
+            $this->fail('Expected refund for an intent created at the previous order amount');
+        } catch (CannotAcceptPaymentException) {
+        }
+
+        $this->assertSame([1], $this->refundLog->orderIds);
+    }
+
     private function assertFerryPaymentRefunded(bool $stale): void
     {
         $order = (new OrderDomainObject)->setShortId('o_test')->setId(1)
@@ -183,16 +203,18 @@ class PaymentIntentSucceededHandlerTest extends TestCase
             ->setCurrency('EUR')->setTotalGross(20)->setOrderItems(collect());
         $this->givenStripePaymentFor($order);
         $this->ferryCheckoutService->shouldReceive('hasBookings')->with(1)->andReturnTrue();
-        $expectation = $this->ferryCheckoutService->shouldReceive('assertCheckoutRequirementsMet')->once()->with($order);
         if ($stale) {
-            $expectation->andThrow(ValidationException::withMessages(['ferry_sailings' => 'Changed']));
+            $this->ferryCheckoutService->shouldReceive('assertCheckoutRequirementsMet')
+                ->once()
+                ->with($order)
+                ->andThrow(ValidationException::withMessages(['ferry_sailings' => 'Changed']));
+        } else {
+            $this->ferryCheckoutService->shouldNotReceive('assertCheckoutRequirementsMet');
         }
         $this->orderRepository->shouldNotReceive('updateFromArray');
 
         try {
-            $this->handler->handleEvent(PaymentIntent::constructFrom([
-                'id' => 'pi_test', 'amount_received' => 1000, 'currency' => 'eur',
-            ]));
+            $this->handler->handleEvent($this->paymentIntent($stale ? 2000 : 1000));
             $this->fail('Expected refund');
         } catch (CannotAcceptPaymentException) {
         }
@@ -544,6 +566,15 @@ class PaymentIntentSucceededHandlerTest extends TestCase
 
         $this->stripePaymentsRepository->shouldReceive('loadRelation')->andReturnSelf();
         $this->stripePaymentsRepository->shouldReceive('findFirstWhere')->andReturn($stripePayment);
+    }
+
+    private function paymentIntent(int $amountReceived = 1000): PaymentIntent
+    {
+        return PaymentIntent::constructFrom([
+            'id' => 'pi_test',
+            'amount_received' => $amountReceived,
+            'currency' => 'eur',
+        ]);
     }
 
     private function assertLatePaymentRefundedAndRejected(string $orderStatus): void

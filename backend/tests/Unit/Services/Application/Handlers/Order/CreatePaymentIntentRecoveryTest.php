@@ -4,20 +4,26 @@ namespace Tests\Unit\Services\Application\Handlers\Order;
 
 use HiEvents\DomainObjects\AccountDomainObject;
 use HiEvents\DomainObjects\Enums\OrderCheckoutAccess;
+use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\EventDomainObject;
+use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\DomainObjects\StripePaymentDomainObject;
+use HiEvents\Exceptions\UnauthorizedException;
 use HiEvents\Repository\Interfaces\AccountRepositoryInterface;
+use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use HiEvents\Repository\Interfaces\StripeCustomerRepositoryInterface;
 use HiEvents\Repository\Interfaces\StripePaymentsRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\Payment\Stripe\CreatePaymentIntentHandler;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
+use HiEvents\Services\Domain\Ferry\FerryPaymentIntentCancellationService;
 use HiEvents\Services\Domain\Order\OrderApplicationFeeCalculationService;
+use HiEvents\Services\Domain\Order\OrderPaymentMethodPricingService;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\CreatePaymentIntentResponseDTO;
 use HiEvents\Services\Domain\Payment\Stripe\StripePaymentIntentCreationService;
@@ -50,6 +56,48 @@ class CreatePaymentIntentRecoveryTest extends TestCase
 
         $this->assertSame('pi_old', $result->paymentIntentId);
         $this->assertSame('old_secret', $result->clientSecret);
+    }
+
+    public function test_rejects_stripe_intent_creation_when_event_only_enables_offline_payments(): void
+    {
+        DB::shouldReceive('transaction')->once()->andReturnUsing(fn ($callback) => $callback());
+
+        $order = (new OrderDomainObject)->setId(1)->setEventId(2)->setShortId('ord_test')
+            ->setStatus(OrderStatus::RESERVED->name)->setReservedUntil(now()->addHour()->toDateTimeString());
+        $orders = Mockery::mock(OrderRepositoryInterface::class);
+        $orders->shouldReceive('loadRelation')->andReturnSelf();
+        $orders->shouldReceive('findByShortId')->with('ord_test')->andReturn($order);
+        $access = Mockery::mock(OrderCheckoutAccessService::class);
+        $access->shouldReceive('resolve')->with($order)->andReturn(OrderCheckoutAccess::OWNER);
+        $locks = Mockery::mock(TransactionLockService::class);
+        $locks->shouldReceive('lockOrder')->once()->with('ord_test');
+        $eventSettings = Mockery::mock(EventSettingsRepositoryInterface::class);
+        $eventSettings->shouldReceive('findFirstWhere')->with(['event_id' => 2])
+            ->andReturn((new EventSettingDomainObject)->setPaymentProviders([PaymentProviders::OFFLINE->value]));
+        $pricing = Mockery::mock(OrderPaymentMethodPricingService::class);
+        $pricing->shouldNotReceive('reprice');
+        $paymentIntents = Mockery::mock(StripePaymentIntentCreationService::class);
+        $paymentIntents->shouldNotReceive('createPaymentIntentWithClient');
+
+        $handler = new CreatePaymentIntentHandler(
+            orderRepository: $orders,
+            stripePaymentService: $paymentIntents,
+            checkoutAccessService: $access,
+            stripePaymentsRepository: Mockery::mock(StripePaymentsRepositoryInterface::class),
+            accountRepository: Mockery::mock(AccountRepositoryInterface::class),
+            organizerRepository: Mockery::mock(OrganizerRepositoryInterface::class),
+            stripeClientFactory: Mockery::mock(StripeClientFactory::class),
+            stripeConfigurationService: Mockery::mock(StripeConfigurationService::class),
+            ferryCheckoutService: Mockery::mock(FerryCheckoutService::class),
+            transactionLockService: $locks,
+            pricingService: $pricing,
+            paymentIntentCancellationService: Mockery::mock(FerryPaymentIntentCancellationService::class),
+            eventSettingsRepository: $eventSettings,
+        );
+
+        $this->expectException(UnauthorizedException::class);
+
+        $handler->handle('ord_test');
     }
 
     private function handleExistingIntent(string $status): CreatePaymentIntentResponseDTO
@@ -96,6 +144,11 @@ class CreatePaymentIntentRecoveryTest extends TestCase
             Mockery::mock(DatabaseManager::class),
             Mockery::mock(OrderApplicationFeeCalculationService::class),
         ])->makePartial();
+        $pricing = Mockery::mock(OrderPaymentMethodPricingService::class);
+        $pricing->shouldReceive('reprice')->once()->with($order, PaymentProviders::STRIPE)->andReturnFalse();
+        $eventSettings = Mockery::mock(EventSettingsRepositoryInterface::class);
+        $eventSettings->shouldReceive('findFirstWhere')->with(['event_id' => 2])
+            ->andReturn((new EventSettingDomainObject)->setPaymentProviders([PaymentProviders::STRIPE->value]));
         $payments = Mockery::mock(StripePaymentsRepositoryInterface::class);
         if ($status === PaymentIntent::STATUS_CANCELED) {
             $payments->shouldReceive('deleteById')->once()->with(3)->andReturnTrue();
@@ -110,7 +163,8 @@ class CreatePaymentIntentRecoveryTest extends TestCase
 
         return (new CreatePaymentIntentHandler(
             $orders, $stripeService, $access, $payments, $accounts, $organizers,
-            $factory, $configuration, $ferries, $locks,
+            $factory, $configuration, $ferries, $locks, $pricing,
+            Mockery::mock(FerryPaymentIntentCancellationService::class), $eventSettings,
         ))->handle('ord_test');
     }
 }
