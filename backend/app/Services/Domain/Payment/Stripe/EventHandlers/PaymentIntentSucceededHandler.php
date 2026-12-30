@@ -142,6 +142,9 @@ class PaymentIntentSucceededHandler
             }
 
             $stripePayment = $this->findStripePayment($paymentIntent);
+            if ($stripePayment === null) {
+                return null;
+            }
 
             if ($this->isAlreadyPaidByStripe($stripePayment)) {
                 if ($this->isAnotherPaymentForAPaidOrder($stripePayment)) {
@@ -162,13 +165,16 @@ class PaymentIntentSucceededHandler
             $this->validatePaymentAndOrderStatus($stripePayment);
 
             $order = $stripePayment->getOrder();
+            if ($paymentIntent->amount_received !== MoneyValue::fromFloat($order->getTotalGross(), $order->getCurrency())->toMinorUnit()
+                || strtolower($paymentIntent->currency) !== strtolower($order->getCurrency())) {
+                $this->rejectForRefund($stripePayment, __('Payment was successful, but the payment amount did not match the order. Order: :id', [
+                    'id' => $order->getId(),
+                ]));
+            }
+
             if ($this->ferryCheckoutService->hasBookings($order->getId())) {
                 try {
                     $this->ferryCheckoutService->assertCheckoutRequirementsMet($order);
-                    if ($paymentIntent->amount_received !== MoneyValue::fromFloat($order->getTotalGross(), $order->getCurrency())->toMinorUnit()
-                        || strtolower($paymentIntent->currency) !== strtolower($order->getCurrency())) {
-                        throw ValidationException::withMessages(['order' => __('The payment amount has changed.')]);
-                    }
                 } catch (ValidationException) {
                     $this->rejectForRefund($stripePayment, __('Payment was successful, but the ferry booking is no longer valid. Order: :id', [
                         'id' => $order->getId(),

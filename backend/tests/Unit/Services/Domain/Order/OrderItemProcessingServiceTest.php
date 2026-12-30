@@ -2,16 +2,20 @@
 
 namespace Tests\Unit\Services\Domain\Order;
 
+use HiEvents\DomainObjects\Enums\PaymentMethodFeeScope;
+use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\Enums\ProductPriceType;
 use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\Enums\PromoCodeDiscountAppliesToEnum;
 use HiEvents\DomainObjects\Enums\PromoCodeDiscountTypeEnum;
 use HiEvents\DomainObjects\EventDomainObject;
+use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\DomainObjects\PromoCodeDomainObject;
+use HiEvents\DomainObjects\TaxAndFeesDomainObject;
 use HiEvents\Enterprise\Seating\Services\Domain\EventSeatMapLookupService;
 use HiEvents\Enterprise\Seating\Services\Domain\SeatedProductLookupService;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
@@ -123,16 +127,55 @@ class OrderItemProcessingServiceTest extends TestCase
         $this->assertEquals(100.00, $second['total_before_additions']);
     }
 
-    private function processOrder(?PromoCodeDomainObject $promoCode, array $lines = [[10, 2], [20, 4]])
+    public function test_public_order_starts_with_the_lowest_enabled_provider_total(): void
     {
+        $fees = [
+            (new TaxAndFeesDomainObject)
+                ->setName('Card fee')
+                ->setType('FEE')
+                ->setCalculationType('FIXED')
+                ->setRate(10)
+                ->setPaymentMethodScope(PaymentMethodFeeScope::STRIPE_ONLY->value),
+            (new TaxAndFeesDomainObject)
+                ->setName('Offline fee')
+                ->setType('FEE')
+                ->setCalculationType('FIXED')
+                ->setRate(2)
+                ->setPaymentMethodScope(PaymentMethodFeeScope::OFFLINE_ONLY->value),
+        ];
+
+        $this->processOrder(
+            promoCode: null,
+            lines: [[10, 1]],
+            paymentProviders: [PaymentProviders::STRIPE->value, PaymentProviders::OFFLINE->value],
+            selectLowestPricePaymentProvider: true,
+            scopedFees: $fees,
+        );
+
+        [$item] = $this->capturedOrderItems;
+        $this->assertSame(2.0, $item['total_service_fee']);
+        $this->assertSame(5.2, $item['total_tax']);
+        $this->assertSame(57.2, $item['total_gross']);
+    }
+
+    private function processOrder(
+        ?PromoCodeDomainObject $promoCode,
+        array $lines = [[10, 2], [20, 4]],
+        ?array $paymentProviders = null,
+        bool $selectLowestPricePaymentProvider = false,
+        array $scopedFees = [],
+    ) {
         $event = (new EventDomainObject)
             ->setId(1)
             ->setCurrency('USD');
+        if ($paymentProviders !== null) {
+            $event->setEventSettings((new EventSettingDomainObject)->setPaymentProviders($paymentProviders));
+        }
 
         $order = (new OrderDomainObject)->setId(99);
 
         $products = [
-            10 => $this->createProduct(10, 50.00),
+            10 => $this->createProduct(10, 50.00, $scopedFees),
             20 => $this->createProduct(20, 25.00),
         ];
 
@@ -151,11 +194,20 @@ class OrderItemProcessingServiceTest extends TestCase
 
         $taxCalculationService = Mockery::mock(TaxAndFeeCalculationService::class);
         $taxCalculationService->shouldReceive('calculateTaxAndFeesForProduct')
-            ->andReturnUsing(static fn ($product, float $price, int $quantity) => new TaxCalculationResponse(
-                feeTotal: 0.0,
-                taxTotal: round($price * 0.10 * $quantity, 2),
-                rollUp: [],
-            ));
+            ->andReturnUsing(static function ($product, float $price, int $quantity, ?PaymentProviders $paymentProvider = null): TaxCalculationResponse {
+                $feePerQuantity = match ($paymentProvider) {
+                    PaymentProviders::STRIPE => 10.0 * $quantity,
+                    PaymentProviders::OFFLINE => 2.0 * $quantity,
+                    default => 0.0,
+                };
+                $taxBasePerUnit = $price + ($feePerQuantity / $quantity);
+
+                return new TaxCalculationResponse(
+                    feeTotal: $feePerQuantity,
+                    taxTotal: round($taxBasePerUnit * 0.10 * $quantity, 2),
+                    rollUp: [],
+                );
+            });
 
         $seatedProductLookup = Mockery::mock(SeatedProductLookupService::class);
         $seatedProductLookup->shouldReceive('priceAdjustmentFor')->andReturn(0);
@@ -167,6 +219,9 @@ class OrderItemProcessingServiceTest extends TestCase
         $eventRepository->shouldReceive('loadRelation')->andReturnSelf();
         $eventRepository->shouldReceive('findById')->andReturn($event);
 
+        $platformFeeService = Mockery::mock(OrderPlatformFeePassThroughService::class);
+        $platformFeeService->shouldReceive('calculatePlatformFeeFromSnapshot')->andReturn(0);
+
         $service = new OrderItemProcessingService(
             orderRepository: $orderRepository,
             productRepository: $productRepository,
@@ -174,7 +229,7 @@ class OrderItemProcessingServiceTest extends TestCase
             productPriceService: new ProductPriceService(
                 Mockery::mock(ProductPriceOccurrenceOverrideRepositoryInterface::class)
             ),
-            platformFeeService: Mockery::mock(OrderPlatformFeePassThroughService::class),
+            platformFeeService: $platformFeeService,
             eventRepository: $eventRepository,
             orderDiscountAllocationService: new OrderDiscountAllocationService,
             seatedProductLookup: $seatedProductLookup,
@@ -192,16 +247,18 @@ class OrderItemProcessingServiceTest extends TestCase
             )),
             event: $event,
             promoCode: $promoCode,
+            selectLowestPricePaymentProvider: $selectLowestPricePaymentProvider,
         );
     }
 
-    private function createProduct(int $id, float $price): ProductDomainObject
+    private function createProduct(int $id, float $price, array $fees = []): ProductDomainObject
     {
         return (new ProductDomainObject)
             ->setId($id)
             ->setType(ProductPriceType::PAID->name)
             ->setProductType(ProductType::TICKET->name)
             ->setTitle('Product '.$id)
+            ->setTaxAndFees(collect($fees))
             ->setProductPrices(collect([
                 (new ProductPriceDomainObject)
                     ->setId($id * 10)

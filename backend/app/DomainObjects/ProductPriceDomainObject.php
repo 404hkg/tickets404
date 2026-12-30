@@ -3,6 +3,7 @@
 namespace HiEvents\DomainObjects;
 
 use Carbon\Carbon;
+use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\Enums\ProductQuantityAppliesTo;
 use HiEvents\Helper\Currency;
 use LogicException;
@@ -18,6 +19,8 @@ class ProductPriceDomainObject extends Generated\ProductPriceDomainObjectAbstrac
     private ?float $taxTotal = null;
 
     private ?float $feeTotal = null;
+
+    private ?PaymentProviders $priceDisplayPaymentProvider = null;
 
     private ?bool $isAvailable = null;
 
@@ -78,6 +81,18 @@ class ProductPriceDomainObject extends Generated\ProductPriceDomainObjectAbstrac
     public function getFeeTotal(): ?float
     {
         return $this->feeTotal ?? null;
+    }
+
+    public function getPriceDisplayPaymentProvider(): ?PaymentProviders
+    {
+        return $this->priceDisplayPaymentProvider;
+    }
+
+    public function setPriceDisplayPaymentProvider(?PaymentProviders $paymentProvider): self
+    {
+        $this->priceDisplayPaymentProvider = $paymentProvider;
+
+        return $this;
     }
 
     public function getPriceIncludingTaxAndServiceFee(): float

@@ -29,7 +29,13 @@ export const StripePaymentMethod = ({enabled, setSubmitHandler}: StripePaymentMe
     } = useCreateStripePaymentIntent(eventId, orderShortId);
     const [stripePromise, setStripePromise] = useState<Promise<Stripe | null>>();
     const {data: event} = useGetEventPublic(eventId);
-    const {data: order} = useGetOrderPublic(eventId, orderShortId, ['event']);
+    const {data: order, refetch: refetchOrder} = useGetOrderPublic(eventId, orderShortId, ['event']);
+
+    useEffect(() => {
+        if (stripeData?.client_secret) {
+            void refetchOrder();
+        }
+    }, [stripeData?.client_secret, refetchOrder]);
 
     useEffect(() => {
         if (!stripeData?.client_secret || !stripeData?.public_key) {

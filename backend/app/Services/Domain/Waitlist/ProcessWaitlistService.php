@@ -307,6 +307,7 @@ class ProcessWaitlistService
             productsOrderDetails: $orderDetails,
             event: $event,
             promoCode: null,
+            selectLowestPricePaymentProvider: true,
         );
 
         return $this->orderManagementService->updateOrderTotals(

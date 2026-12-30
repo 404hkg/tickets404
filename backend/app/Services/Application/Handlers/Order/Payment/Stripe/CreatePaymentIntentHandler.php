@@ -6,7 +6,9 @@ use Brick\Math\Exception\MathException;
 use Brick\Math\Exception\NumberFormatException;
 use Brick\Math\Exception\RoundingNecessaryException;
 use Brick\Money\Exception\UnknownCurrencyException;
+use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\EventDomainObject;
+use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\Generated\StripePaymentDomainObjectAbstract;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\OrganizerConfigurationDomainObject;
@@ -19,10 +21,13 @@ use HiEvents\Exceptions\Stripe\CreatePaymentIntentFailedException;
 use HiEvents\Exceptions\UnauthorizedException;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\AccountRepositoryInterface;
+use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use HiEvents\Repository\Interfaces\StripePaymentsRepositoryInterface;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
+use HiEvents\Services\Domain\Ferry\FerryPaymentIntentCancellationService;
+use HiEvents\Services\Domain\Order\OrderPaymentMethodPricingService;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\CreatePaymentIntentRequestDTO;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\CreatePaymentIntentResponseDTO;
@@ -49,6 +54,9 @@ readonly class CreatePaymentIntentHandler
         private StripeConfigurationService $stripeConfigurationService,
         private FerryCheckoutService $ferryCheckoutService,
         private TransactionLockService $transactionLockService,
+        private OrderPaymentMethodPricingService $pricingService,
+        private FerryPaymentIntentCancellationService $paymentIntentCancellationService,
+        private EventSettingsRepositoryInterface $eventSettingsRepository,
     ) {}
 
     /**
@@ -85,9 +93,31 @@ readonly class CreatePaymentIntentHandler
             throw new ResourceConflictException(__('Sorry, is expired or not in a valid state.'));
         }
 
-        $this->ferryCheckoutService->assertCheckoutRequirementsMet($order);
+        /** @var EventSettingDomainObject|null $eventSettings */
+        $eventSettings = $this->eventSettingsRepository->findFirstWhere([
+            'event_id' => $order->getEventId(),
+        ]);
+        if (! in_array(PaymentProviders::STRIPE->value, $eventSettings?->getPaymentProviders() ?? [], true)) {
+            throw new UnauthorizedException(__('Stripe payments are not enabled for this event.'));
+        }
 
         $event = $order->getEvent();
+        $existingPayment = $order->getStripePayment();
+        $pricingChanged = $this->pricingService->reprice($order, PaymentProviders::STRIPE);
+
+        if ($pricingChanged && $existingPayment !== null) {
+            $this->paymentIntentCancellationService->cancelForOrder($order->getId());
+        }
+
+        if ($pricingChanged) {
+            $order = $this->orderRepository
+                ->loadRelation(new Relationship(OrderItemDomainObject::class))
+                ->findById($order->getId())
+                ->setStripePayment(null);
+        }
+        $order->setEvent($event);
+
+        $this->ferryCheckoutService->assertCheckoutRequirementsMet($order);
 
         $organizer = $this->organizerRepository
             ->loadRelation(OrganizerStripePlatformDomainObject::class)

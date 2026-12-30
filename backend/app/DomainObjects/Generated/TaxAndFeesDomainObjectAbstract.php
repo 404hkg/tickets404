@@ -22,6 +22,7 @@ abstract class TaxAndFeesDomainObjectAbstract extends \HiEvents\DomainObjects\Ab
     final public const ACCOUNT_ID = 'account_id';
     final public const IS_DEFAULT = 'is_default';
     final public const TYPE = 'type';
+    final public const PAYMENT_METHOD_SCOPE = 'payment_method_scope';
 
     protected int $id;
     protected string $name;
@@ -35,6 +36,7 @@ abstract class TaxAndFeesDomainObjectAbstract extends \HiEvents\DomainObjects\Ab
     protected int $account_id;
     protected bool $is_default = false;
     protected string $type;
+    protected string $payment_method_scope = 'ALL';
 
     public function toArray(): array
     {
@@ -51,6 +53,7 @@ abstract class TaxAndFeesDomainObjectAbstract extends \HiEvents\DomainObjects\Ab
                     'account_id' => $this->account_id ?? null,
                     'is_default' => $this->is_default ?? null,
                     'type' => $this->type ?? null,
+                    'payment_method_scope' => $this->payment_method_scope ?? null,
                 ];
     }
 
@@ -184,5 +187,16 @@ abstract class TaxAndFeesDomainObjectAbstract extends \HiEvents\DomainObjects\Ab
     public function getType(): string
     {
         return $this->type;
+    }
+
+    public function setPaymentMethodScope(string $payment_method_scope): self
+    {
+        $this->payment_method_scope = $payment_method_scope;
+        return $this;
+    }
+
+    public function getPaymentMethodScope(): string
+    {
+        return $this->payment_method_scope;
     }
 }

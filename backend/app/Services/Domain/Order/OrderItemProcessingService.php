@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Domain\Order;
 
+use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\Enums\TaxCalculationType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
@@ -37,6 +38,8 @@ class OrderItemProcessingService
 
     private ?EventSettingDomainObject $eventSettings = null;
 
+    private ?array $platformFeeSnapshot = null;
+
     public function __construct(
         private readonly OrderRepositoryInterface $orderRepository,
         private readonly ProductRepositoryInterface $productRepository,
@@ -60,10 +63,9 @@ class OrderItemProcessingService
         ?PromoCodeDomainObject $promoCode,
         bool $allowClientPrices = false,
         bool $applyPlatformFee = true,
+        bool $selectLowestPricePaymentProvider = false,
     ): Collection {
-        if ($applyPlatformFee) {
-            $this->loadPlatformFeeConfiguration($event->getId());
-        }
+        $this->loadPlatformFeeConfiguration($event->getId(), $applyPlatformFee);
 
         $pricingLines = $this->buildPricingLines($productsOrderDetails, $event, $promoCode, $allowClientPrices);
 
@@ -71,9 +73,13 @@ class OrderItemProcessingService
             $pricingLines = $this->applyOrderLevelDiscount($pricingLines, $promoCode, $event->getCurrency());
         }
 
+        $paymentProvider = $selectLowestPricePaymentProvider
+            ? $this->lowestPricePaymentProvider($pricingLines)
+            : null;
+
         return $pricingLines->map(fn (OrderItemPricingLineDTO $line) => new ProcessedOrderItemDTO(
             order_item: $this->orderRepository->addOrderItem(
-                $this->calculateOrderItemData($line, $order, $event->getCurrency())
+                $this->calculateOrderItemData($line, $order, $event->getCurrency(), $paymentProvider)
             ),
             seat_uids: $line->product_price->seat_uids,
         ));
@@ -183,7 +189,7 @@ class OrderItemProcessingService
             ->values();
     }
 
-    private function loadPlatformFeeConfiguration(int $eventId): void
+    private function loadPlatformFeeConfiguration(int $eventId, bool $applyPlatformFee): void
     {
         $event = $this->eventRepository
             ->loadRelation(EventSettingDomainObject::class)
@@ -200,13 +206,23 @@ class OrderItemProcessingService
             ->findById($eventId);
 
         $this->eventSettings = $event->getEventSettings();
-        $this->organizerConfiguration = $event->getOrganizer()?->getOrganizerConfiguration();
+        $this->organizerConfiguration = $applyPlatformFee
+            ? $event->getOrganizer()?->getOrganizerConfiguration()
+            : null;
+        $this->platformFeeSnapshot = $this->organizerConfiguration !== null && $this->eventSettings !== null
+            ? $this->platformFeeService->getPassThroughSnapshot(
+                $this->organizerConfiguration,
+                $this->eventSettings,
+                $event->getCurrency(),
+            )
+            : null;
     }
 
     private function calculateOrderItemData(
         OrderItemPricingLineDTO $line,
         OrderDomainObject $order,
         string $currency,
+        ?PaymentProviders $paymentProvider,
     ): array {
         $product = $line->product;
         $productPriceDetails = $line->product_price;
@@ -219,7 +235,8 @@ class OrderItemProcessingService
         $taxesAndFees = $this->taxCalculationService->calculateTaxAndFeesForProduct(
             product: $product,
             price: $priceWithDiscount,
-            quantity: $productPriceDetails->quantity
+            quantity: $productPriceDetails->quantity,
+            paymentProvider: $paymentProvider,
         );
 
         $totalTax = $taxesAndFees->taxTotal;
@@ -229,7 +246,6 @@ class OrderItemProcessingService
         $platformFee = $this->calculatePlatformFee(
             $itemTotalWithDiscount + $taxesAndFees->feeTotal + $taxesAndFees->taxTotal,
             $productPriceDetails->quantity,
-            $currency
         );
 
         if ($platformFee > 0) {
@@ -253,6 +269,11 @@ class OrderItemProcessingService
             'total_service_fee' => $totalFee,
             'total_gross' => $totalGross,
             'taxes_and_fees_rollup' => $rollUp,
+            'fee_pricing_snapshot' => [
+                'fees' => $this->pricingRules($product->getFees()?->all() ?? [], true),
+                'taxes' => $this->pricingRules($product->getTaxRates()?->all() ?? [], false),
+                'platform_fee' => $this->platformFeeSnapshot,
+            ],
             'event_occurrence_id' => $eventOccurrenceId,
             'band_key' => $productPriceDetails->band_key,
         ];
@@ -273,19 +294,9 @@ class OrderItemProcessingService
         );
     }
 
-    private function calculatePlatformFee(float $total, int $quantity, string $currency): float
+    private function calculatePlatformFee(float $total, int $quantity): float
     {
-        if ($this->organizerConfiguration === null || $this->eventSettings === null) {
-            return 0.0;
-        }
-
-        return $this->platformFeeService->calculatePlatformFee(
-            $this->organizerConfiguration,
-            $this->eventSettings,
-            $total,
-            $quantity,
-            $currency,
-        );
+        return $this->platformFeeService->calculatePlatformFeeFromSnapshot($this->platformFeeSnapshot, $total, $quantity);
     }
 
     private function addPlatformFeeToRollup(array $rollUp, float $platformFee): array
@@ -299,6 +310,52 @@ class OrderItemProcessingService
         ];
 
         return $rollUp;
+    }
+
+    private function pricingRules(array $rules, bool $fee): array
+    {
+        return array_map(
+            static fn ($rule) => array_filter([
+                'name' => $rule->getName(),
+                'rate' => $rule->getRate(),
+                'type' => $rule->getCalculationType(),
+                'payment_method_scope' => $fee ? $rule->getPaymentMethodFeeScope()->value : null,
+            ], static fn ($value) => $value !== null),
+            $rules,
+        );
+    }
+
+    private function lowestPricePaymentProvider(Collection $pricingLines): PaymentProviders
+    {
+        $providers = collect($this->eventSettings?->getPaymentProviders() ?? [])
+            ->map(fn (string $provider) => PaymentProviders::tryFrom($provider))
+            ->filter()
+            ->values();
+
+        if ($providers->isEmpty()) {
+            $providers = collect([PaymentProviders::STRIPE]);
+        }
+
+        return $providers
+            ->map(function (PaymentProviders $provider) use ($pricingLines) {
+                $total = 0.0;
+                foreach ($pricingLines as $line) {
+                    $price = $line->prices->price;
+                    $quantity = $line->product_price->quantity;
+                    $taxesAndFees = $this->taxCalculationService->calculateTaxAndFeesForProduct(
+                        $line->product,
+                        $price,
+                        $quantity,
+                        $provider,
+                    );
+                    $baseTotal = ($price * $quantity) + $taxesAndFees->feeTotal + $taxesAndFees->taxTotal;
+                    $total += $baseTotal + $this->calculatePlatformFee($baseTotal, $quantity);
+                }
+
+                return ['provider' => $provider, 'total' => Currency::round($total)];
+            })
+            ->sortBy('total')
+            ->first()['provider'];
     }
 
     private function getOrderItemLabel(ProductDomainObject $product, int $priceId): string

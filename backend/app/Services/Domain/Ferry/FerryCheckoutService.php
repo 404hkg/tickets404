@@ -86,7 +86,7 @@ class FerryCheckoutService
 
     public function quote(OrderDomainObject $order, Collection $products): float
     {
-        DB::table('events')->where('id', $order->getEventId())->lockForUpdate()->first() ?? abort(404);
+        $event = DB::table('events')->where('id', $order->getEventId())->lockForUpdate()->first() ?? abort(404);
         $ticketPriceIds = $order->getOrderItems()
             ->filter(fn ($item) => $item->getProductType() === ProductType::TICKET->name)
             ->map(fn ($item) => $item->getProductPriceId())->all();
@@ -95,9 +95,7 @@ class FerryCheckoutService
             : DB::table('attendees')->where('order_id', $order->getId())->orderBy('id')->get();
         $existingBookings = $order->getEmail() === null
             ? collect()
-            : DB::table('attendee_ferry_bookings')->where('order_id', $order->getId())
-                ->whereIn('status', self::BOOKING_ACTIVE)->get()
-                ->keyBy(fn ($booking) => $booking->attendee_id.':'.$booking->direction);
+            : $this->existingBookings($order->getId());
         $selections = collect();
         foreach ($products as $product) {
             if (! in_array($product->product_price_id, $ticketPriceIds, true)) {
@@ -107,13 +105,17 @@ class FerryCheckoutService
                 && ($product->seat_uid === null || $attendee->seat_uid === $product->seat_uid));
             $attendee = $key === false ? null : $existingAttendees->pull($key);
             foreach (['OUTBOUND', 'RETURN'] as $direction) {
+                $booking = $attendee === null ? null : $existingBookings->get($attendee->id.':'.$direction);
                 $id = $product->ferry_sailings[$direction] ?? null;
+                if ($id === null && $booking && FerryDeparture::hasDeparted($booking, $event->timezone ?: 'UTC')) {
+                    $id = $booking->ferry_sailing_id;
+                }
                 if ($id === null) {
                     continue;
                 }
                 $selections->push([
                     'sailing_id' => (int) $id,
-                    'booking' => $attendee === null ? null : $existingBookings->get($attendee->id.':'.$direction),
+                    'booking' => $booking,
                 ]);
             }
         }
@@ -134,7 +136,9 @@ class FerryCheckoutService
 
     public function saveForAttendees(OrderDomainObject $order, Collection $createdProductData, ?array $communityRules): void
     {
-        DB::table('events')->where('id', $order->getEventId())->lockForUpdate()->first() ?? abort(404);
+        $event = DB::table('events')->where('id', $order->getEventId())->lockForUpdate()->first() ?? abort(404);
+        $this->releaseInactiveBookings($order->getEventId());
+        $existingBookings = $this->existingBookings($order->getId());
 
         $attendeeShortIds = $createdProductData
             ->pluck('shortId')
@@ -163,9 +167,14 @@ class FerryCheckoutService
             $selections = $productData->productRequestData->ferry_sailings ?? [];
             $waitlist = $productData->productRequestData->ferry_waitlist ?? [];
             foreach (['OUTBOUND', 'RETURN'] as $direction) {
+                $sailingId = $selections[$direction] ?? null;
+                $previous = $existingBookings->get($attendee->id.':'.$direction);
+                if ($sailingId === null && $previous && FerryDeparture::hasDeparted($previous, $event->timezone ?: 'UTC')) {
+                    $sailingId = $previous->ferry_sailing_id;
+                }
                 $selectedByDirection[$direction][] = [
                     'attendee' => $attendee,
-                    'sailing_id' => $selections[$direction] ?? null,
+                    'sailing_id' => $sailingId,
                 ];
                 $waitlistSelection = $waitlist[$direction] ?? null;
                 if ($waitlistSelection !== null) {
@@ -216,6 +225,7 @@ class FerryCheckoutService
             ->get([
                 'event_ferry_sailings.id',
                 'event_ferry_sailings.direction',
+                'event_ferry_sailings.departs_at',
                 'event_ferry_sailings.capacity',
                 'event_ferry_sailings.staff_hold',
                 'event_ferry_sailings.price',
@@ -228,10 +238,21 @@ class FerryCheckoutService
             ]);
         }
 
-        $this->releaseInactiveBookings($order->getEventId());
-        $existingBookings = DB::table('attendee_ferry_bookings')->where('order_id', $order->getId())
-            ->whereIn('status', self::BOOKING_ACTIVE)->get()
-            ->keyBy(fn ($booking) => $booking->attendee_id.':'.$booking->direction);
+        foreach (['OUTBOUND', 'RETURN'] as $direction) {
+            foreach ($selectedByDirection[$direction] as $selection) {
+                if ($selection['sailing_id'] === null) {
+                    continue;
+                }
+                $sailing = $lockedSailings->get((int) $selection['sailing_id']);
+                $previous = $existingBookings->get($selection['attendee']->id.':'.$direction);
+                if (FerryDeparture::hasDeparted($sailing, $event->timezone ?: 'UTC')
+                    && (! $previous || (int) $previous->ferry_sailing_id !== (int) $sailing->id)) {
+                    throw ValidationException::withMessages([
+                        'products' => __('This ferry sailing has already departed. Please choose a later sailing.'),
+                    ]);
+                }
+            }
+        }
         $previousSailingIds = $existingBookings->pluck('ferry_sailing_id')->map(fn ($id) => (int) $id)->unique()->all();
         $retainedIds = collect($selectedByDirection)->flatMap(
             fn ($selections, $direction) => collect($selections)->map(function ($selection) use ($existingBookings, $direction) {
@@ -424,6 +445,16 @@ class FerryCheckoutService
             : $message;
     }
 
+    private function existingBookings(int $orderId): Collection
+    {
+        return DB::table('attendee_ferry_bookings')
+            ->join('event_ferry_sailings', 'event_ferry_sailings.id', '=', 'attendee_ferry_bookings.ferry_sailing_id')
+            ->where('attendee_ferry_bookings.order_id', $orderId)
+            ->whereIn('attendee_ferry_bookings.status', self::BOOKING_ACTIVE)
+            ->get(['attendee_ferry_bookings.*', 'event_ferry_sailings.departs_at'])
+            ->keyBy(fn ($booking) => $booking->attendee_id.':'.$booking->direction);
+    }
+
     public function totalForOrder(int $orderId): float
     {
         return (float) DB::table('attendee_ferry_bookings')
@@ -579,6 +610,8 @@ class FerryCheckoutService
 
     private function visibleSailings(int $eventId, ?string $direction = null): Collection
     {
+        $timezone = DB::table('events')->where('id', $eventId)->value('timezone') ?: 'UTC';
+
         return DB::table('event_ferry_sailings')
             ->join('event_ferry_piers', 'event_ferry_piers.id', '=', 'event_ferry_sailings.departure_pier_id')
             ->where('event_ferry_sailings.event_id', $eventId)
@@ -605,6 +638,6 @@ class FerryCheckoutService
                 'event_ferry_piers.symbol as departure_pier_symbol',
                 'event_ferry_piers.is_tbc as departure_pier_is_tbc',
                 'event_ferry_piers.short_description as departure_pier_short_description',
-            ]);
+            ])->filter(fn ($sailing) => ! FerryDeparture::hasDeparted($sailing, $timezone))->values();
     }
 }
