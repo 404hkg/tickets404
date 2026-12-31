@@ -4,7 +4,7 @@ import {
     Stack, Table, Text, Textarea, TextInput, Title,
 } from "@mantine/core";
 import {useForm} from "@mantine/form";
-import {IconArrowDown, IconArrowUp, IconPencil, IconTrash} from "@tabler/icons-react";
+import {IconArrowDown, IconArrowUp, IconCopy, IconPencil, IconTrash} from "@tabler/icons-react";
 import dayjs from "dayjs";
 import {useState} from "react";
 import {useParams} from "react-router";
@@ -76,34 +76,35 @@ function PierModal({pier, actions, onClose}: {pier: FerryPier | null; actions: F
     );
 }
 
-function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
-    sailing: FerrySailing | null; direction: FerryDirection; piers: FerryPier[];
+function SailingModal({sailing, duplicate, direction, piers, actions, timezone, onClose}: {
+    sailing: FerrySailing | null; duplicate?: FerrySailing; direction: FerryDirection; piers: FerryPier[];
     actions: FerryActions; timezone: string; onClose: () => void;
 }) {
     const handleError = useFormErrorResponseHandler();
     const {can} = useAccess();
     const canEditPrice = can("VIEW_FINANCIALS") && (!sailing || sailing.price != null);
+    const initialSailing = sailing ?? duplicate;
     const form = useForm({
         initialValues: {
-            direction: sailing?.direction ?? direction,
-            departure_pier_id: sailing ? String(sailing.departure_pier_id) : "",
-            departs_at: sailing ? dayjs(sailing.departs_at).tz(timezone).format().slice(0, 16) : "",
-            arrives_at: sailing?.arrives_at ? dayjs(sailing.arrives_at).tz(timezone).format().slice(0, 16) : "",
-            arrival_label: sailing?.arrival_label ?? "",
-            boat_name: sailing?.boat_name ?? "",
-            capacity: sailing?.capacity ?? 1,
-            staff_hold: sailing?.staff_hold ?? 0,
-            min_passengers: sailing?.min_passengers ?? null as number | null,
-            confirmation_deadline_at: sailing?.confirmation_deadline_at ? dayjs(sailing.confirmation_deadline_at).tz(timezone).format().slice(0, 16) : "",
-            include_processing_fee_on_refund: sailing?.include_processing_fee_on_refund ?? true,
-            refund_window_hours: sailing?.refund_window_hours ?? null as number | null,
-            change_cutoff_hours: sailing?.change_cutoff_hours ?? null as number | null,
-            manifest_locked: sailing?.manifest_locked ?? false,
-            description: sailing?.description ?? "",
-            price: Number(sailing?.price ?? 0),
-            is_hidden: sailing?.is_hidden ?? false,
+            direction: initialSailing?.direction ?? direction,
+            departure_pier_id: initialSailing ? String(initialSailing.departure_pier_id) : "",
+            departs_at: initialSailing ? dayjs(initialSailing.departs_at).tz(timezone).format().slice(0, 16) : "",
+            arrives_at: initialSailing?.arrives_at ? dayjs(initialSailing.arrives_at).tz(timezone).format().slice(0, 16) : "",
+            arrival_label: initialSailing?.arrival_label ?? "",
+            boat_name: initialSailing?.boat_name ?? "",
+            capacity: initialSailing?.capacity ?? 1,
+            staff_hold: initialSailing?.staff_hold ?? 0,
+            min_passengers: initialSailing?.min_passengers ?? null as number | null,
+            confirmation_deadline_at: initialSailing?.confirmation_deadline_at ? dayjs(initialSailing.confirmation_deadline_at).tz(timezone).format().slice(0, 16) : "",
+            include_processing_fee_on_refund: initialSailing?.include_processing_fee_on_refund ?? true,
+            refund_window_hours: initialSailing?.refund_window_hours ?? null as number | null,
+            change_cutoff_hours: initialSailing?.change_cutoff_hours ?? null as number | null,
+            manifest_locked: initialSailing?.manifest_locked ?? false,
+            description: initialSailing?.description ?? "",
+            price: Number(initialSailing?.price ?? 0),
+            is_hidden: initialSailing?.is_hidden ?? false,
             notify_guests: false,
-            sort_order: sailing?.sort_order ?? 0,
+            sort_order: initialSailing?.sort_order ?? 0,
         },
         validate: {
             departure_pier_id: value => value ? null : t`Required`,
@@ -243,7 +244,7 @@ function FerryContent() {
     const timezone = event?.timezone || "UTC";
     const actions = useFerry(eventId);
     const [pierModal, setPierModal] = useState<FerryPier | "new" | null>(null);
-    const [sailingModal, setSailingModal] = useState<{sailing: FerrySailing | null; direction: FerryDirection} | null>(null);
+    const [sailingModal, setSailingModal] = useState<{sailing: FerrySailing | null; duplicate?: FerrySailing; direction: FerryDirection} | null>(null);
     const [copyOpen, setCopyOpen] = useState(false);
     const [bookingsSailing, setBookingsSailing] = useState<FerrySailing | null>(null);
     const [waitlistSailing, setWaitlistSailing] = useState<FerrySailing | null>(null);
@@ -375,6 +376,7 @@ function FerryContent() {
                                             }, {destructive: true})}>{t`Cancel sailing now`}</Button>
                                         </>}
                                         <ActionIcon variant="subtle" aria-label={t`Edit sailing`} onClick={() => setSailingModal({sailing, direction})}><IconPencil size={18}/></ActionIcon>
+                                        <ActionIcon variant="subtle" aria-label={t`Duplicate sailing`} onClick={() => setSailingModal({sailing: null, duplicate: sailing, direction})}><IconCopy size={18}/></ActionIcon>
                                         <ActionIcon variant="subtle" color="red" aria-label={t`Delete sailing`} onClick={() => confirmationDialog(t`Delete this sailing?`, () => {
                                             actions.deleteSailing.mutate(sailing.id, {onError: () => showError(t`Could not delete the sailing.`)});
                                         }, {destructive: true})}><IconTrash size={18}/></ActionIcon>
