@@ -5,6 +5,67 @@ import { FerryPage } from '../../pages/ferry.page';
 import { API_BASE_URL } from '../../utils/env';
 import { uniqueEmail, uniqueName } from '../../utils/unique';
 
+test('duplicating a sailing prefills a new sailing without changing the original', async ({ authedPage, api, account }) => {
+  const event = await createDraftEvent(api, account.organizerId);
+  const base = `${API_BASE_URL}events/${event.eventId}/ferry`;
+  const headers = { Accept: 'application/json', Authorization: 'Bearer ' + account.token };
+  const create = async (path: string, data: object) => {
+    const response = await authedPage.context().request.post(`${base}/${path}`, { headers, data });
+    expect(response.ok(), await response.text()).toBeTruthy();
+    return (await response.json()).data;
+  };
+  const pier = await create('piers', { name: 'North Pier', colour: '#123456', symbol: 'star' });
+  const source = await create('sailings', {
+    direction: 'RETURN', departure_pier_id: pier.id, departs_at: '2035-07-01T10:00:00Z',
+    arrives_at: '2035-07-01T11:00:00Z', arrival_label: 'Island', boat_name: 'Original boat',
+    capacity: 50, staff_hold: 5, min_passengers: 10, confirmation_deadline_at: '2035-06-30T10:00:00Z',
+    include_processing_fee_on_refund: false, refund_window_hours: 24, description: 'Sailing description',
+    price: 12.5, is_hidden: true, sort_order: 3,
+  });
+
+  const ferries = new FerryPage(authedPage);
+  await ferries.goto(event.eventId);
+  await ferries.row('Original boat').getByRole('button', { name: 'Duplicate sailing' }).click();
+  const dialog = authedPage.getByRole('dialog');
+  await expect(dialog.getByRole('heading', { name: 'Add Sailing' })).toBeVisible();
+  await expect(dialog.getByLabel('Direction')).toHaveValue('Getting back');
+  await expect(dialog.getByLabel('Arrival pier')).toHaveValue('North Pier');
+  await expect(dialog.getByLabel('Departure time')).toHaveValue('2035-07-01T10:00');
+  await expect(dialog.getByLabel('Arrival time')).toHaveValue('2035-07-01T11:00');
+  await expect(dialog.getByLabel('Departing from')).toHaveValue('Island');
+  await expect(dialog.getByLabel('Boat name')).toHaveValue('Original boat');
+  await expect(dialog.getByLabel('Capacity')).toHaveValue('50');
+  await expect(dialog.getByLabel('Staff hold')).toHaveValue('5');
+  await expect(dialog.getByLabel('Minimum paid passengers')).toHaveValue('10');
+  await expect(dialog.getByLabel('Decision deadline')).toHaveValue('2035-06-30T10:00');
+  await expect(dialog.getByLabel('Include processing fee in refunds if this sailing is cancelled')).not.toBeChecked();
+  await expect(dialog.getByLabel('Refund request window override in hours')).toHaveValue('24');
+  await expect(dialog.getByLabel('Description')).toHaveValue('Sailing description');
+  await expect(dialog.getByLabel('Price')).toHaveValue('12.5');
+  await expect(dialog.getByLabel('Sort order')).toHaveValue('3');
+  await expect(dialog.getByLabel('Hidden')).toBeChecked();
+  await expect(dialog.getByLabel('Notify booked guests')).toHaveCount(0);
+  await expect(dialog.getByText('Booked', { exact: false })).toHaveCount(0);
+
+  await dialog.getByLabel('Boat name').fill('Duplicate boat');
+  const created = authedPage.waitForResponse(response =>
+    response.request().method() === 'POST' && response.url().endsWith(`/events/${event.eventId}/ferry/sailings`),
+  );
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  const response = await created;
+  expect(response.status()).toBe(201);
+  const duplicate = (await response.json()).data;
+  expect(duplicate.id).not.toBe(source.id);
+  expect(duplicate.booked_count).toBe(0);
+  expect(duplicate.waitlist_count).toBe(0);
+  expect(duplicate.waitlist_hold).toBe(0);
+  await expect(dialog).toBeHidden();
+  await expect(ferries.row('Duplicate boat')).toBeVisible();
+  const originalResponse = await authedPage.context().request.get(`${base}/sailings/${source.id}`, { headers });
+  expect(originalResponse.ok()).toBeTruthy();
+  expect((await originalResponse.json()).data).toEqual(source);
+});
+
 test('moving a guest defaults to sending updated ferry details', async ({ page, authedPage, api, account, playwright }) => {
   const event = await createLiveEventWithFreeTicket(api, account.organizerId);
   const request = await playwright.request.newContext({
