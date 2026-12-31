@@ -10,12 +10,16 @@ use HiEvents\DomainObjects\Status\WaitlistEntryStatus;
 use HiEvents\Enterprise\Seating\Repository\Interfaces\SeatClaimRepositoryInterface;
 use HiEvents\Mail\Order\OrderPaymentLinkMail;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Domain\Order\FpsHkqrPayloadGenerator;
 use HiEvents\Services\Domain\Order\OrderManagementService;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderPaymentLinkTokenService;
+use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Testing\TestResponse;
+use Mockery;
 use Tests\Feature\Support\InsertsRecurringEventRows;
 use Tests\TestCase;
 
@@ -57,6 +61,71 @@ class OrderPaymentLinkTest extends TestCase
 
         $this->orderId = $this->insertCheckoutOrder();
         $this->orderShortId = DB::table('orders')->where('id', $this->orderId)->value('short_id');
+    }
+
+    public function test_public_reserved_order_uses_its_selected_price_sale_end_as_payment_deadline(): void
+    {
+        $deadline = now()->addHours(2)->startOfSecond();
+        DB::table('product_prices')->where('id', $this->priceId)->update(['sale_end_date' => $deadline]);
+        $otherPriceId = $this->insertPrice($this->productId, null);
+        DB::table('product_prices')->where('id', $otherPriceId)->update(['sale_end_date' => now()->addHour()]);
+
+        $response = $this->getJson($this->orderUrl().'?include=event&session_identifier='.self::OWNER_SESSION)->assertOk();
+
+        $this->assertNotNull($response->json('data.payment_due_at'));
+        $this->assertSame(
+            $deadline->getTimestamp(),
+            Carbon::parse($response->json('data.payment_due_at'))->getTimestamp(),
+        );
+    }
+
+    public function test_offline_transition_reprices_fps_amount_and_preserves_ticket_deadline(): void
+    {
+        Event::fake();
+        Mail::fake();
+        $this->app->instance(DomainEventDispatcherService::class, Mockery::mock(DomainEventDispatcherService::class)->shouldIgnoreMissing());
+
+        $deadline = now()->addHours(2)->startOfSecond();
+        DB::table('product_prices')->where('id', $this->priceId)->update(['sale_end_date' => $deadline]);
+        DB::table('event_settings')->where('event_id', $this->eventId)->update([
+            'fps_qr_enabled' => true,
+            'fps_proxy_type' => 'FPS_ID',
+            'fps_proxy_value' => '1234567',
+            'fps_payee_name' => 'Test Merchant',
+        ]);
+        DB::table('orders')->where('id', $this->orderId)->update([
+            'currency' => 'HKD',
+            'total_before_additions' => 20,
+            'total_gross' => 22,
+        ]);
+        DB::table('order_items')->where('order_id', $this->orderId)->update([
+            'total_before_additions' => 20,
+            'total_tax' => 0,
+            'total_service_fee' => 2,
+            'total_gross' => 22,
+            'fee_pricing_snapshot' => json_encode([
+                'fees' => [['name' => 'Card fee', 'rate' => 1, 'type' => 'FIXED', 'payment_method_scope' => 'STRIPE_ONLY']],
+                'taxes' => [],
+                'platform_fee' => null,
+            ]),
+        ]);
+
+        $this->postAsOwner($this->orderUrl().'/await-offline-payment')->assertOk()
+            ->assertJsonPath('data.total_gross', 20)
+            ->assertJsonPath('data.status', 'AWAITING_OFFLINE_PAYMENT');
+
+        $order = DB::table('orders')->where('id', $this->orderId)->first();
+        $this->assertSame($deadline->getTimestamp(), Carbon::parse($order->payment_due_at)->getTimestamp());
+        $payload = app(FpsHkqrPayloadGenerator::class)->generate(
+            proxyType: 'FPS_ID',
+            proxyValue: '1234567',
+            amount: '20.00',
+            reference: $order->public_id,
+            payeeName: 'Test Merchant',
+        );
+        $this->getJson($this->orderUrl().'?include=event&session_identifier='.self::OWNER_SESSION)
+            ->assertOk()
+            ->assertJsonPath('data.fps_qr_payload', $payload);
     }
 
     public function test_the_buyer_can_create_a_payment_link_that_holds_their_places(): void

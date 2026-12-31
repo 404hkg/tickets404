@@ -3,7 +3,6 @@
 namespace HiEvents\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class OrderItem extends BaseModel
@@ -35,9 +34,9 @@ class OrderItem extends BaseModel
         ];
     }
 
-    public function product_price(): HasOne
+    public function product_price(): BelongsTo
     {
-        return $this->hasOne(ProductPrice::class);
+        return $this->belongsTo(ProductPrice::class);
     }
 
     public function product(): BelongsTo
