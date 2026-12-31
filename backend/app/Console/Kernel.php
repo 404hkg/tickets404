@@ -9,6 +9,7 @@ use HiEvents\Enterprise\Sso\Jobs\RecheckSsoDomainsJob;
 use HiEvents\Jobs\Abuse\ReportSuspiciousActivityJob;
 use HiEvents\Jobs\Account\ProcessScheduledAccountDeletionsJob;
 use HiEvents\Jobs\ApiKey\SendApiKeyExpiryRemindersJob;
+use HiEvents\Jobs\Ferry\EvaluateProvisionalFerrySailingsJob;
 use HiEvents\Jobs\Ferry\ProcessFerryWaitlistOffersJob;
 use HiEvents\Jobs\Lifecycle\SendLifecycleNudgesJob;
 use HiEvents\Jobs\Message\SendScheduledMessagesJob;
@@ -37,6 +38,7 @@ class Kernel extends ConsoleKernel
         $schedule->job(new ExpireOfflinePaymentOrdersJob)->everyMinute()->withoutOverlapping();
         $schedule->job(new SendPaymentProofReminderJob)->everyMinute()->withoutOverlapping();
         $schedule->job(new ProcessFerryWaitlistOffersJob)->everyFiveMinutes()->withoutOverlapping();
+        $schedule->job(new EvaluateProvisionalFerrySailingsJob)->everyMinute()->withoutOverlapping();
         $schedule->job(new ProcessScheduledAccountDeletionsJob)->hourly()->withoutOverlapping();
         $schedule->job(new RecheckSsoDomainsJob)->daily()->withoutOverlapping();
         $schedule->job(new SendApiKeyExpiryRemindersJob)->dailyAt('09:00')->withoutOverlapping();

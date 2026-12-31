@@ -5,12 +5,18 @@ namespace HiEvents\Services\Application\Handlers\Ferry;
 use HiEvents\DomainObjects\Enums\FerryDirection;
 use HiEvents\DomainObjects\Enums\FerryPierSymbol;
 use HiEvents\Services\Domain\Ferry\FerryService;
+use HiEvents\Services\Domain\Ferry\ProvisionalFerrySailingService;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class FerryHandler
 {
-    public function __construct(private readonly FerryService $service) {}
+    public function __construct(
+        private readonly FerryService $service,
+        private readonly ProvisionalFerrySailingService $provisionalSailings,
+    ) {}
 
     public function piers(int $eventId): array
     {
@@ -82,7 +88,29 @@ class FerryHandler
             'sort_order' => ['sometimes', 'integer', 'min:0'],
             'notify_guests' => ['sometimes', 'boolean'],
             'change_note' => ['nullable', 'string', 'max:500'],
+            'min_passengers' => ['nullable', 'integer', 'min:1', 'lte:capacity'],
+            'confirmation_deadline_at' => ['nullable', 'date'],
+            'include_processing_fee_on_refund' => ['sometimes', 'boolean'],
+            'refund_window_hours' => ['nullable', 'integer', 'between:1,720'],
         ])->validate();
+
+        if (($data['min_passengers'] ?? null) !== null && empty($data['confirmation_deadline_at'])) {
+            throw ValidationException::withMessages([
+                'confirmation_deadline_at' => __('A confirmation deadline is required when a passenger minimum is set.'),
+            ]);
+        }
+        if (($data['min_passengers'] ?? null) !== null
+            && Carbon::parse($data['confirmation_deadline_at'])->greaterThanOrEqualTo(Carbon::parse($data['departs_at']))) {
+            throw ValidationException::withMessages([
+                'confirmation_deadline_at' => __('The confirmation deadline must be before departure.'),
+            ]);
+        }
+        if (($data['min_passengers'] ?? null) !== null
+            && (int) $data['min_passengers'] > (int) $data['capacity'] - (int) $data['staff_hold']) {
+            throw ValidationException::withMessages([
+                'min_passengers' => __('The passenger minimum cannot exceed the sailing capacity after staff hold.'),
+            ]);
+        }
 
         if (array_key_exists('arrival_label', $data)) {
             $label = trim($data['arrival_label'] ?? '');
@@ -99,6 +127,30 @@ class FerryHandler
     public function deleteSailing(int $eventId, int $sailingId): void
     {
         $this->service->deleteSailing($eventId, $sailingId);
+    }
+
+    public function confirmSailing(int $eventId, int $sailingId): void
+    {
+        $this->provisionalSailings->confirmIfReady($eventId, $sailingId, override: true);
+    }
+
+    public function cancelSailing(int $eventId, int $sailingId): void
+    {
+        $this->provisionalSailings->cancel($eventId, $sailingId);
+    }
+
+    public function refundWindow(int $eventId): int
+    {
+        return $this->service->refundWindowHours($eventId);
+    }
+
+    public function saveRefundWindow(int $eventId, array $input): int
+    {
+        $data = Validator::make($input, [
+            'refund_window_hours' => ['required', 'integer', 'between:1,720'],
+        ])->validate();
+
+        return $this->service->saveRefundWindowHours($eventId, (int) $data['refund_window_hours']);
     }
 
     public function copy(int $sourceId, int $targetId, int $days): void

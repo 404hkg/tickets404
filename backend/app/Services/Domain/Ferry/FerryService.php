@@ -120,7 +120,7 @@ class FerryService
         ?string $changeNote = null,
     ): array {
         $timezone = $this->repository->timezone($eventId);
-        foreach (['departs_at', 'arrives_at'] as $field) {
+        foreach (['departs_at', 'arrives_at', 'confirmation_deadline_at'] as $field) {
             if (! empty($data[$field])) {
                 $data[$field] = Carbon::parse($data[$field], $timezone)->setTimezone($timezone)->format('Y-m-d H:i:s');
             }
@@ -138,9 +138,29 @@ class FerryService
                 ]);
             }
             $previous = $sailingId === null ? null : $this->repository->sailing($eventId, $sailingId, true);
+            $previousConfirmationStatus = $previous === null ? 'CONFIRMED' : ($previous->confirmation_status ?? 'CONFIRMED');
+            $effectiveMinimum = array_key_exists('min_passengers', $data)
+                ? $data['min_passengers']
+                : ($previous->min_passengers ?? null);
+            if ($previous !== null && ($previous->confirmation_status ?? 'CONFIRMED') === 'PROVISIONAL'
+                && ($previous->min_passengers ?? null) !== null
+                && array_key_exists('min_passengers', $data) && $data['min_passengers'] === null) {
+                throw ValidationException::withMessages([
+                    'min_passengers' => __('Confirm or cancel this provisional sailing before removing its minimum.'),
+                ]);
+            }
             $counts = $this->repository->bookingCounts($eventId);
             $capacity = $sailingId === null ? null : $this->waitlist->capacitySnapshot($eventId, $sailingId);
             $booked = $sailingId === null ? 0 : $capacity['active_booked_seats'];
+            if ($previous !== null && $previousConfirmationStatus === 'CONFIRMED' && $effectiveMinimum !== null) {
+                if ($booked > 0 || ($capacity['active_waitlist_holds'] ?? 0) > 0
+                    || $this->waitlist->waitingCount($sailingId) > 0) {
+                    throw ValidationException::withMessages([
+                        'min_passengers' => __('A sailing with existing bookings or waitlist entries cannot become provisional. Create a new sailing instead.'),
+                    ]);
+                }
+                $data['confirmation_status'] = 'PROVISIONAL';
+            }
             $bookable = (int) $data['capacity'] - (int) $data['staff_hold'];
             $committedSeats = $booked + ($capacity['active_waitlist_holds'] ?? 0);
             if ($bookable < $committedSeats) {
@@ -155,7 +175,10 @@ class FerryService
                 ? null
                 : $this->repository->piersIncludingDeleted($eventId)->firstWhere('id', $previous->departure_pier_id);
             $sailing = $sailingId === null
-                ? $this->repository->createSailing($eventId, $data)
+                ? $this->repository->createSailing($eventId, [
+                    ...$data,
+                    'confirmation_status' => ($data['min_passengers'] ?? null) === null ? 'CONFIRMED' : 'PROVISIONAL',
+                ])
                 : $this->repository->updateSailing($eventId, $sailingId, $data);
             $pier = $this->repository->piersIncludingDeleted($eventId)->firstWhere('id', $sailing->departure_pier_id);
             $this->waitlist->processAvailableSeats($eventId, (int) $sailing->id);
@@ -191,7 +214,26 @@ class FerryService
                     'sailing_id' => __('A sailing with active bookings cannot be deleted.'),
                 ]);
             }
+
             $this->repository->deleteSailing($eventId, $sailingId);
+        });
+    }
+
+    public function refundWindowHours(int $eventId): int
+    {
+        return (int) (DB::table('events')->where('id', $eventId)->value('ferry_refund_window_hours') ?? 72);
+    }
+
+    public function saveRefundWindowHours(int $eventId, int $hours): int
+    {
+        return DB::transaction(function () use ($eventId, $hours) {
+            $this->repository->lockEvent($eventId);
+            DB::table('events')->where('id', $eventId)->update([
+                'ferry_refund_window_hours' => $hours,
+                'updated_at' => now(),
+            ]);
+
+            return $hours;
         });
     }
 
@@ -211,7 +253,7 @@ class FerryService
             }
             foreach ($this->repository->sailings($sourceId) as $sailing) {
                 $data = (array) $sailing;
-                unset($data['id'], $data['event_id'], $data['created_at'], $data['updated_at'], $data['deleted_at']);
+                unset($data['id'], $data['event_id'], $data['created_at'], $data['updated_at'], $data['deleted_at'], $data['confirmation_status']);
                 if (! isset($pierMap[$sailing->departure_pier_id])) {
                     throw ValidationException::withMessages(['source_event_id' => __('validation.exists', ['attribute' => 'departure_pier_id'])]);
                 }
@@ -221,7 +263,13 @@ class FerryService
                         $data[$field] = $this->shiftDate($data[$field], $days);
                     }
                 }
-                $this->repository->createSailing($targetId, $data);
+                if ($data['confirmation_deadline_at'] !== null) {
+                    $data['confirmation_deadline_at'] = $this->shiftDate($data['confirmation_deadline_at'], $days);
+                }
+                $this->repository->createSailing($targetId, [
+                    ...$data,
+                    'confirmation_status' => $data['min_passengers'] === null ? 'CONFIRMED' : 'PROVISIONAL',
+                ]);
             }
         });
     }
@@ -273,6 +321,12 @@ class FerryService
             ],
             'arrival_label' => $sailing->arrival_label,
             'boat_name' => $sailing->boat_name,
+            'min_passengers' => $sailing->min_passengers ?? null,
+            'confirmation_deadline_at' => ($sailing->confirmation_deadline_at ?? null) === null
+                ? null : Carbon::parse($sailing->confirmation_deadline_at, $timezone)->setTimezone($timezone)->toIso8601String(),
+            'confirmation_status' => $sailing->confirmation_status ?? 'CONFIRMED',
+            'include_processing_fee_on_refund' => (bool) ($sailing->include_processing_fee_on_refund ?? true),
+            'refund_window_hours' => ($sailing->refund_window_hours ?? null) === null ? null : (int) $sailing->refund_window_hours,
         ];
     }
 
@@ -292,6 +346,25 @@ class FerryService
             'waitlist_count' => $this->waitlist->waitingCount((int) $sailing->id),
             'remaining_seats' => $capacity['public_available'],
             'description' => $sailing->description, 'price' => (float) $sailing->price,
+            'min_passengers' => ($sailing->min_passengers ?? null) === null ? null : (int) $sailing->min_passengers,
+            'paid_opt_in_count' => ($sailing->min_passengers ?? null) === null ? 0 : DB::table('attendee_ferry_bookings')
+                ->join('orders', 'orders.id', '=', 'attendee_ferry_bookings.order_id')
+                ->join('attendees', 'attendees.id', '=', 'attendee_ferry_bookings.attendee_id')
+                ->join('event_ferry_sailings', 'event_ferry_sailings.id', '=', 'attendee_ferry_bookings.provisional_sailing_id')
+                ->where('attendee_ferry_bookings.provisional_sailing_id', $sailing->id)
+                ->whereIn('attendee_ferry_bookings.status', ['RESERVED', 'CONFIRMED'])
+                ->whereNotNull('attendee_ferry_bookings.provisional_paid_at')
+                ->whereColumn('attendee_ferry_bookings.provisional_paid_at', '<=', 'event_ferry_sailings.confirmation_deadline_at')
+                ->where('orders.status', 'COMPLETED')
+                ->whereIn('orders.payment_status', ['PAYMENT_RECEIVED', 'NO_PAYMENT_REQUIRED'])
+                ->where(fn ($query) => $query->whereNull('orders.refund_status')->orWhere('orders.refund_status', '!=', 'REFUNDED'))
+                ->where('attendees.status', 'ACTIVE')
+                ->count(),
+            'confirmation_deadline_at' => ($sailing->confirmation_deadline_at ?? null) === null
+                ? null : Carbon::parse($sailing->confirmation_deadline_at, $timezone)->toIso8601String(),
+            'confirmation_status' => $sailing->confirmation_status ?? 'CONFIRMED',
+            'include_processing_fee_on_refund' => (bool) ($sailing->include_processing_fee_on_refund ?? true),
+            'refund_window_hours' => ($sailing->refund_window_hours ?? null) === null ? null : (int) $sailing->refund_window_hours,
             'is_hidden' => filter_var($sailing->is_hidden, FILTER_VALIDATE_BOOLEAN), 'sort_order' => (int) $sailing->sort_order,
         ];
     }

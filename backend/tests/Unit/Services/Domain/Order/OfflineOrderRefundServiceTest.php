@@ -121,6 +121,26 @@ class OfflineOrderRefundServiceTest extends TestCase
         $this->service->refundOrder($order, MoneyValue::fromFloat(40.0, 'USD'));
     }
 
+    public function test_a_manual_payout_is_recorded_as_pending_without_marking_the_amount_refunded(): void
+    {
+        $order = $this->givenOrder(totalGross: 100.0, totalRefunded: 0.0);
+
+        $this->orderRefundRepository->shouldReceive('create')
+            ->once()
+            ->withArgs(fn (array $attributes): bool => $attributes['payment_provider'] === PaymentProviders::OFFLINE->value
+                && $attributes['refund_id'] === 'offline_manual_request-123'
+                && $attributes['amount'] === 25.0
+                && $attributes['status'] === 'pending_manual');
+        $this->orderRepository->shouldReceive('updateFromArray')
+            ->once()
+            ->with(self::ORDER_ID, [OrderDomainObjectAbstract::REFUND_STATUS => OrderRefundStatus::REFUND_PENDING->name]);
+        $this->orderRepository->shouldNotReceive('increment');
+        $this->eventStatisticsRefundService->shouldNotReceive('updateForRefund');
+        $this->domainEventDispatcherService->shouldNotReceive('dispatch');
+
+        $this->service->refundOrder($order, MoneyValue::fromFloat(25.0, 'USD'), true, 'request-123');
+    }
+
     private function givenOrder(float $totalGross, float $totalRefunded): OrderDomainObject
     {
         return (new OrderDomainObject)

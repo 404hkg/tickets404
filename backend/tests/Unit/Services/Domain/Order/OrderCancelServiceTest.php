@@ -21,7 +21,7 @@ use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\OrderRefundRequestRepository;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsCancellationService;
-use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
+use HiEvents\Services\Domain\Ferry\FerryBookingCleanupService;
 use HiEvents\Services\Domain\Order\OrderCancelService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Domain\Waitlist\RevertWaitlistOffersForCancelledOrderService;
@@ -61,7 +61,7 @@ class OrderCancelServiceTest extends TestCase
 
     private RevertWaitlistOffersForCancelledOrderService $revertWaitlistOffersService;
 
-    private FerryCheckoutService $ferryCheckoutService;
+    private FerryBookingCleanupService $ferryBookingCleanupService;
 
     private SeatClaimService $seatClaims;
 
@@ -85,8 +85,8 @@ class OrderCancelServiceTest extends TestCase
         $this->domainEventDispatcherService = m::mock(DomainEventDispatcherService::class);
         $this->eventStatisticsCancellationService = m::mock(EventStatisticsCancellationService::class);
         $this->revertWaitlistOffersService = m::mock(RevertWaitlistOffersForCancelledOrderService::class);
-        $this->ferryCheckoutService = m::mock(FerryCheckoutService::class);
-        $this->ferryCheckoutService->shouldReceive('releaseInactiveBookings')->byDefault();
+        $this->ferryBookingCleanupService = m::mock(FerryBookingCleanupService::class);
+        $this->ferryBookingCleanupService->shouldReceive('releaseInactiveBookings')->byDefault();
         $this->seatClaims = m::mock(SeatClaimService::class)->shouldIgnoreMissing();
         $this->refundRequests = m::mock(OrderRefundRequestRepository::class)->shouldIgnoreMissing();
 
@@ -100,7 +100,7 @@ class OrderCancelServiceTest extends TestCase
             domainEventDispatcherService: $this->domainEventDispatcherService,
             eventStatisticsCancellationService: $this->eventStatisticsCancellationService,
             revertWaitlistOffersService: $this->revertWaitlistOffersService,
-            ferryCheckoutService: $this->ferryCheckoutService,
+            ferryBookingCleanupService: $this->ferryBookingCleanupService,
             seatClaims: $this->seatClaims,
             seatingEventLock: m::mock(SeatingEventLockService::class)->shouldIgnoreMissing(),
             refundRequests: $this->refundRequests,
@@ -408,7 +408,7 @@ class OrderCancelServiceTest extends TestCase
         $this->revertWaitlistOffersService->shouldReceive('revertOffersForOrder')->once()->andReturn([]);
         $this->seatClaims->shouldReceive('releaseForAttendees')->once()->with([]);
         $this->refundRequests->shouldReceive('releaseFerryBookings')->once()->with(1, []);
-        $this->ferryCheckoutService->shouldReceive('releaseInactiveBookings')->once()->with(1);
+        $this->ferryBookingCleanupService->shouldReceive('releaseInactiveBookings')->once()->with(1);
         $this->domainEventDispatcherService->shouldReceive('dispatch')->once();
         $this->databaseManager->shouldReceive('transaction')->once()->andReturnUsing(fn ($callback) => $callback());
 

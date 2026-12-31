@@ -1,4 +1,4 @@
-import {Badge, Card, Checkbox, Radio, Stack, Switch, Text} from "@mantine/core";
+import {Badge, Card, Checkbox, Radio, Select, Stack, Switch, Text} from "@mantine/core";
 import {t} from "@lingui/macro";
 import {useState} from "react";
 import {CheckoutRequirements, FerryDirection} from "../../../../api/order.client.ts";
@@ -7,6 +7,7 @@ import {formatCurrency} from "../../../../utilites/currency.ts";
 import classes from "./CollectInformation.module.scss";
 
 export type FerrySelections = Record<number, Partial<Record<FerryDirection, number>>>;
+export type FerryBackupSelections = Record<number, Partial<Record<FerryDirection, number>>>;
 export type FerryWaitlistSelections = Record<number, Partial<Record<FerryDirection, {
     sailing_id: number;
     preference: 'ANY_SINGLE_SEAT' | 'WHOLE_GROUP';
@@ -19,23 +20,30 @@ export const ferrySelectionsValid = (
     requirements: CheckoutRequirements,
     indices: number[],
     selections: FerrySelections,
+    backups: FerryBackupSelections,
 ) => directions.every(direction => {
     const sailings = requirements.sailings[direction];
     if (!sailings.length) return true;
     return indices.every(index => {
         const sailing = sailings.find(item => item.id === selections[index]?.[direction]);
         const selectedCount = indices.filter(i => selections[i]?.[direction] === sailing?.id).length;
-        return !!sailing && selectedCount <= sailing.remaining_seats;
+        const backup = requirements.sailings[direction].find(item => item.id === backups[index]?.[direction]);
+        const backupCount = indices.filter(i => backups[i]?.[direction] === backup?.id).length;
+        return !!sailing && selectedCount <= sailing.remaining_seats
+            && (!sailing.is_provisional || (!!backup && backup.confirmation_status === "CONFIRMED"
+                && backupCount <= backup.remaining_seats));
     });
 });
 
-export const CheckoutFerries = ({requirements, indices, names, selections, waitlistSelections, onChange, onWaitlistChange, timezone, currency}: {
+export const CheckoutFerries = ({requirements, indices, names, selections, backups, waitlistSelections, onChange, onBackupChange, onWaitlistChange, timezone, currency}: {
     requirements: CheckoutRequirements;
     indices: number[];
     names: Record<number, string>;
     selections: FerrySelections;
+    backups: FerryBackupSelections;
     waitlistSelections: FerryWaitlistSelections;
     onChange: (selections: FerrySelections) => void;
+    onBackupChange: (selections: FerryBackupSelections) => void;
     onWaitlistChange: (selections: FerryWaitlistSelections) => void;
     timezone: string;
     currency: string;
@@ -47,13 +55,17 @@ export const CheckoutFerries = ({requirements, indices, names, selections, waitl
         if (!checked) return;
         const first = selections[indices[0]] ?? {};
         const shared: FerrySelections[number] = {};
+        const sharedBackup: FerryBackupSelections[number] = {};
         directions.forEach(direction => {
             const sailing = requirements.sailings[direction].find(item => item.id === first[direction]);
             if (sailing && sailing.remaining_seats >= indices.length) {
                 shared[direction] = sailing.id;
+                const backup = requirements.sailings[direction].find(item => item.id === backups[indices[0]]?.[direction]);
+                if (backup?.confirmation_status === "CONFIRMED") sharedBackup[direction] = backup.id;
             }
         });
         onChange(Object.fromEntries(indices.map(index => [index, {...shared}])));
+        onBackupChange(Object.fromEntries(indices.map(index => [index, {...sharedBackup}])));
     };
 
     const select = (index: number, direction: FerryDirection, id: number) => {
@@ -63,6 +75,25 @@ export const CheckoutFerries = ({requirements, indices, names, selections, waitl
             next[target] = {...next[target], [direction]: id};
         });
         onChange(next);
+        if (requirements.sailings[direction].find(item => item.id === id)?.is_provisional === false) {
+            const nextBackups = {...backups};
+            targets.forEach(target => {
+                nextBackups[target] = {...nextBackups[target]};
+                delete nextBackups[target][direction];
+            });
+            onBackupChange(nextBackups);
+        }
+    };
+
+    const selectBackup = (index: number, direction: FerryDirection, id: number | null) => {
+        const targets = sameBoats ? indices : [index];
+        const next = {...backups};
+        targets.forEach(target => {
+            next[target] = {...next[target]};
+            if (id == null) delete next[target][direction];
+            else next[target][direction] = id;
+        });
+        onBackupChange(next);
     };
 
     const updateWaitlist = (
@@ -121,6 +152,13 @@ export const CheckoutFerries = ({requirements, indices, names, selections, waitl
                     const waitlistSelection = waitlistSelections[index]?.[direction];
                     const wantsWaitlist = waitlistSelection?.sailing_id === sailing.id;
                     const sailingDate = formatDateWithLocale(sailing.departs_at, 'shortDateTime', timezone);
+                    const backupOptions = requirements.sailings[direction]
+                        .filter(item => item.id !== sailing.id && item.confirmation_status === "CONFIRMED")
+                        .map(item => ({
+                            value: String(item.id),
+                            label: `${formatDateWithLocale(item.departs_at, 'shortDateTime', timezone)} · ${item.departure_pier.name}`,
+                            disabled: item.remaining_seats < (sameBoats ? indices.length : 1),
+                        }));
                     return <Card key={sailing.id} withBorder padding="sm">
                         <Radio
                             name={`ferry-${index}-${direction}`}
@@ -141,12 +179,25 @@ export const CheckoutFerries = ({requirements, indices, names, selections, waitl
                                     {sailing.boat_name && ` · ${sailing.boat_name}`}
                                 </Text>
                                 {sailing.description && <Text size="sm">{sailing.description}</Text>}
+                                {sailing.is_provisional && sailing.min_passengers != null && <>
+                                    <Text size="sm">{t`${sailing.paid_opt_in_count} / ${sailing.min_passengers} passengers needed`}</Text>
+                                    {sailing.confirmation_deadline_at && <Text size="sm">{t`Decision by ${formatDateWithLocale(sailing.confirmation_deadline_at, 'shortDateTime', timezone)}`}</Text>}
+                                </>}
                                 <Text size="sm">
                                     {full ? t`Full` : t`${sailing.remaining_seats} seats remaining`}
                                     {' · '}{sailing.price > 0 ? formatCurrency(sailing.price, currency) : t`Included`}
                                 </Text>
                             </Stack>}
                         />
+                        {selections[index]?.[direction] === sailing.id && sailing.is_provisional && <Select
+                            mt="sm"
+                            label={t`Confirmed backup sailing`}
+                            placeholder={t`Select a guaranteed backup`}
+                            data={backupOptions}
+                            value={backups[index]?.[direction] ? String(backups[index][direction]) : null}
+                            onChange={value => selectBackup(index, direction, value === null ? null : Number(value))}
+                            searchable
+                        />}
                         {full && <Stack mt="sm" gap="xs">
                             <Checkbox
                                 label={t`Join the waitlist for ${sailingDate}`}

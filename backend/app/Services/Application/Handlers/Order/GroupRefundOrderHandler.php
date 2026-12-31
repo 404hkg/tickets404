@@ -79,6 +79,7 @@ class GroupRefundOrderHandler
                 $existingPayload['cancel_order_refund'] ??= false;
                 $existingPayload['retry_cancel_request_id'] ??= null;
                 $existingPayload['include_processing_fee'] ??= null;
+                $existingPayload['manual_payout'] ??= false;
                 if ($existingPayload !== $payload) {
                     throw ValidationException::withMessages(['request_id' => __('The request ID has already been used with different refund details.')]);
                 }
@@ -168,7 +169,13 @@ class GroupRefundOrderHandler
                 $amount = MoneyValue::fromMinorUnit((int) $request->amount_minor, $order->getCurrency());
 
                 if ($order->isPaidOutsidePlatform()) {
-                    $this->offlineRefunds->refundOrder($order, $amount);
+                    $requestPayload = json_decode($request->payload, true, flags: JSON_THROW_ON_ERROR);
+                    $this->offlineRefunds->refundOrder(
+                        $order,
+                        $amount,
+                        (bool) ($requestPayload['manual_payout'] ?? false),
+                        $requestId,
+                    );
                 } else {
                     $payment = $order->getStripePayment();
                     $refund = $this->stripeRefunds->refundPayment(
@@ -311,6 +318,7 @@ class GroupRefundOrderHandler
                 : null,
             'cancel_order_refund' => (bool) ($input['cancel_order_refund'] ?? false),
             'retry_cancel_request_id' => $input['retry_cancel_request_id'] ?? null,
+            'manual_payout' => (bool) ($input['manual_payout'] ?? false),
         ];
     }
 
