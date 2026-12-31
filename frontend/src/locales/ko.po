@@ -113,7 +113,7 @@ msgstr "{0} 기본값"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "전달 {0} · 열람 {1} · 클릭 {2} · 반송 {3}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:219
+#: src/components/routes/product-widget/Payment/index.tsx:220
 msgid "{0} due after you place your order"
 msgstr "주문 후 결제할 금액 {0}"
 
@@ -3631,7 +3631,7 @@ msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Pol
 msgstr "계속하면 <0>서비스 약관</0> 및 <1>개인정보 처리방침</1>에 동의하는 것으로 간주됩니다."
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:1083
-#: src/components/routes/product-widget/Payment/index.tsx:225
+#: src/components/routes/product-widget/Payment/index.tsx:226
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "계속 진행하면 <0>{0} 서비스 약관</0>에 동의하는 것입니다"
 
@@ -4939,7 +4939,7 @@ msgid "Complete Order"
 msgstr "주문 완료"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:583
-#: src/components/routes/product-widget/Payment/index.tsx:215
+#: src/components/routes/product-widget/Payment/index.tsx:216
 msgid "Complete Payment"
 msgstr "결제 완료"
 
@@ -6166,6 +6166,10 @@ msgstr "이벤트를 생성하는 중입니다. 잠시만 기다려 주세요"
 #: src/components/forms/OrganizerForm/index.tsx:142
 msgid "Creating your organizer profile, please wait"
 msgstr "주최자 프로필을 생성하는 중입니다. 잠시만 기다려 주세요"
+
+#: src/components/routes/product-widget/Payment/index.tsx:172
+msgid "Credit card"
+msgstr "신용카드"
 
 #: src/components/routes/admin/Attribution/index.tsx:170
 msgid "CTA"
@@ -9532,6 +9536,7 @@ msgstr "FPS ID"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:277
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:528
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:39
 msgid "FPS proxy"
 msgstr "FPS 프록시"
 
@@ -10375,9 +10380,9 @@ msgstr "이 코드를 몇 번 사용할 수 있나요?"
 msgid "How many?"
 msgstr "몇 개인가요?"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:18
-msgid "How paying later works"
-msgstr "나중에 결제하는 방법"
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+msgid "How PayMe / FPS / Bank transfer works"
+msgstr "PayMe / FPS / 은행 송금 이용 방법"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:463
 msgid "How to pay"
@@ -13955,6 +13960,7 @@ msgid "Open occurrence"
 msgstr "회차 열기"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:550
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:49
 msgid "Open PayMe"
 msgstr "PayMe 열기"
 
@@ -14715,7 +14721,7 @@ msgstr "patrick@acme.com"
 msgid "Paused"
 msgstr "일시중지됨"
 
-#: src/components/routes/product-widget/Payment/index.tsx:213
+#: src/components/routes/product-widget/Payment/index.tsx:214
 msgid "Pay"
 msgstr "결제"
 
@@ -14731,14 +14737,6 @@ msgstr "결제 기한 {0}"
 msgid "Pay for this order"
 msgstr "이 주문 결제하기"
 
-#: src/components/routes/product-widget/Payment/index.tsx:181
-msgid "Pay later"
-msgstr "나중에 결제"
-
-#: src/components/routes/product-widget/Payment/index.tsx:172
-msgid "Pay now"
-msgstr "지금 결제"
-
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:235
 msgid "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
 msgstr "아래 안내에 따라 결제해 주세요. {registrantName}님에게 주문 세부 정보가 이메일로 전송되었으며, 결제가 확인되면 주최자가 주문을 확정합니다."
@@ -14752,6 +14750,7 @@ msgid "Pay with FPS"
 msgstr "FPS로 결제"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:543
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:43
 msgid "Pay with PayMe"
 msgstr "PayMe로 결제"
 
@@ -14768,6 +14767,10 @@ msgstr "페이로드"
 msgid "PayMe"
 msgstr "PayMe"
 
+#: src/components/routes/product-widget/Payment/index.tsx:181
+msgid "PayMe / FPS / Bank transfer"
+msgstr "PayMe / FPS / 은행 송금"
+
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:314
 msgid "PayMe display name"
 msgstr "PayMe 표시 이름"
@@ -14781,6 +14784,7 @@ msgid "PayMe PayLink URL"
 msgstr "PayMe PayLink URL"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:545
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:45
 msgid "PayMe QR code"
 msgstr "PayMe QR 코드"
 
@@ -14835,7 +14839,7 @@ msgstr "결제 실패"
 msgid "Payment hold duration"
 msgstr "결제 보류 기간"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:31
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
 msgid "Payment is due within {holdHours} hours after placing your order. The ticket sale deadline may be earlier."
 msgstr "주문 후 {holdHours}시간 이내에 결제해야 합니다. 티켓 판매 마감이 더 빠를 수 있습니다."
 
@@ -15238,7 +15242,7 @@ msgstr "위젯을 특정 날짜에 고정하거나 방문자가 선택하도록 
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:210
+#: src/components/routes/product-widget/Payment/index.tsx:211
 msgid "Place order"
 msgstr "주문하기"
 
@@ -15246,7 +15250,7 @@ msgstr "주문하기"
 msgid "Place tables"
 msgstr "테이블 배치"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:20
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:25
 msgid "Place your order. Your places are held and your tickets are issued, marked as unpaid."
 msgstr "주문하세요. 좌석이 확보되고 티켓이 미결제 상태로 발급됩니다."
 
@@ -15322,7 +15326,7 @@ msgid "Please check your ticket for the updated time. Your tickets are still val
 msgstr "변경된 시간은 티켓에서 확인해 주세요. 티켓은 여전히 유효하며, 새 시간이 맞지 않는 경우가 아니라면 별도의 조치가 필요하지 않습니다. 궁금한 점이 있으시면 이 이메일에 회신해 주세요."
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:480
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:30
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:35
 msgid "Please complete payment by {0}. Your tickets and ferry seats will be released automatically if payment is not received in time."
 msgstr "{0}까지 결제를 완료해 주세요. 제때 결제가 확인되지 않으면 티켓과 페리 좌석이 자동으로 해제됩니다."
 
@@ -20507,8 +20511,8 @@ msgid "The new event keeps this event's repeat schedule. You can change its date
 msgstr "새 이벤트는 이 이벤트의 반복 일정을 유지합니다. 복제 후 날짜를 변경할 수 있습니다."
 
 #: src/components/routes/product-widget/Payment/index.tsx:185
-msgid "The order starts with the lower available total. Your total may change if you switch between card and offline payment."
-msgstr "주문은 사용 가능한 가장 낮은 총액으로 시작합니다. 카드 결제와 오프라인 결제 사이를 전환하면 총액이 달라질 수 있습니다."
+msgid "The order starts with the lower available total. Your total may change if you switch between Credit card and PayMe / FPS / Bank transfer."
+msgstr "주문에는 이용 가능한 더 낮은 총액이 먼저 적용됩니다. 신용카드와 PayMe / FPS / 은행 송금 간에 전환하면 총액이 변경될 수 있습니다."
 
 #: src/components/layouts/Checkout/index.tsx:499
 msgid "The order was not paid in time, so the places are no longer held. Let {0} know so they can register again."
@@ -20526,7 +20530,7 @@ msgstr "주문이 기한 내에 결제되지 않아 좌석이 해제되었습니
 msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
 msgstr "주문이 환불됨으로 표시됩니다. 고객에게 결제 금액을 직접 돌려주셔야 합니다."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:31
 msgid "The organizer confirms your order once your payment arrives."
 msgstr "결제가 확인되면 주최자가 주문을 확정합니다."
 
@@ -24140,11 +24144,11 @@ msgstr "시작하려면 최소 하나의 상품이 필요합니다. 무료, 유�
 msgid "You'll pay securely with Stripe. Cancel anytime."
 msgstr "Stripe로 안전하게 결제합니다. 언제든지 해지할 수 있습니다."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:24
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
 msgid "You'll see how to pay and the amount due on the next screen, and we'll email them to you."
 msgstr "다음 화면에서 결제 방법과 금액을 확인할 수 있으며, 이메일로도 보내드립니다."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:28
 msgid "You'll see how to pay and the amount due on the next screen."
 msgstr "다음 화면에서 결제 방법과 금액을 확인할 수 있습니다."
 

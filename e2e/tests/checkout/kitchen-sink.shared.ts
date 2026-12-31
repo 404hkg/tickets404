@@ -401,8 +401,8 @@ export async function runKitchenSinkCheckout(
   await expectSummaryTotals();
   await checkout.continueToPayment();
 
-  await expect(checkoutRoot.getByRole('button', { name: 'Pay now' })).toBeVisible();
-  await expect(checkoutRoot.getByRole('button', { name: 'Pay later' })).toBeVisible();
+  await expect(checkoutRoot.getByRole('button', { name: 'Credit card' })).toBeVisible();
+  await expect(checkoutRoot.getByRole('button', { name: 'PayMe / FPS / Bank transfer' })).toBeVisible();
   await expect(checkoutRoot.getByRole('button', { name: `Pay ${totals.total}` })).toBeVisible();
 
   if (paymentMode === 'offline') {

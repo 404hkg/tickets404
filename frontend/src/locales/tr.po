@@ -113,7 +113,7 @@ msgstr "{0} Varsayılanı"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "{0} teslim edildi · {1} açıldı · {2} tıklandı · {3} geri döndü"
 
-#: src/components/routes/product-widget/Payment/index.tsx:219
+#: src/components/routes/product-widget/Payment/index.tsx:220
 msgid "{0} due after you place your order"
 msgstr "Siparişinizi verdikten sonra ödenecek: {0}"
 
@@ -3631,7 +3631,7 @@ msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Pol
 msgstr "Devam ederek <0>Hizmet Koşullarını</0> ve <1>Gizlilik Politikasını</1> kabul etmiş olursunuz."
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:1083
-#: src/components/routes/product-widget/Payment/index.tsx:225
+#: src/components/routes/product-widget/Payment/index.tsx:226
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "Devam ederek, <0>{0} Hizmet Koşullarını</0> kabul etmiş olursunuz"
 
@@ -4939,7 +4939,7 @@ msgid "Complete Order"
 msgstr "Siparişi Tamamla"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:583
-#: src/components/routes/product-widget/Payment/index.tsx:215
+#: src/components/routes/product-widget/Payment/index.tsx:216
 msgid "Complete Payment"
 msgstr "Ödemeyi Tamamla"
 
@@ -6166,6 +6166,10 @@ msgstr "Etkinliğiniz oluşturuluyor, lütfen bekleyin"
 #: src/components/forms/OrganizerForm/index.tsx:142
 msgid "Creating your organizer profile, please wait"
 msgstr "Organizatör profiliniz oluşturuluyor, lütfen bekleyin"
+
+#: src/components/routes/product-widget/Payment/index.tsx:172
+msgid "Credit card"
+msgstr "Kredi kartı"
 
 #: src/components/routes/admin/Attribution/index.tsx:170
 msgid "CTA"
@@ -9532,6 +9536,7 @@ msgstr "FPS Kimliği"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:277
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:528
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:39
 msgid "FPS proxy"
 msgstr "FPS proxy'si"
 
@@ -10375,9 +10380,9 @@ msgstr "Bu kod kaç kez kullanılabilir?"
 msgid "How many?"
 msgstr "Kaç tane?"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:18
-msgid "How paying later works"
-msgstr "Sonra ödeme nasıl işler"
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+msgid "How PayMe / FPS / Bank transfer works"
+msgstr "PayMe / FPS / Banka havalesi nasıl çalışır"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:463
 msgid "How to pay"
@@ -13955,6 +13960,7 @@ msgid "Open occurrence"
 msgstr "Tarihi aç"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:550
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:49
 msgid "Open PayMe"
 msgstr "PayMe'yi aç"
 
@@ -14715,7 +14721,7 @@ msgstr "patrick@acme.com"
 msgid "Paused"
 msgstr "Duraklatıldı"
 
-#: src/components/routes/product-widget/Payment/index.tsx:213
+#: src/components/routes/product-widget/Payment/index.tsx:214
 msgid "Pay"
 msgstr "Öde"
 
@@ -14731,14 +14737,6 @@ msgstr "Son ödeme tarihi {0}"
 msgid "Pay for this order"
 msgstr "Bu siparişi öde"
 
-#: src/components/routes/product-widget/Payment/index.tsx:181
-msgid "Pay later"
-msgstr "Sonra öde"
-
-#: src/components/routes/product-widget/Payment/index.tsx:172
-msgid "Pay now"
-msgstr "Şimdi öde"
-
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:235
 msgid "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
 msgstr "Aşağıdaki talimatlara göre ödeme yapın. {registrantName} sipariş ayrıntılarını e-postayla aldı ve organizatör ödemeniz ulaştığında siparişi onaylayacak."
@@ -14752,6 +14750,7 @@ msgid "Pay with FPS"
 msgstr "FPS ile öde"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:543
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:43
 msgid "Pay with PayMe"
 msgstr "PayMe ile öde"
 
@@ -14768,6 +14767,10 @@ msgstr "Yük"
 msgid "PayMe"
 msgstr "PayMe"
 
+#: src/components/routes/product-widget/Payment/index.tsx:181
+msgid "PayMe / FPS / Bank transfer"
+msgstr "PayMe / FPS / Banka havalesi"
+
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:314
 msgid "PayMe display name"
 msgstr "PayMe görünen adı"
@@ -14781,6 +14784,7 @@ msgid "PayMe PayLink URL"
 msgstr "PayMe PayLink URL'si"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:545
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:45
 msgid "PayMe QR code"
 msgstr "PayMe QR kodu"
 
@@ -14835,7 +14839,7 @@ msgstr "Ödeme Başarısız"
 msgid "Payment hold duration"
 msgstr "Ödeme bekletme süresi"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:31
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
 msgid "Payment is due within {holdHours} hours after placing your order. The ticket sale deadline may be earlier."
 msgstr "Ödeme, sipariş verildikten sonra {holdHours} saat içinde yapılmalıdır. Bilet satışının son tarihi daha erken olabilir."
 
@@ -15238,7 +15242,7 @@ msgstr "Widget'ı tek bir tarihe sabitleyin veya ziyaretçilerin seçmesine izin
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:210
+#: src/components/routes/product-widget/Payment/index.tsx:211
 msgid "Place order"
 msgstr "Sipariş ver"
 
@@ -15246,7 +15250,7 @@ msgstr "Sipariş ver"
 msgid "Place tables"
 msgstr "Masa yerleştir"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:20
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:25
 msgid "Place your order. Your places are held and your tickets are issued, marked as unpaid."
 msgstr "Siparişinizi verin. Yerleriniz ayrılır ve biletleriniz ödenmemiş olarak düzenlenir."
 
@@ -15322,7 +15326,7 @@ msgid "Please check your ticket for the updated time. Your tickets are still val
 msgstr "Güncellenen saat için biletinize bakın. Biletleriniz geçerliliğini koruyor — yeni saatler size uymuyorsa dışında yapmanız gereken bir şey yok. Sorunuz varsa bu e-postayı yanıtlayın."
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:480
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:30
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:35
 msgid "Please complete payment by {0}. Your tickets and ferry seats will be released automatically if payment is not received in time."
 msgstr "Lütfen ödemeyi {0} tarihine kadar tamamlayın. Ödeme zamanında alınmazsa biletleriniz ve feribot koltuklarınız otomatik olarak serbest bırakılır."
 
@@ -20507,8 +20511,8 @@ msgid "The new event keeps this event's repeat schedule. You can change its date
 msgstr "Yeni etkinlik bu etkinliğin tekrar programını korur. Tarihleri çoğalttıktan sonra değiştirebilirsiniz."
 
 #: src/components/routes/product-widget/Payment/index.tsx:185
-msgid "The order starts with the lower available total. Your total may change if you switch between card and offline payment."
-msgstr "Sipariş, mevcut en düşük toplam tutarla başlar. Kart ve çevrimdışı ödeme arasında geçiş yaparsanız toplam tutar değişebilir."
+msgid "The order starts with the lower available total. Your total may change if you switch between Credit card and PayMe / FPS / Bank transfer."
+msgstr "Sipariş, mevcut olan daha düşük toplam tutarla başlar. Kredi kartı ile PayMe / FPS / banka havalesi arasında geçiş yaparsanız toplam tutar değişebilir."
 
 #: src/components/layouts/Checkout/index.tsx:499
 msgid "The order was not paid in time, so the places are no longer held. Let {0} know so they can register again."
@@ -20526,7 +20530,7 @@ msgstr "Sipariş zamanında ödenmediği için yerleriniz serbest bırakıldı. 
 msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
 msgstr "Sipariş iade edildi olarak işaretlenecek. Ödemeyi müşteriye kendiniz iade etmeniz gerekecek."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:31
 msgid "The organizer confirms your order once your payment arrives."
 msgstr "Ödemeniz ulaştığında organizatör siparişinizi onaylar."
 
@@ -24140,11 +24144,11 @@ msgstr "Başlamak için en az bir ürüne ihtiyacınız var. Ücretsiz, ücretli
 msgid "You'll pay securely with Stripe. Cancel anytime."
 msgstr "Stripe ile güvenle ödeme yaparsınız. İstediğiniz zaman iptal edin."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:24
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
 msgid "You'll see how to pay and the amount due on the next screen, and we'll email them to you."
 msgstr "Bir sonraki ekranda nasıl ödeyeceğinizi ve ödenecek tutarı göreceksiniz; bunları size e-postayla da göndereceğiz."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:28
 msgid "You'll see how to pay and the amount due on the next screen."
 msgstr "Bir sonraki ekranda nasıl ödeyeceğinizi ve ödenecek tutarı göreceksiniz."
 
