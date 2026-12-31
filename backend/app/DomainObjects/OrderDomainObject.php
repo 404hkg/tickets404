@@ -43,6 +43,160 @@ class OrderDomainObject extends Generated\OrderDomainObjectAbstract implements I
 
     private bool $accessedViaPaymentLink = false;
 
+    protected ?string $payment_due_at = null;
+
+    protected ?string $payment_proof_path = null;
+
+    protected ?string $payment_proof_method = null;
+
+    protected ?string $payment_proof_reference = null;
+
+    protected ?string $payment_proof_note = null;
+
+    protected ?string $payment_proof_submitted_at = null;
+
+    protected ?string $payment_proof_reminder_sent_at = null;
+
+    protected ?string $payment_proof_rejected_reason = null;
+
+    protected ?string $payment_proof_token_created_at = null;
+
+    private ?string $fpsQrPayload = null;
+
+    private ?string $paymentProofUrl = null;
+
+    public function setPaymentDueAt(?string $value): self
+    {
+        $this->payment_due_at = $value;
+
+        return $this;
+    }
+
+    public function getPaymentDueAt(): ?string
+    {
+        return $this->payment_due_at;
+    }
+
+    public function setPaymentProofPath(?string $value): self
+    {
+        $this->payment_proof_path = $value;
+
+        return $this;
+    }
+
+    public function getPaymentProofPath(): ?string
+    {
+        return $this->payment_proof_path;
+    }
+
+    public function setPaymentProofMethod(?string $value): self
+    {
+        $this->payment_proof_method = $value;
+
+        return $this;
+    }
+
+    public function getPaymentProofMethod(): ?string
+    {
+        return $this->payment_proof_method;
+    }
+
+    public function setPaymentProofReference(?string $value): self
+    {
+        $this->payment_proof_reference = $value;
+
+        return $this;
+    }
+
+    public function getPaymentProofReference(): ?string
+    {
+        return $this->payment_proof_reference;
+    }
+
+    public function setPaymentProofNote(?string $value): self
+    {
+        $this->payment_proof_note = $value;
+
+        return $this;
+    }
+
+    public function getPaymentProofNote(): ?string
+    {
+        return $this->payment_proof_note;
+    }
+
+    public function setPaymentProofSubmittedAt(?string $value): self
+    {
+        $this->payment_proof_submitted_at = $value;
+
+        return $this;
+    }
+
+    public function getPaymentProofSubmittedAt(): ?string
+    {
+        return $this->payment_proof_submitted_at;
+    }
+
+    public function setPaymentProofReminderSentAt(?string $value): self
+    {
+        $this->payment_proof_reminder_sent_at = $value;
+
+        return $this;
+    }
+
+    public function getPaymentProofReminderSentAt(): ?string
+    {
+        return $this->payment_proof_reminder_sent_at;
+    }
+
+    public function setPaymentProofRejectedReason(?string $value): self
+    {
+        $this->payment_proof_rejected_reason = $value;
+
+        return $this;
+    }
+
+    public function getPaymentProofRejectedReason(): ?string
+    {
+        return $this->payment_proof_rejected_reason;
+    }
+
+    public function setPaymentProofTokenCreatedAt(?string $value): self
+    {
+        $this->payment_proof_token_created_at = $value;
+
+        return $this;
+    }
+
+    public function getPaymentProofTokenCreatedAt(): ?string
+    {
+        return $this->payment_proof_token_created_at;
+    }
+
+    public function setFpsQrPayload(?string $payload): self
+    {
+        $this->fpsQrPayload = $payload;
+
+        return $this;
+    }
+
+    public function getFpsQrPayload(): ?string
+    {
+        return $this->fpsQrPayload;
+    }
+
+    public function setPaymentProofUrl(?string $url): self
+    {
+        $this->paymentProofUrl = $url;
+
+        return $this;
+    }
+
+    public function getPaymentProofUrl(): ?string
+    {
+        return $this->paymentProofUrl;
+    }
+
     public ?float $refundProcessingFee = null;
 
     public static function getAllowedFilterFields(): array

@@ -14,12 +14,14 @@ use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\Enterprise\Seating\Services\Domain\SeatClaimService;
 use HiEvents\Enterprise\Seating\Services\Domain\SeatingEventLockService;
 use HiEvents\Events\CapacityChangedEvent;
+use HiEvents\Mail\Order\OfflinePaymentExpiredMail;
 use HiEvents\Mail\Order\OrderCancelled;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\OrderRefundRequestRepository;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsCancellationService;
+use HiEvents\Services\Domain\Ferry\FerryBookingCleanupService;
 use HiEvents\Services\Domain\Order\OrderCancelService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Domain\Waitlist\RevertWaitlistOffersForCancelledOrderService;
@@ -59,6 +61,8 @@ class OrderCancelServiceTest extends TestCase
 
     private RevertWaitlistOffersForCancelledOrderService $revertWaitlistOffersService;
 
+    private FerryBookingCleanupService $ferryBookingCleanupService;
+
     private SeatClaimService $seatClaims;
 
     private OrderRefundRequestRepository $refundRequests;
@@ -81,6 +85,8 @@ class OrderCancelServiceTest extends TestCase
         $this->domainEventDispatcherService = m::mock(DomainEventDispatcherService::class);
         $this->eventStatisticsCancellationService = m::mock(EventStatisticsCancellationService::class);
         $this->revertWaitlistOffersService = m::mock(RevertWaitlistOffersForCancelledOrderService::class);
+        $this->ferryBookingCleanupService = m::mock(FerryBookingCleanupService::class);
+        $this->ferryBookingCleanupService->shouldReceive('releaseInactiveBookings')->byDefault();
         $this->seatClaims = m::mock(SeatClaimService::class)->shouldIgnoreMissing();
         $this->refundRequests = m::mock(OrderRefundRequestRepository::class)->shouldIgnoreMissing();
 
@@ -94,6 +100,7 @@ class OrderCancelServiceTest extends TestCase
             domainEventDispatcherService: $this->domainEventDispatcherService,
             eventStatisticsCancellationService: $this->eventStatisticsCancellationService,
             revertWaitlistOffersService: $this->revertWaitlistOffersService,
+            ferryBookingCleanupService: $this->ferryBookingCleanupService,
             seatClaims: $this->seatClaims,
             seatingEventLock: m::mock(SeatingEventLockService::class)->shouldIgnoreMissing(),
             refundRequests: $this->refundRequests,
@@ -376,6 +383,47 @@ class OrderCancelServiceTest extends TestCase
                 && $e->productPriceId === 9
                 && $e->eventOccurrenceId === 3;
         });
+    }
+
+    public function test_expired_offline_order_sends_expiry_mail_and_releases_ferry_bookings(): void
+    {
+        $this->assertCancellationNotification(true, true, OfflinePaymentExpiredMail::class);
+    }
+
+    public function test_refund_cancellation_can_suppress_buyer_notification(): void
+    {
+        $this->assertCancellationNotification(false, false, null);
+    }
+
+    private function assertCancellationNotification(bool $notifyBuyer, bool $paymentHoldExpired, ?string $mailClass): void
+    {
+        Event::fake();
+
+        $order = $this->makeOrder(email: 'customer@example.com', awaitingOfflinePayment: true);
+        $this->attendeeRepository->shouldReceive('findWhere')->twice()->andReturn(new Collection);
+        $this->attendeeRepository->shouldReceive('updateWhere')->once();
+        $this->expectOrderItemsReload($order, []);
+        $this->orderRepository->shouldReceive('updateWhere')->once();
+        $this->eventStatisticsCancellationService->shouldReceive('decrementForCancelledOrder')->once();
+        $this->revertWaitlistOffersService->shouldReceive('revertOffersForOrder')->once()->andReturn([]);
+        $this->seatClaims->shouldReceive('releaseForAttendees')->once()->with([]);
+        $this->refundRequests->shouldReceive('releaseFerryBookings')->once()->with(1, []);
+        $this->ferryBookingCleanupService->shouldReceive('releaseInactiveBookings')->once()->with(1);
+        $this->domainEventDispatcherService->shouldReceive('dispatch')->once();
+        $this->databaseManager->shouldReceive('transaction')->once()->andReturnUsing(fn ($callback) => $callback());
+
+        if ($mailClass === null) {
+            $this->mailer->shouldNotReceive('to');
+        } else {
+            $event = new EventDomainObject;
+            $this->eventRepository->shouldReceive('loadRelation')->twice()->andReturnSelf();
+            $this->eventRepository->shouldReceive('findById')->once()->andReturn($event);
+            $this->mailer->shouldReceive('to')->once()->andReturnSelf();
+            $this->mailer->shouldReceive('locale')->once()->andReturnSelf();
+            $this->mailer->shouldReceive('send')->once()->withArgs(fn ($mail) => $mail instanceof $mailClass);
+        }
+
+        $this->service->cancelOrder($order, $notifyBuyer, $paymentHoldExpired);
     }
 
     private function makeOrder(?string $email, bool $completed = false, bool $awaitingOfflinePayment = false): OrderDomainObject

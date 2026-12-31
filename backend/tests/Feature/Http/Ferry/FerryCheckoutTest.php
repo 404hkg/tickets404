@@ -12,11 +12,13 @@ use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderProductDataDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\CreatedProductDataDTO;
+use HiEvents\Services\Application\Handlers\Order\GroupRefundOrderHandler;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Ferry\FerryService;
 use HiEvents\Services\Domain\Ferry\FerryTicketDetailsService;
 use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
 use HiEvents\Services\Domain\Ferry\ProvisionalFerrySailingService;
+use HiEvents\Services\Domain\Order\OrderCancelService;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Carbon;
@@ -70,6 +72,13 @@ class FerryCheckoutTest extends TestCase
             $this->assertArrayHasKey('products', $exception->errors());
         }
 
+    }
+
+    public function test_ferry_checkout_refunds_and_order_cancellation_can_be_resolved_together(): void
+    {
+        $this->assertInstanceOf(FerryCheckoutService::class, app(FerryCheckoutService::class));
+        $this->assertInstanceOf(GroupRefundOrderHandler::class, app(GroupRefundOrderHandler::class));
+        $this->assertInstanceOf(OrderCancelService::class, app(OrderCancelService::class));
     }
 
     public function test_paid_bookings_are_snapshotted_and_resubmission_replaces_the_reservation(): void

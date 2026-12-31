@@ -169,6 +169,21 @@ export const orderClient = {
         return response.data;
     },
 
+    rejectPaymentProof: async (eventId: IdParam, orderId: IdParam, reason: string | null) => {
+        const response = await api.post<GenericDataResponse<Order>>(
+            `events/${eventId}/orders/${orderId}/reject-payment-proof`,
+            {reason},
+        );
+        return response.data;
+    },
+
+    downloadPaymentProof: async (eventId: IdParam, orderId: IdParam): Promise<Blob> => {
+        const response = await api.get(`events/${eventId}/orders/${orderId}/payment-proof`, {
+            responseType: 'blob',
+        });
+        return new Blob([response.data]);
+    },
+
     downloadInvoice: async (eventId: IdParam, orderId: IdParam): Promise<Blob> => {
         const response = await api.get(`events/${eventId}/orders/${orderId}/invoice`, {
             responseType: 'blob',
@@ -276,6 +291,15 @@ export const orderClientPublic = {
 
     reportOfflinePayment: async (eventId: IdParam, orderShortId: IdParam, note: string | null) => {
         const response = await publicApi.post<GenericDataResponse<Order>>(`events/${eventId}/order/${orderShortId}/report-offline-payment`, {note});
+        return response.data;
+    },
+
+    submitPaymentProof: async (eventId: IdParam, orderShortId: IdParam, proofToken: string, payload: FormData) => {
+        payload.append('proof_token', proofToken);
+        const response = await publicApi.post<GenericDataResponse<Order>>(
+            `events/${eventId}/order/${orderShortId}/payment-proof`,
+            payload,
+        );
         return response.data;
     },
 

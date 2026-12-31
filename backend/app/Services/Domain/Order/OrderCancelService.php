@@ -14,6 +14,7 @@ use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Enterprise\Seating\Services\Domain\SeatClaimService;
 use HiEvents\Enterprise\Seating\Services\Domain\SeatingEventLockService;
 use HiEvents\Events\CapacityChangedEvent;
+use HiEvents\Mail\Order\OfflinePaymentExpiredMail;
 use HiEvents\Mail\Order\OrderCancelled;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
@@ -21,6 +22,7 @@ use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\OrderRefundRequestRepository;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsCancellationService;
+use HiEvents\Services\Domain\Ferry\FerryBookingCleanupService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Domain\Waitlist\RevertWaitlistOffersForCancelledOrderService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
@@ -42,6 +44,7 @@ class OrderCancelService
         private readonly DomainEventDispatcherService $domainEventDispatcherService,
         private readonly EventStatisticsCancellationService $eventStatisticsCancellationService,
         private readonly RevertWaitlistOffersForCancelledOrderService $revertWaitlistOffersService,
+        private readonly FerryBookingCleanupService $ferryBookingCleanupService,
         private readonly SeatClaimService $seatClaims,
         private readonly SeatingEventLockService $seatingEventLock,
         private readonly OrderRefundRequestRepository $refundRequests,
@@ -50,9 +53,9 @@ class OrderCancelService
     /**
      * @throws Throwable
      */
-    public function cancelOrder(OrderDomainObject $order, bool $notifyBuyer = true): void
+    public function cancelOrder(OrderDomainObject $order, bool $notifyBuyer = true, bool $paymentHoldExpired = false): void
     {
-        $this->databaseManager->transaction(function () use ($order, $notifyBuyer) {
+        $this->databaseManager->transaction(function () use ($order, $notifyBuyer, $paymentHoldExpired) {
             $this->seatingEventLock->lock($order->getEventId());
             $this->eventStatisticsCancellationService->decrementForCancelledOrder($order);
 
@@ -61,10 +64,15 @@ class OrderCancelService
             $this->refundRequests->releaseFerryBookings($order->getId(), $attendeeIds);
             $this->cancelAttendees($order);
             $this->updateOrderStatus($order);
+            $this->ferryBookingCleanupService->releaseInactiveBookings($order->getEventId());
             $capacityEvents = $this->revertWaitlistOffersService->revertOffersForOrder($order->getId());
 
             if ($notifyBuyer) {
-                $this->sendOrderCancelledEmail($order);
+                if ($paymentHoldExpired) {
+                    $this->sendOfflinePaymentExpiredEmail($order);
+                } else {
+                    $this->sendOrderCancelledEmail($order);
+                }
             }
 
             $this->domainEventDispatcherService->dispatch(
@@ -104,6 +112,23 @@ class OrderCancelService
                 organizer: $event->getOrganizer(),
                 eventSettings: $event->getEventSettings(),
             ));
+    }
+
+    private function sendOfflinePaymentExpiredEmail(OrderDomainObject $order): void
+    {
+        if ($order->getEmail() === null) {
+            return;
+        }
+
+        $event = $this->eventRepository
+            ->loadRelation(new Relationship(OrganizerDomainObject::class, name: 'organizer'))
+            ->loadRelation(EventSettingDomainObject::class)
+            ->findById($order->getEventId());
+
+        $this->mailer
+            ->to($order->getEmail())
+            ->locale($order->getLocale())
+            ->send(new OfflinePaymentExpiredMail($order, $event));
     }
 
     private function cancelAttendees(OrderDomainObject $order): void
