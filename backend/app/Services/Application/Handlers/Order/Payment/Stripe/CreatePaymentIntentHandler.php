@@ -29,6 +29,7 @@ use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Ferry\FerryPaymentIntentCancellationService;
 use HiEvents\Services\Domain\Order\OrderPaymentMethodPricingService;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
+use HiEvents\Services\Domain\Order\RefundPolicyAcknowledgementService;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\CreatePaymentIntentRequestDTO;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\CreatePaymentIntentResponseDTO;
 use HiEvents\Services\Domain\Payment\Stripe\StripePaymentIntentCreationService;
@@ -57,6 +58,7 @@ readonly class CreatePaymentIntentHandler
         private OrderPaymentMethodPricingService $pricingService,
         private FerryPaymentIntentCancellationService $paymentIntentCancellationService,
         private EventSettingsRepositoryInterface $eventSettingsRepository,
+        private RefundPolicyAcknowledgementService $refundPolicyAcknowledgementService,
     ) {}
 
     /**
@@ -68,16 +70,16 @@ readonly class CreatePaymentIntentHandler
      * @throws ApiErrorException
      * @throws Throwable
      */
-    public function handle(string $orderShortId): CreatePaymentIntentResponseDTO
+    public function handle(string $orderShortId, ?int $eventId = null, bool $refundPolicyAcknowledged = false): CreatePaymentIntentResponseDTO
     {
-        return DB::transaction(function () use ($orderShortId) {
+        return DB::transaction(function () use ($orderShortId, $eventId, $refundPolicyAcknowledged) {
             $this->transactionLockService->lockOrder($orderShortId);
 
-            return $this->handleLocked($orderShortId);
+            return $this->handleLocked($orderShortId, $eventId, $refundPolicyAcknowledged);
         });
     }
 
-    private function handleLocked(string $orderShortId): CreatePaymentIntentResponseDTO
+    private function handleLocked(string $orderShortId, ?int $eventId, bool $refundPolicyAcknowledged): CreatePaymentIntentResponseDTO
     {
         $order = $this->orderRepository
             ->loadRelation(new Relationship(OrderItemDomainObject::class))
@@ -85,7 +87,7 @@ readonly class CreatePaymentIntentHandler
             ->loadRelation(new Relationship(EventDomainObject::class, name: 'event'))
             ->findByShortId($orderShortId);
 
-        if (! $order || ! $this->checkoutAccessService->resolve($order)->canPay()) {
+        if (! $order || ($eventId !== null && $order->getEventId() !== $eventId) || ! $this->checkoutAccessService->resolve($order)->canPay()) {
             throw new UnauthorizedException(__('Sorry, we could not verify your session. Please create a new order.'));
         }
 
@@ -100,6 +102,7 @@ readonly class CreatePaymentIntentHandler
         if (! in_array(PaymentProviders::STRIPE->value, $eventSettings?->getPaymentProviders() ?? [], true)) {
             throw new UnauthorizedException(__('Stripe payments are not enabled for this event.'));
         }
+        $this->refundPolicyAcknowledgementService->accept($order, $refundPolicyAcknowledged);
 
         $event = $order->getEvent();
         $existingPayment = $order->getStripePayment();

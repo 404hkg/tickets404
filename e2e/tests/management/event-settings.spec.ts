@@ -5,6 +5,29 @@ import { uniqueName } from '../../utils/unique';
 import { expectDateTime, pickDateTime, pickerWeekdayHeaders } from '../../utils/datePicker';
 
 test.describe('event settings', () => {
+  test('an organizer saves and clears the refund policy', async ({ authedPage, api, account }) => {
+    const event = await createDraftEvent(api, account.organizerId);
+    const settings = new EventSettingsPage(authedPage);
+    await settings.goto(event.eventId);
+
+    const policy = settings.section('event-details').getByLabel('Refund policy', { exact: true });
+    const required = settings.section('event-details').getByLabel('Require customers to acknowledge the refund policy');
+    await policy.fill('Refunds available until seven days before the event.');
+    await required.check();
+    await settings.saveSection('event-details');
+    await expect(authedPage.getByText('Successfully Updated Event')).toBeVisible();
+    await authedPage.reload();
+    await expect(policy).toHaveValue('Refunds available until seven days before the event.');
+    await expect(required).toBeChecked();
+    await policy.clear();
+    await required.uncheck();
+    await settings.saveSection('event-details');
+    await expect(authedPage.getByText('Successfully Updated Event')).toBeVisible();
+    await authedPage.reload();
+    await expect(policy).toHaveValue('');
+    await expect(required).not.toBeChecked();
+  });
+
   test('an organizer renames the event and updates the description', { tag: '@smoke' }, async ({ authedPage, api, account }) => {
     const event = await createDraftEvent(api, account.organizerId);
     const newTitle = uniqueName('E2E Renamed');

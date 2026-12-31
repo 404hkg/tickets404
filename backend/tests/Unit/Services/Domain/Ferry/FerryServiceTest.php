@@ -184,6 +184,59 @@ class FerryServiceTest extends TestCase
         ], 2);
     }
 
+    public function test_sailing_change_settings_are_optional_and_validate_bounds(): void
+    {
+        $input = [...$this->sailingInput(), 'arrives_at' => null];
+        $service = Mockery::mock(FerryService::class);
+        foreach ([
+            [],
+            ['change_cutoff_hours' => null, 'manifest_locked' => false],
+            ['change_cutoff_hours' => 0, 'manifest_locked' => true],
+            ['change_cutoff_hours' => 720],
+        ] as $settings) {
+            $service->shouldReceive('saveSailing')->once()->with(1, [...$input, ...$settings], 2, false, null)->andReturn([]);
+        }
+        $handler = new FerryHandler($service, Mockery::mock(ProvisionalFerrySailingService::class));
+        foreach ([[], ['change_cutoff_hours' => null, 'manifest_locked' => false], ['change_cutoff_hours' => 0, 'manifest_locked' => true], ['change_cutoff_hours' => 720]] as $settings) {
+            $handler->saveSailing(1, [...$input, ...$settings], 2);
+        }
+
+        foreach ([
+            ['change_cutoff_hours', -1],
+            ['change_cutoff_hours', 721],
+            ['change_cutoff_hours', 1.5],
+            ['manifest_locked', 'invalid'],
+        ] as [$field, $value]) {
+            try {
+                $handler->saveSailing(1, [...$input, $field => $value], 2);
+                $this->fail('Expected validation failure');
+            } catch (ValidationException $exception) {
+                $this->assertArrayHasKey($field, $exception->errors());
+            }
+        }
+    }
+
+    public function test_event_change_cutoff_validation_and_legacy_refund_window_request(): void
+    {
+        $service = Mockery::mock(FerryService::class);
+        foreach ([['refund_window_hours' => 72], ['ferry_change_cutoff_hours' => 0], ['ferry_change_cutoff_hours' => 720]] as $settings) {
+            $service->shouldReceive('saveFerrySettings')->once()->with(1, $settings)->andReturn($settings);
+        }
+        $handler = new FerryHandler($service, Mockery::mock(ProvisionalFerrySailingService::class));
+        foreach ([['refund_window_hours' => 72], ['ferry_change_cutoff_hours' => 0], ['ferry_change_cutoff_hours' => 720]] as $settings) {
+            $this->assertSame($settings, $handler->saveRefundWindow(1, $settings));
+        }
+
+        foreach ([-1, 721, 1.5, null] as $hours) {
+            try {
+                $handler->saveRefundWindow(1, ['ferry_change_cutoff_hours' => $hours]);
+                $this->fail('Expected validation failure');
+            } catch (ValidationException $exception) {
+                $this->assertArrayHasKey('ferry_change_cutoff_hours', $exception->errors());
+            }
+        }
+    }
+
     private function waitlistForSavedSailing(): FerryWaitlistService
     {
         $waitlist = Mockery::mock(FerryWaitlistService::class);

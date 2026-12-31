@@ -67,6 +67,7 @@ class CompleteOrderValidator extends BaseValidator
             'order.email' => 'required|email',
             'order.email_confirmation' => 'required|email|same:order.email',
             'individual_attendee_details' => ['sometimes', 'boolean'],
+            'refund_policy_acknowledged' => ['sometimes', 'boolean'],
             'products' => new ProductQuestionRule(
                 $questions,
                 $products,

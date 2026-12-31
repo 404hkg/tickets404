@@ -10,6 +10,7 @@ use HiEvents\Mail\Ferry\FerryWaitlistMail;
 use HiEvents\Repository\FerryBookingRepository;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Application\Handlers\Ferry\FerryHandler;
 use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderProductDataDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\CreatedProductDataDTO;
 use HiEvents\Services\Application\Handlers\Order\GroupRefundOrderHandler;
@@ -72,6 +73,36 @@ class FerryCheckoutTest extends TestCase
             $this->assertArrayHasKey('products', $exception->errors());
         }
 
+    }
+
+    public function test_ferry_change_settings_persist_and_omitted_values_are_preserved(): void
+    {
+        $handler = app(FerryHandler::class);
+        $this->assertSame(2, $handler->changeCutoff($this->eventId));
+        $this->assertSame(2, $handler->saveRefundWindow($this->eventId, ['refund_window_hours' => 24])['ferry_change_cutoff_hours']);
+        $settings = $handler->saveRefundWindow($this->eventId, ['ferry_change_cutoff_hours' => 6]);
+        $this->assertSame(24, $settings['refund_window_hours']);
+        $this->assertSame(6, $settings['ferry_change_cutoff_hours']);
+
+        $sailing = $handler->sailing($this->eventId, $this->sailingId);
+        $this->assertNull($sailing['change_cutoff_hours']);
+        $this->assertFalse($sailing['manifest_locked']);
+        $input = [
+            'direction' => $sailing['direction'],
+            'departs_at' => $sailing['departs_at'],
+            'departure_pier_id' => $sailing['departure_pier_id'],
+            'capacity' => $sailing['capacity'],
+            'staff_hold' => $sailing['staff_hold'],
+        ];
+        $saved = $handler->saveSailing($this->eventId, [...$input, 'change_cutoff_hours' => 0, 'manifest_locked' => true], $this->sailingId);
+        $this->assertSame(0, $saved['change_cutoff_hours']);
+        $this->assertTrue($saved['manifest_locked']);
+        $saved = $handler->saveSailing($this->eventId, $input, $this->sailingId);
+        $this->assertSame(0, $saved['change_cutoff_hours']);
+        $this->assertTrue($saved['manifest_locked']);
+        $saved = $handler->saveSailing($this->eventId, [...$input, 'change_cutoff_hours' => null, 'manifest_locked' => false], $this->sailingId);
+        $this->assertNull($saved['change_cutoff_hours']);
+        $this->assertFalse($saved['manifest_locked']);
     }
 
     public function test_ferry_checkout_refunds_and_order_cancellation_can_be_resolved_together(): void

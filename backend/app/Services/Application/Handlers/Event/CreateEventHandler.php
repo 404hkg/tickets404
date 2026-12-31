@@ -57,6 +57,8 @@ class CreateEventHandler
             ->setUserId($eventData->user_id)
             ->setTitle($eventData->title)
             ->setDescription($eventData->description)
+            ->setRefundPolicy($eventData->refund_policy)
+            ->setRequireRefundPolicyAcknowledgement($eventData->require_refund_policy_acknowledgement)
             ->setAttributes($eventData->attributes?->toArray())
             ->setTimezone($eventData->timezone ?? $organizer->getTimezone())
             ->setCurrency($eventData->currency ?? $organizer->getCurrency())

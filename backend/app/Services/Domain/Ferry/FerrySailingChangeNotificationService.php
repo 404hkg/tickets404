@@ -19,10 +19,10 @@ class FerrySailingChangeNotificationService
         private readonly FerryTicketDetailsService $ticketDetails,
     ) {}
 
-    public function queueMovedGuestAfterCommit(int $eventId, int $bookingId, array $oldSailing, array $newSailing): void
+    public function queueMovedGuestAfterCommit(int $eventId, int|array $bookingIds, array $oldSailing, array $newSailing): void
     {
-        DB::afterCommit(function () use ($eventId, $bookingId, $oldSailing, $newSailing) {
-            $recipients = $this->bookingRepository->notificationRecipients($eventId, bookingId: $bookingId);
+        DB::afterCommit(function () use ($eventId, $bookingIds, $oldSailing, $newSailing) {
+            $recipients = $this->bookingRepository->notificationRecipients($eventId, bookingId: $bookingIds);
             $this->queueNotifications($eventId, $recipients, $oldSailing, $newSailing, null);
         });
     }

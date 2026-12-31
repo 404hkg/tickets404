@@ -51,6 +51,10 @@ export const useFerry = (eventId: IdParam) => {
         mutationFn: (hours: number) => ferryClient.saveRefundWindow(eventId, hours),
         onSuccess: invalidate,
     });
+    const saveChangeCutoff = useMutation({
+        mutationFn: (hours: number) => ferryClient.saveChangeCutoff(eventId, hours),
+        onSuccess: invalidate,
+    });
     const confirmSailing = useMutation({
         mutationFn: (id: number) => ferryClient.confirmSailing(eventId, id),
         onSuccess: invalidate,
@@ -60,7 +64,7 @@ export const useFerry = (eventId: IdParam) => {
         onSuccess: invalidate,
     });
 
-    return {piers, sailings, refundWindow, saveRefundWindow, confirmSailing, cancelSailing, savePier, deletePier, reorderPiers, saveSailing, deleteSailing, copy};
+    return {piers, sailings, refundWindow, saveRefundWindow, saveChangeCutoff, confirmSailing, cancelSailing, savePier, deletePier, reorderPiers, saveSailing, deleteSailing, copy};
 };
 
 export const useFerryBookings = (eventId: IdParam, sailingId: number) => useQuery({

@@ -37,6 +37,7 @@ class UpdateEventAction extends BaseAction
                             'account_id' => $this->getAuthenticatedAccountId(),
                             'user_id' => $authorisedUser->getId(),
                             'description_provided' => $request->exists('description'),
+                            'refund_policy_provided' => $request->exists('refund_policy'),
                         ]
                     )
                 )

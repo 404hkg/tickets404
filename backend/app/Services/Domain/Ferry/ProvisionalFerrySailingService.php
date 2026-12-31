@@ -209,8 +209,8 @@ class ProvisionalFerrySailingService
                 ->whereNull('event_ferry_sailings.deleted_at')
                 ->where('event_ferry_sailings.is_hidden', false)
                 ->orderBy('event_ferry_sailings.departs_at')
-                ->get(['event_ferry_sailings.id', 'event_ferry_sailings.departs_at', 'event_ferry_sailings.capacity', 'event_ferry_sailings.staff_hold', 'events.timezone'])
-                ->filter(fn ($target) => ! FerryDeparture::hasDeparted($target, $target->timezone ?: 'UTC')
+                ->get(['event_ferry_sailings.id', 'event_ferry_sailings.departs_at', 'event_ferry_sailings.capacity', 'event_ferry_sailings.staff_hold', 'event_ferry_sailings.change_cutoff_hours', 'event_ferry_sailings.manifest_locked', 'events.timezone', 'events.ferry_change_cutoff_hours'])
+                ->filter(fn ($target) => ! FerryDeparture::isClosedToChanges($target, $target)
                     && $this->waitlist->availableSeats((int) $booking->event_id, (int) $target->id) > 0)
                 ->values()
             : collect();
@@ -244,7 +244,7 @@ class ProvisionalFerrySailingService
             $target = DB::table('event_ferry_sailings')->where('event_id', $lockedToken->event_id)
                 ->where('id', $targetId)->where('direction', $booking->direction)
                 ->where('confirmation_status', 'CONFIRMED')->whereNull('deleted_at')->lockForUpdate()->first();
-            abort_if($target === null || FerryDeparture::hasDeparted($target, DB::table('events')->where('id', $lockedToken->event_id)->value('timezone') ?: 'UTC'), 422);
+            abort_if($target === null || FerryDeparture::isClosedToChanges($target, DB::table('events')->where('id', $lockedToken->event_id)->first()), 422);
             if ($lockedToken->action === 'KEEP_BACKUP' && $this->waitlist->availableSeats($lockedToken->event_id, (int) $targetId) < 1
                 && now()->greaterThan(Carbon::parse($lockedToken->created_at)->addHours(2))) {
                 abort(409);

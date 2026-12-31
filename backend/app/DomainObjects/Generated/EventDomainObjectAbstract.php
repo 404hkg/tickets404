@@ -33,6 +33,10 @@ abstract class EventDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     final public const CATEGORY = 'category';
     final public const TYPE = 'type';
     final public const RECURRENCE_RULE = 'recurrence_rule';
+    final public const FERRY_REFUND_WINDOW_HOURS = 'ferry_refund_window_hours';
+    final public const FERRY_CHANGE_CUTOFF_HOURS = 'ferry_change_cutoff_hours';
+    final public const REFUND_POLICY = 'refund_policy';
+    final public const REQUIRE_REFUND_POLICY_ACKNOWLEDGEMENT = 'require_refund_policy_acknowledgement';
 
     protected int $id;
     protected int $account_id;
@@ -57,6 +61,10 @@ abstract class EventDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     protected string $category = 'OTHER';
     protected string $type = 'SINGLE';
     protected array|string|null $recurrence_rule = null;
+    protected int $ferry_refund_window_hours = 72;
+    protected int $ferry_change_cutoff_hours = 2;
+    protected ?string $refund_policy = null;
+    protected bool $require_refund_policy_acknowledgement = false;
 
     public function toArray(): array
     {
@@ -84,6 +92,10 @@ abstract class EventDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
                     'category' => $this->category ?? null,
                     'type' => $this->type ?? null,
                     'recurrence_rule' => $this->recurrence_rule ?? null,
+                    'ferry_refund_window_hours' => $this->ferry_refund_window_hours ?? null,
+                    'ferry_change_cutoff_hours' => $this->ferry_change_cutoff_hours ?? null,
+                    'refund_policy' => $this->refund_policy ?? null,
+                    'require_refund_policy_acknowledgement' => $this->require_refund_policy_acknowledgement ?? null,
                 ];
     }
 
@@ -338,5 +350,49 @@ abstract class EventDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     public function getRecurrenceRule(): array|string|null
     {
         return $this->recurrence_rule;
+    }
+
+    public function setFerryRefundWindowHours(int $ferry_refund_window_hours): self
+    {
+        $this->ferry_refund_window_hours = $ferry_refund_window_hours;
+        return $this;
+    }
+
+    public function getFerryRefundWindowHours(): int
+    {
+        return $this->ferry_refund_window_hours;
+    }
+
+    public function setFerryChangeCutoffHours(int $ferry_change_cutoff_hours): self
+    {
+        $this->ferry_change_cutoff_hours = $ferry_change_cutoff_hours;
+        return $this;
+    }
+
+    public function getFerryChangeCutoffHours(): int
+    {
+        return $this->ferry_change_cutoff_hours;
+    }
+
+    public function setRefundPolicy(?string $refund_policy): self
+    {
+        $this->refund_policy = $refund_policy;
+        return $this;
+    }
+
+    public function getRefundPolicy(): ?string
+    {
+        return $this->refund_policy;
+    }
+
+    public function setRequireRefundPolicyAcknowledgement(bool $require_refund_policy_acknowledgement): self
+    {
+        $this->require_refund_policy_acknowledgement = $require_refund_policy_acknowledgement;
+        return $this;
+    }
+
+    public function getRequireRefundPolicyAcknowledgement(): bool
+    {
+        return $this->require_refund_policy_acknowledgement;
     }
 }

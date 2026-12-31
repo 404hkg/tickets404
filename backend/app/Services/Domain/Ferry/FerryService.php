@@ -224,16 +224,28 @@ class FerryService
         return (int) (DB::table('events')->where('id', $eventId)->value('ferry_refund_window_hours') ?? 72);
     }
 
-    public function saveRefundWindowHours(int $eventId, int $hours): int
+    public function changeCutoffHours(int $eventId): int
     {
-        return DB::transaction(function () use ($eventId, $hours) {
-            $this->repository->lockEvent($eventId);
-            DB::table('events')->where('id', $eventId)->update([
-                'ferry_refund_window_hours' => $hours,
-                'updated_at' => now(),
-            ]);
+        return (int) (DB::table('events')->where('id', $eventId)->value('ferry_change_cutoff_hours') ?? 2);
+    }
 
-            return $hours;
+    public function saveFerrySettings(int $eventId, array $data): array
+    {
+        return DB::transaction(function () use ($eventId, $data) {
+            $this->repository->lockEvent($eventId);
+            $updates = ['updated_at' => now()];
+            if (array_key_exists('refund_window_hours', $data)) {
+                $updates['ferry_refund_window_hours'] = (int) $data['refund_window_hours'];
+            }
+            if (array_key_exists('ferry_change_cutoff_hours', $data)) {
+                $updates['ferry_change_cutoff_hours'] = (int) $data['ferry_change_cutoff_hours'];
+            }
+            DB::table('events')->where('id', $eventId)->update($updates);
+
+            return [
+                'refund_window_hours' => $this->refundWindowHours($eventId),
+                'ferry_change_cutoff_hours' => $this->changeCutoffHours($eventId),
+            ];
         });
     }
 
@@ -366,6 +378,8 @@ class FerryService
             'include_processing_fee_on_refund' => (bool) ($sailing->include_processing_fee_on_refund ?? true),
             'refund_window_hours' => ($sailing->refund_window_hours ?? null) === null ? null : (int) $sailing->refund_window_hours,
             'is_hidden' => filter_var($sailing->is_hidden, FILTER_VALIDATE_BOOLEAN), 'sort_order' => (int) $sailing->sort_order,
+            'change_cutoff_hours' => ($sailing->change_cutoff_hours ?? null) === null ? null : (int) $sailing->change_cutoff_hours,
+            'manifest_locked' => filter_var($sailing->manifest_locked ?? false, FILTER_VALIDATE_BOOLEAN),
         ];
     }
 }

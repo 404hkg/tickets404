@@ -19,10 +19,13 @@ class TransitionOrderToOfflinePaymentPublicAction extends BaseAction
 
     public function __invoke(Request $request, int $eventId, string $orderShortId): JsonResponse
     {
+        $request->validate(['refund_policy_acknowledged' => ['sometimes', 'boolean']]);
         try {
             $order = $this->initializeOrderOfflinePaymentPublicHandler->handle(
                 TransitionOrderToOfflinePaymentPublicDTO::fromArray([
                     'orderShortId' => $orderShortId,
+                    'eventId' => $eventId,
+                    'refundPolicyAcknowledged' => $request->boolean('refund_policy_acknowledged'),
                 ]),
             );
         } catch (ResourceConflictException $e) {

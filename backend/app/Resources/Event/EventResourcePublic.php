@@ -41,6 +41,8 @@ class EventResourcePublic extends BaseResource
             'title' => $this->getTitle(),
             'category' => $this->getCategory(),
             'description' => $this->getDescription(),
+            'refund_policy' => $this->getRefundPolicy(),
+            'require_refund_policy_acknowledgement' => $this->getRequireRefundPolicyAcknowledgement(),
             'description_preview' => $this->getDescriptionPreview(),
             'start_date' => $this->getStartDate(),
             'end_date' => $this->getEndDate(),
