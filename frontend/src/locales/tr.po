@@ -113,7 +113,7 @@ msgstr "{0} Varsayılanı"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "{0} teslim edildi · {1} açıldı · {2} tıklandı · {3} geri döndü"
 
-#: src/components/routes/product-widget/Payment/index.tsx:220
+#: src/components/routes/product-widget/Payment/index.tsx:219
 msgid "{0} due after you place your order"
 msgstr "Siparişinizi verdikten sonra ödenecek: {0}"
 
@@ -3631,7 +3631,7 @@ msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Pol
 msgstr "Devam ederek <0>Hizmet Koşullarını</0> ve <1>Gizlilik Politikasını</1> kabul etmiş olursunuz."
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:1083
-#: src/components/routes/product-widget/Payment/index.tsx:226
+#: src/components/routes/product-widget/Payment/index.tsx:225
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "Devam ederek, <0>{0} Hizmet Koşullarını</0> kabul etmiş olursunuz"
 
@@ -4687,6 +4687,14 @@ msgstr "Temizlemek, tarihe özel tüm ayarları kaldırır. Etkilenen tarihler e
 msgid "Click Add Elements, then Embed Code, then Embed HTML, and place it on the page."
 msgstr "\"Add Elements\"e, ardından \"Embed Code\"a, ardından \"Embed HTML\"e tıklayın ve öğeyi sayfaya yerleştirin."
 
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:22
+msgid "Click Place order first to reserve the tickets and ferry seats. Do not transfer money yet — the PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen."
+msgstr ""
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+msgid "Click Place order first to reserve your tickets and ferry seats. Do not transfer money yet — your PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen (and be emailed to you)."
+msgstr ""
+
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:61
 msgid "Click seats or drag a box around them, then change their band, mark them accessible or remove them."
 msgstr "Koltuklara tıklayın veya etraflarına bir kutu sürükleyin, ardından kategorilerini değiştirin, erişilebilir olarak işaretleyin ya da kaldırın."
@@ -4939,7 +4947,7 @@ msgid "Complete Order"
 msgstr "Siparişi Tamamla"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:583
-#: src/components/routes/product-widget/Payment/index.tsx:216
+#: src/components/routes/product-widget/Payment/index.tsx:215
 msgid "Complete Payment"
 msgstr "Ödemeyi Tamamla"
 
@@ -9536,7 +9544,6 @@ msgstr "FPS Kimliği"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:277
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:528
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:39
 msgid "FPS proxy"
 msgstr "FPS proxy'si"
 
@@ -10380,7 +10387,7 @@ msgstr "Bu kod kaç kez kullanılabilir?"
 msgid "How many?"
 msgstr "Kaç tane?"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:19
 msgid "How PayMe / FPS / Bank transfer works"
 msgstr "PayMe / FPS / Banka havalesi nasıl çalışır"
 
@@ -13960,7 +13967,6 @@ msgid "Open occurrence"
 msgstr "Tarihi aç"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:550
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:49
 msgid "Open PayMe"
 msgstr "PayMe'yi aç"
 
@@ -14721,7 +14727,7 @@ msgstr "patrick@acme.com"
 msgid "Paused"
 msgstr "Duraklatıldı"
 
-#: src/components/routes/product-widget/Payment/index.tsx:214
+#: src/components/routes/product-widget/Payment/index.tsx:213
 msgid "Pay"
 msgstr "Öde"
 
@@ -14750,7 +14756,6 @@ msgid "Pay with FPS"
 msgstr "FPS ile öde"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:543
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:43
 msgid "Pay with PayMe"
 msgstr "PayMe ile öde"
 
@@ -14784,7 +14789,6 @@ msgid "PayMe PayLink URL"
 msgstr "PayMe PayLink URL'si"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:545
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:45
 msgid "PayMe QR code"
 msgstr "PayMe QR kodu"
 
@@ -14839,7 +14843,15 @@ msgstr "Ödeme Başarısız"
 msgid "Payment hold duration"
 msgstr "Ödeme bekletme süresi"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:30
+msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order, and we'll email them to you."
+msgstr ""
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
+msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order."
+msgstr ""
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:37
 msgid "Payment is due within {holdHours} hours after placing your order. The ticket sale deadline may be earlier."
 msgstr "Ödeme, sipariş verildikten sonra {holdHours} saat içinde yapılmalıdır. Bilet satışının son tarihi daha erken olabilir."
 
@@ -15242,7 +15254,7 @@ msgstr "Widget'ı tek bir tarihe sabitleyin veya ziyaretçilerin seçmesine izin
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:211
+#: src/components/routes/product-widget/Payment/index.tsx:210
 msgid "Place order"
 msgstr "Sipariş ver"
 
@@ -15250,7 +15262,7 @@ msgstr "Sipariş ver"
 msgid "Place tables"
 msgstr "Masa yerleştir"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:25
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
 msgid "Place your order. Your places are held and your tickets are issued, marked as unpaid."
 msgstr "Siparişinizi verin. Yerleriniz ayrılır ve biletleriniz ödenmemiş olarak düzenlenir."
 
@@ -15326,7 +15338,7 @@ msgid "Please check your ticket for the updated time. Your tickets are still val
 msgstr "Güncellenen saat için biletinize bakın. Biletleriniz geçerliliğini koruyor — yeni saatler size uymuyorsa dışında yapmanız gereken bir şey yok. Sorunuz varsa bu e-postayı yanıtlayın."
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:480
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:35
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
 msgid "Please complete payment by {0}. Your tickets and ferry seats will be released automatically if payment is not received in time."
 msgstr "Lütfen ödemeyi {0} tarihine kadar tamamlayın. Ödeme zamanında alınmazsa biletleriniz ve feribot koltuklarınız otomatik olarak serbest bırakılır."
 
@@ -20530,7 +20542,7 @@ msgstr "Sipariş zamanında ödenmediği için yerleriniz serbest bırakıldı. 
 msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
 msgstr "Sipariş iade edildi olarak işaretlenecek. Ödemeyi müşteriye kendiniz iade etmeniz gerekecek."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:31
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:32
 msgid "The organizer confirms your order once your payment arrives."
 msgstr "Ödemeniz ulaştığında organizatör siparişinizi onaylar."
 
@@ -24143,14 +24155,6 @@ msgstr "Başlamak için en az bir ürüne ihtiyacınız var. Ücretsiz, ücretli
 #: src/components/routes/settings/Billing/index.tsx:178
 msgid "You'll pay securely with Stripe. Cancel anytime."
 msgstr "Stripe ile güvenle ödeme yaparsınız. İstediğiniz zaman iptal edin."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
-msgid "You'll see how to pay and the amount due on the next screen, and we'll email them to you."
-msgstr "Bir sonraki ekranda nasıl ödeyeceğinizi ve ödenecek tutarı göreceksiniz; bunları size e-postayla da göndereceğiz."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:28
-msgid "You'll see how to pay and the amount due on the next screen."
-msgstr "Bir sonraki ekranda nasıl ödeyeceğinizi ve ödenecek tutarı göreceksiniz."
 
 #: src/components/modals/CreateEventModal/index.tsx:374
 msgid "You'll set the dates and schedule after the event is created."
