@@ -81,10 +81,21 @@ class FerryBookingRepository
 
     public function bookings(int $eventId, int $sailingId, ?string $search, bool $includeOrderReference, ?int $bookingId = null): Collection
     {
-        return $this->activeBookings($eventId)
+        $activeIds = $this->activeBookings($eventId)->select('attendee_ferry_bookings.id');
+
+        return DB::table('attendee_ferry_bookings')
+            ->join('orders', 'orders.id', '=', 'attendee_ferry_bookings.order_id')
             ->join('attendees', 'attendees.id', '=', 'attendee_ferry_bookings.attendee_id')
             ->leftJoin('products', 'products.id', '=', 'attendees.product_id')
+            ->where('attendee_ferry_bookings.event_id', $eventId)
             ->where('attendee_ferry_bookings.ferry_sailing_id', $sailingId)
+            ->where(fn ($query) => $query->whereIn('attendee_ferry_bookings.id', $activeIds)
+                ->orWhere(fn ($cancelled) => $cancelled
+                    ->where('attendee_ferry_bookings.status', 'RELEASED')
+                    ->where('attendee_ferry_bookings.refund_if_not_running', true)
+                    ->whereExists(fn ($sailing) => $sailing->selectRaw('1')->from('event_ferry_sailings')
+                        ->whereColumn('event_ferry_sailings.id', 'attendee_ferry_bookings.ferry_sailing_id')
+                        ->where('event_ferry_sailings.confirmation_status', 'CANCELLED_NOT_MET'))))
             ->when($bookingId !== null, fn ($query) => $query->where('attendee_ferry_bookings.id', $bookingId))
             ->when($search !== null && $search !== '', function ($query) use ($search, $includeOrderReference) {
                 $term = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search).'%';
@@ -106,6 +117,7 @@ class FerryBookingRepository
                 'attendee_ferry_bookings.created_at', 'attendees.first_name', 'attendees.last_name',
                 'attendees.email', 'orders.short_id as order_short_id', 'orders.status as order_status',
                 'attendee_ferry_bookings.status as booking_status', 'products.title as ticket_name',
+                'attendee_ferry_bookings.refund_if_not_running',
             ])->map(fn ($row) => [
                 'id' => (int) $row->id,
                 'attendee_id' => (int) $row->attendee_id,
@@ -117,6 +129,7 @@ class FerryBookingRepository
                 'order_short_id' => $includeOrderReference ? $row->order_short_id : null,
                 'order_status' => $row->order_status,
                 'booking_status' => $row->booking_status,
+                'refund_if_not_running' => (bool) filter_var($row->refund_if_not_running, FILTER_VALIDATE_BOOLEAN),
                 'ticket_name' => $row->ticket_name,
             ]);
     }
@@ -153,6 +166,8 @@ class FerryBookingRepository
             }
             DB::table('attendee_ferry_bookings')->where('id', $bookingId)->update([
                 'ferry_sailing_id' => $targetId,
+                'provisional_sailing_id' => filter_var($booking->refund_if_not_running, FILTER_VALIDATE_BOOLEAN) ? null : $booking->provisional_sailing_id,
+                'provisional_paid_at' => filter_var($booking->refund_if_not_running, FILTER_VALIDATE_BOOLEAN) ? null : $booking->provisional_paid_at,
                 'price_fixed' => true,
                 'updated_at' => now(),
             ]);

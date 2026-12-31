@@ -29,6 +29,7 @@ export interface FinaliseOrderPayload {
         product_price_id: number | string,
         ferry_sailings?: Partial<Record<FerryDirection, number | null>>,
         ferry_backup_sailings?: Partial<Record<FerryDirection, number | null>>,
+        ferry_refund_if_not_running?: Partial<Record<FerryDirection, boolean>>,
         ferry_waitlist?: Partial<Record<FerryDirection, {
             sailing_id: number;
             preference: 'ANY_SINGLE_SEAT' | 'WHOLE_GROUP';

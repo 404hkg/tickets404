@@ -5,6 +5,85 @@ import {CommunityRulesPage} from '../../pages/community-rules.page';
 import {API_BASE_URL} from '../../utils/env';
 import {uniqueEmail} from '../../utils/unique';
 
+test('shows compact ferry cards, pending details, return wording and direction-specific prices', async ({page, api, account, playwright}) => {
+  const event = await createLiveEventWithFreeTicket(api, account.organizerId);
+  const request = await playwright.request.newContext({
+    baseURL: API_BASE_URL,
+    ignoreHTTPSErrors: true,
+    extraHTTPHeaders: {Authorization: ['Bearer', account.token].join(' '), Accept: 'application/json'},
+  });
+  const create = async (path: string, data: object) => {
+    const response = await request.post(`events/${event.eventId}/${path}`, {data});
+    expect(response.ok(), await response.text()).toBeTruthy();
+    return (await response.json()).data;
+  };
+  const north = await create('ferry/piers', {name: 'North Pier', colour: '#123456', symbol: 'circle'});
+  const south = await create('ferry/piers', {name: 'South Pier', colour: '#123456', symbol: 'triangle'});
+  const home = await create('ferry/piers', {name: 'Home Pier', colour: '#123456', symbol: 'star'});
+  await create('ferry/sailings', {
+    direction: 'OUTBOUND', departure_pier_id: north.id, departs_at: '2035-07-01T10:00:00Z',
+    arrives_at: '2035-07-01T11:00:00Z', arrival_label: 'Island', boat_name: 'Confirmed boat',
+    capacity: 10, staff_hold: 0, price: 0,
+  });
+  await create('ferry/sailings', {
+    direction: 'OUTBOUND', departure_pier_id: south.id, departs_at: '2035-07-01T12:00:00Z',
+    arrives_at: '2035-07-01T13:00:00Z', arrival_label: 'Island', boat_name: 'Pending boat',
+    capacity: 10, staff_hold: 0, price: 12.5, min_passengers: 6,
+    confirmation_deadline_at: '2035-06-30T10:00:00Z',
+  });
+  await create('ferry/sailings', {
+    direction: 'RETURN', departure_pier_id: home.id, departs_at: '2035-07-02T10:00:00Z',
+    arrives_at: '2035-07-02T11:00:00Z', arrival_label: 'Island', capacity: 10, staff_hold: 0, price: 0,
+  });
+  await request.dispose();
+
+  const checkout = new CheckoutPage(page);
+  await checkout.gotoPublicEvent(event.eventId, event.slug);
+  await checkout.setFirstProductQuantity(1);
+  await checkout.continueToCheckout();
+  await checkout.fillOrderAndAttendees({firstName: 'Ferry', lastName: 'Buyer', email: uniqueEmail('ferry-cards')}, 1);
+
+  const confirmed = page.getByRole('radio', {name: /North Pier/});
+  const pending = page.getByRole('radio', {name: /South Pier/});
+  const returnSailing = page.getByRole('radio', {name: /Home Pier/});
+  const cardFor = (radio: typeof confirmed) => radio.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " mantine-Card-root ")]');
+  const confirmedCard = cardFor(confirmed);
+  const pendingCard = cardFor(pending);
+  const returnCard = cardFor(returnSailing);
+
+  await expect(confirmedCard).toContainText('Included');
+  await expect(pendingCard).toContainText(/12[.,]50/);
+  await expect(returnCard).not.toContainText('Included');
+  await expect(returnSailing).toHaveAccessibleName(/To.*Home Pier.*boarding on the island/);
+  await expect(confirmed).not.toHaveAccessibleName(/boarding on the island/);
+  await expect(confirmedCard).not.toContainText('Est. arrival');
+  await expect(confirmedCard).not.toContainText('seats remaining');
+  await expect(confirmedCard).not.toContainText('Confirmed boat');
+  await expect(pendingCard).toContainText('Pending');
+  await expect(pendingCard).toHaveCSS('border-top-style', 'dashed');
+  await expect(pendingCard).not.toContainText('Pending minimum passengers');
+
+  const pendingHelp = page.getByText('How do pending sailings work?', {exact: true});
+  const helpBody = page.getByText(/A pending sailing only runs if it reaches its required passenger minimum/);
+  await expect(pendingHelp).toHaveCount(1);
+  await expect(helpBody).toBeHidden();
+  await pendingHelp.click();
+  await expect(helpBody).toBeVisible();
+  await expect(page.getByText('Backup sailing:', {exact: true})).toBeVisible();
+  await expect(page.getByText('Refund rules:', {exact: true})).toBeVisible();
+
+  await confirmed.check();
+  await expect(confirmedCard).toContainText('Est. arrival');
+  await expect(confirmedCard).toContainText('10 seats remaining');
+  await expect(confirmedCard).toContainText('Confirmed boat');
+  await pending.check();
+  await expect(confirmedCard).not.toContainText('Est. arrival');
+  await expect(pendingCard).toContainText('Est. arrival');
+  await expect(pendingCard).toContainText('Pending minimum passengers: 0 of 6 booked so far');
+  await expect(pendingCard).toContainText('Confirm by');
+  await expect(pendingCard).toContainText('Pending boat');
+});
+
 for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
   for (const mode of ['buyer', 'names', 'emails'] as const) {
     test(`group checkout uses ${mode} details with ${collection} collection`, async ({page, api, account, playwright}) => {
@@ -36,7 +115,7 @@ for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
       await checkout.setFirstProductQuantity(2);
       await checkout.continueToCheckout();
       await checkout.fillOrderDetails({firstName: 'Ferry', lastName: 'Buyer', email: buyerEmail});
-      await expect(page.getByRole('radio', {name: /Group boat/})).toBeVisible();
+      await expect(page.getByRole('radio', {name: /North Pier/})).toBeVisible();
       await expect(page.getByText('Arrival times are estimates only and depend on boarding progress and sea conditions.')).toHaveCount(0);
       const individual = page.getByLabel('Add names for each guest');
       const individualEmails = page.getByLabel("Send tickets to each guest's own email");
@@ -78,8 +157,8 @@ for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
       for (const label of mode === 'buyer' ? ['Guest 1', 'Guest 2'] : ['Alex Chan', 'Sam Lee']) {
         await expect(page.getByText(label, {exact: true})).toBeVisible();
       }
-      await page.getByRole('radio', {name: /Group boat/}).nth(0).check();
-      await page.getByRole('radio', {name: /Group boat/}).nth(1).check();
+      await page.getByRole('radio', {name: /North Pier/}).nth(0).check();
+      await page.getByRole('radio', {name: /North Pier/}).nth(1).check();
       if (mode === 'emails') {
         await page.getByLabel(/^Confirm Email Address/).nth(1).fill(guestEmails[1]);
         await page.getByRole('button', {name: 'Complete Order'}).click();
@@ -153,7 +232,7 @@ for (const mode of ['names', 'emails', 'emails-only'] as const) {
         await page.getByLabel(/^Confirm Email Address/).nth(index + 1).fill(guestEmails[index]);
       }
     }
-    await page.getByRole('radio', {name: /Group boat/}).check();
+    await page.getByRole('radio', {name: /North Pier/}).check();
     await checkout.continueToPayment();
     if (mode === 'names') {
       await page.route(url => /\/public\/events\/\d+\/order\/[^/]+$/.test(url.pathname), async route => {
@@ -209,7 +288,7 @@ test('defaults to shared ferry selection for one guest', async ({page, api, acco
   await checkout.fillOrderAndAttendees({firstName: 'Ferry', lastName: 'Buyer', email: uniqueEmail('ferry')}, 1);
   await expect(page.getByLabel('Same boats for everyone in my group')).toHaveCount(0);
   await expect(page.getByText('Guest 1', {exact: true})).toHaveCount(0);
-  await page.getByRole('radio', {name: /Single boat/}).check();
+  await page.getByRole('radio', {name: /North Pier/}).check();
   await expect(page.getByRole('button', {name: 'Complete Order'})).toBeEnabled();
 });
 
@@ -226,8 +305,8 @@ test('reviews and changes ferry selections before payment', async ({page, api, a
       expect(response.ok(), await response.text()).toBeTruthy();
       return (await response.json()).data;
     };
-    const pier = await create('ferry/piers', {name: 'North Pier', colour: '#123456', symbol: 'star', is_tbc: false});
-    for (const [boat, price] of [['First boat', 10], ['Second boat', 20]] as const) {
+    for (const [pierName, boat, price] of [['First Pier', 'First boat', 10], ['Second Pier', 'Second boat', 20]] as const) {
+      const pier = await create('ferry/piers', {name: pierName, colour: '#123456', symbol: 'star', is_tbc: false});
       await create('ferry/sailings', {
         direction: 'OUTBOUND', departs_at: '2030-07-01 10:00:00',
         departure_pier_id: pier.id, arrival_label: 'Island', boat_name: boat, capacity: 3, staff_hold: 0, price,
@@ -240,12 +319,12 @@ test('reviews and changes ferry selections before payment', async ({page, api, a
     await checkout.setFirstProductQuantity(1);
     await checkout.continueToCheckout();
     await checkout.fillOrderAndAttendees({firstName: 'Ferry', lastName: 'Buyer', email: uniqueEmail('ferry-edit')}, 1);
-    await page.getByRole('radio', {name: /First boat/}).check();
+    await page.getByRole('radio', {name: /First Pier/}).check();
     await checkout.continueToPayment();
     await expect(page.getByTestId('inline-order-summary')).toContainText(/10[.,]00/);
     await page.getByRole('link', {name: 'Change: Ferry selections'}).click();
-    await expect(page.getByRole('radio', {name: /First boat/})).toBeChecked();
-    await page.getByRole('radio', {name: /Second boat/}).check();
+    await expect(page.getByRole('radio', {name: /First Pier/})).toBeChecked();
+    await page.getByRole('radio', {name: /Second Pier/}).check();
     await checkout.continueToPayment();
     await expect(page.getByTestId('inline-order-summary')).toContainText(/20[.,]00/);
 });
@@ -275,7 +354,7 @@ test('allows changing an included ferry before paying for a ticket', async ({pag
     await checkout.setFirstProductQuantity(1);
     await checkout.continueToCheckout();
     await checkout.fillOrderAndAttendees({firstName: 'Ferry', lastName: 'Buyer', email: uniqueEmail('ferry-free')}, 1);
-    await page.getByRole('radio', {name: /Included boat/}).check();
+    await page.getByRole('radio', {name: /North Pier/}).check();
     await checkout.continueToPayment();
     await expect(page.getByRole('link', {name: 'Change: Ferry selections'})).toBeVisible();
 });
@@ -292,11 +371,13 @@ test('selects ferries for each guest and agrees to rules before completing the o
     expect(response.ok(), await response.text()).toBeTruthy();
     return (await response.json()).data;
   };
-  const pier = await create('ferry/piers', {name: 'North Pier', colour: '#123456', symbol: 'star', is_tbc: true});
-  const sailing = async (direction: string, boat: string, capacity: number, price = 0) => create('ferry/sailings', {
-    direction, departs_at: '2030-07-01 10:00:00', arrives_at: '2030-07-01 11:00:00',
-    departure_pier_id: pier.id, arrival_label: 'Island', boat_name: boat, capacity, staff_hold: 0, price,
-  });
+  const sailing = async (direction: string, boat: string, capacity: number, price = 0) => {
+    const pier = await create('ferry/piers', {name: `${boat} Pier`, colour: '#123456', symbol: 'star', is_tbc: true});
+    return create('ferry/sailings', {
+      direction, departs_at: '2030-07-01 10:00:00', arrives_at: '2030-07-01 11:00:00',
+      departure_pier_id: pier.id, arrival_label: 'Island', boat_name: boat, capacity, staff_hold: 0, price,
+    });
+  };
   const small = await sailing('OUTBOUND', 'Small boat', 1);
   const large = await sailing('OUTBOUND', 'Large boat', 3);
   const back = await sailing('RETURN', 'Home boat', 3);
@@ -324,23 +405,23 @@ test('selects ferries for each guest and agrees to rules before completing the o
   await expect(arrivalRemark).toBeVisible();
   const sameBoats = page.getByLabel('Same boats for everyone in my group');
   await expect(sameBoats).toBeChecked();
-  await expect(page.getByRole('radio', {name: /Paid boat/})).toBeEnabled();
-  await page.getByRole('radio', {name: /Paid boat/}).check();
+  await expect(page.getByRole('radio', {name: /Paid boat Pier/})).toBeEnabled();
+  await page.getByRole('radio', {name: /Paid boat Pier/}).check();
   await expect(page.getByTestId('inline-order-summary')).toContainText('Ferry selections');
   await expect(page.getByTestId('inline-order-summary')).toContainText(/20[.,]00/);
-  await expect(page.getByRole('radio', {name: /Small boat/})).toBeDisabled();
-  await page.getByRole('radio', {name: /Large boat/}).check();
-  await page.getByRole('radio', {name: /Home boat/}).check();
+  await expect(page.getByRole('radio', {name: /Small boat Pier/})).toBeDisabled();
+  await page.getByRole('radio', {name: /Large boat Pier/}).check();
+  await page.getByRole('radio', {name: /Home boat Pier/}).check();
   await sameBoats.uncheck();
   await expect(arrivalRemark).toHaveCount(1);
-  await page.getByRole('radio', {name: /Small boat/}).first().check();
-  await expect(page.getByRole('radio', {name: /Small boat/}).nth(1)).toBeDisabled();
+  await page.getByRole('radio', {name: /Small boat Pier/}).first().check();
+  await expect(page.getByRole('radio', {name: /Small boat Pier/}).nth(1)).toBeDisabled();
   await sameBoats.check();
-  await expect(page.getByRole('radio', {name: /Small boat/})).toBeDisabled();
-  await page.getByRole('radio', {name: /Large boat/}).check();
-  await page.getByRole('radio', {name: /Home boat/}).check();
+  await expect(page.getByRole('radio', {name: /Small boat Pier/})).toBeDisabled();
+  await page.getByRole('radio', {name: /Large boat Pier/}).check();
+  await page.getByRole('radio', {name: /Home boat Pier/}).check();
   await sameBoats.uncheck();
-  await page.getByRole('radio', {name: /Small boat/}).first().check();
+  await page.getByRole('radio', {name: /Small boat Pier/}).first().check();
   await page.getByRole('button', {name: 'Continue to community rules'}).click();
 
   await expect(page.getByText('Leave no trace', {exact: true})).toBeVisible();

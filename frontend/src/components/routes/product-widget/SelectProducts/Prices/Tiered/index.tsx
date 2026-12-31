@@ -275,7 +275,7 @@ export const TieredPricing = ({
                 )}
                 {showPaymentMethodFeeNote && isPriceAvailable && (
                     <div className={'hi-fee-breakdown-footnote'}>
-                        {t`This price uses the lower available total. It may change if you switch between card and offline payment.`}
+                        {t`Processing fee may apply to credit card payment.`}
                     </div>
                 )}
                 {renderRowMessages(0)}
@@ -346,7 +346,7 @@ export const TieredPricing = ({
                         )}
                         {product.type !== 'DONATION' && showPaymentMethodFeeNote && isPriceAvailable && (
                             <div className={'hi-fee-breakdown-footnote'}>
-                                {t`This price uses the lower available total. It may change if you switch between card and offline payment.`}
+                                {t`Processing fee may apply to credit card payment.`}
                             </div>
                         )}
 

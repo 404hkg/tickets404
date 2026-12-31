@@ -20,6 +20,7 @@ function StatusBadge({status}: {status: string | null}) {
         CANCELLED: t`Cancelled`,
         RESERVED: t`Reserved`,
         CONFIRMED: t`Confirmed`,
+        RELEASED: t`Released`,
         AWAITING_OFFLINE_PAYMENT: t`Awaiting offline payment`,
     };
     const color = status === "AWAITING_OFFLINE_PAYMENT" ? "orange" : status === "CANCELLED" ? "red" : status === "RESERVED" ? "blue" : ["COMPLETED", "CONFIRMED"].includes(status) ? "green" : "gray";
@@ -114,8 +115,8 @@ export function BookingsModal({eventId, sailing, sailings, piers, timezone, onCl
                         <Table.Tbody>{rows.map(booking => <Table.Tr key={booking.id}>
                             <Table.Td>{booking.attendee_name}</Table.Td><Table.Td>{booking.email}</Table.Td>
                             <Table.Td>{booking.order_short_id}</Table.Td><Table.Td><StatusBadge status={booking.order_status}/></Table.Td>
-                            <Table.Td><StatusBadge status={booking.booking_status}/></Table.Td><Table.Td>{booking.ticket_name}</Table.Td>
-                            <Table.Td><WriteAccess><Button variant="subtle" onClick={() => {resetMove(); setSelected(booking);}}>{t`Move booking`}</Button></WriteAccess></Table.Td>
+                            <Table.Td><StatusBadge status={booking.booking_status}/>{booking.refund_if_not_running && <Text size="xs">{t`Refund fallback selected at checkout`}</Text>}</Table.Td><Table.Td>{booking.ticket_name}</Table.Td>
+                            <Table.Td>{booking.booking_status !== "RELEASED" && <WriteAccess><Button variant="subtle" onClick={() => {resetMove(); setSelected(booking);}}>{t`Move booking`}</Button></WriteAccess>}</Table.Td>
                         </Table.Tr>)}</Table.Tbody>
                     </Table>
                 </Table.ScrollContainer>)}

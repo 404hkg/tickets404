@@ -216,7 +216,9 @@ export const CollectInformation = () => {
         return total + (['OUTBOUND', 'RETURN'] as const).reduce((sum, direction) => {
             const sailing = requirements?.sailings[direction].find(item => item.id === ferrySelections[index]?.[direction]);
             const pricedSailing = sailing?.is_provisional
-                ? requirements?.sailings[direction].find(item => item.id === ferryBackupSelections[index]?.[direction])
+                ? (ferryBackupSelections[index]?.[direction] === 'REFUND'
+                    ? sailing
+                    : requirements?.sailings[direction].find(item => item.id === ferryBackupSelections[index]?.[direction]))
                 : sailing;
             return sum + Math.round((pricedSailing?.price ?? 0) * 100);
         }, 0);
@@ -465,6 +467,10 @@ export const CollectInformation = () => {
                             .find(sailing => sailing.id === selection?.sailing_id)?.remaining_seats === 0,
                     ),
                 );
+                const fallback = ferryBackupSelections[index] ?? {};
+                const backupSailings = Object.fromEntries(Object.entries(fallback).filter(([, value]) => typeof value === 'number'));
+                const refundChoices = Object.fromEntries(Object.entries(fallback)
+                    .filter(([, value]) => value === 'REFUND').map(([direction]) => [direction, true]));
                 return {
                     ...(editingFerries ? {
                         ...productValues,
@@ -472,7 +478,10 @@ export const CollectInformation = () => {
                     } : product),
                     ...contact,
                     ...(ticketIndices.includes(index) && hasFerries ? {ferry_sailings: ferrySelections[index]} : {}),
-                    ...(ticketIndices.includes(index) && hasFerries ? {ferry_backup_sailings: ferryBackupSelections[index]} : {}),
+                    ...(ticketIndices.includes(index) && hasFerries ? {
+                        ferry_backup_sailings: backupSailings,
+                        ferry_refund_if_not_running: refundChoices,
+                    } : {}),
                     ...(Object.keys(requestedWaitlist).length > 0 ? {ferry_waitlist: requestedWaitlist} : {}),
                 };
             }),

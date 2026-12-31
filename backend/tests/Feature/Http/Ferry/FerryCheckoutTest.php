@@ -6,7 +6,10 @@ use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\Status\OrderStatus;
+use HiEvents\Exceptions\RefundNotPossibleException;
+use HiEvents\Jobs\Ferry\RefundCancelledProvisionalFerryJob;
 use HiEvents\Mail\Ferry\FerryWaitlistMail;
+use HiEvents\Mail\Ferry\ProvisionalFerrySailingMail;
 use HiEvents\Repository\FerryBookingRepository;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
@@ -26,8 +29,10 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\Feature\Support\InsertsRecurringEventRows;
 use Tests\TestCase;
 
@@ -163,6 +168,204 @@ class FerryCheckoutTest extends TestCase
         $this->assertSame($backupId, (int) $booking->ferry_sailing_id);
         $this->assertSame($backupId, (int) $booking->backup_sailing_id);
         $this->assertSame($this->sailingId, (int) $booking->provisional_sailing_id);
+    }
+
+    public function test_refund_fallback_is_saved_without_reserving_a_backup_and_survives_cancellation(): void
+    {
+        Mail::fake();
+        Queue::fake();
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update([
+            'min_passengers' => 2,
+            'confirmation_deadline_at' => now()->addHours(2),
+            'confirmation_status' => 'PROVISIONAL',
+            'refund_window_hours' => 24,
+            'include_processing_fee_on_refund' => false,
+        ]);
+        DB::table('event_occurrences')->where('id', $this->occurrenceId)->update(['start_date' => now()->addDays(10)]);
+        $backupId = $this->createSailing(capacity: 3);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId], refunds: ['OUTBOUND' => true]);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId], refunds: ['OUTBOUND' => true]);
+        $booking = DB::table('attendee_ferry_bookings')->where('attendee_id', $this->attendeeId)->first();
+        $this->assertSame($this->sailingId, (int) $booking->ferry_sailing_id);
+        $this->assertNull($booking->backup_sailing_id);
+        $this->assertTrue((bool) $booking->refund_if_not_running);
+        $this->assertSame(3, app(FerryWaitlistService::class)->availableSeats($this->eventId, $backupId));
+        $this->assertSame(1, DB::table('attendee_ferry_bookings')->where('attendee_id', $this->attendeeId)->count());
+
+        DB::table('orders')->where('id', $this->orderId)->update([
+            'status' => OrderStatus::COMPLETED->name,
+            'payment_status' => 'PAYMENT_RECEIVED',
+            'total_gross' => 10,
+        ]);
+        DB::table('order_items')->where('order_id', $this->orderId)->update(['total_gross' => 10]);
+        app(ProvisionalFerrySailingService::class)->cancel($this->eventId, $this->sailingId);
+        $booking = DB::table('attendee_ferry_bookings')->where('id', $booking->id)->first();
+        $this->assertNull($booking->provisional_sailing_id);
+        $this->assertTrue((bool) $booking->refund_if_not_running);
+        $this->assertSame('RELEASED', $booking->status);
+        $token = DB::table('ferry_provisional_action_tokens')->where('booking_id', $booking->id)->where('action', 'REQUEST_REFUND')->first();
+        $this->assertNotNull($token);
+        Queue::assertPushed(RefundCancelledProvisionalFerryJob::class, fn ($job) => $job->tokenId === (int) $token->id);
+        $this->assertSame(now()->addHours(24)->toDateTimeString(), Carbon::parse($token->refund_deadline_at)->toDateTimeString());
+        $staffBooking = app(FerryBookingRepository::class)->bookings($this->eventId, $this->sailingId, null, true)->first();
+        $this->assertTrue($staffBooking['refund_if_not_running']);
+        $this->assertSame('RELEASED', $staffBooking['booking_status']);
+
+        $refunds = \Mockery::mock(GroupRefundOrderHandler::class);
+        $refunds->shouldReceive('handle')->once()->withArgs(fn ($eventId, $orderId, $input) => $eventId === $this->eventId && $orderId === $this->orderId
+            && $input['notify_buyer'] === false && $input['amount'] === '10.00')->andReturn($this->order());
+        $this->app->instance(GroupRefundOrderHandler::class, $refunds);
+        app(ProvisionalFerrySailingService::class)->processAutomaticRefund((int) $token->id);
+        $this->assertNotNull(DB::table('ferry_provisional_action_tokens')->where('id', $token->id)->value('used_at'));
+        Mail::assertQueued(ProvisionalFerrySailingMail::class, fn ($mail) => $mail->content()->with['type'] === 'REFUND_SUBMITTED');
+    }
+
+    public function test_refund_fallback_rejects_a_backup_or_a_confirmed_sailing(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update([
+            'min_passengers' => 2,
+            'confirmation_deadline_at' => now()->addHours(2),
+            'confirmation_status' => 'PROVISIONAL',
+        ]);
+        $backupId = $this->createSailing(capacity: 3);
+        foreach ([
+            [['OUTBOUND' => $this->sailingId], ['OUTBOUND' => $backupId]],
+            [['OUTBOUND' => $backupId], []],
+        ] as [$selection, $backups]) {
+            try {
+                $this->saveRequirements($selection, backups: $backups, refunds: ['OUTBOUND' => true]);
+                $this->fail('Expected conflicting fallback validation');
+            } catch (ValidationException $exception) {
+                $this->assertArrayHasKey('products', $exception->errors());
+            }
+        }
+    }
+
+    public function test_cancelled_unpaid_refund_fallback_cannot_continue_to_payment(): void
+    {
+        Mail::fake();
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update([
+            'min_passengers' => 2,
+            'confirmation_deadline_at' => now()->addHours(2),
+            'confirmation_status' => 'PROVISIONAL',
+        ]);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId], refunds: ['OUTBOUND' => true]);
+        app(ProvisionalFerrySailingService::class)->cancel($this->eventId, $this->sailingId);
+        $this->assertDatabaseMissing('ferry_provisional_action_tokens', ['action' => 'REQUEST_REFUND']);
+        $this->expectException(ValidationException::class);
+        app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
+    }
+
+    public function test_confirmed_refund_fallback_has_no_keep_backup_action(): void
+    {
+        Mail::fake();
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update([
+            'min_passengers' => 1,
+            'confirmation_deadline_at' => now()->addHours(2),
+            'confirmation_status' => 'PROVISIONAL',
+        ]);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId], refunds: ['OUTBOUND' => true]);
+        DB::table('orders')->where('id', $this->orderId)->update([
+            'status' => OrderStatus::COMPLETED->name,
+            'payment_status' => 'PAYMENT_RECEIVED',
+        ]);
+        app(ProvisionalFerrySailingService::class)->processPaidOrder($this->orderId);
+        $this->assertDatabaseHas('attendee_ferry_bookings', [
+            'attendee_id' => $this->attendeeId,
+            'status' => 'CONFIRMED',
+            'refund_if_not_running' => true,
+        ]);
+        $this->assertDatabaseMissing('ferry_provisional_action_tokens', ['action' => 'KEEP_BACKUP']);
+    }
+
+    public function test_zero_cost_refund_fallback_does_not_queue_a_refund(): void
+    {
+        Mail::fake();
+        Queue::fake();
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update([
+            'min_passengers' => 2,
+            'confirmation_deadline_at' => now()->addHours(2),
+            'confirmation_status' => 'PROVISIONAL',
+        ]);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId], refunds: ['OUTBOUND' => true]);
+        DB::table('orders')->where('id', $this->orderId)->update([
+            'status' => OrderStatus::COMPLETED->name,
+            'payment_status' => 'NO_PAYMENT_REQUIRED',
+        ]);
+        app(ProvisionalFerrySailingService::class)->cancel($this->eventId, $this->sailingId);
+        Queue::assertNotPushed(RefundCancelledProvisionalFerryJob::class);
+        $this->assertDatabaseMissing('ferry_provisional_action_tokens', ['action' => 'REQUEST_REFUND']);
+        Mail::assertQueued(ProvisionalFerrySailingMail::class, fn ($mail) => $mail->content()->with['type'] === 'CANCELLED');
+    }
+
+    public function test_failed_automatic_refund_sends_one_failure_notice_without_refund_links(): void
+    {
+        Mail::fake();
+        Queue::fake();
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update([
+            'min_passengers' => 2,
+            'confirmation_deadline_at' => now()->addHours(2),
+            'confirmation_status' => 'PROVISIONAL',
+            'include_processing_fee_on_refund' => false,
+        ]);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId], refunds: ['OUTBOUND' => true]);
+        DB::table('orders')->where('id', $this->orderId)->update([
+            'status' => OrderStatus::COMPLETED->name,
+            'payment_status' => 'PAYMENT_RECEIVED',
+            'total_gross' => 10,
+        ]);
+        DB::table('order_items')->where('order_id', $this->orderId)->update(['total_gross' => 10]);
+        app(ProvisionalFerrySailingService::class)->cancel($this->eventId, $this->sailingId);
+        $token = DB::table('ferry_provisional_action_tokens')->where('action', 'REQUEST_REFUND')->first();
+        $refunds = \Mockery::mock(GroupRefundOrderHandler::class);
+        $refunds->shouldReceive('handle')->once()->andThrow(new RefundNotPossibleException('Refund failed'));
+        $this->app->instance(GroupRefundOrderHandler::class, $refunds);
+        $job = new RefundCancelledProvisionalFerryJob((int) $token->id);
+        try {
+            $job->handle(app(ProvisionalFerrySailingService::class));
+            $this->fail('Expected refund failure');
+        } catch (RefundNotPossibleException $exception) {
+            $this->assertSame('Refund failed', $exception->getMessage());
+        }
+        $this->assertNull(DB::table('ferry_provisional_action_tokens')->where('id', $token->id)->value('used_at'));
+        $job->failed(null);
+        $job->failed(null);
+        Mail::assertQueued(ProvisionalFerrySailingMail::class, 1);
+        Mail::assertQueued(ProvisionalFerrySailingMail::class, function ($mail) {
+            $this->assertSame('REFUND_FAILED', $mail->content()->with['type']);
+            $body = $mail->render();
+            $this->assertStringContainsString('Your refund could not be submitted.', $body);
+            $this->assertStringNotContainsString('Request a refund', $body);
+            $this->assertStringNotContainsString('Change to another sailing', $body);
+
+            return true;
+        });
+    }
+
+    public function test_automatic_refund_does_not_submit_after_its_deadline(): void
+    {
+        Mail::fake();
+        Queue::fake();
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update([
+            'min_passengers' => 2,
+            'confirmation_deadline_at' => now()->addHours(2),
+            'confirmation_status' => 'PROVISIONAL',
+        ]);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId], refunds: ['OUTBOUND' => true]);
+        DB::table('orders')->where('id', $this->orderId)->update([
+            'status' => OrderStatus::COMPLETED->name,
+            'payment_status' => 'PAYMENT_RECEIVED',
+            'total_gross' => 10,
+        ]);
+        DB::table('order_items')->where('order_id', $this->orderId)->update(['total_gross' => 10]);
+        app(ProvisionalFerrySailingService::class)->cancel($this->eventId, $this->sailingId);
+        $token = DB::table('ferry_provisional_action_tokens')->where('action', 'REQUEST_REFUND')->first();
+        DB::table('ferry_provisional_action_tokens')->where('id', $token->id)->update(['refund_deadline_at' => now()->subSecond()]);
+        $refunds = \Mockery::mock(GroupRefundOrderHandler::class);
+        $refunds->shouldNotReceive('handle');
+        $this->app->instance(GroupRefundOrderHandler::class, $refunds);
+        $this->expectException(HttpException::class);
+        app(ProvisionalFerrySailingService::class)->processAutomaticRefund((int) $token->id);
     }
 
     public function test_paid_checkout_immediately_confirms_a_provisional_sailing_that_reaches_its_minimum(): void
@@ -824,6 +1027,45 @@ class FerryCheckoutTest extends TestCase
         $this->assertSame(3, app(FerryWaitlistService::class)->capacitySnapshot($this->eventId, $sourceSailingId)['public_available']);
     }
 
+    public function test_waitlist_claim_replaces_refund_fallback_without_a_backup(): void
+    {
+        $sourceId = $this->createSailing(capacity: 3);
+        DB::table('event_ferry_sailings')->where('id', $sourceId)->update(['confirmation_status' => 'PROVISIONAL']);
+        $orderId = $this->createActiveBooking(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        DB::table('attendee_ferry_bookings')->where('order_id', $orderId)->update([
+            'ferry_sailing_id' => $sourceId,
+            'provisional_sailing_id' => $sourceId,
+            'refund_if_not_running' => true,
+        ]);
+        $attendee = DB::table('attendees')->where('order_id', $orderId)->first();
+        $entryId = $this->insertWaitlistEntry($orderId, [(int) $attendee->id], 'OFFERED', 1);
+        $this->insertWaitlistOffer($entryId, 'refund-claim-token', 1, now()->addHours(12), [(int) $attendee->id]);
+        $result = app(FerryWaitlistService::class)->processOfferAction('refund-claim-token', $this->eventId, 'claim', [$attendee->short_id]);
+        $this->assertSame('CLAIMED', $result['status']);
+        $booking = DB::table('attendee_ferry_bookings')->where('order_id', $orderId)->first();
+        $this->assertSame($this->sailingId, (int) $booking->ferry_sailing_id);
+        $this->assertNull($booking->backup_sailing_id);
+        $this->assertNull($booking->provisional_sailing_id);
+        $this->assertTrue((bool) $booking->refund_if_not_running);
+    }
+
+    public function test_staff_move_clears_the_refund_fallback_opt_in(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update([
+            'min_passengers' => 2,
+            'confirmation_deadline_at' => now()->addHours(2),
+            'confirmation_status' => 'PROVISIONAL',
+        ]);
+        $targetId = $this->createSailing(capacity: 3);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId], refunds: ['OUTBOUND' => true]);
+        $bookingId = (int) DB::table('attendee_ferry_bookings')->where('attendee_id', $this->attendeeId)->value('id');
+        app(FerryBookingRepository::class)->move($this->eventId, $bookingId, $targetId, false);
+        $booking = DB::table('attendee_ferry_bookings')->where('id', $bookingId)->first();
+        $this->assertNull($booking->provisional_sailing_id);
+        $this->assertTrue((bool) $booking->refund_if_not_running);
+        $this->assertSame($targetId, (int) $booking->ferry_sailing_id);
+    }
+
     public function test_whole_group_waits_until_all_group_seats_are_available(): void
     {
         DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['capacity' => 1]);
@@ -1220,7 +1462,7 @@ class FerryCheckoutTest extends TestCase
         $this->assertNull(DB::table('event_ferry_sailings')->where('id', $this->sailingId)->value('deleted_at'));
     }
 
-    private function saveRequirements(array $ferrySailings, ?array $communityRules = null, array $backups = []): void
+    private function saveRequirements(array $ferrySailings, ?array $communityRules = null, array $backups = [], array $refunds = []): void
     {
         DB::transaction(fn () => app(FerryCheckoutService::class)->saveForAttendees(
             $this->order(),
@@ -1229,6 +1471,7 @@ class FerryCheckoutTest extends TestCase
                     product_price_id: $this->priceId,
                     ferry_sailings: $ferrySailings,
                     ferry_backup_sailings: $backups,
+                    ferry_refund_if_not_running: $refunds,
                 ),
                 shortId: DB::table('attendees')->where('id', $this->attendeeId)->value('short_id'),
             )]),

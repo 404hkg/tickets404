@@ -64,10 +64,6 @@ msgstr "{0} {1} je již odbaven/a · {seatLabel}"
 msgid "{0} / {1} paid"
 msgstr "{0} / {1} zaplaceno"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:185
-msgid "{0} / {1} passengers needed"
-msgstr "{0} / {1} potřebných cestujících"
-
 #: src/hooks/useCheckInController.tsx:195
 msgid "{0} <0>checked in</0>"
 msgstr "{0} <0>odbaven/a</0>"
@@ -162,7 +158,7 @@ msgstr "Logo {0}"
 msgid "{0} must now sign in with {providerName}"
 msgstr "{0} se nyní musí přihlašovat přes {providerName}"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1016
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1025
 msgid "{0} of {1}"
 msgstr "{0} z {1}"
 
@@ -251,10 +247,6 @@ msgstr "Místa přesunutá do jiného cenového pásma: {0}"
 msgid "{0} seats released for sale"
 msgstr "Místa uvolněná k prodeji: {0}"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:189
-msgid "{0} seats remaining"
-msgstr "{0} míst zbývá"
-
 #: src/ee/seating/components/routes/event/Seating/SyncFromSourceModal.tsx:33
 msgid "{0} seats removed"
 msgstr "Odebraná místa: {0}"
@@ -283,7 +275,7 @@ msgstr "{0} prodáno"
 msgid "{0} standing"
 msgstr "{0} k stání"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:871
+#: src/components/routes/product-widget/CollectInformation/index.tsx:880
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:93
 msgid "{0} tickets"
 msgstr "{0} vstupenek"
@@ -612,6 +604,10 @@ msgstr "{radius}px"
 msgid "{remaining} left"
 msgstr "Zbývá {remaining}"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:232
+msgid "{remainingSeats} seats remaining"
+msgstr "{remainingSeats} míst zbývá"
+
 #: src/components/routes/my-tickets/index.tsx:94
 msgid "{remainingSeats} vacant seats"
 msgstr "{remainingSeats} volných míst"
@@ -862,7 +858,7 @@ msgstr "1 místo k výběru"
 msgid "1 slot"
 msgstr "1 blok"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:870
+#: src/components/routes/product-widget/CollectInformation/index.tsx:879
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:92
 msgid "1 ticket"
 msgstr "1 vstupenka"
@@ -999,6 +995,10 @@ msgstr "Úzká karta s podrobnostmi zarovnanými na střed. Hodí se pro menší
 #: src/components/routes/welcome/index.tsx:119
 msgid "A new verification code has been sent to your email"
 msgstr "Na váš e-mail byl odeslán nový ověřovací kód"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:145
+msgid "A pending sailing only runs if it reaches its required passenger minimum by the Confirm by date."
+msgstr "Čekající plavba se uskuteční pouze tehdy, pokud do termínu potvrzení dosáhne požadovaného minimálního počtu cestujících."
 
 #: src/components/routes/event/Lineup/ProfileImagesField.tsx:73
 msgid "A profile can have up to {MAX_IMAGES} photos."
@@ -1523,7 +1523,7 @@ msgstr "Přidat místo"
 msgid "Add multiple times if you run several sessions per day."
 msgstr "Pokud máte více termínů denně, přidejte více časů."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:744
+#: src/components/routes/product-widget/CollectInformation/index.tsx:753
 msgid "Add names for each guest"
 msgstr "Přidat jména jednotlivých hostů"
 
@@ -1753,8 +1753,8 @@ msgstr "Adresní řádek 1"
 
 #: src/components/common/LocationPicker/index.tsx:237
 #: src/components/modals/LocationEditModal/index.tsx:144
-#: src/components/routes/product-widget/CollectInformation/index.tsx:794
-#: src/components/routes/product-widget/CollectInformation/index.tsx:795
+#: src/components/routes/product-widget/CollectInformation/index.tsx:803
+#: src/components/routes/product-widget/CollectInformation/index.tsx:804
 msgid "Address Line 1"
 msgstr "Adresní řádek 1"
 
@@ -1764,8 +1764,8 @@ msgstr "Adresní řádek 2"
 
 #: src/components/common/LocationPicker/index.tsx:242
 #: src/components/modals/LocationEditModal/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:799
-#: src/components/routes/product-widget/CollectInformation/index.tsx:800
+#: src/components/routes/product-widget/CollectInformation/index.tsx:808
+#: src/components/routes/product-widget/CollectInformation/index.tsx:809
 msgid "Address Line 2"
 msgstr "Adresní řádek 2"
 
@@ -2107,7 +2107,7 @@ msgstr "Umožnit zákazníkům zapsat se na seznam náhradníků, když je tento
 msgid "Allow discounts"
 msgstr "Povolit slevy"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:143
+#: src/components/routes/event/Ferries/BookingsModal.tsx:144
 msgid "Allow overbooking"
 msgstr "Povolit překročení kapacity"
 
@@ -2781,19 +2781,18 @@ msgstr "Příjezdové molo"
 msgid "Arrival time"
 msgstr "Čas příjezdu"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:139
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:127
 msgid "Arrival times are estimates only and depend on boarding progress and sea conditions."
 msgstr "Časy příjezdu jsou pouze orientační a závisí na průběhu nástupu a podmínkách na moři."
 
 #: src/components/common/AttendeeTicket/index.tsx:148
 #: src/components/common/AttendeeTicket/index.tsx:161
-#: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
+#: src/components/routes/event/Ferries/BookingsModal.tsx:76
 #: src/components/routes/event/Ferries/index.tsx:171
 #: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/event/Ferries/index.tsx:347
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:173
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:177
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:229
 msgid "Arriving at"
 msgstr "Příjezd do"
 
@@ -2916,7 +2915,7 @@ msgstr "účastník"
 
 #: src/components/common/AttendeeTicket/index.tsx:101
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:98
-#: src/components/routes/product-widget/CollectInformation/index.tsx:901
+#: src/components/routes/product-widget/CollectInformation/index.tsx:910
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:365
 msgid "Attendee"
 msgstr "Účastník"
@@ -3118,7 +3117,7 @@ msgid "Awaiting"
 msgstr "Čekající"
 
 #: src/components/modals/SendMessageModal/index.tsx:436
-#: src/components/routes/event/Ferries/BookingsModal.tsx:23
+#: src/components/routes/event/Ferries/BookingsModal.tsx:24
 msgid "Awaiting offline payment"
 msgstr "Čeká na offline platbu"
 
@@ -3180,10 +3179,10 @@ msgid "Back to Accounts"
 msgstr "Zpět na účty"
 
 #: src/components/forms/StripeCheckoutForm/index.tsx:171
-#: src/components/routes/product-widget/CollectInformation/index.tsx:580
-#: src/components/routes/product-widget/CollectInformation/index.tsx:610
-#: src/components/routes/product-widget/CollectInformation/index.tsx:639
-#: src/components/routes/product-widget/CollectInformation/index.tsx:651
+#: src/components/routes/product-widget/CollectInformation/index.tsx:589
+#: src/components/routes/product-widget/CollectInformation/index.tsx:619
+#: src/components/routes/product-widget/CollectInformation/index.tsx:648
+#: src/components/routes/product-widget/CollectInformation/index.tsx:660
 msgid "Back to Event"
 msgstr "Zpět na událost"
 
@@ -3240,6 +3239,10 @@ msgstr "Pozadí"
 #: src/components/common/ThemeColorControls/index.tsx:110
 msgid "Background Color"
 msgstr "Barva pozadí"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:148
+msgid "Backup sailing:"
+msgstr "Náhradní plavba:"
 
 #: src/components/common/CapacityHelp/index.tsx:54
 #: src/ee/seating/components/lib/templates.ts:106
@@ -3358,7 +3361,7 @@ msgstr "Zařazení"
 msgid "Billing"
 msgstr "Zařazení"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:788
+#: src/components/routes/product-widget/CollectInformation/index.tsx:797
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:338
 msgid "Billing Address"
 msgstr "Fakturační adresa"
@@ -3395,6 +3398,10 @@ msgstr "Bluesky"
 msgid "Blurred cover"
 msgstr "Rozmazaný titulní obrázek"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:213
+msgid "boarding on the island"
+msgstr "nalodění na ostrově"
+
 #: src/components/routes/event/Ferries/index.tsx:172
 msgid "Boat name"
 msgstr "Název lodi"
@@ -3425,7 +3432,7 @@ msgstr "Rezervováno"
 msgid "Booking limit for this date"
 msgstr "Limit rezervací pro tento termín"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:127
+#: src/components/routes/event/Ferries/BookingsModal.tsx:128
 msgid "Booking moved"
 msgstr "Rezervace přesunuta"
 
@@ -3433,7 +3440,7 @@ msgstr "Rezervace přesunuta"
 msgid "Booking or service fee"
 msgstr "Rezervační nebo servisní poplatek"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:112
+#: src/components/routes/event/Ferries/BookingsModal.tsx:113
 msgid "Booking status"
 msgstr "Stav rezervace"
 
@@ -3672,7 +3679,7 @@ msgstr "Pokračováním souhlasíte s našimi <0>Podmínkami služby</0> a <1>Z�
 msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgstr "Pokračováním souhlasíte s <0>Podmínkami služby</0> a <1>Zásadami ochrany osobních údajů</1>."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1101
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1110
 #: src/components/routes/product-widget/Payment/index.tsx:243
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "Pokračováním souhlasíte s <0>Podmínkami služby {0}</0>"
@@ -3801,7 +3808,7 @@ msgstr "Nemůžete použít ověřovací aplikaci ani záložní kódy?"
 #: src/components/routes/admin/DeletionRequests/index.tsx:178
 #: src/components/routes/event/CommunityRules/index.tsx:93
 #: src/components/routes/event/CommunityRules/index.tsx:132
-#: src/components/routes/event/Ferries/BookingsModal.tsx:147
+#: src/components/routes/event/Ferries/BookingsModal.tsx:148
 #: src/components/routes/event/Ferries/index.tsx:71
 #: src/components/routes/event/Ferries/index.tsx:191
 #: src/components/routes/event/Ferries/index.tsx:232
@@ -4701,8 +4708,8 @@ msgstr "Galerie"
 #: src/components/common/CheckoutQuestion/index.tsx:205
 #: src/components/common/LocationPicker/index.tsx:249
 #: src/components/modals/LocationEditModal/index.tsx:148
-#: src/components/routes/product-widget/CollectInformation/index.tsx:808
-#: src/components/routes/product-widget/CollectInformation/index.tsx:809
+#: src/components/routes/product-widget/CollectInformation/index.tsx:817
+#: src/components/routes/product-widget/CollectInformation/index.tsx:818
 msgid "City"
 msgstr "Město"
 
@@ -4748,13 +4755,9 @@ msgstr "Vymazáním se odstraní veškerá nastavení specifická pro termín. D
 msgid "Click Add Elements, then Embed Code, then Embed HTML, and place it on the page."
 msgstr "Klikněte na „Add Elements“, poté na „Embed Code“, poté na „Embed HTML“ a umístěte prvek na stránku."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:22
-msgid "Click Place order first to reserve the tickets and ferry seats. Do not transfer money yet — the PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen."
-msgstr "Nejprve klikněte na Odeslat objednávku, abyste si rezervovali lístky a místa na trajektu. Ještě nepřevádějte peníze — QR kód PayMe / FPS, platební reference a přesná částka se zobrazí ihned na další obrazovce."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
-msgid "Click Place order first to reserve your tickets and ferry seats. Do not transfer money yet — your PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen (and be emailed to you)."
-msgstr "Nejprve klikněte na Odeslat objednávku, abyste si rezervovali své lístky a místa na trajektu. Ještě nepřevádějte peníze — váš QR kód PayMe / FPS, platební reference a přesná částka se zobrazí ihned na další obrazovce (a budou vám zaslány e-mailem)."
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:21
+msgid "Click Place order first — do not transfer money yet."
+msgstr "Nejprve klikněte na Odeslat objednávku — zatím neposílejte peníze."
 
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:61
 msgid "Click seats or drag a box around them, then change their band, mark them accessible or remove them."
@@ -5003,11 +5006,11 @@ msgstr "Společnost"
 msgid "complete"
 msgstr "hotovo"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1079
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1088
 msgid "Complete Order"
 msgstr "Dokončit objednávku"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:590
+#: src/components/routes/product-widget/CollectInformation/index.tsx:599
 #: src/components/routes/product-widget/Payment/index.tsx:233
 msgid "Complete Payment"
 msgstr "Dokončit platbu"
@@ -5022,11 +5025,11 @@ msgstr "Dokončit prodej"
 msgid "Complete Stripe setup"
 msgstr "Dokončit nastavení Stripe"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:685
+#: src/components/routes/product-widget/CollectInformation/index.tsx:694
 msgid "Complete your order to secure your tickets. This offer is time-limited, so don't wait too long."
 msgstr "Dokončete objednávku a zajistěte si vstupenky. Tato nabídka je časově omezená, tak neváhejte příliš dlouho."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:588
+#: src/components/routes/product-widget/CollectInformation/index.tsx:597
 msgid "Complete your payment to secure your tickets."
 msgstr "Dokončete platbu a zajistěte si vstupenky."
 
@@ -5125,15 +5128,19 @@ msgstr "Potvrdit"
 msgid "Confirm anyway"
 msgstr "Přesto potvrdit"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:240
+msgid "Confirm by {confirmationDeadline}"
+msgstr "Potvrdit do {confirmationDeadline}"
+
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:128
 msgid "Confirm comp"
 msgstr "Potvrdit vydání zdarma"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:733
-#: src/components/routes/product-widget/CollectInformation/index.tsx:734
-#: src/components/routes/product-widget/CollectInformation/index.tsx:734
-#: src/components/routes/product-widget/CollectInformation/index.tsx:949
-#: src/components/routes/product-widget/CollectInformation/index.tsx:950
+#: src/components/routes/product-widget/CollectInformation/index.tsx:742
+#: src/components/routes/product-widget/CollectInformation/index.tsx:743
+#: src/components/routes/product-widget/CollectInformation/index.tsx:743
+#: src/components/routes/product-widget/CollectInformation/index.tsx:958
+#: src/components/routes/product-widget/CollectInformation/index.tsx:959
 msgid "Confirm Email Address"
 msgstr "Potvrdit e-mailovou adresu"
 
@@ -5213,7 +5220,7 @@ msgstr "Potvrzení odesláno na"
 msgid "Confirmed"
 msgstr "Potvrzeno"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:196
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:248
 msgid "Confirmed backup sailing"
 msgstr "Potvrzená náhradní plavba"
 
@@ -5395,7 +5402,7 @@ msgstr "Pokračovat k pokladně"
 msgid "Continue to Checkout"
 msgstr "Pokračovat k pokladně"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1078
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1087
 msgid "Continue to community rules"
 msgstr "Pokračovat ke komunitním pravidlům"
 
@@ -5417,7 +5424,7 @@ msgstr "Pokračovat k dalšímu kroku"
 msgid "Continue to payment"
 msgstr "Pokračovat k platbě"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1079
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1088
 msgid "Continue to Payment"
 msgstr "Pokračovat k platbě"
 
@@ -5479,7 +5486,7 @@ msgstr "Nastavení cookies"
 msgid "Copied"
 msgstr "Zkopírováno"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:911
+#: src/components/routes/product-widget/CollectInformation/index.tsx:920
 msgid "Copied from above"
 msgstr "Zkopírováno shora"
 
@@ -5566,7 +5573,7 @@ msgstr "Kopírovat příkaz"
 msgid "Copy customer link"
 msgstr "Kopírovat odkaz pro zákazníka"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:775
+#: src/components/routes/product-widget/CollectInformation/index.tsx:784
 msgid "Copy details to first attendee"
 msgstr "Kopírovat údaje k prvnímu účastníkovi"
 
@@ -5901,7 +5908,7 @@ msgstr "Ověřovací e-mail se nepodařilo odeslat. Zkuste to prosím znovu."
 #: src/components/common/CheckoutQuestion/index.tsx:217
 #: src/components/common/LocationPicker/index.tsx:268
 #: src/components/modals/LocationEditModal/index.tsx:157
-#: src/components/routes/product-widget/CollectInformation/index.tsx:828
+#: src/components/routes/product-widget/CollectInformation/index.tsx:837
 msgid "Country"
 msgstr "Země"
 
@@ -6620,10 +6627,6 @@ msgstr "Deaktivovat uživatele {0}? Nebude se moci přihlásit, dokud jej znovu 
 msgid "December"
 msgstr "Prosinec"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:186
-msgid "Decision by {0}"
-msgstr "Rozhodnutí do {0}"
-
 #: src/components/routes/event/Ferries/index.tsx:179
 msgid "Decision deadline"
 msgstr "Termín rozhodnutí"
@@ -6952,13 +6955,12 @@ msgstr "Doručeno"
 
 #: src/components/common/AttendeeTicket/index.tsx:146
 #: src/components/common/AttendeeTicket/index.tsx:148
-#: src/components/routes/event/Ferries/BookingsModal.tsx:73
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
+#: src/components/routes/event/Ferries/BookingsModal.tsx:75
 #: src/components/routes/event/Ferries/index.tsx:171
 #: src/components/routes/event/Ferries/index.tsx:345
 #: src/components/routes/event/Ferries/index.tsx:346
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:171
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:173
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:228
 msgid "Departing from"
 msgstr "Odjezd z"
 
@@ -7022,7 +7024,7 @@ msgstr "Počítač"
 #: src/components/modals/ManageOrderModal/index.tsx:369
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:103
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:417
-#: src/components/routes/product-widget/CollectInformation/index.tsx:669
+#: src/components/routes/product-widget/CollectInformation/index.tsx:678
 #: src/components/routes/product-widget/SelectProducts/index.tsx:578
 msgid "Details"
 msgstr "Podrobnosti"
@@ -7279,7 +7281,7 @@ msgid "Download a template with your current lineup"
 msgstr "Stáhnout šablonu s aktuálním line-upem"
 
 #: src/components/common/DownloadCsvButton/index.tsx:48
-#: src/components/routes/event/Ferries/BookingsModal.tsx:102
+#: src/components/routes/event/Ferries/BookingsModal.tsx:103
 msgid "Download CSV"
 msgstr "Stáhnout CSV"
 
@@ -7815,7 +7817,7 @@ msgstr "Způsobilé seznamy pro odbavení"
 #: src/components/routes/auth/ForgotPassword/index.tsx:69
 #: src/components/routes/auth/Login/index.tsx:187
 #: src/components/routes/auth/Register/index.tsx:153
-#: src/components/routes/event/Ferries/BookingsModal.tsx:110
+#: src/components/routes/event/Ferries/BookingsModal.tsx:111
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:36
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:99
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:70
@@ -7846,11 +7848,11 @@ msgstr "E-maily a šablony"
 msgid "Email address"
 msgstr "E-mailová adresa"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:724
-#: src/components/routes/product-widget/CollectInformation/index.tsx:725
-#: src/components/routes/product-widget/CollectInformation/index.tsx:725
-#: src/components/routes/product-widget/CollectInformation/index.tsx:939
-#: src/components/routes/product-widget/CollectInformation/index.tsx:940
+#: src/components/routes/product-widget/CollectInformation/index.tsx:733
+#: src/components/routes/product-widget/CollectInformation/index.tsx:734
+#: src/components/routes/product-widget/CollectInformation/index.tsx:734
+#: src/components/routes/product-widget/CollectInformation/index.tsx:948
+#: src/components/routes/product-widget/CollectInformation/index.tsx:949
 msgid "Email Address"
 msgstr "E-mailová adresa"
 
@@ -8359,6 +8361,10 @@ msgstr "Esc pro zavření"
 msgid "Essential"
 msgstr "Nezbytné"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:226
+msgid "Est. arrival {arrivalDateLabel}{arrivalTime}"
+msgstr "Předpokládaný příjezd {arrivalDateLabel}{arrivalTime}"
+
 #: src/ee/box-office/components/layouts/BoxOffice/CartPanel.tsx:159
 msgid "Estimated total"
 msgstr "Odhadovaná celková částka"
@@ -8812,7 +8818,7 @@ msgstr "Exportovat odpovědi"
 msgid "Export CSV"
 msgstr "Exportovat CSV"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:98
+#: src/components/routes/event/Ferries/BookingsModal.tsx:99
 #: src/mutations/useExportAnswers.ts:39
 msgid "Export failed. Please try again."
 msgstr "Export se nezdařil. Zkuste to prosím znovu."
@@ -9305,7 +9311,7 @@ msgstr "Poplatky obejity"
 msgid "Ferries"
 msgstr "Trajekty"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:88
+#: src/components/routes/event/Ferries/BookingsModal.tsx:89
 #: src/components/routes/event/Ferries/index.tsx:367
 msgid "Ferry bookings"
 msgstr "Rezervace trajektu"
@@ -9317,7 +9323,7 @@ msgstr "Jízdní řád trajektů zkopírován"
 #: src/components/common/InlineOrderSummary/index.tsx:140
 #: src/components/common/OrderSummary/index.tsx:58
 #: src/components/forms/StripeCheckoutForm/index.tsx:200
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:137
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:125
 #: src/components/routes/product-widget/Payment/index.tsx:65
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:80
 msgid "Ferry selections"
@@ -9345,7 +9351,7 @@ msgstr "Méně míst"
 msgid "File is too large. Maximum size is 5MB."
 msgstr "Soubor je příliš velký. Maximální velikost je 5 MB."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:767
+#: src/components/routes/product-widget/CollectInformation/index.tsx:776
 msgid "Fill in your details above first"
 msgstr "Nejprve vyplňte své údaje výše"
 
@@ -9451,9 +9457,9 @@ msgstr "Číslo první faktury"
 #: src/components/modals/ManageAttendeeModal/index.tsx:226
 #: src/components/modals/ManageOrderModal/index.tsx:330
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:34
-#: src/components/routes/product-widget/CollectInformation/index.tsx:707
-#: src/components/routes/product-widget/CollectInformation/index.tsx:707
-#: src/components/routes/product-widget/CollectInformation/index.tsx:922
+#: src/components/routes/product-widget/CollectInformation/index.tsx:716
+#: src/components/routes/product-widget/CollectInformation/index.tsx:716
+#: src/components/routes/product-widget/CollectInformation/index.tsx:931
 #: src/components/routes/settings/Profile/index.tsx:199
 #: src/components/routes/settings/Profile/index.tsx:200
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:182
@@ -9466,8 +9472,8 @@ msgstr "Jméno"
 #: src/components/modals/JoinWaitlistModal/index.tsx:180
 #: src/components/routes/auth/AcceptInvitation/index.tsx:226
 #: src/components/routes/auth/Register/index.tsx:139
-#: src/components/routes/product-widget/CollectInformation/index.tsx:706
-#: src/components/routes/product-widget/CollectInformation/index.tsx:921
+#: src/components/routes/product-widget/CollectInformation/index.tsx:715
+#: src/components/routes/product-widget/CollectInformation/index.tsx:930
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:55
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:55
 msgid "First Name"
@@ -9737,7 +9743,6 @@ msgid "Front right"
 msgstr "Vpředu vpravo"
 
 #: src/components/routes/my-tickets/index.tsx:85
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:189
 msgid "Full"
 msgstr "Plně obsazeno"
 
@@ -9873,7 +9878,7 @@ msgstr "Připravte svou událost"
 #: src/components/routes/event/Ferries/index.tsx:333
 #: src/components/routes/my-tickets/index.tsx:114
 #: src/components/routes/my-tickets/index.tsx:227
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:148
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:139
 msgid "Getting back"
 msgstr "Cesta zpět"
 
@@ -9881,7 +9886,7 @@ msgstr "Cesta zpět"
 #: src/components/routes/event/Ferries/index.tsx:333
 #: src/components/routes/my-tickets/index.tsx:113
 #: src/components/routes/my-tickets/index.tsx:227
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:148
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:139
 msgid "Getting there"
 msgstr "Cesta tam"
 
@@ -9940,7 +9945,7 @@ msgstr "Zpět na profil"
 msgid "Go back to the app you were connecting and start again."
 msgstr "Vraťte se do aplikace, kterou jste připojovali, a začněte znovu."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:627
+#: src/components/routes/product-widget/CollectInformation/index.tsx:636
 msgid "Go to Event Page"
 msgstr "Přejít na stránku události"
 
@@ -10055,9 +10060,9 @@ msgstr "Skupiny"
 msgid "Guest"
 msgstr "Host"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
-msgid "Guest {0}"
-msgstr "Host {0}"
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:135
+msgid "Guest {guestNumber}"
+msgstr "Host {guestNumber}"
 
 #: src/components/layouts/Event/index.tsx:151
 msgid "Guest Management"
@@ -10142,7 +10147,7 @@ msgstr "hello@awesome-events.com"
 msgid "Help us improve by telling us why you're leaving"
 msgstr "Pomozte nám se zlepšit a řekněte nám, proč odcházíte"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:745
+#: src/components/routes/product-widget/CollectInformation/index.tsx:754
 msgid "Helpful if your group is taking different ferries."
 msgstr "Užitečné, pokud vaše skupina cestuje různými trajekty."
 
@@ -10453,6 +10458,10 @@ msgstr "Jak funguje kapacita"
 msgid "How did you hear about us?"
 msgstr "Jak jste se o nás dozvěděli?"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:141
+msgid "How do pending sailings work?"
+msgstr "Jak fungují čekající plavby?"
+
 #: src/components/forms/PromoCodeForm/index.tsx:117
 msgid "How is the discount applied?"
 msgstr "Jak se sleva uplatní?"
@@ -10482,7 +10491,7 @@ msgstr "Kolikrát lze tento kód použít?"
 msgid "How many?"
 msgstr "Kolik?"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:19
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:18
 msgid "How PayMe / FPS / Bank transfer works"
 msgstr "Jak funguje PayMe / FPS / bankovní převod"
 
@@ -10530,7 +10539,7 @@ msgstr "Beru na vědomí své povinnosti jako správce údajů"
 msgid "I acknowledge the refund policy"
 msgstr "Potvrzuji podmínky vrácení peněz"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1021
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1030
 msgid "I agree"
 msgstr "Souhlasím"
 
@@ -10558,7 +10567,7 @@ msgstr "Záložní kódy jsem si uložil(a) na bezpečné místo"
 msgid "I understand"
 msgstr "Rozumím"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1042
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1051
 msgid "I will"
 msgstr "Udělám to"
 
@@ -10578,6 +10587,10 @@ msgstr "Pokud klíč unikne, okamžitě jej zneplatněte a vytvořte nový."
 msgid "If a new tab did not open automatically, please click the button below to continue to checkout."
 msgstr "Pokud se nová karta neotevřela automaticky, pokračujte k pokladně kliknutím na tlačítko níže."
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:153
+msgid "If a pending sailing does not run, guests who choose a refund or cannot take an alternative sailing follow the event's configured refund window. Refund claims may need to be submitted within the configured window after the sailing is marked as not running."
+msgstr "Pokud se čekající plavba neuskuteční, na hosty, kteří zvolí vrácení peněz nebo nemohou využít náhradní plavbu, se vztahuje lhůta pro vrácení nastavená pro událost. Žádost může být nutné podat v této lhůtě po označení plavby jako neuskutečněné."
+
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:185
 msgid "If blank, the address will be used to generate a Google Maps link"
 msgstr "Pokud pole zůstane prázdné, adresa se použije k vytvoření odkazu na Google Maps"
@@ -10590,7 +10603,7 @@ msgstr "Pokud je zaškrtnuto, tato kategorie bude skryta před veřejností."
 msgid "If enabled, the organizer will receive an email notification when a new order is placed"
 msgstr "Pokud je zapnuto, organizátor obdrží e-mailové upozornění při vytvoření nové objednávky"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:234
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:297
 msgid "If fewer seats open than your group needs, single-seat offers may go to later waitlist entries."
 msgstr ""
 
@@ -10601,6 +10614,10 @@ msgstr "Pokud se widget nezobrazí, možná skripty odstraňuje bezpečnostní p
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:174
 msgid "If you cancel within 30 days, access comes back, but your events stay unpublished until you publish them again."
 msgstr "Pokud smazání zrušíte do 30 dní, přístup se obnoví, ale vaše události zůstanou nepublikované, dokud je znovu nepublikujete."
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:149
+msgid "If you choose a pending sailing, you can select a confirmed backup sailing or choose a refund if the sailing does not run."
+msgstr "Pokud zvolíte čekající plavbu, můžete vybrat potvrzenou náhradní plavbu nebo vrácení peněz, pokud se plavba neuskuteční."
 
 #: src/components/routes/settings/Profile/index.tsx:179
 msgid "If you did not request this change, please immediately change your password."
@@ -10775,7 +10792,7 @@ msgstr "Uveďte tuto referenci u platby, aby ji organizátor mohl přiřadit k v
 
 #: src/components/common/AttendeeTicket/index.tsx:165
 #: src/components/routes/event/Ferries/index.tsx:365
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:190
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:222
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
 msgid "Included"
@@ -10999,7 +11016,7 @@ msgstr "Zobrazuje se nad vašimi pokyny, abyste mohli každou platbu spárovat s
 msgid "Italian"
 msgstr "Italština"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:901
+#: src/components/routes/product-widget/CollectInformation/index.tsx:910
 msgid "Item"
 msgstr "Položka"
 
@@ -11064,7 +11081,7 @@ msgstr "Připojit se k {0}"
 msgid "Join from anywhere"
 msgstr "Připojte se odkudkoli"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:205
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:268
 msgid "Join the waitlist for {sailingDate}"
 msgstr ""
 
@@ -11136,7 +11153,7 @@ msgstr "Pokračovat v úpravách"
 msgid "Keep it short — banners show a single line. {0}/200"
 msgstr "Buďte struční — bannery zobrazují jeden řádek. {0}/200"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:842
+#: src/components/routes/product-widget/CollectInformation/index.tsx:851
 msgid "Keep me updated on news and events from {0}"
 msgstr "Chci dostávat novinky a informace o akcích od {0}"
 
@@ -11300,11 +11317,11 @@ msgstr "Příjmení"
 #: src/components/modals/JoinWaitlistModal/index.tsx:185
 #: src/components/routes/auth/AcceptInvitation/index.tsx:232
 #: src/components/routes/auth/Register/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:713
-#: src/components/routes/product-widget/CollectInformation/index.tsx:714
-#: src/components/routes/product-widget/CollectInformation/index.tsx:714
-#: src/components/routes/product-widget/CollectInformation/index.tsx:928
-#: src/components/routes/product-widget/CollectInformation/index.tsx:929
+#: src/components/routes/product-widget/CollectInformation/index.tsx:722
+#: src/components/routes/product-widget/CollectInformation/index.tsx:723
+#: src/components/routes/product-widget/CollectInformation/index.tsx:723
+#: src/components/routes/product-widget/CollectInformation/index.tsx:937
+#: src/components/routes/product-widget/CollectInformation/index.tsx:938
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:62
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:62
 msgid "Last Name"
@@ -11374,7 +11391,7 @@ msgstr "Nechte prázdné pro použití výchozího slova \\\"Faktura\\\""
 msgid "Leave both empty to show everything that's on sale."
 msgstr "Chcete-li zobrazit vše, co je v prodeji, nechte obě pole prázdná."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1093
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1102
 msgid "Leave checkout"
 msgstr "Opustit objednávku"
 
@@ -11406,7 +11423,7 @@ msgstr "Ponechte zapnuté, aby se vztahoval na všechny vstupenky události. Vyp
 msgid "Leave on to sell every ticket and product on the event. Turn off to pick specific ones."
 msgstr "Ponechte zapnuté pro prodej všech vstupenek a produktů události. Vypněte pro výběr konkrétních."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:755
+#: src/components/routes/product-widget/CollectInformation/index.tsx:764
 msgid "Leave unchecked to send all tickets to your email above."
 msgstr "Nechte nezaškrtnuté, chcete-li poslat všechny vstupenky na svůj e-mail uvedený výše."
 
@@ -11709,7 +11726,7 @@ msgstr "Načítání Webhooků"
 #: src/components/common/ReportTable/index.tsx:213
 #: src/components/routes/event/CommunityRules/index.tsx:125
 #: src/components/routes/event/CommunityRules/index.tsx:176
-#: src/components/routes/event/Ferries/BookingsModal.tsx:104
+#: src/components/routes/event/Ferries/BookingsModal.tsx:105
 #: src/components/routes/event/Ferries/index.tsx:224
 #: src/components/routes/event/Ferries/index.tsx:312
 #: src/components/routes/event/Ferries/index.tsx:336
@@ -12178,6 +12195,10 @@ msgstr "Minimální počet platících cestujících"
 msgid "Minimum passengers must be between 1 and capacity"
 msgstr "Minimální počet cestujících musí být mezi 1 a kapacitou"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:144
+msgid "Minimum passengers:"
+msgstr "Minimální počet cestujících:"
+
 #: src/components/forms/ProductForm/index.tsx:532
 msgid "Minimum Per Order"
 msgstr "Minimum na objednávku"
@@ -12185,6 +12206,10 @@ msgstr "Minimum na objednávku"
 #: src/components/forms/ProductForm/index.tsx:319
 msgid "Minimum Price"
 msgstr "Minimální cena"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:237
+msgid "Minimum reached ({paidOptInCount} of {minPassengers}) — awaiting confirmation"
+msgstr "Minimum dosaženo ({paidOptInCount} z {minPassengers}) — čeká na potvrzení"
 
 #: src/components/routes/event/Settings/Sections/WaitlistSettings/index.tsx:75
 msgid "minutes"
@@ -12341,9 +12366,9 @@ msgstr "Přesunout všechny události a stránky organizátora do konceptu a zab
 msgid "Move attendee"
 msgstr "Přesunout účastníka"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:118
-#: src/components/routes/event/Ferries/BookingsModal.tsx:133
-#: src/components/routes/event/Ferries/BookingsModal.tsx:148
+#: src/components/routes/event/Ferries/BookingsModal.tsx:119
+#: src/components/routes/event/Ferries/BookingsModal.tsx:134
+#: src/components/routes/event/Ferries/BookingsModal.tsx:149
 msgid "Move booking"
 msgstr "Přesunout rezervaci"
 
@@ -12451,7 +12476,7 @@ msgstr "Mé vstupenky"
 #: src/components/forms/TaxAndFeeForm/index.tsx:62
 #: src/components/modals/DuplicateEventModal/index.tsx:223
 #: src/components/routes/admin/Configurations/index.tsx:224
-#: src/components/routes/event/Ferries/BookingsModal.tsx:110
+#: src/components/routes/event/Ferries/BookingsModal.tsx:111
 #: src/components/routes/event/Ferries/index.tsx:61
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:279
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:71
@@ -12637,7 +12662,7 @@ msgstr "Nový widget"
 
 #: src/components/routes/event/CommunityRules/index.tsx:129
 #: src/components/routes/event/Ferries/index.tsx:228
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1037
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1046
 #: src/ee/seating/components/SeatPicker/index.tsx:124
 msgid "Next"
 msgstr "Další"
@@ -12674,11 +12699,11 @@ msgstr "Další: {nextFormatted}"
 msgid "Next: how to pay"
 msgstr "Dále: jak zaplatit"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:671
+#: src/components/routes/product-widget/CollectInformation/index.tsx:680
 msgid "Next: payment"
 msgstr "Další krok: platba"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:672
+#: src/components/routes/product-widget/CollectInformation/index.tsx:681
 #: src/components/routes/product-widget/Payment/index.tsx:152
 msgid "Next: review your order"
 msgstr "Další krok: kontrola objednávky"
@@ -12763,6 +12788,10 @@ msgstr "Pro tento termín zatím nejsou žádní účastníci."
 #: src/components/routes/admin/Attribution/index.tsx:183
 msgid "No attribution data found"
 msgstr "Nebyla nalezena žádná data o zdrojích"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:263
+msgid "No backup seat will be reserved. For guests who cannot make any earlier or other sailing."
+msgstr "Náhradní místo nebude rezervováno. Pro hosty, kteří nemohou využít dřívější ani jinou plavbu."
 
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:301
 msgid "No Box Offices"
@@ -13212,7 +13241,7 @@ msgid "No results"
 msgstr "Žádné výsledky"
 
 #: src/components/routes/admin/Announcements/AnnouncementTargetPicker.tsx:62
-#: src/components/routes/event/Ferries/BookingsModal.tsx:106
+#: src/components/routes/event/Ferries/BookingsModal.tsx:107
 msgid "No results found"
 msgstr "Nebyly nalezeny žádné výsledky"
 
@@ -13592,7 +13621,7 @@ msgid "Notify booked guests"
 msgstr "Upozornit hosty s rezervací"
 
 #: src/components/routes/my-tickets/index.tsx:241
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:229
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:292
 msgid "Notify me if any single seat becomes available"
 msgstr ""
 
@@ -13971,7 +14000,7 @@ msgid "Only members who can manage payments can change these instructions."
 msgstr "Tyto pokyny mohou měnit pouze členové s oprávněním spravovat platby."
 
 #: src/components/routes/my-tickets/index.tsx:242
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:230
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:293
 msgid "Only notify me when enough seats are available for the whole group"
 msgstr ""
 
@@ -14221,7 +14250,7 @@ msgstr "objednávka"
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:261
 #: src/components/modals/ManageAttendeeModal/index.tsx:159
-#: src/components/routes/event/Ferries/BookingsModal.tsx:111
+#: src/components/routes/event/Ferries/BookingsModal.tsx:112
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:36
 #: src/components/routes/my-tickets/index.tsx:309
 msgid "Order"
@@ -14252,7 +14281,7 @@ msgid "Order answers"
 msgstr "Odpovědi k objednávce"
 
 #: src/components/modals/CancelOrderModal/index.tsx:47
-#: src/components/routes/product-widget/CollectInformation/index.tsx:607
+#: src/components/routes/product-widget/CollectInformation/index.tsx:616
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:422
 msgid "Order cancelled"
 msgstr "Objednávka zrušena"
@@ -14262,7 +14291,7 @@ msgid "Order Cancelled"
 msgstr "Objednávka zrušena"
 
 #: src/components/layouts/Checkout/index.tsx:376
-#: src/components/routes/product-widget/CollectInformation/index.tsx:597
+#: src/components/routes/product-widget/CollectInformation/index.tsx:606
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:432
 msgid "Order complete"
 msgstr "Objednávka dokončena"
@@ -14322,7 +14351,7 @@ msgstr "Objednávka označena jako zaplacená"
 msgid "Order Marked as Paid"
 msgstr "Objednávka označena jako zaplacená"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:622
+#: src/components/routes/product-widget/CollectInformation/index.tsx:631
 msgid "Order not found"
 msgstr "Objednávka nebyla nalezena"
 
@@ -14366,7 +14395,7 @@ msgstr "Referenční číslo objednávky"
 msgid "Order Refunded"
 msgstr "Objednávka refundována"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:111
+#: src/components/routes/event/Ferries/BookingsModal.tsx:112
 msgid "Order status"
 msgstr "Stav objednávky"
 
@@ -14403,7 +14432,7 @@ msgstr "Objednávka aktualizována"
 msgid "Order updated successfully"
 msgstr "Objednávka byla úspěšně aktualizována"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:577
+#: src/components/routes/product-widget/CollectInformation/index.tsx:586
 msgid "Order was cancelled"
 msgstr "Objednávka byla zrušena"
 
@@ -14982,15 +15011,7 @@ msgstr "Platba selhala"
 msgid "Payment hold duration"
 msgstr "Doba rezervace platby"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:30
-msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order, and we'll email them to you."
-msgstr "Pokyny k platbě a dlužná částka se zobrazí ihned na další obrazovce po zadání objednávky a také vám je zašleme e-mailem."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
-msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order."
-msgstr "Pokyny k platbě a dlužná částka se zobrazí ihned na další obrazovce po zadání objednávky."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:37
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:34
 msgid "Payment is due within {holdHours} hours after placing your order. The ticket sale deadline may be earlier."
 msgstr "Platbu je třeba provést do {holdHours} hodin od vytvoření objednávky. Termín prodeje vstupenek může být dřívější."
 
@@ -15112,6 +15133,7 @@ msgstr "Výplaty"
 #: src/components/routes/admin/DeletionRequests/index.tsx:85
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:445
 #: src/components/routes/organizer/Payments/CapabilityList.tsx:60
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:217
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:23
 msgid "Pending"
 msgstr "Čekající"
@@ -15127,6 +15149,10 @@ msgstr "Čekající pozvánky"
 #: src/components/routes/settings/Team/index.tsx:164
 msgid "Pending invites"
 msgstr "Čekající pozvánky"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:234
+msgid "Pending minimum passengers: {paidOptInCount} of {minPassengers} booked so far"
+msgstr "Čeká se na minimální počet cestujících: dosud rezervováno {paidOptInCount} z {minPassengers}"
 
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:115
 msgid "Pending review"
@@ -15401,10 +15427,6 @@ msgstr "Odeslat objednávku"
 msgid "Place tables"
 msgstr "Umístit stoly"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
-msgid "Place your order. Your places are held and your tickets are issued, marked as unpaid."
-msgstr "Odešlete objednávku. Vaše místa budou rezervována a vstupenky vystaveny s označením nezaplaceno."
-
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:269
 #: src/components/modals/ManageOrderModal/index.tsx:166
 msgid "Placed"
@@ -15477,7 +15499,7 @@ msgid "Please check your ticket for the updated time. Your tickets are still val
 msgstr "Zkontrolujte si prosím na vstupence aktualizovaný čas. Vaše vstupenky zůstávají platné — není třeba nic dělat, pokud vám nové časy vyhovují. Máte-li jakékoli dotazy, odpovězte na tento e-mail."
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:480
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:33
 msgid "Please complete payment by {0}. Your tickets and ferry seats will be released automatically if payment is not received in time."
 msgstr "Proveďte platbu do {0}. Vaše vstupenky a místa na trajektu budou automaticky uvolněny, pokud platba nebude přijata včas."
 
@@ -15810,6 +15832,11 @@ msgstr "Poplatek za zpracování (zahrnut)"
 #: src/components/modals/RefundOrderModal/index.tsx:231
 msgid "Processing fee (retained)"
 msgstr "Poplatek za zpracování (ponechán)"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:278
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:349
+msgid "Processing fee may apply to credit card payment."
+msgstr "Při platbě kreditní kartou může být účtován poplatek za zpracování."
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:441
 msgid "Processing order"
@@ -16453,6 +16480,14 @@ msgstr "Refundace selhala"
 msgid "Refund Failed"
 msgstr "Refundace selhala"
 
+#: src/components/routes/event/Ferries/BookingsModal.tsx:118
+msgid "Refund if this sailing does not run"
+msgstr "Vrácení peněz, pokud se tato plavba neuskuteční"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:252
+msgid "Refund my ticket if this sailing doesn't happen"
+msgstr "Vraťte mi peníze za vstupenku, pokud se tato plavba neuskuteční"
+
 #: src/components/modals/RefundOrderModal/index.tsx:243
 #: src/hooks/useOrderActions.tsx:137
 msgid "Refund order"
@@ -16484,6 +16519,10 @@ msgstr "Refundace byla úspěšně zaznamenána."
 #: src/components/routes/event/Ferries/index.tsx:181
 msgid "Refund request window override in hours"
 msgstr "Vlastní lhůta pro žádost o vrácení peněz v hodinách"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:152
+msgid "Refund rules:"
+msgstr "Pravidla pro vrácení peněz:"
 
 #: src/components/routes/event/orders.tsx:80
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:324
@@ -16561,6 +16600,10 @@ msgstr "Uvolnit místa ({0}) v {dateCount} termínech"
 msgid "Release tiers in order"
 msgstr "Uvolňovat úrovně postupně"
 
+#: src/components/routes/event/Ferries/BookingsModal.tsx:23
+msgid "Released"
+msgstr "Uvolněno"
+
 #: src/components/layouts/CheckIn/tabs/SearchTab.tsx:115
 #: src/components/layouts/CheckIn/tabs/SearchTab.tsx:142
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:94
@@ -16571,8 +16614,8 @@ msgstr "Zbývá"
 msgid "Remaining amount excluding processing fee"
 msgstr "Zbývající částka bez poplatku za zpracování"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:77
-#: src/components/routes/event/Ferries/BookingsModal.tsx:142
+#: src/components/routes/event/Ferries/BookingsModal.tsx:78
+#: src/components/routes/event/Ferries/BookingsModal.tsx:143
 msgid "Remaining seats"
 msgstr "Zbývající místa"
 
@@ -16958,7 +17001,7 @@ msgstr "Odeslat vstupenku znovu"
 msgid "Resend ticket email"
 msgstr "Odeslat e-mail se vstupenkou znovu"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:145
+#: src/components/routes/event/Ferries/BookingsModal.tsx:146
 msgid "Resend updated email to guest"
 msgstr "Znovu odeslat hostovi aktualizovaný e-mail"
 
@@ -17433,7 +17476,7 @@ msgstr "Stejné jako u události"
 msgid "Same as the event"
 msgstr "Stejné jako u události"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:141
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:129
 msgid "Same boats for everyone in my group"
 msgstr "Stejné lodě pro všechny v mé skupině"
 
@@ -17756,7 +17799,7 @@ msgstr "Snímek obrazovky nebo PDF"
 #: src/components/layouts/CheckIn/index.tsx:77
 #: src/components/modals/CreateEventModal/ChipSelect.tsx:128
 #: src/components/modals/CreateEventModal/ChipSelect.tsx:129
-#: src/components/routes/event/Ferries/BookingsModal.tsx:91
+#: src/components/routes/event/Ferries/BookingsModal.tsx:92
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/ScanTab.tsx:42
 msgid "Search"
 msgstr "Hledat"
@@ -18133,7 +18176,7 @@ msgstr "Vyberte datum"
 msgid "Select a full sailing"
 msgstr ""
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:197
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:249
 msgid "Select a guaranteed backup"
 msgstr "Vyberte garantovanou náhradní plavbu"
 
@@ -18454,7 +18497,7 @@ msgstr "Pošlete tento odkaz tomu, kdo platí, například vašemu finančnímu 
 msgid "Send this link to whoever is paying, such as your finance team. They'll see the amount due, the payment reference and how to pay. Your tickets aren't shown to them."
 msgstr "Pošlete tento odkaz tomu, kdo platí, například vašemu finančnímu oddělení. Uvidí částku k úhradě, platební referenci a způsob platby. Vaše vstupenky se mu nezobrazí."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:754
+#: src/components/routes/product-widget/CollectInformation/index.tsx:763
 msgid "Send tickets to each guest's own email"
 msgstr "Poslat vstupenky každému hostovi na jeho vlastní e-mail"
 
@@ -19380,9 +19423,9 @@ msgstr "Něco, podle čeho poznáte, kde se používá, například „Zapier“
 #: src/components/modals/RefundOrderModal/index.tsx:131
 #: src/components/modals/RefundOrderModal/index.tsx:136
 #: src/components/routes/auth/AcceptInvitation/index.tsx:61
-#: src/components/routes/product-widget/CollectInformation/index.tsx:333
-#: src/components/routes/product-widget/CollectInformation/index.tsx:636
-#: src/components/routes/product-widget/CollectInformation/index.tsx:648
+#: src/components/routes/product-widget/CollectInformation/index.tsx:335
+#: src/components/routes/product-widget/CollectInformation/index.tsx:645
+#: src/components/routes/product-widget/CollectInformation/index.tsx:657
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
 msgid "Something went wrong"
 msgstr "Něco se pokazilo"
@@ -19424,7 +19467,7 @@ msgstr "Něco se pokazilo. Zkuste to prosím znovu později."
 #: src/components/routes/event/CommunityRules/index.tsx:156
 #: src/components/routes/event/CommunityRules/index.tsx:169
 #: src/components/routes/event/CommunityRules/index.tsx:198
-#: src/components/routes/event/Ferries/BookingsModal.tsx:130
+#: src/components/routes/event/Ferries/BookingsModal.tsx:131
 #: src/components/routes/my-tickets/index.tsx:72
 #: src/components/routes/my-tickets/index.tsx:403
 #: src/components/routes/oauth/Connect/index.tsx:65
@@ -19781,8 +19824,8 @@ msgstr "Začíná zítra"
 #: src/components/common/CheckoutQuestion/index.tsx:208
 #: src/components/common/LocationPicker/index.tsx:254
 #: src/components/modals/LocationEditModal/index.tsx:149
-#: src/components/routes/product-widget/CollectInformation/index.tsx:814
-#: src/components/routes/product-widget/CollectInformation/index.tsx:815
+#: src/components/routes/product-widget/CollectInformation/index.tsx:823
+#: src/components/routes/product-widget/CollectInformation/index.tsx:824
 msgid "State or Region"
 msgstr "Stát nebo region"
 
@@ -20306,7 +20349,7 @@ msgstr "Přiložte, vložte nebo protáhněte kartu na čtečce {readerLabel}"
 msgid "Target accounts"
 msgstr "Cílové účty"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:134
+#: src/components/routes/event/Ferries/BookingsModal.tsx:135
 #: src/components/routes/my-tickets/index.tsx:157
 msgid "Target sailing"
 msgstr "Cílová plavba"
@@ -20387,7 +20430,7 @@ msgstr "Daně a poplatky"
 #: src/components/common/AttendeeTicket/index.tsx:159
 #: src/components/routes/event/Ferries/index.tsx:316
 #: src/components/routes/event/Ferries/index.tsx:346
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:216
 msgid "TBC"
 msgstr "Bude upřesněno"
 
@@ -20720,7 +20763,7 @@ msgstr "Objednávka nebyla včas zaplacena, a proto byla vaše místa uvolněna.
 msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
 msgstr "Objednávka bude označena jako refundovaná. Platbu budete muset zákazníkovi vrátit sami."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:32
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
 msgid "The organizer confirms your order once your payment arrives."
 msgstr "Organizátor potvrdí vaši objednávku, jakmile dorazí vaše platba."
 
@@ -21033,7 +21076,7 @@ msgstr "Tato odpověď je příliš dlouhá. Před uložením ji zkraťte."
 
 #: src/components/common/CheckoutQuestion/index.tsx:285
 #: src/components/forms/QuestionForm/index.tsx:44
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1086
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1095
 msgid "This answer means you can't register for this event."
 msgstr "S touto odpovědí se na tuto událost nemůžete zaregistrovat."
 
@@ -21347,7 +21390,7 @@ msgstr "U této objednávky již byla platba vrácena."
 msgid "This order has been cancelled."
 msgstr "Tato objednávka byla zrušena."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:565
+#: src/components/routes/product-widget/CollectInformation/index.tsx:574
 msgid "This order has expired. Please start again."
 msgstr "Platnost této objednávky vypršela. Začněte prosím znovu."
 
@@ -21363,11 +21406,11 @@ msgstr "Tato objednávka je dokončena."
 msgid "This order page is no longer available."
 msgstr "Tato stránka objednávky již není k dispozici."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:578
+#: src/components/routes/product-widget/CollectInformation/index.tsx:587
 msgid "This order was abandoned. You can start a new order anytime."
 msgstr "Tato objednávka byla opuštěna. Novou objednávku můžete kdykoli zahájit."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:608
+#: src/components/routes/product-widget/CollectInformation/index.tsx:617
 msgid "This order was cancelled. You can start a new order anytime."
 msgstr "Tato objednávka byla zrušena. Novou objednávku můžete kdykoli zahájit."
 
@@ -21394,11 +21437,6 @@ msgstr "Platnost tohoto platebního odkazu vypršela"
 #: src/components/common/EmailTemplateEditor/EmailTemplatePreviewPane.tsx:70
 msgid "This preview shows how your email will look with sample data. Actual emails will use real values."
 msgstr "Tento náhled ukazuje, jak bude váš e-mail vypadat s ukázkovými daty. Skutečné e-maily budou používat reálné hodnoty."
-
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:278
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:349
-msgid "This price uses the lower available total. It may change if you switch between card and offline payment."
-msgstr "Tato cena používá nejnižší dostupnou celkovou částku. Může se změnit, pokud přepnete mezi platbou kartou a offline platbou."
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:117
 msgid "This product cannot be deleted because it is associated with an order. You can hide it instead."
@@ -21539,7 +21577,7 @@ msgstr "vstupenka"
 #: src/components/modals/CreateAttendeeModal/index.tsx:247
 #: src/components/modals/ManageAttendeeModal/index.tsx:147
 #: src/components/modals/ManageAttendeeModal/index.tsx:277
-#: src/components/routes/event/Ferries/BookingsModal.tsx:112
+#: src/components/routes/event/Ferries/BookingsModal.tsx:113
 msgid "Ticket"
 msgstr "Vstupenka"
 
@@ -21830,6 +21868,7 @@ msgid "to"
 msgstr "do"
 
 #: src/components/routes/event/messages.tsx:96
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:207
 msgid "To"
 msgstr "Komu"
 
@@ -22221,8 +22260,8 @@ msgstr "Pro potvrzení zadejte název účtu"
 msgid "Type the code your authenticator app shows for {0}."
 msgstr "Zadejte kód, který vaše ověřovací aplikace zobrazuje pro {0}."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1032
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1048
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1041
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1057
 msgid "Type the confirmation phrase: {0}"
 msgstr "Napište potvrzovací frázi: {0}"
 
@@ -22413,7 +22452,7 @@ msgstr "Neznámý účastník"
 msgid "Unknown device"
 msgstr "Neznámé zařízení"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:74
+#: src/components/routes/event/Ferries/BookingsModal.tsx:75
 #: src/components/routes/event/Ferries/index.tsx:346
 msgid "Unknown pier"
 msgstr "Neznámé molo"
@@ -23200,7 +23239,7 @@ msgid "View Order"
 msgstr "Zobrazit objednávku"
 
 #: src/components/forms/StripeCheckoutForm/index.tsx:159
-#: src/components/routes/product-widget/CollectInformation/index.tsx:600
+#: src/components/routes/product-widget/CollectInformation/index.tsx:609
 msgid "View Order Details"
 msgstr "Zobrazit podrobnosti objednávky"
 
@@ -23308,7 +23347,7 @@ msgstr "Stornováno"
 msgid "Waiting"
 msgstr "Čeká se"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:587
+#: src/components/routes/product-widget/CollectInformation/index.tsx:596
 msgid "Waiting for payment"
 msgstr "Čeká se na platbu"
 
@@ -23352,7 +23391,7 @@ msgstr ""
 msgid "Waitlist hold"
 msgstr ""
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:622
+#: src/components/routes/product-widget/CollectInformation/index.tsx:631
 msgid "Waitlist offer expired"
 msgstr "Nabídka ze seznamu náhradníků vypršela"
 
@@ -23421,7 +23460,7 @@ msgstr "Objednávku, kterou hledáte, se nepodařilo najít. Odkaz mohl vypršet
 msgid "We couldn't find the ticket you're looking for. The link may have expired or the ticket details may have changed."
 msgstr "Vstupenku, kterou hledáte, se nepodařilo najít. Odkaz mohl vypršet nebo se údaje o vstupence mohly změnit."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:625
+#: src/components/routes/product-widget/CollectInformation/index.tsx:634
 msgid "We couldn't find this order. It may have been removed."
 msgstr "Tuto objednávku se nepodařilo najít. Možná byla odstraněna."
 
@@ -23434,7 +23473,7 @@ msgid "We couldn't load the check-in lists. Please try again."
 msgstr "Seznamy odbavení se nepodařilo načíst. Zkuste to prosím znovu."
 
 #: src/components/common/ErrorLoadingMessage/index.tsx:13
-#: src/components/routes/event/Ferries/BookingsModal.tsx:105
+#: src/components/routes/event/Ferries/BookingsModal.tsx:106
 msgid "We couldn't load the data. Please try again."
 msgstr "Data se nepodařilo načíst. Zkuste to prosím znovu."
 
@@ -23487,8 +23526,8 @@ msgstr "Nepodařilo se vás přihlásit"
 msgid "We couldn't sign you in with {providerName}"
 msgstr "Nepodařilo se vás přihlásit přes {providerName}"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:637
-#: src/components/routes/product-widget/CollectInformation/index.tsx:649
+#: src/components/routes/product-widget/CollectInformation/index.tsx:646
+#: src/components/routes/product-widget/CollectInformation/index.tsx:658
 msgid "We hit a snag loading this page. Please try again."
 msgstr "Při načítání této stránky nastala potíž. Zkuste to prosím znovu."
 
@@ -23550,7 +23589,7 @@ msgstr "Pokud se uvolní místo pro {productDisplayName}, upozorníme vás e-mai
 msgid "We'll open a message composer with a pre-filled template after saving. You review and send it — nothing is sent automatically."
 msgstr "Po uložení otevřeme editor zpráv s předvyplněnou šablonou. Zprávu zkontrolujete a odešlete sami — nic se neodesílá automaticky."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:699
+#: src/components/routes/product-widget/CollectInformation/index.tsx:708
 msgid "We'll send your tickets to this email"
 msgstr "Na tento e-mail vám zašleme vstupenky"
 
@@ -24063,7 +24102,7 @@ msgstr "Lekce jógy"
 msgid "You"
 msgstr "Vy"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1039
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1048
 msgid "You agree for yourself, and you are responsible for sharing these rules with everyone in your group."
 msgstr "Souhlasíte za sebe a odpovídáte za to, že tato pravidla sdělíte všem ve své skupině."
 
@@ -24315,7 +24354,7 @@ msgstr "Přes {0} se již nebudete moci přihlásit. Ostatní zařízení přihl
 msgid "You won't receive any more of these emails. Emails about your orders and account will still be sent."
 msgstr "Tyto e-maily už nebudete dostávat. E-maily o vašich objednávkách a účtu budete dostávat i nadále."
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:217
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:280
 msgid "You’ll be notified by email if a seat opens up. Once notified, you’ll have 12 hours to claim it."
 msgstr ""
 
@@ -24399,7 +24438,7 @@ msgstr "Dostali jste pozvánku"
 msgid "You've been invited to join a team. Open the invitation email we sent you to finish joining. If the link has expired, ask the person who invited you to send a new one."
 msgstr "Byli jste pozváni do týmu. Otevřete e-mail s pozvánkou, který jsme vám poslali, a dokončete připojení. Pokud platnost odkazu vypršela, požádejte osobu, která vás pozvala, o zaslání nové pozvánky."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:682
+#: src/components/routes/product-widget/CollectInformation/index.tsx:691
 msgid "You've been offered a spot!"
 msgstr "Byla vám nabídnuta volná pozice!"
 
@@ -24495,7 +24534,7 @@ msgstr "Vaše současné záložní kódy okamžitě přestanou fungovat. Pro po
 msgid "Your details"
 msgstr "Vaše údaje"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:696
+#: src/components/routes/product-widget/CollectInformation/index.tsx:705
 msgid "Your Details"
 msgstr "Vaše údaje"
 
@@ -24663,6 +24702,14 @@ msgstr "Vaše heslo"
 msgid "Your password was reset. Sign in with your new password."
 msgstr "Vaše heslo bylo obnoveno. Přihlaste se novým heslem."
 
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:27
+msgid "Your PayMe / FPS QR code, payment reference, and exact amount appear immediately on the next screen (and are emailed to you)."
+msgstr "Váš QR kód PayMe / FPS, reference platby a přesná částka se ihned zobrazí na další obrazovce a budou vám zaslány e-mailem."
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
+msgid "Your PayMe / FPS QR code, payment reference, and exact amount appear immediately on the next screen."
+msgstr "Váš QR kód PayMe / FPS, reference platby a přesná částka se ihned zobrazí na další obrazovce."
+
 #: src/components/forms/StripeCheckoutForm/index.tsx:126
 msgid "Your payment is processing."
 msgstr "Vaše platba se zpracovává."
@@ -24761,7 +24808,11 @@ msgstr "Vaše vstupenka na"
 msgid "Your ticket is still valid — no action is needed unless the new time doesn't work for you. Please reply to this email if you have any questions."
 msgstr "Vaše vstupenka zůstává platná — není třeba nic dělat, pokud vám nový čas vyhovuje. Máte-li jakékoli dotazy, odpovězte prosím na tento e-mail."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:598
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:22
+msgid "Your tickets and ferry seats are held, marked as unpaid."
+msgstr "Vaše vstupenky a místa na trajektu jsou rezervovány a označeny jako nezaplacené."
+
+#: src/components/routes/product-widget/CollectInformation/index.tsx:607
 msgid "Your tickets have been confirmed."
 msgstr "Vaše vstupenky byly potvrzeny."
 
@@ -24777,7 +24828,7 @@ msgstr "Vaše DIČ je zařazeno do fronty k ověření"
 msgid "Your VAT number will be validated when you save"
 msgstr "Vaše DIČ bude ověřeno při uložení"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:624
+#: src/components/routes/product-widget/CollectInformation/index.tsx:633
 msgid "Your waitlist offer has expired and we were unable to complete your order. Please rejoin the waitlist to be notified when more spots become available."
 msgstr "Vaše nabídka ze seznamu náhradníků vypršela a vaši objednávku se nepodařilo dokončit. Přidejte se prosím znovu na seznam náhradníků, abyste byli upozorněni, jakmile se uvolní další místa."
 
@@ -24790,7 +24841,7 @@ msgstr "vas-web.cz"
 msgid "YouTube"
 msgstr "YouTube"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:822
+#: src/components/routes/product-widget/CollectInformation/index.tsx:831
 msgid "ZIP / Postal Code"
 msgstr "PSČ"
 
@@ -24800,7 +24851,7 @@ msgstr "PSČ"
 msgid "Zip or Postal Code"
 msgstr "PSČ"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:823
+#: src/components/routes/product-widget/CollectInformation/index.tsx:832
 msgid "ZIP or Postal Code"
 msgstr "PSČ"
 
