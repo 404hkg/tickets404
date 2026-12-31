@@ -36,6 +36,12 @@
 <p>
 {{ __('Your order is pending payment. Tickets have been issued but will not be valid until payment is received.') }}
 </p>
+@if($order->getPaymentDueAt())
+<p>
+{{ __('Please complete payment by') }} <strong>{{ (new Carbon($order->getPaymentDueAt()))->setTimezone($event->getTimezone())->format('F j, Y H:i T') }}</strong>.
+{{ __('Your tickets and ferry seats will be released automatically if payment is not received in time.') }}
+</p>
+@endif
 
 <div style="border-radius: 4px; background-color: #d7e8f8; color: #204e84; margin-bottom: 1.5rem; padding: 1rem;">
 <h2>{{ __('How to pay') }}</h2>
@@ -47,6 +53,9 @@
 @endif
 </p>
 {!! $eventSettings->getOfflinePaymentInstructions() !!}
+@if($eventSettings->getOfflinePaymentHelpNote())
+<p>{{ $eventSettings->getOfflinePaymentHelpNote() }}</p>
+@endif
 </div>
 </div>
 

@@ -11,6 +11,7 @@ use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\Enterprise\BoxOffice\Services\Domain\BoxOfficeOrderCompletionService;
 use HiEvents\Exceptions\ResourceConflictException;
+use HiEvents\Models\OrderItem;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\CompleteOrderHandler;
 use HiEvents\Services\Application\Handlers\Order\CreateOrderHandler;
@@ -90,6 +91,15 @@ class SeatOrderItemBindingTest extends TestCase
         );
         $this->assertClaimsSitOnTheItemOfTheirBand($order->getId());
         $this->assertEveryClaimIsPairedWithTheAttendeeOnItsSeat($order->getId());
+    }
+
+    public function test_order_item_loads_its_product_price(): void
+    {
+        $order = $this->createOrder([[self::PREMIUM_SEAT]]);
+
+        $item = OrderItem::with('product_price')->where('order_id', $order->getId())->firstOrFail();
+
+        $this->assertSame($this->priceId, $item->product_price->id);
     }
 
     public function test_seats_in_two_bands_are_shared_out_when_the_attendees_name_no_seat(): void

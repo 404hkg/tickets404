@@ -13,11 +13,11 @@ test.describe('offline orders', () => {
 
     const row = orders.rowByEmail(order.buyerEmail);
     await expect(row).toBeVisible();
-    await expect(row.getByText('Awaiting Payment')).toBeVisible();
+    await expect(row.getByText('Awaiting proof')).toBeVisible();
 
     await orders.chooseRowAction(order.buyerEmail, 'Mark as paid');
 
-    await expect(row.getByText('Completed')).toBeVisible();
+    await expect(row.getByText('Paid', { exact: true })).toBeVisible();
   });
 
   test('an organizer records a refund for a paid offline order', async ({ authedPage, api, account, publicApi }) => {

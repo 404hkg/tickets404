@@ -699,6 +699,17 @@ export interface EventSettings {
     offline_payment_order_reference_enabled: boolean;
     payment_links_enabled: boolean;
     payment_link_expiry_hours: number;
+    fps_proxy_type?: 'FPS_ID' | 'PHONE' | 'EMAIL' | null;
+    fps_proxy_value?: string | null;
+    fps_payee_name?: string | null;
+    fps_qr_enabled?: boolean;
+    payme_qr_image_url?: string | null;
+    payme_paylink_url?: string | null;
+    payme_display_name?: string | null;
+    payme_instructions?: string | null;
+    offline_payment_hold_hours?: number;
+    offline_payment_reupload_hours?: number;
+    offline_payment_help_note?: string | null;
 
     // Invoice settings
     enable_invoicing: boolean;
@@ -1510,6 +1521,15 @@ export interface Order {
     is_payment_link_payer?: boolean;
     offline_payment_reported_at?: string | null;
     offline_payment_note?: string | null;
+    payment_due_at?: string | null;
+    payment_proof_submitted_at?: string | null;
+    payment_proof_method?: string | null;
+    payment_proof_reference?: string | null;
+    payment_proof_note?: string | null;
+    payment_proof_rejected_reason?: string | null;
+    payment_proof_file_type?: 'jpg' | 'png' | 'webp' | 'pdf' | null;
+    payment_proof_url?: string | null;
+    fps_qr_payload?: string | null;
 }
 
 export interface Invoice {

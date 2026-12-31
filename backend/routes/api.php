@@ -293,6 +293,7 @@ use HiEvents\Http\Actions\OAuth\RegisterOAuthClientAction;
 use HiEvents\Http\Actions\OAuth\RevokeOAuthTokenAction;
 use HiEvents\Http\Actions\Orders\CancelOrderAction;
 use HiEvents\Http\Actions\Orders\DownloadOrderInvoiceAction;
+use HiEvents\Http\Actions\Orders\DownloadPaymentProofAction;
 use HiEvents\Http\Actions\Orders\EditOrderAction;
 use HiEvents\Http\Actions\Orders\ExportOrdersAction;
 use HiEvents\Http\Actions\Orders\GetOrderAction;
@@ -306,11 +307,14 @@ use HiEvents\Http\Actions\Orders\Public\CompleteOrderActionPublic;
 use HiEvents\Http\Actions\Orders\Public\CreateOrderActionPublic;
 use HiEvents\Http\Actions\Orders\Public\CreateOrderPaymentLinkActionPublic;
 use HiEvents\Http\Actions\Orders\Public\DownloadOrderInvoicePublicAction;
+use HiEvents\Http\Actions\Orders\Public\DownloadPaymentProofPublicAction;
 use HiEvents\Http\Actions\Orders\Public\GetCheckoutRequirementsActionPublic;
 use HiEvents\Http\Actions\Orders\Public\GetOrderActionPublic;
 use HiEvents\Http\Actions\Orders\Public\ReportOfflinePaymentActionPublic;
 use HiEvents\Http\Actions\Orders\Public\SelectOrderPaymentMethodPublicAction;
+use HiEvents\Http\Actions\Orders\Public\SubmitPaymentProofActionPublic;
 use HiEvents\Http\Actions\Orders\Public\TransitionOrderToOfflinePaymentPublicAction;
+use HiEvents\Http\Actions\Orders\RejectPaymentProofAction;
 use HiEvents\Http\Actions\Orders\ResendOrderConfirmationAction;
 use HiEvents\Http\Actions\Organizers\CreateOrganizerAction;
 use HiEvents\Http\Actions\Organizers\DeleteOrganizerAction;
@@ -724,6 +728,8 @@ $router->middleware(['auth:api,sanctum'])->group(
         $router->post('/events/{event_id}/orders/{order_id}/resend_confirmation', ResendOrderConfirmationAction::class);
         $router->post('/events/{event_id}/orders/{order_id}/cancel', CancelOrderAction::class);
         $router->post('/events/{event_id}/orders/{order_id}/mark-as-paid', MarkOrderAsPaidAction::class);
+        $router->post('/events/{event_id}/orders/{order_id}/reject-payment-proof', RejectPaymentProofAction::class);
+        $router->get('/events/{event_id}/orders/{order_id}/payment-proof', DownloadPaymentProofAction::class);
         $router->post('/events/{event_id}/orders/export', ExportOrdersAction::class);
         $router->get('/events/{event_id}/orders/{order_id}/invoice', DownloadOrderInvoiceAction::class);
 
@@ -1024,6 +1030,10 @@ $router->prefix('/public')->group(
             ->middleware('throttle:10,1,public-order-payment-link');
         $router->post('/events/{event_id}/order/{order_short_id}/report-offline-payment', ReportOfflinePaymentActionPublic::class)
             ->middleware('throttle:10,1,public-offline-payment-report');
+        $router->post('/events/{event_id}/order/{order_short_id}/payment-proof', SubmitPaymentProofActionPublic::class)
+            ->middleware('throttle:10,1,public-payment-proof');
+        $router->get('/events/{event_id}/order/{order_short_id}/payment-proof', DownloadPaymentProofPublicAction::class)
+            ->middleware('throttle:10,1,public-payment-proof');
         $router->get('/events/{event_id}/order/{order_short_id}/invoice', DownloadOrderInvoicePublicAction::class);
 
         // Attendees

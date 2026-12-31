@@ -75,6 +75,17 @@ class UpdateEventSettingsHandler
                     'offline_payment_order_reference_enabled' => $settings->offline_payment_order_reference_enabled,
                     'payment_links_enabled' => $settings->payment_links_enabled,
                     'payment_link_expiry_hours' => $settings->payment_link_expiry_hours,
+                    'fps_proxy_type' => $settings->fps_proxy_type,
+                    'fps_proxy_value' => $settings->fps_proxy_value,
+                    'fps_payee_name' => $settings->fps_payee_name,
+                    'fps_qr_enabled' => $settings->fps_qr_enabled,
+                    'payme_qr_image_url' => $settings->payme_qr_image_url,
+                    'payme_paylink_url' => $settings->payme_paylink_url,
+                    'payme_display_name' => $settings->payme_display_name,
+                    'payme_instructions' => $this->purifier->purify($settings->payme_instructions),
+                    'offline_payment_hold_hours' => $settings->offline_payment_hold_hours,
+                    'offline_payment_reupload_hours' => $settings->offline_payment_reupload_hours,
+                    'offline_payment_help_note' => $settings->offline_payment_help_note,
 
                     // Invoice settings
                     'enable_invoicing' => $settings->enable_invoicing,

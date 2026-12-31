@@ -13,6 +13,8 @@ use HiEvents\Jobs\Ferry\ProcessFerryWaitlistOffersJob;
 use HiEvents\Jobs\Lifecycle\SendLifecycleNudgesJob;
 use HiEvents\Jobs\Message\SendScheduledMessagesJob;
 use HiEvents\Jobs\OAuth\PruneOAuthDataJob;
+use HiEvents\Jobs\Order\ExpireOfflinePaymentOrdersJob;
+use HiEvents\Jobs\Order\SendPaymentProofReminderJob;
 use HiEvents\Jobs\Waitlist\ProcessExpiredWaitlistOffersJob;
 use HiEvents\Services\Domain\LifecycleEmail\LifecycleEmailSender;
 use Illuminate\Console\Scheduling\Schedule;
@@ -32,6 +34,8 @@ class Kernel extends ConsoleKernel
     {
         $schedule->job(new SendScheduledMessagesJob)->everyMinute()->withoutOverlapping();
         $schedule->job(new ProcessExpiredWaitlistOffersJob)->everyMinute()->withoutOverlapping();
+        $schedule->job(new ExpireOfflinePaymentOrdersJob)->everyMinute()->withoutOverlapping();
+        $schedule->job(new SendPaymentProofReminderJob)->everyMinute()->withoutOverlapping();
         $schedule->job(new ProcessFerryWaitlistOffersJob)->everyFiveMinutes()->withoutOverlapping();
         $schedule->job(new ProcessScheduledAccountDeletionsJob)->hourly()->withoutOverlapping();
         $schedule->job(new RecheckSsoDomainsJob)->daily()->withoutOverlapping();

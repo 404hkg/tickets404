@@ -191,7 +191,12 @@ const Payment = () => {
                 )}
 
                 {isOfflineEnabled && activePaymentMethod === 'OFFLINE' && (
-                    <OfflinePaymentMethod isPayer={isPaymentLinkPayer}/>
+                    <OfflinePaymentMethod
+                        isPayer={isPaymentLinkPayer}
+                        holdHours={checkoutEvent?.settings?.offline_payment_hold_hours ?? 24}
+                        paymentDueAt={order?.payment_due_at}
+                        timezone={checkoutEvent?.timezone ?? "UTC"}
+                    />
                 )}
 
                 <div className={classes.checkoutActions}>
