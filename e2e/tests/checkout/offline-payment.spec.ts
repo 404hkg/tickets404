@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures';
 import { CheckoutPage } from '../../pages/checkout.page';
 import {
-  createLiveEventWithPaidTicket,
+  createLiveEventWithProduct,
   enableOfflinePayments,
   OFFLINE_PAYMENT_INSTRUCTIONS,
 } from '../../api/factory';
@@ -9,12 +9,13 @@ import { uniqueEmail } from '../../utils/unique';
 
 test.describe('offline payment checkout', () => {
   test('a buyer completes an offline-payment order and it is marked as paid', { tag: '@smoke' }, async ({ page, api, account, mailpit }) => {
-    const event = await createLiveEventWithPaidTicket(api, account.organizerId);
+    const event = await createLiveEventWithProduct(api, { organizerId: account.organizerId, price: 25, currency: 'HKD' });
     await enableOfflinePayments(api, event.eventId);
     await api.updateEventSettings(event.eventId, {
       fps_proxy_type: 'FPS_ID',
       fps_proxy_value: '1234567',
       fps_payee_name: 'Example Payee',
+      fps_qr_enabled: true,
       payme_display_name: 'Example PayMe',
       payme_qr_image_url: 'https://example.com/payme-qr.png',
       payme_instructions: 'Include your order reference.',
@@ -63,7 +64,7 @@ test.describe('offline payment checkout', () => {
     await expect(page.getByAltText('PayMe QR code')).toBeVisible();
     await expect(page.getByText('Include your order reference.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Open PayMe' })).toHaveAttribute('href', 'https://payme.hsbc/example');
-    await expect(page.getByText('Contact the organizer for payment help.')).toBeVisible();
+    await expect(page.getByText('Contact the organizer for payment help.').first()).toBeVisible();
     await mailpit.waitForMessage(buyerEmail, { subjectContains: 'Order placed: payment needed' });
 
     const emailsBeforePayment = (await mailpit.search(buyerEmail)).length;
