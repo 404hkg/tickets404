@@ -247,6 +247,7 @@ use HiEvents\Http\Actions\Ferry\FerryBookingAction;
 use HiEvents\Http\Actions\Ferry\FerryPierAction;
 use HiEvents\Http\Actions\Ferry\FerrySailingAction;
 use HiEvents\Http\Actions\Ferry\Public\FerryWaitlistActionPublic;
+use HiEvents\Http\Actions\Ferry\Public\ProvisionalFerryActionPublic;
 use HiEvents\Http\Actions\Images\CreateImageAction;
 use HiEvents\Http\Actions\Images\DeleteImageAction;
 use HiEvents\Http\Actions\LifecycleEmails\UnsubscribeFromLifecycleEmailsAction;
@@ -826,6 +827,10 @@ $router->middleware(['auth:api,sanctum'])->group(
         $router->get('/events/{event_id}/ferry/sailings/{sailing_id}', [FerrySailingAction::class, 'show']);
         $router->put('/events/{event_id}/ferry/sailings/{sailing_id}', [FerrySailingAction::class, 'update']);
         $router->delete('/events/{event_id}/ferry/sailings/{sailing_id}', [FerrySailingAction::class, 'delete']);
+        $router->post('/events/{event_id}/ferry/sailings/{sailing_id}/confirm', [FerrySailingAction::class, 'confirm']);
+        $router->post('/events/{event_id}/ferry/sailings/{sailing_id}/cancel', [FerrySailingAction::class, 'cancelNow']);
+        $router->get('/events/{event_id}/ferry/refund-window', [FerrySailingAction::class, 'refundWindow']);
+        $router->put('/events/{event_id}/ferry/refund-window', [FerrySailingAction::class, 'updateRefundWindow']);
         $router->post('/events/{event_id}/ferry/copy', CopyFerriesAction::class);
 
         // Check-In Lists
@@ -1050,6 +1055,10 @@ $router->prefix('/public')->group(
             ->middleware('throttle:10,1,public-ferry-waitlist');
         $router->match(['get', 'post'], '/events/{event_id}/ferry/waitlist/{token}/confirm', [FerryWaitlistActionPublic::class, 'confirm'])
             ->middleware('throttle:10,1,public-ferry-waitlist');
+        $router->get('/ferry/provisional/{token}', [ProvisionalFerryActionPublic::class, 'show'])
+            ->middleware('throttle:10,1,public-provisional-ferry');
+        $router->post('/ferry/provisional/{token}', [ProvisionalFerryActionPublic::class, 'submit'])
+            ->middleware('throttle:10,1,public-provisional-ferry');
 
         // Waitlist
         $router->post('/events/{event_id}/waitlist', CreateWaitlistEntryActionPublic::class)

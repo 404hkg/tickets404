@@ -36,9 +36,15 @@ export interface FerrySailing {
     remaining_seats: number;
     waitlist_hold: number;
     waitlist_count: number;
+    min_passengers: number | null;
+    paid_opt_in_count: number;
+    confirmation_deadline_at: string | null;
+    confirmation_status: "CONFIRMED" | "PROVISIONAL" | "CANCELLED_NOT_MET";
+    include_processing_fee_on_refund: boolean;
+    refund_window_hours: number | null;
 }
 
-export type FerrySailingInput = Omit<FerrySailing, "id" | "seats_available" | "price" | "booked_count" | "bookable_capacity" | "remaining_seats" | "waitlist_hold" | "waitlist_count"> & {price?: number; notify_guests?: boolean};
+export type FerrySailingInput = Omit<FerrySailing, "id" | "seats_available" | "price" | "booked_count" | "bookable_capacity" | "remaining_seats" | "waitlist_hold" | "waitlist_count" | "paid_opt_in_count" | "confirmation_status"> & {price?: number; notify_guests?: boolean};
 
 export interface FerryBooking {
     id: number;
@@ -94,4 +100,12 @@ export const ferryClient = {
         api.delete(`${base(eventId)}/sailings/${id}`),
     copy: async (eventId: IdParam, sourceEventId: number, daysShift: number) =>
         api.post(`${base(eventId)}/copy`, {source_event_id: sourceEventId, days_shift: daysShift}),
+    refundWindow: async (eventId: IdParam) =>
+        (await api.get<{refund_window_hours: number}>(`${base(eventId)}/refund-window`)).data,
+    saveRefundWindow: async (eventId: IdParam, refundWindowHours: number) =>
+        api.put(`${base(eventId)}/refund-window`, {refund_window_hours: refundWindowHours}),
+    confirmSailing: async (eventId: IdParam, sailingId: number) =>
+        api.post(`${base(eventId)}/sailings/${sailingId}/confirm`),
+    cancelSailing: async (eventId: IdParam, sailingId: number) =>
+        api.post(`${base(eventId)}/sailings/${sailingId}/cancel`),
 };

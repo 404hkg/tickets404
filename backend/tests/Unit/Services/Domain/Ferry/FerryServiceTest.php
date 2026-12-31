@@ -7,6 +7,7 @@ use HiEvents\Services\Application\Handlers\Ferry\FerryHandler;
 use HiEvents\Services\Domain\Ferry\FerrySailingChangeNotificationService;
 use HiEvents\Services\Domain\Ferry\FerryService;
 use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
+use HiEvents\Services\Domain\Ferry\ProvisionalFerrySailingService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Mockery;
@@ -28,7 +29,7 @@ class FerryServiceTest extends TestCase
 
     public function test_staff_hold_cannot_exceed_capacity(): void
     {
-        $handler = new FerryHandler(Mockery::mock(FerryService::class));
+        $handler = new FerryHandler(Mockery::mock(FerryService::class), Mockery::mock(ProvisionalFerrySailingService::class));
 
         try {
             $handler->saveSailing(1, [
@@ -38,6 +39,35 @@ class FerryServiceTest extends TestCase
             $this->fail('Expected validation failure');
         } catch (ValidationException $exception) {
             $this->assertArrayHasKey('staff_hold', $exception->errors());
+        }
+    }
+
+    public function test_provisional_minimum_requires_a_deadline_and_fits_capacity_after_staff_hold(): void
+    {
+        $handler = new FerryHandler(Mockery::mock(FerryService::class), Mockery::mock(ProvisionalFerrySailingService::class));
+        $input = [
+            'direction' => 'OUTBOUND',
+            'departs_at' => '2030-06-01 09:00:00',
+            'departure_pier_id' => 1,
+            'arrival_label' => 'Island',
+            'capacity' => 20,
+            'staff_hold' => 2,
+            'min_passengers' => 19,
+        ];
+
+        try {
+            $handler->saveSailing(1, $input);
+            $this->fail('Expected missing deadline validation');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('confirmation_deadline_at', $exception->errors());
+        }
+
+        $input['confirmation_deadline_at'] = '2030-06-01 08:00:00';
+        try {
+            $handler->saveSailing(1, $input);
+            $this->fail('Expected capacity validation');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('min_passengers', $exception->errors());
         }
     }
 
@@ -128,7 +158,7 @@ class FerryServiceTest extends TestCase
         $service = Mockery::mock(FerryService::class);
         $service->shouldReceive('saveSailing')->once()->with(1, $input, 2, false, null)->andReturn([]);
         $service->shouldReceive('saveSailing')->once()->with(1, $input, 2, true, null)->andReturn([]);
-        $handler = new FerryHandler($service);
+        $handler = new FerryHandler($service, Mockery::mock(ProvisionalFerrySailingService::class));
 
         $handler->saveSailing(1, $input, 2);
         $handler->saveSailing(1, [...$input, 'notify_guests' => true], 2);
@@ -147,7 +177,7 @@ class FerryServiceTest extends TestCase
         $input = $this->sailingInput();
         $input['arrives_at'] = null;
 
-        (new FerryHandler($service))->saveSailing(1, [
+        (new FerryHandler($service, Mockery::mock(ProvisionalFerrySailingService::class)))->saveSailing(1, [
             ...$input,
             'notify_guests' => false,
             'change_note' => ' Schedule updated ',

@@ -68,6 +68,38 @@ class FerrySailingAction extends BaseAction
         return $this->deletedResponse();
     }
 
+    public function confirm(int $eventId, int $sailingId): Response
+    {
+        $this->isActionAuthorized($eventId, EventDomainObject::class);
+        $this->service->confirmSailing($eventId, $sailingId);
+
+        return $this->noContentResponse();
+    }
+
+    public function cancelNow(int $eventId, int $sailingId): Response
+    {
+        $this->isActionAuthorized($eventId, EventDomainObject::class);
+        $this->service->cancelSailing($eventId, $sailingId);
+
+        return $this->noContentResponse();
+    }
+
+    public function refundWindow(int $eventId): JsonResponse
+    {
+        $this->isActionAuthorized($eventId, EventDomainObject::class);
+
+        return $this->jsonResponse(['refund_window_hours' => $this->service->refundWindow($eventId)]);
+    }
+
+    public function updateRefundWindow(int $eventId, Request $request): JsonResponse
+    {
+        $this->isActionAuthorized($eventId, EventDomainObject::class);
+
+        return $this->jsonResponse([
+            'refund_window_hours' => $this->service->saveRefundWindow($eventId, $request->all()),
+        ]);
+    }
+
     private function redact(array $sailing): array
     {
         return (new FerrySailingResource($sailing))->resolve();

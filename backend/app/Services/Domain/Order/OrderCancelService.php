@@ -22,7 +22,7 @@ use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\OrderRefundRequestRepository;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsCancellationService;
-use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
+use HiEvents\Services\Domain\Ferry\FerryBookingCleanupService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Domain\Waitlist\RevertWaitlistOffersForCancelledOrderService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
@@ -44,7 +44,7 @@ class OrderCancelService
         private readonly DomainEventDispatcherService $domainEventDispatcherService,
         private readonly EventStatisticsCancellationService $eventStatisticsCancellationService,
         private readonly RevertWaitlistOffersForCancelledOrderService $revertWaitlistOffersService,
-        private readonly FerryCheckoutService $ferryCheckoutService,
+        private readonly FerryBookingCleanupService $ferryBookingCleanupService,
         private readonly SeatClaimService $seatClaims,
         private readonly SeatingEventLockService $seatingEventLock,
         private readonly OrderRefundRequestRepository $refundRequests,
@@ -64,7 +64,7 @@ class OrderCancelService
             $this->refundRequests->releaseFerryBookings($order->getId(), $attendeeIds);
             $this->cancelAttendees($order);
             $this->updateOrderStatus($order);
-            $this->ferryCheckoutService->releaseInactiveBookings($order->getEventId());
+            $this->ferryBookingCleanupService->releaseInactiveBookings($order->getEventId());
             $capacityEvents = $this->revertWaitlistOffersService->revertOffersForOrder($order->getId());
 
             if ($notifyBuyer) {

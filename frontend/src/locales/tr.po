@@ -60,6 +60,14 @@ msgstr "{0} {1} zaten giriş yaptı"
 msgid "{0} {1} is already checked in · {seatLabel}"
 msgstr "{0} {1} zaten giriş yaptı · {seatLabel}"
 
+#: src/components/routes/event/Ferries/index.tsx:329
+msgid "{0} / {1} paid"
+msgstr "{0} / {1} ödendi"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:183
+msgid "{0} / {1} passengers needed"
+msgstr "{0} / {1} yolcu gerekli"
+
 #: src/hooks/useCheckInController.tsx:195
 msgid "{0} <0>checked in</0>"
 msgstr "{0} <0>check-in yaptı</0>"
@@ -154,7 +162,7 @@ msgstr "{0} logosu"
 msgid "{0} must now sign in with {providerName}"
 msgstr "{0} artık {providerName} ile giriş yapmalı"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1002
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1009
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -243,7 +251,7 @@ msgstr "{0} koltuk başka bir fiyat kategorisine taşındı"
 msgid "{0} seats released for sale"
 msgstr "{0} koltuk satışa açıldı"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:145
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:187
 msgid "{0} seats remaining"
 msgstr "{0} koltuk kaldı"
 
@@ -275,7 +283,7 @@ msgstr "{0} satıldı"
 msgid "{0} standing"
 msgstr "{0} ayakta"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:859
+#: src/components/routes/product-widget/CollectInformation/index.tsx:864
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:93
 msgid "{0} tickets"
 msgstr "{0} bilet"
@@ -830,7 +838,7 @@ msgstr "Seçilecek 1 koltuk"
 msgid "1 slot"
 msgstr "1 zaman dilimi"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:858
+#: src/components/routes/product-widget/CollectInformation/index.tsx:863
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:92
 msgid "1 ticket"
 msgstr "1 bilet"
@@ -1491,7 +1499,7 @@ msgstr "Konum Ekle"
 msgid "Add multiple times if you run several sessions per day."
 msgstr "Günde birden fazla oturum düzenliyorsanız birden fazla saat ekleyin."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:732
+#: src/components/routes/product-widget/CollectInformation/index.tsx:737
 msgid "Add names for each guest"
 msgstr "Her misafirin adını ekleyin"
 
@@ -1522,7 +1530,7 @@ msgid "Add photos"
 msgstr "Fotoğraf ekle"
 
 #: src/components/routes/event/Ferries/index.tsx:48
-#: src/components/routes/event/Ferries/index.tsx:252
+#: src/components/routes/event/Ferries/index.tsx:283
 msgid "Add Pier"
 msgstr "İskele ekle"
 
@@ -1550,8 +1558,8 @@ msgstr "Okuyucu ekle"
 msgid "Add rule"
 msgstr "Kural ekle"
 
-#: src/components/routes/event/Ferries/index.tsx:122
-#: src/components/routes/event/Ferries/index.tsx:277
+#: src/components/routes/event/Ferries/index.tsx:129
+#: src/components/routes/event/Ferries/index.tsx:308
 msgid "Add Sailing"
 msgstr "Sefer ekle"
 
@@ -1721,8 +1729,8 @@ msgstr "Adres satırı 1"
 
 #: src/components/common/LocationPicker/index.tsx:237
 #: src/components/modals/LocationEditModal/index.tsx:144
-#: src/components/routes/product-widget/CollectInformation/index.tsx:782
-#: src/components/routes/product-widget/CollectInformation/index.tsx:783
+#: src/components/routes/product-widget/CollectInformation/index.tsx:787
+#: src/components/routes/product-widget/CollectInformation/index.tsx:788
 msgid "Address Line 1"
 msgstr "Adres Satırı 1"
 
@@ -1732,8 +1740,8 @@ msgstr "Adres satırı 2"
 
 #: src/components/common/LocationPicker/index.tsx:242
 #: src/components/modals/LocationEditModal/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:787
-#: src/components/routes/product-widget/CollectInformation/index.tsx:788
+#: src/components/routes/product-widget/CollectInformation/index.tsx:792
+#: src/components/routes/product-widget/CollectInformation/index.tsx:793
 msgid "Address Line 2"
 msgstr "Adres Satırı 2"
 
@@ -2350,7 +2358,7 @@ msgstr "Herhangi bir tarih farklı olabilir: kapasitesini Tarihi Düzenle'de vey
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:48
 msgid "Any single seat"
-msgstr ""
+msgstr "Herhangi bir tekli koltuk"
 
 #: src/components/common/WidgetEditor/installGuides.ts:31
 msgid "Any website (HTML)"
@@ -2736,15 +2744,15 @@ msgstr "Alan seçenekleri"
 msgid "Areas"
 msgstr "Alanlar"
 
-#: src/components/routes/event/Ferries/index.tsx:105
+#: src/components/routes/event/Ferries/index.tsx:109
 msgid "Arrival must not be before departure"
 msgstr "Varış, kalkıştan önce olamaz"
 
-#: src/components/routes/event/Ferries/index.tsx:152
+#: src/components/routes/event/Ferries/index.tsx:163
 msgid "Arrival pier"
 msgstr "Varış iskelesi"
 
-#: src/components/routes/event/Ferries/index.tsx:154
+#: src/components/routes/event/Ferries/index.tsx:165
 msgid "Arrival time"
 msgstr "Varış saati"
 
@@ -2752,11 +2760,11 @@ msgstr "Varış saati"
 #: src/components/common/AttendeeTicket/index.tsx:153
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
-#: src/components/routes/event/Ferries/index.tsx:155
-#: src/components/routes/event/Ferries/index.tsx:289
-#: src/components/routes/event/Ferries/index.tsx:290
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:133
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:137
+#: src/components/routes/event/Ferries/index.tsx:166
+#: src/components/routes/event/Ferries/index.tsx:320
+#: src/components/routes/event/Ferries/index.tsx:321
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:171
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
 msgid "Arriving at"
 msgstr "Varış yeri"
 
@@ -2879,7 +2887,7 @@ msgstr "katılımcı"
 
 #: src/components/common/AttendeeTicket/index.tsx:101
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:98
-#: src/components/routes/product-widget/CollectInformation/index.tsx:889
+#: src/components/routes/product-widget/CollectInformation/index.tsx:894
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:365
 msgid "Attendee"
 msgstr "Katılımcı"
@@ -3055,7 +3063,7 @@ msgid "available"
 msgstr "müsait"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:169
-#: src/components/routes/event/Ferries/index.tsx:297
+#: src/components/routes/event/Ferries/index.tsx:332
 msgid "Available"
 msgstr "Mevcut"
 
@@ -3142,10 +3150,10 @@ msgid "Back to Accounts"
 msgstr "Hesaplara Dön"
 
 #: src/components/forms/StripeCheckoutForm/index.tsx:170
-#: src/components/routes/product-widget/CollectInformation/index.tsx:568
-#: src/components/routes/product-widget/CollectInformation/index.tsx:598
-#: src/components/routes/product-widget/CollectInformation/index.tsx:627
-#: src/components/routes/product-widget/CollectInformation/index.tsx:639
+#: src/components/routes/product-widget/CollectInformation/index.tsx:573
+#: src/components/routes/product-widget/CollectInformation/index.tsx:603
+#: src/components/routes/product-widget/CollectInformation/index.tsx:632
+#: src/components/routes/product-widget/CollectInformation/index.tsx:644
 msgid "Back to Event"
 msgstr "Etkinliğe Dön"
 
@@ -3320,7 +3328,7 @@ msgstr "Sıralama"
 msgid "Billing"
 msgstr "Öne çıkma düzeyi"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:776
+#: src/components/routes/product-widget/CollectInformation/index.tsx:781
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:338
 msgid "Billing Address"
 msgstr "Fatura Adresi"
@@ -3357,7 +3365,7 @@ msgstr "Bluesky"
 msgid "Blurred cover"
 msgstr "Bulanık kapak"
 
-#: src/components/routes/event/Ferries/index.tsx:156
+#: src/components/routes/event/Ferries/index.tsx:167
 msgid "Boat name"
 msgstr "Tekne adı"
 
@@ -3371,13 +3379,13 @@ msgstr "Gövde"
 msgid "Body is required"
 msgstr "Gövde gerekli"
 
-#: src/components/routes/event/Ferries/index.tsx:159
-#: src/components/routes/event/Ferries/index.tsx:297
+#: src/components/routes/event/Ferries/index.tsx:176
+#: src/components/routes/event/Ferries/index.tsx:332
 msgid "Bookable capacity"
 msgstr "Rezervasyona açık kapasite"
 
-#: src/components/routes/event/Ferries/index.tsx:159
-#: src/components/routes/event/Ferries/index.tsx:295
+#: src/components/routes/event/Ferries/index.tsx:176
+#: src/components/routes/event/Ferries/index.tsx:326
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:81
 #: src/components/routes/event/OccurrencesTab/index.tsx:394
 msgid "Booked"
@@ -3622,7 +3630,7 @@ msgstr "Devam ederek <0>Hizmet Koşullarımızı</0> ve <1>Gizlilik Politikamız
 msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgstr "Devam ederek <0>Hizmet Koşullarını</0> ve <1>Gizlilik Politikasını</1> kabul etmiş olursunuz."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1076
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1083
 #: src/components/routes/product-widget/Payment/index.tsx:225
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "Devam ederek, <0>{0} Hizmet Koşullarını</0> kabul etmiş olursunuz"
@@ -3753,8 +3761,8 @@ msgstr "Kimlik doğrulama uygulamanızı veya kurtarma kodlarınızı kullanamı
 #: src/components/routes/event/CommunityRules/index.tsx:132
 #: src/components/routes/event/Ferries/BookingsModal.tsx:147
 #: src/components/routes/event/Ferries/index.tsx:71
-#: src/components/routes/event/Ferries/index.tsx:167
-#: src/components/routes/event/Ferries/index.tsx:208
+#: src/components/routes/event/Ferries/index.tsx:184
+#: src/components/routes/event/Ferries/index.tsx:225
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:380
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:221
@@ -3847,6 +3855,10 @@ msgstr "Siparişi İptal Et"
 msgid "Cancel Order {0}"
 msgstr "Sipariş {0}'ı İptal Et"
 
+#: src/components/routes/event/Ferries/index.tsx:350
+msgid "Cancel sailing now"
+msgstr "Seferi şimdi iptal et"
+
 #: src/components/modals/RefundOrderModal/index.tsx:295
 #: src/components/modals/RefundOrderModal/index.tsx:324
 msgid "Cancel selected tickets"
@@ -3855,6 +3867,10 @@ msgstr "Seçili biletleri iptal et"
 #: src/components/routes/settings/Account/index.tsx:112
 msgid "Cancel the account deletion to make changes."
 msgstr "Değişiklik yapmak için hesap silme işlemini iptal edin."
+
+#: src/components/routes/event/Ferries/index.tsx:348
+msgid "Cancel this provisional sailing now?"
+msgstr "Bu geçici seferi şimdi iptal etmek istiyor musunuz?"
 
 #: src/components/modals/CancelOrderModal/index.tsx:72
 msgid "Canceling will cancel all attendees associated with this order, and release the tickets back into the available pool."
@@ -3903,8 +3919,8 @@ msgstr "{0} tarih iptal ediliyor. Bu biraz sürebilir."
 #: src/components/common/CapacityHelp/index.tsx:63
 #: src/components/common/CapacityHelp/index.tsx:118
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:42
-#: src/components/routes/event/Ferries/index.tsx:157
-#: src/components/routes/event/Ferries/index.tsx:295
+#: src/components/routes/event/Ferries/index.tsx:168
+#: src/components/routes/event/Ferries/index.tsx:326
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:63
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:512
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1122
@@ -3937,7 +3953,7 @@ msgstr "Kapasite yönetimi"
 msgid "Capacity must be 0 or greater"
 msgstr "Kapasite 0 veya daha büyük olmalı"
 
-#: src/components/routes/event/Ferries/index.tsx:106
+#: src/components/routes/event/Ferries/index.tsx:110
 msgid "Capacity must be between 1 and 500"
 msgstr "Kapasite 1 ile 500 arasında olmalıdır"
 
@@ -4624,14 +4640,14 @@ msgstr "Balkon katı"
 #: src/components/common/CheckoutQuestion/index.tsx:205
 #: src/components/common/LocationPicker/index.tsx:249
 #: src/components/modals/LocationEditModal/index.tsx:148
-#: src/components/routes/product-widget/CollectInformation/index.tsx:796
-#: src/components/routes/product-widget/CollectInformation/index.tsx:797
+#: src/components/routes/product-widget/CollectInformation/index.tsx:801
+#: src/components/routes/product-widget/CollectInformation/index.tsx:802
 msgid "City"
 msgstr "Şehir"
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:15
 msgid "Claimed"
-msgstr ""
+msgstr "Rezerve edildi"
 
 #: src/components/common/CapacityHelp/index.tsx:60
 msgid "Class with a T-shirt add-on"
@@ -4918,11 +4934,11 @@ msgstr "Şirket"
 msgid "complete"
 msgstr "tamamlandı"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1054
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1061
 msgid "Complete Order"
 msgstr "Siparişi Tamamla"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:578
+#: src/components/routes/product-widget/CollectInformation/index.tsx:583
 #: src/components/routes/product-widget/Payment/index.tsx:215
 msgid "Complete Payment"
 msgstr "Ödemeyi Tamamla"
@@ -4937,11 +4953,11 @@ msgstr "Satışı tamamla"
 msgid "Complete Stripe setup"
 msgstr "Stripe kurulumunu tamamla"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:673
+#: src/components/routes/product-widget/CollectInformation/index.tsx:678
 msgid "Complete your order to secure your tickets. This offer is time-limited, so don't wait too long."
 msgstr "Biletlerinizi güvence altına almak için siparişinizi tamamlayın. Bu teklif süre sınırlıdır, çok beklemeyin."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:576
+#: src/components/routes/product-widget/CollectInformation/index.tsx:581
 msgid "Complete your payment to secure your tickets."
 msgstr "Biletlerinizi güvence altına almak için ödemenizi tamamlayın."
 
@@ -5036,15 +5052,19 @@ msgstr "Yapılandırılmış İndirim"
 msgid "Confirm"
 msgstr "Onayla"
 
+#: src/components/routes/event/Ferries/index.tsx:347
+msgid "Confirm anyway"
+msgstr "Yine de onayla"
+
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:128
 msgid "Confirm comp"
 msgstr "Ücretsizi onayla"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:721
-#: src/components/routes/product-widget/CollectInformation/index.tsx:722
-#: src/components/routes/product-widget/CollectInformation/index.tsx:722
-#: src/components/routes/product-widget/CollectInformation/index.tsx:937
-#: src/components/routes/product-widget/CollectInformation/index.tsx:938
+#: src/components/routes/product-widget/CollectInformation/index.tsx:726
+#: src/components/routes/product-widget/CollectInformation/index.tsx:727
+#: src/components/routes/product-widget/CollectInformation/index.tsx:727
+#: src/components/routes/product-widget/CollectInformation/index.tsx:942
+#: src/components/routes/product-widget/CollectInformation/index.tsx:943
 msgid "Confirm Email Address"
 msgstr "E-posta Adresini Onayla"
 
@@ -5081,6 +5101,10 @@ msgstr "Şifreyi Onayla"
 #: src/components/routes/admin/SpamEvents/index.tsx:226
 msgid "Confirm Spam"
 msgstr "Spam olarak onayla"
+
+#: src/components/routes/event/Ferries/index.tsx:345
+msgid "Confirm this sailing even if it is below the minimum?"
+msgstr "Bu seferi yolcu sayısı minimumun altında olsa bile onaylamak istiyor musunuz?"
 
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:127
 msgid "Confirm your email"
@@ -5119,6 +5143,10 @@ msgstr "Onay gönderildi:"
 #: src/components/routes/event/Ferries/BookingsModal.tsx:22
 msgid "Confirmed"
 msgstr "Onaylandı"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:194
+msgid "Confirmed backup sailing"
+msgstr "Onaylanmış yedek sefer"
 
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:36
 msgid "Confirming email address..."
@@ -5298,7 +5326,7 @@ msgstr "Ödemeye devam et"
 msgid "Continue to Checkout"
 msgstr "Ödemeye Devam Et"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1053
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1060
 msgid "Continue to community rules"
 msgstr "Topluluk kurallarına devam et"
 
@@ -5320,7 +5348,7 @@ msgstr "Sonraki adıma devam et"
 msgid "Continue to payment"
 msgstr "Ödemeye geç"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1054
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1061
 msgid "Continue to Payment"
 msgstr "Ödemeye Devam Et"
 
@@ -5382,7 +5410,7 @@ msgstr "Çerez ayarları"
 msgid "Copied"
 msgstr "Kopyalandı"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:899
+#: src/components/routes/product-widget/CollectInformation/index.tsx:904
 msgid "Copied from above"
 msgstr "Yukarıdan kopyalandı"
 
@@ -5411,7 +5439,7 @@ msgstr "ChatGPT, Claude, Cursor veya site oluşturucunuzun yapay zekâ asistanı
 #: src/components/modals/ManageOrderModal/index.tsx:283
 #: src/components/modals/ShareModal/index.tsx:255
 #: src/components/routes/event/CommunityRules/index.tsx:133
-#: src/components/routes/event/Ferries/index.tsx:209
+#: src/components/routes/event/Ferries/index.tsx:226
 #: src/components/routes/settings/ApiKeys/CodeSnippet.tsx:20
 #: src/ee/box-office/components/modals/BoxOfficePinModal/index.tsx:51
 msgid "Copy"
@@ -5469,7 +5497,7 @@ msgstr "Komutu kopyala"
 msgid "Copy customer link"
 msgstr "Müşteri bağlantısını kopyala"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:763
+#: src/components/routes/product-widget/CollectInformation/index.tsx:768
 msgid "Copy details to first attendee"
 msgstr "Bilgileri ilk katılımcıya kopyala"
 
@@ -5478,7 +5506,7 @@ msgstr "Bilgileri ilk katılımcıya kopyala"
 msgid "Copy Email"
 msgstr "E-postayı Kopyala"
 
-#: src/components/routes/event/Ferries/index.tsx:185
+#: src/components/routes/event/Ferries/index.tsx:202
 msgid "Copy Ferry Schedule"
 msgstr "Feribot tarifesini kopyala"
 
@@ -5492,7 +5520,7 @@ msgstr "FPS bilgilerini kopyala"
 
 #: src/components/routes/event/CommunityRules/index.tsx:108
 #: src/components/routes/event/CommunityRules/index.tsx:182
-#: src/components/routes/event/Ferries/index.tsx:251
+#: src/components/routes/event/Ferries/index.tsx:282
 msgid "Copy from event"
 msgstr "Etkinlikten kopyala"
 
@@ -5601,11 +5629,19 @@ msgstr "Köşe yuvarlaklığı"
 msgid "Could not add to the lineup. Please try again."
 msgstr "Kadroya eklenemedi. Lütfen tekrar deneyin."
 
+#: src/components/routes/event/Ferries/index.tsx:349
+msgid "Could not cancel the sailing."
+msgstr "Sefer iptal edilemedi."
+
 #: src/components/routes/product-widget/Payment/index.tsx:124
 msgid "Could not change payment method. Please try again."
 msgstr "Ödeme yöntemi değiştirilemedi. Lütfen tekrar deneyin."
 
-#: src/components/routes/event/Ferries/index.tsx:194
+#: src/components/routes/event/Ferries/index.tsx:346
+msgid "Could not confirm the sailing."
+msgstr "Sefer onaylanamadı."
+
+#: src/components/routes/event/Ferries/index.tsx:211
 msgid "Could not copy the ferry schedule. Please try again."
 msgstr "Feribot tarifesi kopyalanamadı. Lütfen tekrar deneyin."
 
@@ -5621,11 +5657,11 @@ msgstr "{spaceName} silinemedi"
 msgid "Could not delete location"
 msgstr "Konum silinemedi"
 
-#: src/components/routes/event/Ferries/index.tsx:265
+#: src/components/routes/event/Ferries/index.tsx:296
 msgid "Could not delete the pier. Piers in use cannot be deleted."
 msgstr "İskele silinemedi. Kullanımdaki iskeleler silinemez."
 
-#: src/components/routes/event/Ferries/index.tsx:311
+#: src/components/routes/event/Ferries/index.tsx:354
 msgid "Could not delete the sailing."
 msgstr "Sefer silinemedi."
 
@@ -5639,18 +5675,18 @@ msgstr "Akış çizelgesi dışa aktarılamadı. Lütfen tekrar deneyin."
 
 #: src/components/routes/my-tickets/index.tsx:131
 msgid "Could not join this ferry waitlist. Please try again."
-msgstr ""
+msgstr "Feribot bekleme listesine katılınamadı. Lütfen tekrar deneyin."
 
 #: src/components/routes/event/CommunityRules/index.tsx:175
 msgid "Could not load community rules. Please try again."
 msgstr "Topluluk kuralları yüklenemedi. Lütfen tekrar deneyin."
 
 #: src/components/routes/event/CommunityRules/index.tsx:121
-#: src/components/routes/event/Ferries/index.tsx:198
+#: src/components/routes/event/Ferries/index.tsx:215
 msgid "Could not load events. Please try again."
 msgstr "Etkinlikler yüklenemedi. Lütfen tekrar deneyin."
 
-#: src/components/routes/event/Ferries/index.tsx:246
+#: src/components/routes/event/Ferries/index.tsx:264
 msgid "Could not load ferry information. Please try again."
 msgstr "Feribot bilgileri yüklenemedi. Lütfen tekrar deneyin."
 
@@ -5660,7 +5696,7 @@ msgstr "Ödeme kanıtı yüklenemedi"
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:28
 msgid "Could not load the waitlist. Please try again."
-msgstr ""
+msgstr "Bekleme listesi yüklenemedi. Lütfen tekrar deneyin."
 
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleCalendar.tsx:114
 msgid "Could not move this slot. Please try again."
@@ -5676,7 +5712,7 @@ msgstr "Ödeme kanıtı reddedilemedi"
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:64
 msgid "Could not rejoin the waitlist entry."
-msgstr ""
+msgstr "Bekleme listesi kaydına yeniden katılınamadı."
 
 #: src/components/routes/event/Lineup/LineupPreview.tsx:79
 msgid "Could not remove {name}"
@@ -5696,9 +5732,9 @@ msgstr "Zaman dilimi kaldırılamadı"
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:57
 msgid "Could not remove the waitlist entry."
-msgstr ""
+msgstr "Bekleme listesi kaydı kaldırılamadı."
 
-#: src/components/routes/event/Ferries/index.tsx:238
+#: src/components/routes/event/Ferries/index.tsx:256
 msgid "Could not reorder piers. Please try again."
 msgstr "İskeleler yeniden sıralanamadı. Lütfen tekrar deneyin."
 
@@ -5718,6 +5754,10 @@ msgstr "Yeni sıralama kaydedilemedi. Lütfen tekrar deneyin."
 #: src/components/routes/event/Lineup/ProfileImagesField.tsx:104
 msgid "Could not save the photo order. Please try again."
 msgstr "Fotoğraf sırası kaydedilemedi. Lütfen tekrar deneyin."
+
+#: src/components/routes/event/Ferries/index.tsx:275
+msgid "Could not save the refund window."
+msgstr "İade talep süresi kaydedilemedi."
 
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleCalendar.tsx:132
 msgid "Could not schedule this slot. Please try again."
@@ -5784,7 +5824,7 @@ msgstr "Doğrulama e-postası gönderilemedi. Lütfen tekrar deneyin."
 #: src/components/common/CheckoutQuestion/index.tsx:217
 #: src/components/common/LocationPicker/index.tsx:268
 #: src/components/modals/LocationEditModal/index.tsx:157
-#: src/components/routes/product-widget/CollectInformation/index.tsx:816
+#: src/components/routes/product-widget/CollectInformation/index.tsx:821
 msgid "Country"
 msgstr "Ülke"
 
@@ -6490,6 +6530,14 @@ msgstr "{0} devre dışı bırakılsın mı? Siz yeniden etkinleştirene kadar o
 msgid "December"
 msgstr "Aralık"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:184
+msgid "Decision by {0}"
+msgstr "{0} tarihine kadar karar verin"
+
+#: src/components/routes/event/Ferries/index.tsx:172
+msgid "Decision deadline"
+msgstr "Karar son tarihi"
+
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:335
 msgid "Decrease"
 msgstr "Azalt"
@@ -6529,6 +6577,10 @@ msgstr "Varsayılan giriş listesi"
 #: src/components/routes/organizer/Settings/Sections/PlatformFeesSettings/index.tsx:44
 msgid "Default Fee Handling"
 msgstr "Varsayılan ücret işleme"
+
+#: src/components/routes/event/Ferries/index.tsx:267
+msgid "Default refund request window in hours"
+msgstr "Varsayılan iade talep süresi (saat)"
 
 #: src/components/common/EmailTemplateSettings/EmailTemplateSettingsBase.tsx:226
 msgid "Default template will be used"
@@ -6693,7 +6745,7 @@ msgstr "Organizatörü Sil"
 msgid "Delete Permanently"
 msgstr "Kalıcı olarak sil"
 
-#: src/components/routes/event/Ferries/index.tsx:264
+#: src/components/routes/event/Ferries/index.tsx:295
 msgid "Delete pier"
 msgstr "İskeleyi sil"
 
@@ -6709,7 +6761,7 @@ msgstr "Profili her yerden sil"
 msgid "Delete rule"
 msgstr "Kuralı sil"
 
-#: src/components/routes/event/Ferries/index.tsx:310
+#: src/components/routes/event/Ferries/index.tsx:353
 msgid "Delete sailing"
 msgstr "Seferi sil"
 
@@ -6737,7 +6789,7 @@ msgstr "Bu etkinlik silinip {accountLabel} hesabı hemen silinsin mi? Bu işlem 
 msgid "Delete this event? It will be marked as spam and removed."
 msgstr "Bu etkinlik silinsin mi? Spam olarak işaretlenip kaldırılacak."
 
-#: src/components/routes/event/Ferries/index.tsx:264
+#: src/components/routes/event/Ferries/index.tsx:295
 msgid "Delete this pier?"
 msgstr "Bu iskele silinsin mi?"
 
@@ -6757,7 +6809,7 @@ msgstr "Bu soruyu sil? Bu işlem geri alınamaz."
 msgid "Delete this rule?"
 msgstr "Bu kural silinsin mi?"
 
-#: src/components/routes/event/Ferries/index.tsx:310
+#: src/components/routes/event/Ferries/index.tsx:353
 msgid "Delete this sailing?"
 msgstr "Bu sefer silinsin mi?"
 
@@ -6808,19 +6860,19 @@ msgstr "Teslim edildi"
 #: src/components/common/AttendeeTicket/index.tsx:140
 #: src/components/routes/event/Ferries/BookingsModal.tsx:73
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
-#: src/components/routes/event/Ferries/index.tsx:155
-#: src/components/routes/event/Ferries/index.tsx:288
-#: src/components/routes/event/Ferries/index.tsx:289
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:131
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:133
+#: src/components/routes/event/Ferries/index.tsx:166
+#: src/components/routes/event/Ferries/index.tsx:319
+#: src/components/routes/event/Ferries/index.tsx:320
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:169
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:171
 msgid "Departing from"
 msgstr "Kalkış yeri"
 
-#: src/components/routes/event/Ferries/index.tsx:152
+#: src/components/routes/event/Ferries/index.tsx:163
 msgid "Departure pier"
 msgstr "Kalkış iskelesi"
 
-#: src/components/routes/event/Ferries/index.tsx:153
+#: src/components/routes/event/Ferries/index.tsx:164
 msgid "Departure time"
 msgstr "Kalkış saati"
 
@@ -6837,7 +6889,7 @@ msgstr "Derinlik"
 #: src/components/modals/CreateEventModal/index.tsx:351
 #: src/components/modals/DuplicateEventModal/index.tsx:252
 #: src/components/routes/admin/SpamEvents/index.tsx:317
-#: src/components/routes/event/Ferries/index.tsx:161
+#: src/components/routes/event/Ferries/index.tsx:178
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:206
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:99
@@ -6875,7 +6927,7 @@ msgstr "Masaüstü"
 #: src/components/modals/ManageOrderModal/index.tsx:369
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:103
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:417
-#: src/components/routes/product-widget/CollectInformation/index.tsx:657
+#: src/components/routes/product-widget/CollectInformation/index.tsx:662
 #: src/components/routes/product-widget/SelectProducts/index.tsx:578
 msgid "Details"
 msgstr "Detaylar"
@@ -6926,7 +6978,7 @@ msgstr "Farklı konum"
 msgid "Different phrase per rule"
 msgstr "Her kural için farklı ifade"
 
-#: src/components/routes/event/Ferries/index.tsx:149
+#: src/components/routes/event/Ferries/index.tsx:160
 msgid "Direction"
 msgstr "Yön"
 
@@ -7544,7 +7596,7 @@ msgstr "Üyeyi düzenle"
 msgid "Edit Order Details"
 msgstr "Sipariş Detaylarını Düzenle"
 
-#: src/components/routes/event/Ferries/index.tsx:263
+#: src/components/routes/event/Ferries/index.tsx:294
 msgid "Edit pier"
 msgstr "İskeleyi düzenle"
 
@@ -7574,11 +7626,11 @@ msgstr "Soruyu Düzenle"
 msgid "Edit rule"
 msgstr "Kuralı düzenle"
 
-#: src/components/routes/event/Ferries/index.tsx:309
+#: src/components/routes/event/Ferries/index.tsx:352
 msgid "Edit sailing"
 msgstr "Seferi düzenle"
 
-#: src/components/routes/event/Ferries/index.tsx:122
+#: src/components/routes/event/Ferries/index.tsx:129
 msgid "Edit Sailing"
 msgstr "Seferi düzenle"
 
@@ -7694,11 +7746,11 @@ msgstr "E-posta ve Şablonlar"
 msgid "Email address"
 msgstr "E-posta adresi"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:712
-#: src/components/routes/product-widget/CollectInformation/index.tsx:713
-#: src/components/routes/product-widget/CollectInformation/index.tsx:713
-#: src/components/routes/product-widget/CollectInformation/index.tsx:927
-#: src/components/routes/product-widget/CollectInformation/index.tsx:928
+#: src/components/routes/product-widget/CollectInformation/index.tsx:717
+#: src/components/routes/product-widget/CollectInformation/index.tsx:718
+#: src/components/routes/product-widget/CollectInformation/index.tsx:718
+#: src/components/routes/product-widget/CollectInformation/index.tsx:932
+#: src/components/routes/product-widget/CollectInformation/index.tsx:933
 msgid "Email Address"
 msgstr "E-posta Adresi"
 
@@ -7707,8 +7759,8 @@ msgstr "E-posta Adresi"
 msgid "Email address copied to clipboard"
 msgstr "E-posta adresi panoya kopyalandı"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:148
-#: src/components/routes/product-widget/CollectInformation/index.tsx:156
+#: src/components/routes/product-widget/CollectInformation/index.tsx:149
+#: src/components/routes/product-widget/CollectInformation/index.tsx:157
 msgid "Email addresses do not match"
 msgstr "E-posta adresleri eşleşmiyor"
 
@@ -7964,7 +8016,11 @@ msgstr "İngilizce"
 msgid "Enter a capacity value or choose unlimited."
 msgstr "Bir kapasite değeri girin veya sınırsızı seçin."
 
-#: src/components/routes/event/Ferries/index.tsx:104
+#: src/components/routes/event/Ferries/index.tsx:113
+msgid "Enter a confirmation deadline"
+msgstr "Onay tarihi girin"
+
+#: src/components/routes/event/Ferries/index.tsx:108
 msgid "Enter a departure time"
 msgstr "Bir kalkış saati girin"
 
@@ -8004,7 +8060,7 @@ msgstr "Ne kadar kaydırılacağını girin."
 msgid "Enter a valid hex colour"
 msgstr "Geçerli bir onaltılık renk girin"
 
-#: src/components/routes/event/Ferries/index.tsx:108
+#: src/components/routes/event/Ferries/index.tsx:115
 msgid "Enter a valid price"
 msgstr "Geçerli bir fiyat girin"
 
@@ -8012,7 +8068,7 @@ msgstr "Geçerli bir fiyat girin"
 msgid "Enter a valid refund amount"
 msgstr "Geçerli bir iade tutarı girin"
 
-#: src/components/routes/event/Ferries/index.tsx:109
+#: src/components/routes/event/Ferries/index.tsx:116
 msgid "Enter a valid sort order"
 msgstr "Geçerli bir sıralama değeri girin"
 
@@ -8622,7 +8678,7 @@ msgstr "{0} sona erdi"
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:13
 msgid "Expired, kept first"
-msgstr ""
+msgstr "Süresi doldu, ilk sıradaki korundu"
 
 #: src/components/common/PromoCodeTable/index.tsx:76
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:22
@@ -9145,23 +9201,23 @@ msgid "Fees Bypassed"
 msgstr "Ücretler Atlandı"
 
 #: src/components/layouts/Event/index.tsx:163
-#: src/components/routes/event/Ferries/index.tsx:245
+#: src/components/routes/event/Ferries/index.tsx:263
 msgid "Ferries"
 msgstr "Feribotlar"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:88
-#: src/components/routes/event/Ferries/index.tsx:306
+#: src/components/routes/event/Ferries/index.tsx:341
 msgid "Ferry bookings"
 msgstr "Feribot rezervasyonları"
 
-#: src/components/routes/event/Ferries/index.tsx:191
+#: src/components/routes/event/Ferries/index.tsx:208
 msgid "Ferry schedule copied"
 msgstr "Feribot tarifesi kopyalandı"
 
 #: src/components/common/InlineOrderSummary/index.tsx:140
 #: src/components/common/OrderSummary/index.tsx:58
 #: src/components/forms/StripeCheckoutForm/index.tsx:199
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:106
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:137
 #: src/components/routes/product-widget/Payment/index.tsx:59
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:79
 msgid "Ferry selections"
@@ -9169,7 +9225,7 @@ msgstr "Feribot seçimleri"
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:27
 msgid "Ferry waitlist"
-msgstr ""
+msgstr "Feribot bekleme listesi"
 
 #: src/constants/eventCategories.ts:5
 msgid "Festival"
@@ -9189,7 +9245,7 @@ msgstr "Daha az koltuk"
 msgid "File is too large. Maximum size is 5MB."
 msgstr "Dosya çok büyük. Maksimum boyut 5MB'dir."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:755
+#: src/components/routes/product-widget/CollectInformation/index.tsx:760
 msgid "Fill in your details above first"
 msgstr "Önce yukarıdaki bilgilerinizi doldurun"
 
@@ -9295,9 +9351,9 @@ msgstr "İlk Fatura Numarası"
 #: src/components/modals/ManageAttendeeModal/index.tsx:226
 #: src/components/modals/ManageOrderModal/index.tsx:330
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:34
-#: src/components/routes/product-widget/CollectInformation/index.tsx:695
-#: src/components/routes/product-widget/CollectInformation/index.tsx:695
-#: src/components/routes/product-widget/CollectInformation/index.tsx:910
+#: src/components/routes/product-widget/CollectInformation/index.tsx:700
+#: src/components/routes/product-widget/CollectInformation/index.tsx:700
+#: src/components/routes/product-widget/CollectInformation/index.tsx:915
 #: src/components/routes/settings/Profile/index.tsx:199
 #: src/components/routes/settings/Profile/index.tsx:200
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:182
@@ -9310,8 +9366,8 @@ msgstr "Ad"
 #: src/components/modals/JoinWaitlistModal/index.tsx:180
 #: src/components/routes/auth/AcceptInvitation/index.tsx:226
 #: src/components/routes/auth/Register/index.tsx:139
-#: src/components/routes/product-widget/CollectInformation/index.tsx:694
-#: src/components/routes/product-widget/CollectInformation/index.tsx:909
+#: src/components/routes/product-widget/CollectInformation/index.tsx:699
+#: src/components/routes/product-widget/CollectInformation/index.tsx:914
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:55
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:55
 msgid "First Name"
@@ -9580,7 +9636,7 @@ msgstr "Ön sahne önü"
 msgid "Front right"
 msgstr "Ön sağ"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:145
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:187
 msgid "Full"
 msgstr "Dolu"
 
@@ -9598,7 +9654,7 @@ msgstr "Etkinliğin tamamı"
 
 #: src/components/routes/my-tickets/index.tsx:66
 msgid "Full ferry sailings"
-msgstr ""
+msgstr "Dolu feribot seferleri"
 
 #: src/components/modals/RefundOrderModal/index.tsx:253
 msgid "Full refund"
@@ -9708,17 +9764,17 @@ msgstr "Bilet Al"
 msgid "Get your event ready"
 msgstr "Etkinliğinizi hazırlayın"
 
-#: src/components/routes/event/Ferries/index.tsx:150
-#: src/components/routes/event/Ferries/index.tsx:276
+#: src/components/routes/event/Ferries/index.tsx:161
+#: src/components/routes/event/Ferries/index.tsx:307
 #: src/components/routes/my-tickets/index.tsx:89
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:115
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
 msgid "Getting back"
 msgstr "Dönüş"
 
-#: src/components/routes/event/Ferries/index.tsx:150
-#: src/components/routes/event/Ferries/index.tsx:276
+#: src/components/routes/event/Ferries/index.tsx:161
+#: src/components/routes/event/Ferries/index.tsx:307
 #: src/components/routes/my-tickets/index.tsx:89
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:115
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
 msgid "Getting there"
 msgstr "Gidiş"
 
@@ -9777,7 +9833,7 @@ msgstr "Profile geri dön"
 msgid "Go back to the app you were connecting and start again."
 msgstr "Bağladığınız uygulamaya dönün ve yeniden başlayın."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:615
+#: src/components/routes/product-widget/CollectInformation/index.tsx:620
 msgid "Go to Event Page"
 msgstr "Etkinlik Sayfasına Git"
 
@@ -9877,7 +9933,7 @@ msgstr "Yalnızca gruplar için"
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:37
 msgid "Group preference"
-msgstr ""
+msgstr "Grup tercihi"
 
 #: src/components/routes/event/CommunityRules/index.tsx:89
 #: src/components/routes/event/CommunityRules/index.tsx:189
@@ -9892,7 +9948,7 @@ msgstr "Gruplar"
 msgid "Guest"
 msgstr "Misafir"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:113
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:144
 msgid "Guest {0}"
 msgstr "Misafir {0}"
 
@@ -9979,7 +10035,7 @@ msgstr "merhaba@harika-etkinlikler.com"
 msgid "Help us improve by telling us why you're leaving"
 msgstr "Neden ayrıldığınızı söyleyerek gelişmemize yardımcı olun"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:733
+#: src/components/routes/product-widget/CollectInformation/index.tsx:738
 msgid "Helpful if your group is taking different ferries."
 msgstr "Grubunuz farklı feribotlara binecekse yararlıdır."
 
@@ -10032,8 +10088,8 @@ msgstr "Hi.Events platform ücretleri ve işlem bazında KDV dökümü"
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:108
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:77
-#: src/components/routes/event/Ferries/index.tsx:164
-#: src/components/routes/event/Ferries/index.tsx:304
+#: src/components/routes/event/Ferries/index.tsx:181
+#: src/components/routes/event/Ferries/index.tsx:339
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:47
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:662
 #: src/components/routes/event/Lineup/LineupPreview.tsx:107
@@ -10363,7 +10419,7 @@ msgstr "Macarca"
 msgid "I acknowledge my responsibilities as a data controller"
 msgstr "Veri sorumlusu olarak sorumluluklarımı kabul ediyorum"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1007
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1014
 msgid "I agree"
 msgstr "Kabul ediyorum"
 
@@ -10387,7 +10443,7 @@ msgstr "Bunun bu etkinlikle ilgili işlemsel bir mesaj olduğunu onaylıyorum"
 msgid "I have saved my recovery codes somewhere safe"
 msgstr "Kurtarma kodlarımı güvenli bir yere kaydettim"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1028
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1035
 msgid "I will"
 msgstr "Yapacağım"
 
@@ -10419,9 +10475,9 @@ msgstr "İşaretlenirse, bu kategori herkese açık görünümden gizlenir."
 msgid "If enabled, the organizer will receive an email notification when a new order is placed"
 msgstr "Etkinleştirilirse, yeni bir sipariş verildiğinde organizatör e-posta bildirimi alacak"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:181
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:232
 msgid "If fewer seats open than your group needs, single-seat offers may go to later waitlist entries."
-msgstr ""
+msgstr "Grubunuzun ihtiyacından daha az koltuk açılırsa, tekli koltuk teklifleri bekleme listesindeki sonraki kişilere sunulabilir."
 
 #: src/components/common/WidgetEditor/installGuides.ts:42
 msgid "If the widget doesn't appear, a security plugin may be removing scripts. Allow scripts from this site in its settings."
@@ -10590,6 +10646,10 @@ msgstr "Çevrimiçi etkinliğiniz için bağlantı detaylarını ekleyin. Bu det
 msgid "Include processing fee in refund"
 msgstr "İşlem ücretini iadeye dahil et"
 
+#: src/components/routes/event/Ferries/index.tsx:173
+msgid "Include processing fee in refunds if this sailing is cancelled"
+msgstr "Bu sefer iptal edilirse işlem ücretini iadeye dahil et"
+
 #: src/components/routes/event/Settings/Sections/MiscSettings/index.tsx:55
 msgid "Include tax and fees in the price"
 msgstr "Fiyata vergi ve ücretleri dahil et"
@@ -10599,8 +10659,8 @@ msgid "Include this reference with your payment so the organizer can match it to
 msgstr "Organizatörün ödemenizi siparişinizle eşleştirebilmesi için ödemenize bu referansı ekleyin."
 
 #: src/components/common/AttendeeTicket/index.tsx:156
-#: src/components/routes/event/Ferries/index.tsx:304
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
+#: src/components/routes/event/Ferries/index.tsx:339
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:188
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
 msgid "Included"
@@ -10824,7 +10884,7 @@ msgstr "Talimatlarınızın üzerinde gösterilir, böylece her ödemeyi sipari�
 msgid "Italian"
 msgstr "İtalyanca"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:889
+#: src/components/routes/product-widget/CollectInformation/index.tsx:894
 msgid "Item"
 msgstr "Öğe"
 
@@ -10889,13 +10949,13 @@ msgstr "{0} ekibine katıl"
 msgid "Join from anywhere"
 msgstr "Her yerden katılın"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:152
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:203
 msgid "Join the waitlist for {sailingDate}"
-msgstr ""
+msgstr "{sailingDate} tarihli sefer için bekleme listesine katılın"
 
 #: src/components/routes/my-tickets/index.tsx:134
 msgid "Join waitlist"
-msgstr ""
+msgstr "Bekleme listesine katıl"
 
 #: src/components/common/JoinWaitlistButton/index.tsx:38
 #: src/components/modals/JoinWaitlistModal/index.tsx:208
@@ -10912,7 +10972,7 @@ msgstr "Katıldı"
 
 #: src/components/routes/my-tickets/index.tsx:129
 msgid "Joined the ferry waitlist"
-msgstr ""
+msgstr "Feribot bekleme listesine katıldınız"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/SubmitPaymentProof/index.tsx:75
 msgid "JPG, PNG, WebP or PDF, up to 10 MB"
@@ -10961,7 +11021,7 @@ msgstr "Düzenlemeye devam et"
 msgid "Keep it short — banners show a single line. {0}/200"
 msgstr "Kısa tutun — bannerlar tek satır gösterir. {0}/200"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:830
+#: src/components/routes/product-widget/CollectInformation/index.tsx:835
 msgid "Keep me updated on news and events from {0}"
 msgstr "{0} adresinden haberler ve etkinlikler hakkında beni bilgilendirin"
 
@@ -11125,11 +11185,11 @@ msgstr "Soyad"
 #: src/components/modals/JoinWaitlistModal/index.tsx:185
 #: src/components/routes/auth/AcceptInvitation/index.tsx:232
 #: src/components/routes/auth/Register/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:701
-#: src/components/routes/product-widget/CollectInformation/index.tsx:702
-#: src/components/routes/product-widget/CollectInformation/index.tsx:702
-#: src/components/routes/product-widget/CollectInformation/index.tsx:916
-#: src/components/routes/product-widget/CollectInformation/index.tsx:917
+#: src/components/routes/product-widget/CollectInformation/index.tsx:706
+#: src/components/routes/product-widget/CollectInformation/index.tsx:707
+#: src/components/routes/product-widget/CollectInformation/index.tsx:707
+#: src/components/routes/product-widget/CollectInformation/index.tsx:921
+#: src/components/routes/product-widget/CollectInformation/index.tsx:922
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:62
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:62
 msgid "Last Name"
@@ -11199,7 +11259,7 @@ msgstr "Varsayılan \"Fatura\" kelimesini kullanmak için boş bırakın"
 msgid "Leave both empty to show everything that's on sale."
 msgstr "Satışta olan her şeyi göstermek için ikisini de boş bırakın."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1068
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1075
 msgid "Leave checkout"
 msgstr "Ödemeden çık"
 
@@ -11231,13 +11291,13 @@ msgstr "Etkinlikteki tüm biletleri kapsaması için açık bırakın. Belirli b
 msgid "Leave on to sell every ticket and product on the event. Turn off to pick specific ones."
 msgstr "Etkinlikteki tüm bilet ve ürünleri satmak için açık bırakın. Belirli olanları seçmek için kapatın."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:743
+#: src/components/routes/product-widget/CollectInformation/index.tsx:748
 msgid "Leave unchecked to send all tickets to your email above."
 msgstr "Tüm biletleri yukarıdaki e-posta adresinize göndermek için işaretlemeyin."
 
 #: src/components/routes/my-tickets/index.tsx:111
 msgid "Leave waitlist"
-msgstr ""
+msgstr "Bekleme listesinden ayrıl"
 
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:280
 msgid "Leave without saving? Your changes to this seat map will be lost."
@@ -11531,9 +11591,9 @@ msgstr "Webhook'lar Yükleniyor"
 #: src/components/routes/event/CommunityRules/index.tsx:125
 #: src/components/routes/event/CommunityRules/index.tsx:176
 #: src/components/routes/event/Ferries/BookingsModal.tsx:104
-#: src/components/routes/event/Ferries/index.tsx:200
-#: src/components/routes/event/Ferries/index.tsx:255
-#: src/components/routes/event/Ferries/index.tsx:279
+#: src/components/routes/event/Ferries/index.tsx:217
+#: src/components/routes/event/Ferries/index.tsx:286
+#: src/components/routes/event/Ferries/index.tsx:310
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:29
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:89
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:94
@@ -11979,6 +12039,14 @@ msgstr "Asma kat ayakta"
 msgid "Min {min} per order"
 msgstr "Sipariş başına en az {min}"
 
+#: src/components/routes/event/Ferries/index.tsx:170
+msgid "Minimum paid passengers"
+msgstr "Minimum ücret ödeyen yolcu sayısı"
+
+#: src/components/routes/event/Ferries/index.tsx:112
+msgid "Minimum passengers must be between 1 and capacity"
+msgstr "Minimum yolcu sayısı 1 ile kapasite arasında olmalıdır"
+
 #: src/components/forms/ProductForm/index.tsx:532
 msgid "Minimum Per Order"
 msgstr "Sipariş Başına Minimum"
@@ -12008,7 +12076,7 @@ msgstr "Çeşitli Ayarlar"
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:38
 msgid "Missed offers"
-msgstr ""
+msgstr "Kaçırılan teklifler"
 
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:234
 msgid "Missing"
@@ -12171,11 +12239,11 @@ msgstr "Sola taşı"
 msgid "Move photo {position} of {total}"
 msgstr "{total} fotoğraftan {position}. fotoğrafı taşı"
 
-#: src/components/routes/event/Ferries/index.tsx:262
+#: src/components/routes/event/Ferries/index.tsx:293
 msgid "Move pier down"
 msgstr "İskeleyi aşağı taşı"
 
-#: src/components/routes/event/Ferries/index.tsx:261
+#: src/components/routes/event/Ferries/index.tsx:292
 msgid "Move pier up"
 msgstr "İskeleyi yukarı taşı"
 
@@ -12433,8 +12501,8 @@ msgid "New widget"
 msgstr "Yeni widget"
 
 #: src/components/routes/event/CommunityRules/index.tsx:129
-#: src/components/routes/event/Ferries/index.tsx:204
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1023
+#: src/components/routes/event/Ferries/index.tsx:221
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1030
 #: src/ee/seating/components/SeatPicker/index.tsx:124
 msgid "Next"
 msgstr "İleri"
@@ -12471,11 +12539,11 @@ msgstr "Sonraki: {nextFormatted}"
 msgid "Next: how to pay"
 msgstr "Sonraki: nasıl ödenir"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:659
+#: src/components/routes/product-widget/CollectInformation/index.tsx:664
 msgid "Next: payment"
 msgstr "Sonraki: ödeme"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:660
+#: src/components/routes/product-widget/CollectInformation/index.tsx:665
 #: src/components/routes/product-widget/Payment/index.tsx:144
 msgid "Next: review your order"
 msgstr "Sonraki: siparişinizi gözden geçirin"
@@ -12857,7 +12925,7 @@ msgstr "Bunu henüz kimse satın almadı."
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:30
 msgid "No one is on this waitlist."
-msgstr ""
+msgstr "Bu bekleme listesinde kimse yok."
 
 #: src/components/routes/event/Questions/QuestionsBuilder.tsx:204
 msgid "No order questions yet"
@@ -12918,7 +12986,7 @@ msgstr "Ödeme kaydedilmez. Biletler ücretsiz düzenlenir ve sipariş toplamı 
 msgid "No photo"
 msgstr "Fotoğraf yok"
 
-#: src/components/routes/event/Ferries/index.tsx:256
+#: src/components/routes/event/Ferries/index.tsx:287
 msgid "No piers yet."
 msgstr "Henüz iskele yok."
 
@@ -13009,7 +13077,7 @@ msgstr "Sonuç bulunamadı"
 msgid "No rules yet."
 msgstr "Henüz kural yok."
 
-#: src/components/routes/event/Ferries/index.tsx:280
+#: src/components/routes/event/Ferries/index.tsx:311
 msgid "No sailings yet."
 msgstr "Henüz sefer yok."
 
@@ -13372,14 +13440,14 @@ msgstr "Bildirim Ayarları"
 msgid "Notify attendees and stop sales"
 msgstr "Katılımcıları bilgilendir ve satışı durdur"
 
-#: src/components/routes/event/Ferries/index.tsx:165
+#: src/components/routes/event/Ferries/index.tsx:182
 msgid "Notify booked guests"
 msgstr "Rezervasyon yapan misafirleri bilgilendir"
 
 #: src/components/routes/my-tickets/index.tsx:103
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:176
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:227
 msgid "Notify me if any single seat becomes available"
-msgstr ""
+msgstr "Herhangi bir tekli koltuk açıldığında bana bildir"
 
 #: src/components/routes/event/Settings/Sections/EmailSettings/GeneralEmailSettings.tsx:76
 msgid "Notify organizer of new orders"
@@ -13481,7 +13549,7 @@ msgstr "Teklif Et"
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:40
 msgid "Offer expires"
-msgstr ""
+msgstr "Teklifin süresi doluyor"
 
 #: src/components/common/WaitlistTable/index.tsx:72
 msgid "Offer Spot"
@@ -13756,9 +13824,9 @@ msgid "Only members who can manage payments can change these instructions."
 msgstr "Bu talimatları yalnızca ödemeleri yönetebilen üyeler değiştirebilir."
 
 #: src/components/routes/my-tickets/index.tsx:104
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:177
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:228
 msgid "Only notify me when enough seats are available for the whole group"
-msgstr ""
+msgstr "Yalnızca tüm grup için yeterli sayıda koltuk olduğunda bana bildir"
 
 #: src/ee/sso/components/SingleSignOn/SsoSetupDrawer.tsx:148
 msgid "Only people with an email on a verified domain can be added automatically or required to use single sign-on."
@@ -14033,7 +14101,7 @@ msgid "Order answers"
 msgstr "Sipariş yanıtları"
 
 #: src/components/modals/CancelOrderModal/index.tsx:47
-#: src/components/routes/product-widget/CollectInformation/index.tsx:595
+#: src/components/routes/product-widget/CollectInformation/index.tsx:600
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:422
 msgid "Order cancelled"
 msgstr "Sipariş iptal edildi"
@@ -14043,7 +14111,7 @@ msgid "Order Cancelled"
 msgstr "Sipariş İptal Edildi"
 
 #: src/components/layouts/Checkout/index.tsx:376
-#: src/components/routes/product-widget/CollectInformation/index.tsx:585
+#: src/components/routes/product-widget/CollectInformation/index.tsx:590
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:432
 msgid "Order complete"
 msgstr "Sipariş tamamlandı"
@@ -14103,7 +14171,7 @@ msgstr "Sipariş ödendi olarak işaretlendi"
 msgid "Order Marked as Paid"
 msgstr "Sipariş Ödendi Olarak İşaretlendi"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:610
+#: src/components/routes/product-widget/CollectInformation/index.tsx:615
 msgid "Order not found"
 msgstr "Sipariş bulunamadı"
 
@@ -14184,7 +14252,7 @@ msgstr "Sipariş Güncellendi"
 msgid "Order updated successfully"
 msgstr "Sipariş başarıyla güncellendi"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:565
+#: src/components/routes/product-widget/CollectInformation/index.tsx:570
 msgid "Order was cancelled"
 msgstr "Sipariş iptal edildi"
 
@@ -14383,13 +14451,13 @@ msgstr "Açık hava"
 msgid "Outgoing Messages"
 msgstr "Giden mesajlar"
 
-#: src/components/routes/event/Ferries/index.tsx:298
+#: src/components/routes/event/Ferries/index.tsx:333
 msgid "Overbooked"
 msgstr "Kapasite aşıldı"
 
-#: src/components/routes/event/Ferries/index.tsx:160
+#: src/components/routes/event/Ferries/index.tsx:177
 msgid "Overbooked by {over} seat(s): {committedSeats} booked or waitlist-held, only {bookable} bookable."
-msgstr ""
+msgstr "Kapasite {over} koltuk aşıldı: {committedSeats} koltuk rezerve edilmiş veya bekleme listesinde tutuluyor; yalnızca {bookable} koltuk rezerve edilebilir."
 
 #: src/components/common/ThemeColorControls/index.tsx:110
 msgid "Overlay Color"
@@ -15144,11 +15212,11 @@ msgstr "İskele eklendi"
 msgid "Pier updated"
 msgstr "İskele güncellendi"
 
-#: src/components/routes/event/Ferries/index.tsx:249
+#: src/components/routes/event/Ferries/index.tsx:280
 msgid "Piers"
 msgstr "İskeleler"
 
-#: src/components/routes/event/Ferries/index.tsx:197
+#: src/components/routes/event/Ferries/index.tsx:214
 msgid "Piers and sailings will be added to this event."
 msgstr "İskeleler ve seferler bu etkinliğe eklenecek."
 
@@ -15464,7 +15532,7 @@ msgid "Preview with sample data"
 msgstr "Örnek verilerle önizle"
 
 #: src/components/routes/event/CommunityRules/index.tsx:128
-#: src/components/routes/event/Ferries/index.tsx:203
+#: src/components/routes/event/Ferries/index.tsx:220
 msgid "Previous"
 msgstr "Önceki"
 
@@ -15484,7 +15552,7 @@ msgstr "Önceki fotoğraf"
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
-#: src/components/routes/event/Ferries/index.tsx:162
+#: src/components/routes/event/Ferries/index.tsx:179
 msgid "Price"
 msgstr "Fiyat"
 
@@ -16253,10 +16321,22 @@ msgstr "İade Bekliyor"
 msgid "Refund recorded successfully."
 msgstr "İade başarıyla kaydedildi."
 
+#: src/components/routes/event/Ferries/index.tsx:174
+msgid "Refund request window override in hours"
+msgstr "Özel iade talep süresi (saat)"
+
 #: src/components/routes/event/orders.tsx:80
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:324
 msgid "Refund Status"
 msgstr "İade Durumu"
+
+#: src/components/routes/event/Ferries/index.tsx:114
+msgid "Refund window must be between 1 and 720 hours"
+msgstr "İade talep süresi 1 ile 720 saat arasında olmalıdır"
+
+#: src/components/routes/event/Ferries/index.tsx:274
+msgid "Refund window saved"
+msgstr "İade talep süresi kaydedildi"
 
 #: src/components/common/TeamAccessFields/index.tsx:264
 msgid "Refund, cancel with a refund, and mark orders as paid."
@@ -16307,7 +16387,7 @@ msgstr "Ret nedeni (isteğe bağlı)"
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:66
 msgid "Rejoin at back"
-msgstr ""
+msgstr "Listenin sonuna yeniden katıl"
 
 #: src/ee/seating/components/routes/event/SeatingSales/index.tsx:218
 msgid "Release {0} seats"
@@ -16641,7 +16721,7 @@ msgstr "İki adımlı doğrulamayı zorunlu kıl"
 #: src/components/routes/event/CommunityRules/index.tsx:64
 #: src/components/routes/event/CommunityRules/index.tsx:65
 #: src/components/routes/event/CommunityRules/index.tsx:66
-#: src/components/routes/event/Ferries/index.tsx:103
+#: src/components/routes/event/Ferries/index.tsx:107
 #: src/components/routes/event/Questions/QuestionRow.tsx:127
 #: src/ee/sso/components/SingleSignOn/index.tsx:69
 msgid "Required"
@@ -17037,15 +17117,23 @@ msgstr "Süre"
 msgid "Runs events: products, orders, attendees, messages and check-in."
 msgstr "Etkinlikleri yönetir: ürünler, siparişler, katılımcılar, mesajlar ve giriş."
 
-#: src/components/routes/event/Ferries/index.tsx:143
+#: src/components/routes/event/Ferries/index.tsx:154
 msgid "Sailing added"
 msgstr "Sefer eklendi"
 
-#: src/components/routes/event/Ferries/index.tsx:298
+#: src/components/routes/event/Ferries/index.tsx:349
+msgid "Sailing cancelled"
+msgstr "Sefer iptal edildi"
+
+#: src/components/routes/event/Ferries/index.tsx:346
+msgid "Sailing confirmed"
+msgstr "Sefer onaylandı"
+
+#: src/components/routes/event/Ferries/index.tsx:333
 msgid "Sailing occupancy"
 msgstr "Sefer doluluk durumu"
 
-#: src/components/routes/event/Ferries/index.tsx:143
+#: src/components/routes/event/Ferries/index.tsx:154
 msgid "Sailing updated"
 msgstr "Sefer güncellendi"
 
@@ -17177,7 +17265,7 @@ msgstr "Etkinlikle aynı"
 msgid "Same as the event"
 msgstr "Etkinlikle aynı"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:108
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:139
 msgid "Same boats for everyone in my group"
 msgstr "Grubumdaki herkes için aynı tekneler"
 
@@ -17209,7 +17297,7 @@ msgstr "Cumartesi"
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:215
 #: src/components/routes/event/CommunityRules/index.tsx:94
 #: src/components/routes/event/Ferries/index.tsx:72
-#: src/components/routes/event/Ferries/index.tsx:168
+#: src/components/routes/event/Ferries/index.tsx:185
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:98
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:273
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:313
@@ -17286,6 +17374,10 @@ msgstr "Kodları kaydet"
 #: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:164
 msgid "Save fee override"
 msgstr "Özel ücreti kaydet"
+
+#: src/components/routes/event/Ferries/index.tsx:277
+msgid "Save refund window"
+msgstr "İade talep süresini kaydet"
 
 #: src/ee/seating/components/routes/event/Seating/SeatingRulesCard.tsx:52
 msgid "Save rules"
@@ -17601,7 +17693,7 @@ msgid "Search engine"
 msgstr "Arama motoru"
 
 #: src/components/routes/event/CommunityRules/index.tsx:122
-#: src/components/routes/event/Ferries/index.tsx:199
+#: src/components/routes/event/Ferries/index.tsx:216
 msgid "Search events"
 msgstr "Etkinliklerde ara"
 
@@ -17867,7 +17959,11 @@ msgstr "Bir tarih seçin"
 
 #: src/components/routes/my-tickets/index.tsx:90
 msgid "Select a full sailing"
-msgstr ""
+msgstr "Dolu bir sefer seçin"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:195
+msgid "Select a guaranteed backup"
+msgstr "Garantili bir yedek sefer seçin"
 
 #: src/components/routes/event/messages.tsx:350
 msgid "Select a message to view its contents"
@@ -17891,7 +17987,7 @@ msgid "Select all on {0}"
 msgstr "{0} tarihindekilerin tümünü seç"
 
 #: src/components/routes/event/CommunityRules/index.tsx:125
-#: src/components/routes/event/Ferries/index.tsx:200
+#: src/components/routes/event/Ferries/index.tsx:217
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
 msgid "Select an event"
 msgstr "Bir etkinlik seçin"
@@ -18178,7 +18274,7 @@ msgstr "Bu bağlantıyı ödemeyi yapacak kişiye, örneğin finans ekibinize g�
 msgid "Send this link to whoever is paying, such as your finance team. They'll see the amount due, the payment reference and how to pay. Your tickets aren't shown to them."
 msgstr "Bu bağlantıyı ödemeyi yapacak kişiye, örneğin finans ekibinize gönderin. Ödenecek tutarı, ödeme referansını ve nasıl ödeneceğini görür. Biletleriniz ona gösterilmez."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:742
+#: src/components/routes/product-widget/CollectInformation/index.tsx:747
 msgid "Send tickets to each guest's own email"
 msgstr "Biletleri her misafirin kendi e-posta adresine gönder"
 
@@ -18488,7 +18584,7 @@ msgstr "Ödeme bilgilerini paylaş"
 msgid "Shared Capacity Management"
 msgstr "Paylaşımlı Kapasite Yönetimi"
 
-#: src/components/routes/event/Ferries/index.tsx:206
+#: src/components/routes/event/Ferries/index.tsx:223
 msgid "Shift dates by days"
 msgstr "Tarihleri gün sayısına göre kaydır"
 
@@ -19100,9 +19196,9 @@ msgstr "Nerede kullanıldığını anlatan bir ad, örneğin \"Zapier\" veya \"W
 #: src/components/modals/RefundOrderModal/index.tsx:131
 #: src/components/modals/RefundOrderModal/index.tsx:136
 #: src/components/routes/auth/AcceptInvitation/index.tsx:61
-#: src/components/routes/product-widget/CollectInformation/index.tsx:324
-#: src/components/routes/product-widget/CollectInformation/index.tsx:624
-#: src/components/routes/product-widget/CollectInformation/index.tsx:636
+#: src/components/routes/product-widget/CollectInformation/index.tsx:328
+#: src/components/routes/product-widget/CollectInformation/index.tsx:629
+#: src/components/routes/product-widget/CollectInformation/index.tsx:641
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:74
 msgid "Something went wrong"
 msgstr "Bir şeyler yanlış gitti"
@@ -19179,7 +19275,7 @@ msgstr "Bir şeyler yanlış gitti. Lütfen tekrar deneyin."
 msgid "Sorry, this promo code is not recognized"
 msgstr "Üzgünüz, bu promosyon kodu tanınmıyor"
 
-#: src/components/routes/event/Ferries/index.tsx:163
+#: src/components/routes/event/Ferries/index.tsx:180
 msgid "Sort order"
 msgstr "Sıralama"
 
@@ -19192,7 +19288,7 @@ msgid "Source"
 msgstr "Kaynak"
 
 #: src/components/routes/event/CommunityRules/index.tsx:125
-#: src/components/routes/event/Ferries/index.tsx:200
+#: src/components/routes/event/Ferries/index.tsx:217
 msgid "Source event"
 msgstr "Kaynak etkinlik"
 
@@ -19291,12 +19387,12 @@ msgstr "Personel satış sırasında bir ürünün fiyatını değiştirebilir"
 msgid "Staff can't sign in until a PIN is set"
 msgstr "PIN belirlenene kadar personel giriş yapamaz"
 
-#: src/components/routes/event/Ferries/index.tsx:158
-#: src/components/routes/event/Ferries/index.tsx:295
+#: src/components/routes/event/Ferries/index.tsx:169
+#: src/components/routes/event/Ferries/index.tsx:326
 msgid "Staff hold"
 msgstr "Personel için ayrılan koltuklar"
 
-#: src/components/routes/event/Ferries/index.tsx:107
+#: src/components/routes/event/Ferries/index.tsx:111
 msgid "Staff hold must be between 0 and capacity"
 msgstr "Personel için ayrılan koltuk sayısı 0 ile kapasite arasında olmalıdır"
 
@@ -19500,8 +19596,8 @@ msgstr "Yarın başlıyor"
 #: src/components/common/CheckoutQuestion/index.tsx:208
 #: src/components/common/LocationPicker/index.tsx:254
 #: src/components/modals/LocationEditModal/index.tsx:149
-#: src/components/routes/product-widget/CollectInformation/index.tsx:802
-#: src/components/routes/product-widget/CollectInformation/index.tsx:803
+#: src/components/routes/product-widget/CollectInformation/index.tsx:807
+#: src/components/routes/product-widget/CollectInformation/index.tsx:808
 msgid "State or Region"
 msgstr "Eyalet veya Bölge"
 
@@ -20103,9 +20199,9 @@ msgid "Taxes and Fees"
 msgstr "Vergiler ve Ücretler"
 
 #: src/components/common/AttendeeTicket/index.tsx:151
-#: src/components/routes/event/Ferries/index.tsx:259
-#: src/components/routes/event/Ferries/index.tsx:289
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:135
+#: src/components/routes/event/Ferries/index.tsx:290
+#: src/components/routes/event/Ferries/index.tsx:320
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:173
 msgid "TBC"
 msgstr "Belirlenecek"
 
@@ -20739,7 +20835,7 @@ msgstr "Bu cevap çok uzun. Kaydetmeden önce kısaltın."
 
 #: src/components/common/CheckoutQuestion/index.tsx:285
 #: src/components/forms/QuestionForm/index.tsx:44
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1061
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1068
 msgid "This answer means you can't register for this event."
 msgstr "Bu yanıtla bu etkinliğe kaydolamazsınız."
 
@@ -21053,7 +21149,7 @@ msgstr "Bu sipariş zaten iade edilmiş."
 msgid "This order has been cancelled."
 msgstr "Bu sipariş iptal edilmiş."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:553
+#: src/components/routes/product-widget/CollectInformation/index.tsx:558
 msgid "This order has expired. Please start again."
 msgstr "Bu siparişin süresi dolmuş. Lütfen tekrar başlayın."
 
@@ -21069,11 +21165,11 @@ msgstr "Bu sipariş tamamlandı."
 msgid "This order page is no longer available."
 msgstr "Bu sipariş sayfası artık mevcut değil."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:566
+#: src/components/routes/product-widget/CollectInformation/index.tsx:571
 msgid "This order was abandoned. You can start a new order anytime."
 msgstr "Bu sipariş terk edildi. İstediğiniz zaman yeni bir sipariş başlatabilirsiniz."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:596
+#: src/components/routes/product-widget/CollectInformation/index.tsx:601
 msgid "This order was cancelled. You can start a new order anytime."
 msgstr "Bu sipariş iptal edildi. İstediğiniz zaman yeni bir sipariş başlatabilirsiniz."
 
@@ -21926,8 +22022,8 @@ msgstr "Onaylamak için hesap adını yazın"
 msgid "Type the code your authenticator app shows for {0}."
 msgstr "{0} için kimlik doğrulama uygulamanızın gösterdiği kodu yazın."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1018
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1034
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1025
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1041
 msgid "Type the confirmation phrase: {0}"
 msgstr "Onaylama ifadesini yazın: {0}"
 
@@ -22115,7 +22211,7 @@ msgid "Unknown device"
 msgstr "Bilinmeyen cihaz"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
-#: src/components/routes/event/Ferries/index.tsx:289
+#: src/components/routes/event/Ferries/index.tsx:320
 msgid "Unknown pier"
 msgstr "Bilinmeyen iskele"
 
@@ -22901,7 +22997,7 @@ msgid "View Order"
 msgstr "Siparişi Görüntüle"
 
 #: src/components/forms/StripeCheckoutForm/index.tsx:158
-#: src/components/routes/product-widget/CollectInformation/index.tsx:588
+#: src/components/routes/product-widget/CollectInformation/index.tsx:593
 msgid "View Order Details"
 msgstr "Sipariş Detaylarını Görüntüle"
 
@@ -23009,7 +23105,7 @@ msgstr "İptal edildi"
 msgid "Waiting"
 msgstr "Bekliyor"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:575
+#: src/components/routes/product-widget/CollectInformation/index.tsx:580
 msgid "Waiting for payment"
 msgstr "Ödeme bekleniyor"
 
@@ -23024,7 +23120,7 @@ msgstr "Stripe'ın ödemenizi onaylaması bekleniyor…"
 #: src/components/forms/ProductForm/index.tsx:466
 #: src/components/layouts/AuthLayout/AuthShell.tsx:16
 #: src/components/layouts/Event/index.tsx:156
-#: src/components/routes/event/Ferries/index.tsx:307
+#: src/components/routes/event/Ferries/index.tsx:342
 #: src/components/routes/event/Settings/index.tsx:100
 #: src/components/routes/event/Settings/Sections/WaitlistSettings/index.tsx:55
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:73
@@ -23037,23 +23133,23 @@ msgstr "Bekleme listesi"
 msgid "Waitlist Enabled"
 msgstr "Bekleme listesi etkin"
 
-#: src/components/routes/event/Ferries/index.tsx:296
+#: src/components/routes/event/Ferries/index.tsx:327
 msgid "Waitlist entries"
-msgstr ""
+msgstr "Bekleme listesi kayıtları"
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:63
 msgid "Waitlist entry rejoined"
-msgstr ""
+msgstr "Bekleme listesi kaydı yeniden eklendi"
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:56
 msgid "Waitlist entry removed"
-msgstr ""
+msgstr "Bekleme listesi kaydı kaldırıldı"
 
-#: src/components/routes/event/Ferries/index.tsx:295
+#: src/components/routes/event/Ferries/index.tsx:326
 msgid "Waitlist hold"
-msgstr ""
+msgstr "Bekleme listesi rezervasyonu"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:610
+#: src/components/routes/product-widget/CollectInformation/index.tsx:615
 msgid "Waitlist offer expired"
 msgstr "Bekleme listesi teklifi süresi doldu"
 
@@ -23122,7 +23218,7 @@ msgstr "Aradığınız siparişi bulamadık. Bağlantının süresi dolmuş veya
 msgid "We couldn't find the ticket you're looking for. The link may have expired or the ticket details may have changed."
 msgstr "Aradığınız bileti bulamadık. Bağlantının süresi dolmuş veya bilet detayları değişmiş olabilir."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:613
+#: src/components/routes/product-widget/CollectInformation/index.tsx:618
 msgid "We couldn't find this order. It may have been removed."
 msgstr "Bu siparişi bulamadık. Kaldırılmış olabilir."
 
@@ -23188,8 +23284,8 @@ msgstr "Giriş yapmanızı sağlayamadık"
 msgid "We couldn't sign you in with {providerName}"
 msgstr "{providerName} ile giriş yapmanızı sağlayamadık"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:625
-#: src/components/routes/product-widget/CollectInformation/index.tsx:637
+#: src/components/routes/product-widget/CollectInformation/index.tsx:630
+#: src/components/routes/product-widget/CollectInformation/index.tsx:642
 msgid "We hit a snag loading this page. Please try again."
 msgstr "Bu sayfayı yüklerken bir sorunla karşılaştık. Lütfen tekrar deneyin."
 
@@ -23251,7 +23347,7 @@ msgstr "{productDisplayName} için bir yer açılırsa sizi e-posta ile bilgilen
 msgid "We'll open a message composer with a pre-filled template after saving. You review and send it — nothing is sent automatically."
 msgstr "Kaydettikten sonra, önceden doldurulmuş bir şablonla mesaj düzenleyiciyi açacağız. Siz gözden geçirip gönderirsiniz — hiçbir şey otomatik gönderilmez."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:687
+#: src/components/routes/product-widget/CollectInformation/index.tsx:692
 msgid "We'll send your tickets to this email"
 msgstr "Biletlerinizi bu e-postaya göndereceğiz"
 
@@ -23625,7 +23721,7 @@ msgstr "Tüm hesap"
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:48
 msgid "Whole group"
-msgstr ""
+msgstr "Tüm grup"
 
 #: src/components/routes/event/HomepageDesigner/LayoutPicker/index.tsx:13
 msgid "Wide cover, tickets alongside"
@@ -23764,7 +23860,7 @@ msgstr "Yoga dersi"
 msgid "You"
 msgstr "Siz"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1025
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1032
 msgid "You agree for yourself, and you are responsible for sharing these rules with everyone in your group."
 msgstr "Kendiniz için onay verirsiniz ve bu kuralları grubunuzdaki herkesle paylaşmaktan sorumlusunuz."
 
@@ -24016,9 +24112,9 @@ msgstr "Artık {0} ile giriş yapamayacaksınız. Hesabınızda oturum açmış 
 msgid "You won't receive any more of these emails. Emails about your orders and account will still be sent."
 msgstr "Artık bu e-postaları almayacaksınız. Siparişleriniz ve hesabınızla ilgili e-postalar gönderilmeye devam edecek."
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:164
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:215
 msgid "You’ll be notified by email if a seat opens up. Once notified, you’ll have 12 hours to claim it."
-msgstr ""
+msgstr "Bir koltuk açıldığında e-posta ile bilgilendirileceksiniz. Bildirimden sonra koltuğu almak için 12 saatiniz olacak."
 
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:175
 msgid "You'll be signed out and will need to sign in again with {providerName}."
@@ -24058,7 +24154,7 @@ msgstr "Tarihleri ve programı etkinlik oluşturulduktan sonra ayarlayacaksın."
 
 #: src/components/routes/my-tickets/index.tsx:109
 msgid "You're #{0} on this waitlist."
-msgstr ""
+msgstr "Bekleme listesinde #{0}. sıradasınız."
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:255
 msgid "You're changing session times"
@@ -24108,7 +24204,7 @@ msgstr "Davet edildiniz"
 msgid "You've been invited to join a team. Open the invitation email we sent you to finish joining. If the link has expired, ask the person who invited you to send a new one."
 msgstr "Bir ekibe katılmaya davet edildiniz. Katılımı tamamlamak için size gönderdiğimiz davet e-postasını açın. Bağlantının süresi dolduysa sizi davet eden kişiden yeni bir davet göndermesini isteyin."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:670
+#: src/components/routes/product-widget/CollectInformation/index.tsx:675
 msgid "You've been offered a spot!"
 msgstr "Size bir yer teklif edildi!"
 
@@ -24204,7 +24300,7 @@ msgstr "Mevcut kurtarma kodlarınız hemen geçersiz olacak. Onaylamak için kim
 msgid "Your details"
 msgstr "Bilgileriniz"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:684
+#: src/components/routes/product-widget/CollectInformation/index.tsx:689
 msgid "Your Details"
 msgstr "Bilgileriniz"
 
@@ -24466,7 +24562,7 @@ msgstr "Biletiniz"
 msgid "Your ticket is still valid — no action is needed unless the new time doesn't work for you. Please reply to this email if you have any questions."
 msgstr "Biletiniz geçerliliğini koruyor — yeni saat size uymuyorsa dışında yapmanız gereken bir şey yok. Sorunuz varsa lütfen bu e-postayı yanıtlayın."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:586
+#: src/components/routes/product-widget/CollectInformation/index.tsx:591
 msgid "Your tickets have been confirmed."
 msgstr "Biletleriniz onaylandı."
 
@@ -24482,7 +24578,7 @@ msgstr "KDV numaranız doğrulama için sıraya alındı"
 msgid "Your VAT number will be validated when you save"
 msgstr "KDV numaranız kaydettiğinizde doğrulanacak"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:612
+#: src/components/routes/product-widget/CollectInformation/index.tsx:617
 msgid "Your waitlist offer has expired and we were unable to complete your order. Please rejoin the waitlist to be notified when more spots become available."
 msgstr "Bekleme listesi teklifinizin süresi doldu ve siparişinizi tamamlayamadık. Daha fazla yer açıldığında bilgilendirilmek için lütfen bekleme listesine yeniden katılın."
 
@@ -24495,7 +24591,7 @@ msgstr "web-siteniz.com"
 msgid "YouTube"
 msgstr "YouTube"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:810
+#: src/components/routes/product-widget/CollectInformation/index.tsx:815
 msgid "ZIP / Postal Code"
 msgstr "Posta Kodu"
 
@@ -24505,7 +24601,7 @@ msgstr "Posta Kodu"
 msgid "Zip or Postal Code"
 msgstr "Posta Kodu"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:811
+#: src/components/routes/product-widget/CollectInformation/index.tsx:816
 msgid "ZIP or Postal Code"
 msgstr "Posta Kodu"
 

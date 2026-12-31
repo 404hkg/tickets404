@@ -27,6 +27,7 @@ export interface FinaliseOrderPayload {
     products: (AttendeeDetails & {
         product_price_id: number | string,
         ferry_sailings?: Partial<Record<FerryDirection, number | null>>,
+        ferry_backup_sailings?: Partial<Record<FerryDirection, number | null>>,
         ferry_waitlist?: Partial<Record<FerryDirection, {
             sailing_id: number;
             preference: 'ANY_SINGLE_SEAT' | 'WHOLE_GROUP';
@@ -53,6 +54,11 @@ export interface CheckoutSailing {
     remaining_seats: number;
     price: number;
     description: string | null;
+    confirmation_status: "CONFIRMED" | "PROVISIONAL";
+    min_passengers: number | null;
+    paid_opt_in_count: number;
+    confirmation_deadline_at: string | null;
+    is_provisional: boolean;
     departure_pier: {
         name: string;
         colour: string | null;
