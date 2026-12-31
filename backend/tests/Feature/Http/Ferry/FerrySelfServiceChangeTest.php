@@ -8,14 +8,13 @@ use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Testing\TestResponse;
 use Mockery;
-use Tests\Concerns\ActsAsAccountUsers;
 use Tests\Feature\Support\InsertsRecurringEventRows;
 use Tests\TestCase;
 
 class FerrySelfServiceChangeTest extends TestCase
 {
-    use ActsAsAccountUsers;
     use DatabaseTransactions;
     use InsertsRecurringEventRows;
 
@@ -37,14 +36,13 @@ class FerrySelfServiceChangeTest extends TestCase
     {
         parent::setUp();
         Mail::fake();
-        ['account' => $account] = $this->actingAsAccountUser();
-        $organizerId = $this->insertAccountAndOrganizer('Ferry organizer', 'ferry-self@test.example', $account->id);
-        $this->eventId = $this->insertEvent($account->id, 1, $organizerId, 'Ferry event', 'RECURRING');
+        $this->insertAccountAndOrganizer();
+        $this->eventId = $this->insertEvent();
         DB::table('events')->where('id', $this->eventId)->update(['timezone' => 'UTC']);
-        $occurrenceId = $this->insertOccurrence($this->eventId, now()->addDays(30)->toDateTimeString());
-        $productId = $this->insertProduct($this->eventId, 'Admission');
-        $priceId = $this->insertPrice($productId);
-        $this->orderId = $this->insertOrder($this->eventId, 'COMPLETED', null);
+        $occurrenceId = $this->insertOccurrence(daysAhead: 30);
+        $productId = $this->insertProduct();
+        $priceId = $this->insertPrice($productId, null);
+        $this->orderId = $this->insertOrder('COMPLETED');
         DB::table('orders')->where('id', $this->orderId)->update([
             'email' => 'buyer@test.example',
             'payment_status' => 'PAYMENT_RECEIVED',
@@ -56,11 +54,11 @@ class FerrySelfServiceChangeTest extends TestCase
         $this->source = $this->sailing(48);
         $this->target = $this->sailing(72);
         foreach (['first', 'second'] as $name) {
-            $id = $this->insertAttendee($this->orderId, $this->eventId, $productId, $priceId, $occurrenceId, 'ACTIVE');
-            $this->attendees[$name] = DB::table('attendees')->where('id', $id)->first(['id', 'short_id']);
+            $this->insertAttendee($this->orderId, $productId, $priceId, $occurrenceId);
+            $this->attendees[$name] = DB::table('attendees')->where('order_id', $this->orderId)->orderByDesc('id')->first(['id', 'short_id']);
             DB::table('attendee_ferry_bookings')->insert([
-                'attendee_id' => $id, 'order_id' => $this->orderId, 'ferry_sailing_id' => $this->source,
-                'direction' => 'OUTBOUND', 'backup_sailing_id' => $this->source, 'price_fixed' => true,
+                'event_id' => $this->eventId, 'attendee_id' => $this->attendees[$name]->id, 'order_id' => $this->orderId, 'ferry_sailing_id' => $this->source,
+                'direction' => 'OUTBOUND', 'backup_sailing_id' => $this->source, 'price' => 0, 'price_fixed' => true,
                 'status' => 'RESERVED', 'created_at' => now(), 'updated_at' => now(),
             ]);
         }
@@ -179,7 +177,7 @@ class FerrySelfServiceChangeTest extends TestCase
         $this->assertDatabaseHas('ferry_waitlist_offers', ['ferry_waitlist_entry_id' => $entry, 'status' => 'RELEASED']);
     }
 
-    private function move(int $target, array $names): \Illuminate\Testing\TestResponse
+    private function move(int $target, array $names): TestResponse
     {
         return $this->postJson($this->url, [
             'target_sailing_id' => $target,
