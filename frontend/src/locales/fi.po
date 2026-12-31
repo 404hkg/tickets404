@@ -113,7 +113,7 @@ msgstr "{0} Oletus"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "{0} toimitettu · {1} avattu · {2} klikattu · {3} palautunut"
 
-#: src/components/routes/product-widget/Payment/index.tsx:220
+#: src/components/routes/product-widget/Payment/index.tsx:219
 msgid "{0} due after you place your order"
 msgstr "{0} maksettava tilauksen tekemisen jälkeen"
 
@@ -3648,7 +3648,7 @@ msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Pol
 msgstr "Jatkamalla hyväksyt <0>käyttöehdot</0> ja <1>tietosuojaselosteen</1>."
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:1083
-#: src/components/routes/product-widget/Payment/index.tsx:226
+#: src/components/routes/product-widget/Payment/index.tsx:225
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "Jatkamalla hyväksyt <0>{0}:n käyttöehdot</0>"
 
@@ -4723,6 +4723,14 @@ msgstr "Tyhjennys poistaa kaikki päivämääräkohtaiset ylitykset. Vaikutuksen
 msgid "Click Add Elements, then Embed Code, then Embed HTML, and place it on the page."
 msgstr "Napsauta ”Add Elements”, sitten ”Embed Code” ja sitten ”Embed HTML”, ja sijoita elementti sivulle."
 
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:22
+msgid "Click Place order first to reserve the tickets and ferry seats. Do not transfer money yet — the PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen."
+msgstr "Napsauta ensin Tee tilaus -painiketta varataksesi liput ja lauttapaikat. Älä vielä siirrä rahaa — PayMe / FPS -QR-koodi, maksuviite ja tarkka summa näkyvät heti seuraavassa näkymässä."
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+msgid "Click Place order first to reserve your tickets and ferry seats. Do not transfer money yet — your PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen (and be emailed to you)."
+msgstr "Napsauta ensin Tee tilaus -painiketta varataksesi lippusi ja lauttapaikkasi. Älä vielä siirrä rahaa — PayMe / FPS -QR-koodisi, maksuviitteesi ja tarkka summa näkyvät heti seuraavassa näkymässä (ja lähetetään sinulle sähköpostitse)."
+
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:61
 msgid "Click seats or drag a box around them, then change their band, mark them accessible or remove them."
 msgstr "Napsauta paikkoja tai vedä niiden ympärille laatikko, vaihda sitten niiden hintaryhmä, merkitse ne esteettömiksi tai poista ne."
@@ -4975,7 +4983,7 @@ msgid "Complete Order"
 msgstr "Viimeistele tilaus"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:583
-#: src/components/routes/product-widget/Payment/index.tsx:216
+#: src/components/routes/product-widget/Payment/index.tsx:215
 msgid "Complete Payment"
 msgstr "Suorita maksu"
 
@@ -9589,7 +9597,6 @@ msgstr "FPS-tunnus"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:277
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:528
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:39
 msgid "FPS proxy"
 msgstr "FPS-välityspalvelin"
 
@@ -10440,7 +10447,7 @@ msgstr "Kuinka monta kertaa tätä koodia voi käyttää?"
 msgid "How many?"
 msgstr "Montako?"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:19
 msgid "How PayMe / FPS / Bank transfer works"
 msgstr "Näin PayMe / FPS / pankkisiirto toimii"
 
@@ -14052,7 +14059,6 @@ msgid "Open occurrence"
 msgstr "Avaa ajankohta"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:550
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:49
 msgid "Open PayMe"
 msgstr "Avaa PayMe"
 
@@ -14813,7 +14819,7 @@ msgstr "patrick@acme.com"
 msgid "Paused"
 msgstr "Tauolla"
 
-#: src/components/routes/product-widget/Payment/index.tsx:214
+#: src/components/routes/product-widget/Payment/index.tsx:213
 msgid "Pay"
 msgstr "Maksa"
 
@@ -14842,7 +14848,6 @@ msgid "Pay with FPS"
 msgstr "Maksa FPS:llä"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:543
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:43
 msgid "Pay with PayMe"
 msgstr "Maksa PayMellä"
 
@@ -14876,7 +14881,6 @@ msgid "PayMe PayLink URL"
 msgstr "PayMe PayLink -URL"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:545
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:45
 msgid "PayMe QR code"
 msgstr "PayMe-QR-koodi"
 
@@ -14931,7 +14935,15 @@ msgstr "Maksu epäonnistui"
 msgid "Payment hold duration"
 msgstr "Maksuvarauksen kesto"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:30
+msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order, and we'll email them to you."
+msgstr "Maksuohjeet ja maksettava summa näkyvät heti seuraavassa näkymässä tilauksen tekemisen jälkeen, ja lähetämme ne sinulle sähköpostitse."
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
+msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order."
+msgstr "Maksuohjeet ja maksettava summa näkyvät heti seuraavassa näkymässä tilauksen tekemisen jälkeen."
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:37
 msgid "Payment is due within {holdHours} hours after placing your order. The ticket sale deadline may be earlier."
 msgstr "Maksu tulee suorittaa {holdHours} tunnin kuluessa tilauksen tekemisestä. Lipunmyynnin määräaika voi olla aiemmin."
 
@@ -15334,7 +15346,7 @@ msgstr "Kiinnitä widget yhteen päivämäärään tai anna vierailijoiden valit
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:211
+#: src/components/routes/product-widget/Payment/index.tsx:210
 msgid "Place order"
 msgstr "Tee tilaus"
 
@@ -15342,7 +15354,7 @@ msgstr "Tee tilaus"
 msgid "Place tables"
 msgstr "Sijoita pöytiä"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:25
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
 msgid "Place your order. Your places are held and your tickets are issued, marked as unpaid."
 msgstr "Tee tilauksesi. Paikkasi varataan ja lippusi annetaan maksamattomiksi merkittyinä."
 
@@ -15418,7 +15430,7 @@ msgid "Please check your ticket for the updated time. Your tickets are still val
 msgstr "Tarkista lippusi päivitetyn ajan varalta. Lippusi ovat edelleen voimassa — toimenpiteitä ei tarvita, ellei uusi aika sovi sinulle. Vastaa tähän sähköpostiin, jos sinulla on kysyttävää."
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:480
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:35
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
 msgid "Please complete payment by {0}. Your tickets and ferry seats will be released automatically if payment is not received in time."
 msgstr "Suorita maksu viimeistään {0}. Lippusi ja lauttapaikkasi vapautetaan automaattisesti, jos maksua ei saada ajoissa."
 
@@ -20644,7 +20656,7 @@ msgstr "Tilausta ei maksettu ajoissa, joten paikkasi on vapautettu. Palaa tapaht
 msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
 msgstr "Tilaus merkitään hyvitetyksi. Sinun pitää palauttaa maksu asiakkaalle itse."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:31
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:32
 msgid "The organizer confirms your order once your payment arrives."
 msgstr "Järjestäjä vahvistaa tilauksesi, kun maksusi on saapunut."
 
@@ -24270,14 +24282,6 @@ msgstr "Aloittamiseen tarvitaan vähintään yksi tuote. Tuote voi olla maksuton
 #: src/components/routes/settings/Billing/index.tsx:178
 msgid "You'll pay securely with Stripe. Cancel anytime."
 msgstr "Maksat turvallisesti Stripen kautta. Voit perua milloin tahansa."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
-msgid "You'll see how to pay and the amount due on the next screen, and we'll email them to you."
-msgstr "Näet seuraavalla näytöllä, miten maksat ja paljonko maksettavaa on, ja lähetämme tiedot myös sähköpostilla."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:28
-msgid "You'll see how to pay and the amount due on the next screen."
-msgstr "Näet seuraavalla näytöllä, miten maksat ja paljonko maksettavaa on."
 
 #: src/components/modals/CreateEventModal/index.tsx:374
 msgid "You'll set the dates and schedule after the event is created."
