@@ -144,7 +144,8 @@ class FerryCheckoutTest extends TestCase
         $this->assertSame('CONFIRMED', DB::table('event_ferry_sailings')->where('id', $this->sailingId)->value('confirmation_status'));
         $this->assertSame($this->sailingId, (int) $booking->ferry_sailing_id);
         $this->assertNull($booking->provisional_sailing_id);
-        $this->assertSame(2, app(FerryCheckoutService::class)->requirements($this->eventId)['sailings']['OUTBOUND'][0]['min_passengers']);
+        $sailings = app(FerryCheckoutService::class)->requirements($this->eventId)['sailings']['OUTBOUND'];
+        $this->assertSame(1, collect($sailings)->firstWhere('id', $this->sailingId)['min_passengers']);
     }
 
     public function test_sailing_with_provisional_opt_ins_cannot_be_deleted(): void
@@ -327,10 +328,12 @@ class FerryCheckoutTest extends TestCase
     {
         Carbon::setTestNow(Carbon::parse('2030-01-01 10:00:00', 'UTC'));
         try {
+            DB::table('orders')->where('id', $this->orderId)->update(['reserved_until' => now()->addHours(3)]);
             DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update([
                 'min_passengers' => 1,
                 'confirmation_deadline_at' => now()->addHour(),
                 'confirmation_status' => 'PROVISIONAL',
+                'departs_at' => now()->addDays(3),
             ]);
             $backupId = $this->createSailing(capacity: 3);
             $this->saveRequirements(['OUTBOUND' => $this->sailingId], backups: ['OUTBOUND' => $backupId]);
@@ -366,6 +369,7 @@ class FerryCheckoutTest extends TestCase
                 'min_passengers' => 2,
                 'confirmation_deadline_at' => now()->addDay(),
                 'refund_window_hours' => 48,
+                'departs_at' => now()->addDays(10),
             ]);
             $backupId = $this->createSailing(capacity: 3);
             DB::table('event_ferry_sailings')->where('id', $backupId)->update(['departs_at' => now()->addDays(10)]);
