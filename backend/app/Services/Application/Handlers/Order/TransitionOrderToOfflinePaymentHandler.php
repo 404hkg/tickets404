@@ -27,6 +27,7 @@ use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
 use HiEvents\Services\Domain\Order\OfflinePaymentDeadlineService;
 use HiEvents\Services\Domain\Order\OrderPaymentMethodPricingService;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
+use HiEvents\Services\Domain\Order\RefundPolicyAcknowledgementService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
 use HiEvents\Services\Infrastructure\DomainEvents\Enums\DomainEventType;
@@ -50,6 +51,7 @@ class TransitionOrderToOfflinePaymentHandler
         private readonly OfflinePaymentDeadlineService $offlinePaymentDeadlineService,
         private readonly OrderPaymentMethodPricingService $pricingService,
         private readonly FerryPaymentIntentCancellationService $paymentIntentCancellationService,
+        private readonly RefundPolicyAcknowledgementService $refundPolicyAcknowledgementService,
     ) {}
 
     public function handle(TransitionOrderToOfflinePaymentPublicDTO $dto): OrderDomainObject
@@ -68,7 +70,7 @@ class TransitionOrderToOfflinePaymentHandler
                 ))
                 ->findByShortId($dto->orderShortId);
 
-            if ($order === null) {
+            if ($order === null || ($dto->eventId !== null && $order->getEventId() !== $dto->eventId)) {
                 throw new ResourceConflictException(__('Order not found'));
             }
 
@@ -86,6 +88,7 @@ class TransitionOrderToOfflinePaymentHandler
             ]);
 
             $this->validateOfflinePayment($order, $eventSettings);
+            $this->refundPolicyAcknowledgementService->accept($order, $dto->refundPolicyAcknowledged);
 
             $this->occurrenceStatusValidator->assertOrderOccurrencesArePurchasable($order);
 

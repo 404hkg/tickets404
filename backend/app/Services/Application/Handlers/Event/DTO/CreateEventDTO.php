@@ -31,6 +31,8 @@ class CreateEventDTO extends BaseDTO
         public readonly ?EventLocationData $event_location = null,
         public readonly ?string $status = EventStatus::DRAFT->name,
         public readonly ?EventType $type = EventType::SINGLE,
+        public readonly ?string $refund_policy = null,
+        public readonly bool $require_refund_policy_acknowledgement = false,
 
         public ?UpdateEventSettingsDTO $event_settings = null
     ) {}

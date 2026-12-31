@@ -40,9 +40,10 @@ const buildReturnUrl = (eventId: string, orderShortId: string, sessionId: string
     return sessionId ? `${fallback}?session_identifier=${sessionId}` : fallback;
 };
 
-export default function StripeCheckoutForm({setSubmitHandler, clientSecret}: {
+export default function StripeCheckoutForm({setSubmitHandler, clientSecret, refundPolicyAcknowledged}: {
     setSubmitHandler: (submitHandler: () => () => Promise<void>) => void;
     clientSecret: string;
+    refundPolicyAcknowledged: boolean;
 }) {
     const {eventId, orderShortId} = useParams();
     const stripe = useStripe();
@@ -63,7 +64,7 @@ export default function StripeCheckoutForm({setSubmitHandler, clientSecret}: {
         setMessage('');
         setCanEditFerries(false);
         try {
-            const intent = await orderClientPublic.createStripePaymentIntent(Number(eventId), String(orderShortId));
+            const intent = await orderClientPublic.createStripePaymentIntent(Number(eventId), String(orderShortId), refundPolicyAcknowledged);
             if (intent.client_secret !== clientSecret) {
                 setMessage(t`Something went wrong. Please try again.`);
                 return;
@@ -139,7 +140,7 @@ export default function StripeCheckoutForm({setSubmitHandler, clientSecret}: {
             setSubmitHandler(() => handleSubmit);
         }
 
-    }, [setSubmitHandler, stripe, elements, clientSecret, eventId, orderShortId, order?.is_payment_link_payer]);
+    }, [setSubmitHandler, stripe, elements, clientSecret, eventId, orderShortId, order?.is_payment_link_payer, refundPolicyAcknowledged]);
 
     if (!isOrderFetched || !order?.payment_status) {
         return (

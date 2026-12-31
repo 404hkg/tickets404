@@ -127,6 +127,7 @@ class Event extends BaseModel
         return [
             EventDomainObjectAbstract::ATTRIBUTES => 'array',
             EventDomainObjectAbstract::RECURRENCE_RULE => 'array',
+            'require_refund_policy_acknowledgement' => 'boolean',
         ];
     }
 }

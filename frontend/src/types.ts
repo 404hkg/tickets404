@@ -1031,6 +1031,8 @@ export interface Event extends EventBase {
     description_preview?: string;
     lifecycle_status?: EventLifecycleStatus;
     settings?: EventSettings;
+    refund_policy?: string | null;
+    require_refund_policy_acknowledgement?: boolean;
     products?: Product[];
     product_categories?: ProductCategory[];
     images?: Image[];

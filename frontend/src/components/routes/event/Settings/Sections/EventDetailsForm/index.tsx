@@ -1,5 +1,5 @@
 import {t} from "@lingui/macro";
-import {Button, Select, TextInput} from "@mantine/core";
+import {Button, Select, Switch, Textarea, TextInput} from "@mantine/core";
 import {IconCalendarRepeat} from "@tabler/icons-react";
 import {useForm} from "@mantine/form";
 import {NavLink, useParams} from "react-router";
@@ -19,11 +19,14 @@ import {timezones} from "../../../../../../../data/timezones.ts";
 import {HeadingWithDescription} from "../../../../../common/Card/CardHeading";
 import {getEventCategories} from "../../../../../../constants/eventCategories.ts";
 import {DateTimeField} from "../../../../../common/DateTimeField";
+import {WriteAccess} from "../../../../../common/WriteAccess";
+import {useAccess} from "../../../../../../hooks/useAccess.ts";
 
 export const EventDetailsForm = () => {
     const {eventId} = useParams();
     const eventQuery = useGetEvent(eventId);
     const updateMutation = useUpdateEvent();
+    const {can, isLoaded} = useAccess();
     const isRecurring = eventQuery.data?.type === EventType.RECURRING;
     const form = useForm({
         initialValues: {
@@ -34,6 +37,8 @@ export const EventDetailsForm = () => {
             timezone: '',
             currency: '',
             category: '',
+            refund_policy: '',
+            require_refund_policy_acknowledgement: false,
         }
     });
     const formErrorHandle = useFormErrorResponseHandler();
@@ -48,13 +53,15 @@ export const EventDetailsForm = () => {
                 timezone: eventQuery.data.timezone,
                 currency: eventQuery.data.currency,
                 category: eventQuery.data.category,
+                refund_policy: eventQuery.data.refund_policy ?? '',
+                require_refund_policy_acknowledgement: eventQuery.data.require_refund_policy_acknowledgement ?? false,
             });
         }
     }, [eventQuery.isFetched]);
 
     const handleSubmit = (values: Partial<Event>) => {
         updateMutation.mutate({
-            eventData: values,
+            eventData: {...values, refund_policy: values.refund_policy?.trim() || null},
             eventId: eventId,
         }, {
             onSuccess: () => {
@@ -65,6 +72,26 @@ export const EventDetailsForm = () => {
             }
         });
     }
+
+    const refundPolicyFields = (disabled: boolean) => (
+        <>
+            <Textarea
+                label={t`Refund policy`}
+                description={t`Shown to customers before they complete their order.`}
+                autosize
+                minRows={3}
+                {...form.getInputProps('refund_policy')}
+                disabled={disabled}
+            />
+            <Switch
+                mt="md"
+                label={t`Require customers to acknowledge the refund policy`}
+                description={t`Customers must acknowledge the policy before completing their order.`}
+                {...form.getInputProps('require_refund_policy_acknowledgement', {type: 'checkbox'})}
+                disabled={disabled}
+            />
+        </>
+    );
 
     return (
         <Card>
@@ -101,6 +128,10 @@ export const EventDetailsForm = () => {
                         onChange={(value) => form.setFieldValue('description', value)}
                         error={form.errors?.description as string}
                     />
+
+                    {isLoaded && (can('EDIT')
+                        ? <WriteAccess>{refundPolicyFields(false)}</WriteAccess>
+                        : refundPolicyFields(true))}
 
                     {isRecurring ? (
                         <Callout variant="info" title={t`Dates are managed per occurrence`}>

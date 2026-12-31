@@ -18474,6 +18474,20 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "refund_policy_acknowledged": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "",
@@ -18523,27 +18537,7 @@
             }
           },
           "422": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "items": {}
-                    }
-                  },
-                  "required": [
-                    "message",
-                    "errors"
-                  ]
-                }
-              }
-            }
+            "$ref": "#/components/responses/ValidationException"
           },
           "404": {
             "description": "The requested resource was not found.",
@@ -19654,6 +19648,20 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "refund_policy_acknowledged": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "`OrderResourcePublic`",
@@ -19695,6 +19703,9 @@
                 }
               }
             }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
           },
           "404": {
             "description": "The requested resource was not found.",
@@ -33121,6 +33132,9 @@
           "individual_attendee_details": {
             "type": "boolean"
           },
+          "refund_policy_acknowledged": {
+            "type": "boolean"
+          },
           "products": {
             "type": "array",
             "items": {
@@ -33433,6 +33447,16 @@
             "minLength": 1,
             "maxLength": 50000
           },
+          "refund_policy": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 50000
+          },
+          "require_refund_policy_acknowledgement": {
+            "type": "boolean"
+          },
           "start_date": {
             "type": "string",
             "format": "date-time"
@@ -33648,7 +33672,6 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "description": "todo - Revisit the 50k character limit",
                   "minLength": 1,
                   "maxLength": 50
                 },
@@ -34055,6 +34078,16 @@
             ],
             "minLength": 1,
             "maxLength": 50000
+          },
+          "refund_policy": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 50000
+          },
+          "require_refund_policy_acknowledgement": {
+            "type": "boolean"
           },
           "start_date": {
             "type": "string",
@@ -34745,6 +34778,15 @@
               "null"
             ]
           },
+          "refund_policy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "require_refund_policy_acknowledgement": {
+            "type": "boolean"
+          },
           "start_date": {
             "type": [
               "string",
@@ -34928,6 +34970,8 @@
           "title",
           "category",
           "description",
+          "refund_policy",
+          "require_refund_policy_acknowledgement",
           "start_date",
           "end_date",
           "next_occurrence_start_date",
@@ -34960,6 +35004,15 @@
               "string",
               "null"
             ]
+          },
+          "refund_policy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "require_refund_policy_acknowledgement": {
+            "type": "boolean"
           },
           "description_preview": {
             "type": "string"
@@ -35119,6 +35172,8 @@
           "title",
           "category",
           "description",
+          "refund_policy",
+          "require_refund_policy_acknowledgement",
           "description_preview",
           "start_date",
           "end_date",
@@ -37746,6 +37801,12 @@
           "created_at": {
             "type": "string"
           },
+          "refund_policy_acknowledged_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "public_id": {
             "type": "string"
           },
@@ -37976,6 +38037,7 @@
           "last_name",
           "email",
           "created_at",
+          "refund_policy_acknowledged_at",
           "public_id",
           "is_partially_refunded",
           "is_fully_refunded",
@@ -41905,6 +41967,16 @@
             "minLength": 1,
             "maxLength": 50000
           },
+          "refund_policy": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 50000
+          },
+          "require_refund_policy_acknowledgement": {
+            "type": "boolean"
+          },
           "start_date": {
             "type": "string",
             "format": "date-time"
@@ -42117,7 +42189,6 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "description": "todo - Revisit the 50k character limit",
                   "minLength": 1,
                   "maxLength": 50
                 },

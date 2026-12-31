@@ -128,6 +128,59 @@ class OrderPaymentLinkTest extends TestCase
             ->assertJsonPath('data.fps_qr_payload', $payload);
     }
 
+    public function test_refund_policy_is_public_and_required_for_payment_link_payer_offline(): void
+    {
+        Event::fake();
+        Mail::fake();
+        $this->app->instance(DomainEventDispatcherService::class, Mockery::mock(DomainEventDispatcherService::class)->shouldIgnoreMissing());
+        DB::table('events')->where('id', $this->eventId)->update([
+            'refund_policy' => "Refunds\nwithin 7 days",
+            'require_refund_policy_acknowledgement' => true,
+            'status' => 'LIVE',
+        ]);
+        DB::table('orders')->where('id', $this->orderId)->update(['payment_link_created_at' => now()->startOfSecond()]);
+
+        $this->getJson("/public/events/{$this->eventId}")->assertOk()
+            ->assertJsonPath('data.refund_policy', "Refunds\nwithin 7 days")
+            ->assertJsonPath('data.require_refund_policy_acknowledgement', true);
+
+        $url = $this->orderUrl().'/await-offline-payment?session_identifier='.$this->token();
+        $this->postJson($url)->assertUnprocessable()->assertJsonValidationErrors('refund_policy_acknowledged');
+        $this->postJson($url, ['refund_policy_acknowledged' => false])->assertUnprocessable();
+        $this->assertNull(DB::table('orders')->where('id', $this->orderId)->value('refund_policy_acknowledged_at'));
+        $this->postJson($url, ['refund_policy_acknowledged' => true])->assertOk();
+        $this->assertNotNull(DB::table('orders')->where('id', $this->orderId)->value('refund_policy_acknowledged_at'));
+    }
+
+    public function test_empty_refund_policy_does_not_block_offline_checkout(): void
+    {
+        Event::fake();
+        Mail::fake();
+        $this->app->instance(DomainEventDispatcherService::class, Mockery::mock(DomainEventDispatcherService::class)->shouldIgnoreMissing());
+        DB::table('events')->where('id', $this->eventId)->update([
+            'refund_policy' => " \n ",
+            'require_refund_policy_acknowledgement' => true,
+        ]);
+
+        $this->postAsOwner($this->orderUrl().'/await-offline-payment')->assertOk();
+        $this->assertNull(DB::table('orders')->where('id', $this->orderId)->value('refund_policy_acknowledged_at'));
+    }
+
+    public function test_stripe_requires_acknowledgement_before_creating_an_intent_for_payment_link_payer(): void
+    {
+        DB::table('events')->where('id', $this->eventId)->update([
+            'refund_policy' => 'No refunds',
+            'require_refund_policy_acknowledgement' => true,
+        ]);
+        DB::table('orders')->where('id', $this->orderId)->update(['payment_link_created_at' => now()->startOfSecond()]);
+        $url = $this->orderUrl().'/stripe/payment_intent?session_identifier='.$this->token();
+
+        $this->postJson($url)->assertUnprocessable()->assertJsonValidationErrors('refund_policy_acknowledged');
+        $this->postJson($url, ['refund_policy_acknowledged' => false])->assertUnprocessable()->assertJsonValidationErrors('refund_policy_acknowledged');
+        $this->assertNull(DB::table('orders')->where('id', $this->orderId)->value('refund_policy_acknowledged_at'));
+        $this->assertSame(0, DB::table('stripe_payments')->where('order_id', $this->orderId)->count());
+    }
+
     public function test_the_buyer_can_create_a_payment_link_that_holds_their_places(): void
     {
         Mail::fake();
