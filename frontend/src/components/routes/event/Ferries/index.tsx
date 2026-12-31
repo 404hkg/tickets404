@@ -97,6 +97,8 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
             confirmation_deadline_at: sailing?.confirmation_deadline_at ? dayjs(sailing.confirmation_deadline_at).tz(timezone).format().slice(0, 16) : "",
             include_processing_fee_on_refund: sailing?.include_processing_fee_on_refund ?? true,
             refund_window_hours: sailing?.refund_window_hours ?? null as number | null,
+            change_cutoff_hours: sailing?.change_cutoff_hours ?? null as number | null,
+            manifest_locked: sailing?.manifest_locked ?? false,
             description: sailing?.description ?? "",
             price: Number(sailing?.price ?? 0),
             is_hidden: sailing?.is_hidden ?? false,
@@ -112,6 +114,7 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
             min_passengers: (value, values) => value == null || (Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= Number(values.capacity)) ? null : t`Minimum passengers must be between 1 and capacity`,
             confirmation_deadline_at: (value, values) => values.min_passengers == null || value ? null : t`Enter a confirmation deadline`,
             refund_window_hours: value => value == null || (Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= 720) ? null : t`Refund window must be between 1 and 720 hours`,
+            change_cutoff_hours: value => value == null || String(value).trim() === "" || (Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= 720) ? null : t`Change cutoff must be between 0 and 720 hours`,
             price: value => !canEditPrice || (String(value).trim() !== "" && Number(value) >= 0) ? null : t`Enter a valid price`,
             sort_order: value => Number.isInteger(Number(value)) && Number(value) >= 0 ? null : t`Enter a valid sort order`,
         },
@@ -147,6 +150,7 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
                             confirmation_deadline_at: values.confirmation_deadline_at ? timeInZone(values.confirmation_deadline_at) : null,
                             include_processing_fee_on_refund: values.include_processing_fee_on_refund,
                             refund_window_hours: values.refund_window_hours == null ? null : Number(values.refund_window_hours),
+                            change_cutoff_hours: values.change_cutoff_hours == null || String(values.change_cutoff_hours).trim() === "" ? null : Number(values.change_cutoff_hours),
                             ...(canEditPrice ? {price: Number(price)} : {}),
                             sort_order: Number(values.sort_order),
                         },
@@ -167,6 +171,8 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
                 <TextInput label={t`Boat name`} {...form.getInputProps("boat_name")}/>
                 <NumberInput label={t`Capacity`} required min={1} max={500} allowDecimal={false} {...form.getInputProps("capacity")}/>
                 <NumberInput label={t`Staff hold`} required min={0} max={Number(form.values.capacity)} allowDecimal={false} {...form.getInputProps("staff_hold")}/>
+                <NumberInput label={t`Change cutoff override in hours`} description={t`Leave blank to use the event default.`} min={0} max={720} allowDecimal={false} {...form.getInputProps("change_cutoff_hours")}/>
+                <Checkbox label={t`Lock manifest for buyer changes`} {...form.getInputProps("manifest_locked", {type: "checkbox"})}/>
                 <NumberInput label={t`Minimum paid passengers`} min={1} max={Number(form.values.capacity)} allowDecimal={false} {...form.getInputProps("min_passengers")}/>
                 {form.values.min_passengers != null && <>
                     <TextInput type="datetime-local" label={t`Decision deadline`} description={timezone} required {...form.getInputProps("confirmation_deadline_at")}/>
@@ -242,6 +248,7 @@ function FerryContent() {
     const [bookingsSailing, setBookingsSailing] = useState<FerrySailing | null>(null);
     const [waitlistSailing, setWaitlistSailing] = useState<FerrySailing | null>(null);
     const [refundWindowValue, setRefundWindowValue] = useState<number | string>("");
+    const [changeCutoffValue, setChangeCutoffValue] = useState<number | string>("");
     const piers = [...(actions.piers.data ?? [])].sort((a, b) => a.sort_order - b.sort_order);
     const pierById = new Map(piers.map(pier => [pier.id, pier]));
 
@@ -275,6 +282,19 @@ function FerryContent() {
                             onError: () => showError(t`Could not save the refund window.`),
                         });
                     }}>{t`Save refund window`}</Button></WriteAccess>
+                </Group>
+                <Group align="end">
+                    <NumberInput label={t`Default change cutoff in hours`} min={0} max={720} allowDecimal={false}
+                        value={changeCutoffValue === "" ? actions.refundWindow.data?.ferry_change_cutoff_hours ?? 2 : changeCutoffValue}
+                        onChange={setChangeCutoffValue}/>
+                    <WriteAccess><Button disabled={!actions.refundWindow.isSuccess} loading={actions.saveChangeCutoff.isPending} onClick={() => {
+                        const hours = Number(changeCutoffValue === "" ? actions.refundWindow.data?.ferry_change_cutoff_hours ?? 2 : changeCutoffValue);
+                        if (!Number.isInteger(hours) || hours < 0 || hours > 720) return;
+                        actions.saveChangeCutoff.mutate(hours, {
+                            onSuccess: () => {setChangeCutoffValue(""); showSuccess(t`Change cutoff saved`);},
+                            onError: () => showError(t`Could not save the change cutoff.`),
+                        });
+                    }}>{t`Save change cutoff`}</Button></WriteAccess>
                 </Group>
                 <Group justify="space-between">
                     <Title order={2}>{t`Piers`}</Title>

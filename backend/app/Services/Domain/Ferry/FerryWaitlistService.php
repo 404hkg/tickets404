@@ -263,6 +263,10 @@ class FerryWaitlistService
                 return ['status' => 'UNAVAILABLE', 'message' => __('This ferry sailing has already departed. Please choose a later sailing.')];
             }
 
+            if (FerryDeparture::isClosedToChanges($sailing, $this->event($eventId))) {
+                return ['status' => 'UNAVAILABLE', 'message' => __('This sailing is no longer available.')];
+            }
+
             if ($offer->status !== 'OFFERED' && $offer->status !== 'EXPIRED') {
                 return ['status' => 'UNAVAILABLE', 'message' => __('This ferry offer is no longer available.')];
             }
@@ -287,7 +291,8 @@ class FerryWaitlistService
 
             $sourceSailingIds = $attendees->pluck('ferry_sailing_id')->map(fn ($id) => (int) $id)->unique()->all();
             $this->lockSailings((int) $entry->event_id, [...$sourceSailingIds, (int) $sailing->id]);
-            if ($this->availableSeatsLocked((int) $entry->event_id, $sailing, (int) $offer->id) < $attendees->count()) {
+            if ($this->isLeavingBlocked((int) $entry->event_id, $sourceSailingIds, $sailing)
+                || $this->availableSeatsLocked((int) $entry->event_id, $sailing, (int) $offer->id) < $attendees->count()) {
                 return ['status' => 'UNAVAILABLE', 'message' => __('This sailing is no longer available.')];
             }
 
@@ -363,6 +368,81 @@ class FerryWaitlistService
             'expires_at' => Carbon::parse($offer->expires_at)->setTimezone($event->timezone ?: 'UTC')->isoFormat('MMMM D, YYYY [at] h:mm A z'),
             'claim_url' => Url::getApiUrl("public/events/{$entry->event_id}/ferry/waitlist/{$token}/confirm"),
         ];
+    }
+
+    /**
+     * @return int[] sailings whose held seats may have been freed
+     */
+    public function releaseEntriesForMovedAttendees(
+        int $eventId,
+        int $orderId,
+        string $direction,
+        int $targetSailingId,
+        array $attendeeIds,
+    ): array {
+        $affectedSailingIds = [];
+        $entries = DB::table('ferry_waitlist_entries')
+            ->join('event_ferry_sailings', 'event_ferry_sailings.id', '=', 'ferry_waitlist_entries.ferry_sailing_id')
+            ->where('ferry_waitlist_entries.event_id', $eventId)
+            ->where('ferry_waitlist_entries.order_id', $orderId)
+            ->where('event_ferry_sailings.direction', $direction)
+            ->whereNull('event_ferry_sailings.deleted_at')
+            ->whereIn('ferry_waitlist_entries.status', ['WAITING', 'OFFERED', 'EXPIRED_KEPT_FIRST', 'PAUSED'])
+            ->orderBy('ferry_waitlist_entries.id')
+            ->lockForUpdate()
+            ->get(['ferry_waitlist_entries.*']);
+
+        foreach ($entries as $entry) {
+            $entryAttendeeIds = array_map('intval', json_decode($entry->attendee_ids, true) ?? []);
+            $remainingIds = array_values(array_diff($entryAttendeeIds, $attendeeIds));
+            if (count($remainingIds) === count($entryAttendeeIds)) {
+                continue;
+            }
+            $affectedSailingIds[] = (int) $entry->ferry_sailing_id;
+
+            if ($entry->preference === 'WHOLE_GROUP' || $remainingIds === []) {
+                $this->closeCurrentOffers((int) $entry->id, 'RELEASED');
+                DB::table('ferry_waitlist_entries')->where('id', $entry->id)->update([
+                    'status' => 'LEFT',
+                    'updated_at' => now(),
+                ]);
+
+                continue;
+            }
+
+            $status = $entry->status;
+            $offers = DB::table('ferry_waitlist_offers')
+                ->where('ferry_waitlist_entry_id', $entry->id)
+                ->where('status', 'OFFERED')
+                ->lockForUpdate()
+                ->get();
+            foreach ($offers as $offer) {
+                $offeredIds = array_map('intval', json_decode($offer->attendee_ids, true) ?? []);
+                $remainingOfferedIds = array_values(array_diff($offeredIds, $attendeeIds));
+                $movedOfferedCount = count($offeredIds) - count($remainingOfferedIds);
+                $heldSeats = (int) $offer->held_seats;
+                if ((int) $entry->ferry_sailing_id === $targetSailingId) {
+                    $heldSeats = max(0, $heldSeats - $movedOfferedCount);
+                }
+                $heldSeats = min($heldSeats, count($remainingOfferedIds));
+                if ($heldSeats === 0) {
+                    $status = 'WAITING';
+                }
+                DB::table('ferry_waitlist_offers')->where('id', $offer->id)->update([
+                    'attendee_ids' => json_encode($remainingOfferedIds),
+                    'held_seats' => $heldSeats,
+                    'status' => $heldSeats === 0 ? 'RELEASED' : 'OFFERED',
+                    'updated_at' => now(),
+                ]);
+            }
+            DB::table('ferry_waitlist_entries')->where('id', $entry->id)->update([
+                'attendee_ids' => json_encode($remainingIds),
+                'status' => $status,
+                'updated_at' => now(),
+            ]);
+        }
+
+        return array_values(array_unique($affectedSailingIds));
     }
 
     public function availableSeats(int $eventId, int $sailingId, ?int $excludeOfferId = null): int
@@ -563,7 +643,9 @@ class FerryWaitlistService
 
     private function offerAvailableSeatsLocked(int $eventId, object $sailing, array $skipEntryIds = []): void
     {
-        if ($this->hasDeparted($eventId, $sailing)) {
+        $event = $this->event($eventId);
+        if (FerryDeparture::isClosedToChanges($sailing, $event)
+            || FerryDeparture::departsWithin($sailing, $event->timezone ?: 'UTC', FerryDeparture::WAITLIST_FREEZE_HOURS)) {
             return;
         }
 
@@ -751,7 +833,8 @@ class FerryWaitlistService
                 ->unique()
                 ->all();
             $this->lockSailings((int) $entry->event_id, [...$sourceSailingIds, (int) $sailing->id]);
-            if ($selectedIds === [] || $this->availableSeatsLocked(
+            if ($selectedIds === [] || $this->isLeavingBlocked((int) $entry->event_id, $sourceSailingIds, $sailing)
+                || $this->availableSeatsLocked(
                 (int) $entry->event_id,
                 $sailing,
                 (int) $offer->id,
@@ -837,6 +920,24 @@ class FerryWaitlistService
                 ->doesntExist()) {
             abort(404);
         }
+    }
+
+    private function event(int $eventId): object
+    {
+        return DB::table('events')->where('id', $eventId)->first() ?? abort(404);
+    }
+
+    private function isLeavingBlocked(int $eventId, array $sourceSailingIds, object $target): bool
+    {
+        $event = $this->event($eventId);
+
+        return DB::table('event_ferry_sailings')
+            ->where('event_id', $eventId)
+            ->whereIn('id', $sourceSailingIds)
+            ->get()
+            ->contains(fn (object $source) => FerryDeparture::isInsideChangeCutoff($source, $event)
+                ? $target->departs_at <= $source->departs_at
+                : filter_var($source->manifest_locked, FILTER_VALIDATE_BOOLEAN));
     }
 
     private function hasDeparted(int $eventId, object $sailing): bool

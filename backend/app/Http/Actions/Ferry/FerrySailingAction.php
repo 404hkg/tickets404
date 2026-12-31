@@ -88,16 +88,17 @@ class FerrySailingAction extends BaseAction
     {
         $this->isActionAuthorized($eventId, EventDomainObject::class);
 
-        return $this->jsonResponse(['refund_window_hours' => $this->service->refundWindow($eventId)]);
+        return $this->jsonResponse([
+            'refund_window_hours' => $this->service->refundWindow($eventId),
+            'ferry_change_cutoff_hours' => $this->service->changeCutoff($eventId),
+        ]);
     }
 
     public function updateRefundWindow(int $eventId, Request $request): JsonResponse
     {
         $this->isActionAuthorized($eventId, EventDomainObject::class);
 
-        return $this->jsonResponse([
-            'refund_window_hours' => $this->service->saveRefundWindow($eventId, $request->all()),
-        ]);
+        return $this->jsonResponse($this->service->saveRefundWindow($eventId, $request->all()));
     }
 
     private function redact(array $sailing): array

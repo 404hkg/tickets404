@@ -1,6 +1,6 @@
 import {t} from "@lingui/macro";
 import {NavLink, useParams} from "react-router";
-import {Badge, Button, Group, Radio, Select, SimpleGrid, Stack, Text, TextInput} from "@mantine/core";
+import {Alert, Badge, Button, Checkbox, Group, Radio, Select, SimpleGrid, Stack, Text, TextInput} from "@mantine/core";
 import {
     IconCalendar,
     IconCalendarEvent,
@@ -13,20 +13,23 @@ import {
 } from "@tabler/icons-react";
 import {useForm} from "@mantine/form";
 import {useState} from "react";
-import {useMutation, useQuery} from "@tanstack/react-query";
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {AxiosError} from "axios";
 
-import {useGetOrdersByLookupToken} from "../../../queries/useGetOrdersByLookupToken.ts";
+import {GET_ORDERS_BY_LOOKUP_TOKEN_QUERY_KEY, useGetOrdersByLookupToken} from "../../../queries/useGetOrdersByLookupToken.ts";
 import {useSendTicketLookupEmail} from "../../../mutations/useSendTicketLookupEmail.ts";
 import {CheckoutSailing, FerryDirection, orderClientPublic} from "../../../api/order.client.ts";
 import {dateToBrowserTz, prettyDate} from "../../../utilites/dates.ts";
 import {resolveEventLocation} from "../../../utilites/effectiveLocation.ts";
 import {formatAddress} from "../../../utilites/addressUtilities.ts";
 import {showError, showSuccess} from "../../../utilites/notifications.tsx";
+import {ticketLookupClient} from "../../../api/ticket-lookup.client.ts";
 
 import {Card} from "../../common/Card";
 import {LoadingMask} from "../../common/LoadingMask";
 import {PoweredByFooter} from "../../common/PoweredByFooter";
 import {EventDateRange} from "../../common/EventDateRange";
+import {Modal, ModalFooter} from "../../common/Modal";
 import {CheckoutContent} from "../../layouts/Checkout/CheckoutContent";
 
 import {Event, LocationType, Order} from "../../../types.ts";
@@ -37,6 +40,101 @@ const OrderStatusBadge = () => (
         {t`Completed`}
     </Badge>
 );
+
+const FerryChangeControls = ({order, event, token}: {order: Order; event: Event; token: string}) => {
+    const [opened, setOpened] = useState(false);
+    const [direction, setDirection] = useState<FerryDirection>('OUTBOUND');
+    const [selected, setSelected] = useState<string[]>([]);
+    const [target, setTarget] = useState<string | null>(null);
+    const [acknowledged, setAcknowledged] = useState(false);
+    const queryClient = useQueryClient();
+    const sailings = useQuery({
+        queryKey: ['ferry-changes', token, order.short_id],
+        queryFn: () => ticketLookupClient.ferryChanges(token, order.short_id),
+        enabled: opened,
+        refetchInterval: opened ? 15000 : false,
+        staleTime: 0,
+    });
+    const change = useMutation({
+        mutationFn: () => ticketLookupClient.changeFerry(token, order.short_id, Number(target), selected),
+        onSuccess: () => {
+            setOpened(false);
+            setSelected([]);
+            setTarget(null);
+            setAcknowledged(false);
+            queryClient.invalidateQueries({queryKey: [GET_ORDERS_BY_LOOKUP_TOKEN_QUERY_KEY, token]});
+            queryClient.invalidateQueries({queryKey: ['ferry-changes', token, order.short_id]});
+            showSuccess(t`Your ferry booking has been updated.`);
+        },
+        onError: (error: AxiosError<{message?: string; errors?: Record<string, string[]>}>) => {
+            const data = error.response?.data;
+            showError(Object.values(data?.errors ?? {}).flat()[0] ?? data?.message ?? t`Something went wrong. Please try again.`);
+            sailings.refetch();
+        },
+    });
+
+    if (!order.has_ferry_bookings) return null;
+
+    const attendees = sailings.data?.attendees[direction] ?? [];
+    const missed = attendees.some(attendee => selected.includes(attendee.short_id) &&
+        new Date(attendee.current_sailing.departs_at).getTime() <= Date.now());
+    const closesWholeGroup = selected.some(id => sailings.data?.whole_group_waitlist_attendee_ids[direction].includes(id));
+    const options = (sailings.data?.sailings[direction] ?? []).map(sailing => {
+        const remainingSeats = sailing.remaining_seats;
+        const status = sailing.online_status === 'FULL' ? t`Full`
+            : sailing.online_status === 'CLOSED' ? t`Locked / Boarding closed`
+                : t`${remainingSeats} seats available`;
+        return {
+            value: String(sailing.id),
+            label: `${prettyDate(sailing.departs_at, event.timezone, true)} · ${sailing.departure_pier.name} · ${status}`,
+            disabled: sailing.online_status !== 'AVAILABLE' || sailing.remaining_seats < selected.length ||
+                attendees.some(attendee => selected.includes(attendee.short_id) && !attendee.eligible_sailing_ids.includes(sailing.id)),
+        };
+    });
+    const targetOption = options.find(option => option.value === target);
+
+    return <>
+        <Button mt="md" variant="default" onClick={() => setOpened(true)}>{t`Change ferry sailing`}</Button>
+        <Modal opened={opened} onClose={() => setOpened(false)} heading={t`Change ferry sailing`}>
+            <Stack>
+                <Select label={t`Direction`} value={direction} data={[
+                    {value: 'OUTBOUND', label: t`Getting there`},
+                    {value: 'RETURN', label: t`Getting back`},
+                ]} onChange={value => {
+                    if (!value) return;
+                    setDirection(value as FerryDirection);
+                    setSelected([]);
+                    setTarget(null);
+                    setAcknowledged(false);
+                }}/>
+                <Text fw={500}>{t`Select attendees`}</Text>
+                {attendees.map(attendee => <Checkbox key={attendee.short_id}
+                    label={`${attendee.first_name} ${attendee.last_name}`}
+                    checked={selected.includes(attendee.short_id)}
+                    onChange={event => {
+                        const checked = event.currentTarget.checked;
+                        setSelected(current => checked
+                            ? [...current, attendee.short_id]
+                            : current.filter(id => id !== attendee.short_id));
+                        setAcknowledged(false);
+                    }}/>)}
+                {missed && <Alert color="orange">{t`Your sailing has departed. Full sailings cannot be boarded; choose a future sailing with vacant seats.`}</Alert>}
+                {closesWholeGroup && <>
+                    <Alert color="orange">{t`If these guests share a whole-group waitlist with other guests, that waitlist and any active offer will be cancelled.`}</Alert>
+                    <Checkbox label={t`I understand`} checked={acknowledged} onChange={event => setAcknowledged(event.currentTarget.checked)}/>
+                </>}
+                <Select label={t`Target sailing`} data={options} value={target} onChange={setTarget}
+                    disabled={sailings.isLoading || sailings.isError}/>
+                {sailings.isError && <Text c="red">{t`Could not load ferry sailings. Please try again.`}</Text>}
+                <ModalFooter>
+                    <Button variant="default" onClick={() => setOpened(false)}>{t`Cancel`}</Button>
+                    <Button loading={change.isPending} disabled={!selected.length || !targetOption || targetOption.disabled || (closesWholeGroup && !acknowledged)}
+                        onClick={() => change.mutate()}>{t`Change ferry sailing`}</Button>
+                </ModalFooter>
+            </Stack>
+        </Modal>
+    </>;
+};
 
 const WaitlistOrderControls = ({order, event}: {order: Order; event: Event}) => {
     const [targets, setTargets] = useState<Partial<Record<FerryDirection, number | null>>>({});
@@ -137,7 +235,7 @@ const WaitlistOrderControls = ({order, event}: {order: Order; event: Event}) => 
     </Stack>;
 };
 
-const OrderCard = ({order}: { order: Order }) => {
+const OrderCard = ({order, token}: { order: Order; token: string }) => {
     const event = order.event as Event;
     const occurrenceId = order.attendees?.[0]?.event_occurrence_id
         ?? order.order_items?.[0]?.event_occurrence_id;
@@ -238,6 +336,7 @@ const OrderCard = ({order}: { order: Order }) => {
                     </Button>
                 )}
             </Group>
+            {event && <FerryChangeControls order={order} event={event} token={token}/>}
             {event && <WaitlistOrderControls order={order} event={event}/>}
         </Card>
     );
@@ -359,8 +458,8 @@ export const MyTickets = () => {
                 </div>
 
                 <div className={classes.ordersList}>
-                    {orders.map((order) => (
-                        <OrderCard key={order.short_id} order={order}/>
+                    {token && orders.map((order) => (
+                        <OrderCard key={order.short_id} order={order} token={token}/>
                     ))}
                 </div>
             </div>
