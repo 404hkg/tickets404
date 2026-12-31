@@ -18,7 +18,11 @@ test.describe('payment links and payment reporting', () => {
       payment_links_enabled: true,
       payment_link_expiry_hours: 48,
     });
+    const [occurrence] = await api.listOccurrences(event.eventId);
     await api.updateRefundPolicy(event.eventId, event.title, 'Refunds available before the event.', true);
+    const [updatedOccurrence] = await api.listOccurrences(event.eventId);
+    expect(updatedOccurrence.start_date).toBe(occurrence.start_date);
+    expect(updatedOccurrence.end_date).toBe(occurrence.end_date);
     const buyerEmail = uniqueEmail('linkbuyer');
     const buyer = { firstName: 'Ray', lastName: 'Registrant', email: buyerEmail };
 

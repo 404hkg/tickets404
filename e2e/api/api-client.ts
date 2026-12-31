@@ -179,10 +179,19 @@ export class ApiClient {
     return unwrap<EventRecord>(this.request.post('events', { headers: jsonHeaders, data: payload }));
   }
 
-  updateRefundPolicy(eventId: number, title: string, policy: string | null, required: boolean): Promise<void> {
+  async updateRefundPolicy(eventId: number, title: string, policy: string | null, required: boolean): Promise<void> {
+    const event = await this.getEvent(eventId);
+    const [occurrence] = event.type === 'RECURRING' ? [] : await this.listOccurrences(eventId);
     return check(this.request.put(`events/${eventId}`, {
       headers: jsonHeaders,
-      data: { title, refund_policy: policy, require_refund_policy_acknowledgement: required },
+      data: {
+        title,
+        type: event.type,
+        start_date: occurrence?.start_date,
+        end_date: occurrence?.end_date,
+        refund_policy: policy,
+        require_refund_policy_acknowledgement: required,
+      },
     }));
   }
 
