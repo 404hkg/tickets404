@@ -60,7 +60,7 @@ msgstr "{0} {1} έχει ήδη κάνει check-in"
 msgid "{0} {1} is already checked in · {seatLabel}"
 msgstr "{0} {1} έχει ήδη κάνει check-in · {seatLabel}"
 
-#: src/components/routes/event/Ferries/index.tsx:329
+#: src/components/routes/event/Ferries/index.tsx:354
 msgid "{0} / {1} paid"
 msgstr "{0} / {1} πληρωμένοι"
 
@@ -603,6 +603,10 @@ msgstr "{radius}px"
 #: src/ee/box-office/components/layouts/BoxOffice/ProductTile.tsx:59
 msgid "{remaining} left"
 msgstr "Απομένουν {remaining}"
+
+#: src/components/routes/my-tickets/index.tsx:94
+msgid "{remainingSeats} vacant seats"
+msgstr "{remainingSeats} κενές θέσεις"
 
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:555
 msgid "{repeatSlots} already scheduled"
@@ -1530,7 +1534,7 @@ msgid "Add photos"
 msgstr "Προσθήκη φωτογραφιών"
 
 #: src/components/routes/event/Ferries/index.tsx:48
-#: src/components/routes/event/Ferries/index.tsx:283
+#: src/components/routes/event/Ferries/index.tsx:308
 msgid "Add Pier"
 msgstr "Προσθήκη προβλήτας"
 
@@ -1558,8 +1562,8 @@ msgstr "Προσθήκη αναγνώστη"
 msgid "Add rule"
 msgstr "Προσθήκη κανόνα"
 
-#: src/components/routes/event/Ferries/index.tsx:129
-#: src/components/routes/event/Ferries/index.tsx:308
+#: src/components/routes/event/Ferries/index.tsx:132
+#: src/components/routes/event/Ferries/index.tsx:333
 msgid "Add Sailing"
 msgstr "Προσθήκη δρομολογίου"
 
@@ -2744,15 +2748,15 @@ msgstr "Επιλογές περιοχής"
 msgid "Areas"
 msgstr "Περιοχές"
 
-#: src/components/routes/event/Ferries/index.tsx:109
+#: src/components/routes/event/Ferries/index.tsx:111
 msgid "Arrival must not be before departure"
 msgstr "Η άφιξη δεν μπορεί να προηγείται της αναχώρησης"
 
-#: src/components/routes/event/Ferries/index.tsx:163
+#: src/components/routes/event/Ferries/index.tsx:167
 msgid "Arrival pier"
 msgstr "Προβλήτα άφιξης"
 
-#: src/components/routes/event/Ferries/index.tsx:165
+#: src/components/routes/event/Ferries/index.tsx:169
 msgid "Arrival time"
 msgstr "Ώρα άφιξης"
 
@@ -2760,9 +2764,9 @@ msgstr "Ώρα άφιξης"
 #: src/components/common/AttendeeTicket/index.tsx:153
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
-#: src/components/routes/event/Ferries/index.tsx:166
-#: src/components/routes/event/Ferries/index.tsx:320
-#: src/components/routes/event/Ferries/index.tsx:321
+#: src/components/routes/event/Ferries/index.tsx:170
+#: src/components/routes/event/Ferries/index.tsx:345
+#: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:171
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
 msgid "Arriving at"
@@ -3063,7 +3067,8 @@ msgid "available"
 msgstr "διαθέσιμες"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:169
-#: src/components/routes/event/Ferries/index.tsx:332
+#: src/components/routes/event/Ferries/index.tsx:357
+#: src/components/routes/my-tickets/index.tsx:90
 msgid "Available"
 msgstr "Διαθέσιμο"
 
@@ -3365,7 +3370,7 @@ msgstr "Bluesky"
 msgid "Blurred cover"
 msgstr "Θολή εικόνα εξωφύλλου"
 
-#: src/components/routes/event/Ferries/index.tsx:167
+#: src/components/routes/event/Ferries/index.tsx:171
 msgid "Boat name"
 msgstr "Όνομα σκάφους"
 
@@ -3379,13 +3384,13 @@ msgstr "Κείμενο"
 msgid "Body is required"
 msgstr "Το σώμα του μηνύματος είναι υποχρεωτικό"
 
-#: src/components/routes/event/Ferries/index.tsx:176
-#: src/components/routes/event/Ferries/index.tsx:332
+#: src/components/routes/event/Ferries/index.tsx:182
+#: src/components/routes/event/Ferries/index.tsx:357
 msgid "Bookable capacity"
 msgstr "Διαθέσιμη χωρητικότητα για κρατήσεις"
 
-#: src/components/routes/event/Ferries/index.tsx:176
-#: src/components/routes/event/Ferries/index.tsx:326
+#: src/components/routes/event/Ferries/index.tsx:182
+#: src/components/routes/event/Ferries/index.tsx:351
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:81
 #: src/components/routes/event/OccurrencesTab/index.tsx:394
 msgid "Booked"
@@ -3601,6 +3606,18 @@ msgstr "Οι αγοραστές μπορούν να στείλουν σύνδε�
 msgid "Buyers can't continue until they answer."
 msgstr "Οι αγοραστές δεν μπορούν να συνεχίσουν μέχρι να απαντήσουν."
 
+#: src/components/routes/event/Ferries/index.tsx:292
+msgid "Buyers cannot move onto a sailing within this many hours of departure, unless overridden."
+msgstr "Οι αγοραστές δεν μπορούν να μεταφερθούν σε δρομολόγιο εντός αυτού του αριθμού ωρών πριν από την αναχώρηση, εκτός αν οριστεί εξαίρεση."
+
+#: src/components/routes/event/Ferries/index.tsx:174
+msgid "Buyers cannot move onto this sailing within this many hours of departure. Leave blank to use the event default."
+msgstr "Οι αγοραστές δεν μπορούν να μεταφερθούν σε αυτό το δρομολόγιο εντός αυτού του αριθμού ωρών πριν από την αναχώρηση. Αφήστε κενό για την προεπιλογή της εκδήλωσης."
+
+#: src/components/routes/event/Ferries/index.tsx:175
+msgid "Buyers cannot move onto this sailing. They can only move off it to a later sailing once its change cutoff has passed."
+msgstr "Οι αγοραστές δεν μπορούν να μεταφερθούν σε αυτό το δρομολόγιο. Μετά τη λήξη του ορίου αλλαγής μπορούν μόνο να μεταφερθούν σε μεταγενέστερο δρομολόγιο."
+
 #: src/ee/seating/components/routes/event/Seating/BandProductsCard.tsx:87
 msgid "Buyers choosing a seat in a band can buy any ticket linked to it. Linked tickets are sold by seat, so their own quantity is ignored."
 msgstr "Όποιος επιλέξει θέση σε μια κατηγορία μπορεί να αγοράσει οποιοδήποτε συνδεδεμένο εισιτήριο. Τα συνδεδεμένα εισιτήρια πωλούνται ανά θέση, οπότε η δική τους ποσότητα αγνοείται."
@@ -3761,8 +3778,8 @@ msgstr "Δεν μπορείτε να χρησιμοποιήσετε την εφ�
 #: src/components/routes/event/CommunityRules/index.tsx:132
 #: src/components/routes/event/Ferries/BookingsModal.tsx:147
 #: src/components/routes/event/Ferries/index.tsx:71
-#: src/components/routes/event/Ferries/index.tsx:184
-#: src/components/routes/event/Ferries/index.tsx:225
+#: src/components/routes/event/Ferries/index.tsx:190
+#: src/components/routes/event/Ferries/index.tsx:231
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:380
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:221
@@ -3776,6 +3793,7 @@ msgstr "Δεν μπορείτε να χρησιμοποιήσετε την εφ�
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:67
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1173
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:64
+#: src/components/routes/my-tickets/index.tsx:170
 #: src/components/routes/oauth/Connect/index.tsx:166
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:69
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:85
@@ -3855,7 +3873,7 @@ msgstr "Ακύρωση Παραγγελίας"
 msgid "Cancel Order {0}"
 msgstr "Ακύρωση Παραγγελίας {0}"
 
-#: src/components/routes/event/Ferries/index.tsx:350
+#: src/components/routes/event/Ferries/index.tsx:375
 msgid "Cancel sailing now"
 msgstr "Ακύρωση δρομολογίου τώρα"
 
@@ -3868,7 +3886,7 @@ msgstr "Ακύρωση επιλεγμένων εισιτηρίων"
 msgid "Cancel the account deletion to make changes."
 msgstr "Ακυρώστε τη διαγραφή του λογαριασμού για να κάνετε αλλαγές."
 
-#: src/components/routes/event/Ferries/index.tsx:348
+#: src/components/routes/event/Ferries/index.tsx:373
 msgid "Cancel this provisional sailing now?"
 msgstr "Να ακυρωθεί τώρα αυτό το προσωρινό δρομολόγιο;"
 
@@ -3919,8 +3937,8 @@ msgstr "Ακυρώνονται {0} ημερομηνία/ες. Μπορεί να 
 #: src/components/common/CapacityHelp/index.tsx:63
 #: src/components/common/CapacityHelp/index.tsx:118
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:42
-#: src/components/routes/event/Ferries/index.tsx:168
-#: src/components/routes/event/Ferries/index.tsx:326
+#: src/components/routes/event/Ferries/index.tsx:172
+#: src/components/routes/event/Ferries/index.tsx:351
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:63
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:512
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1122
@@ -3953,7 +3971,7 @@ msgstr "Διαχείριση Χωρητικότητας"
 msgid "Capacity must be 0 or greater"
 msgstr "Η χωρητικότητα πρέπει να είναι 0 ή μεγαλύτερη"
 
-#: src/components/routes/event/Ferries/index.tsx:110
+#: src/components/routes/event/Ferries/index.tsx:112
 msgid "Capacity must be between 1 and 500"
 msgstr "Η χωρητικότητα πρέπει να είναι μεταξύ 1 και 500"
 
@@ -4065,6 +4083,18 @@ msgstr "Αλλαγή"
 msgid "change {0}"
 msgstr "ρέστα {0}"
 
+#: src/components/routes/event/Ferries/index.tsx:117
+msgid "Change cutoff must be between 0 and 720 hours"
+msgstr "Το χρονικό όριο αλλαγής πρέπει να είναι μεταξύ 0 και 720 ωρών"
+
+#: src/components/routes/event/Ferries/index.tsx:174
+msgid "Change cutoff override in hours"
+msgstr "Εξαίρεση χρονικού ορίου αλλαγής σε ώρες"
+
+#: src/components/routes/event/Ferries/index.tsx:299
+msgid "Change cutoff saved"
+msgstr "Το χρονικό όριο αλλαγής αποθηκεύτηκε"
+
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:167
 #: src/ee/box-office/components/layouts/BoxOffice/OccurrenceSwitchSheet.tsx:39
 msgid "Change date"
@@ -4081,6 +4111,12 @@ msgstr "Αλλαγή διάρκειας"
 #: src/components/routes/settings/Profile/index.tsx:288
 msgid "Change email"
 msgstr "Αλλαγή email"
+
+#: src/components/routes/my-tickets/index.tsx:109
+#: src/components/routes/my-tickets/index.tsx:110
+#: src/components/routes/my-tickets/index.tsx:172
+msgid "Change ferry sailing"
+msgstr "Αλλαγή δρομολογίου πλοίου"
 
 #: src/components/routes/settings/Security/ChangePasswordModal.tsx:36
 #: src/components/routes/settings/Security/ChangePasswordModal.tsx:61
@@ -4241,7 +4277,7 @@ msgid "Check your event page"
 msgstr "Ελέγξτε τη σελίδα της εκδήλωσης"
 
 #: src/components/routes/auth/Login/index.tsx:231
-#: src/components/routes/my-tickets/index.tsx:293
+#: src/components/routes/my-tickets/index.tsx:432
 msgid "Check your inbox! If tickets are associated with this email, you'll receive a link to view them."
 msgstr "Ελέγξτε τα εισερχόμενά σας! Εάν υπάρχουν εισιτήρια συνδεδεμένα με αυτό το email, θα λάβετε σύνδεσμο για προβολή."
 
@@ -4975,7 +5011,7 @@ msgstr "Ολοκληρώστε την πληρωμή σας για να εξασ
 #: src/components/routes/admin/DeletionRequests/index.tsx:86
 #: src/components/routes/event/Ferries/BookingsModal.tsx:19
 #: src/components/routes/event/orders.tsx:31
-#: src/components/routes/my-tickets/index.tsx:37
+#: src/components/routes/my-tickets/index.tsx:40
 msgid "Completed"
 msgstr "Ολοκληρωμένο"
 
@@ -5060,7 +5096,7 @@ msgstr "Ρυθμισμένη Έκπτωση"
 msgid "Confirm"
 msgstr "Επιβεβαίωση"
 
-#: src/components/routes/event/Ferries/index.tsx:347
+#: src/components/routes/event/Ferries/index.tsx:372
 msgid "Confirm anyway"
 msgstr "Επιβεβαίωση ούτως ή άλλως"
 
@@ -5110,7 +5146,7 @@ msgstr "Επιβεβαίωση Κωδικού"
 msgid "Confirm Spam"
 msgstr "Επιβεβαίωση spam"
 
-#: src/components/routes/event/Ferries/index.tsx:345
+#: src/components/routes/event/Ferries/index.tsx:370
 msgid "Confirm this sailing even if it is below the minimum?"
 msgstr "Επιβεβαίωση αυτού του δρομολογίου, ακόμη κι αν είναι κάτω από το ελάχιστο;"
 
@@ -5447,7 +5483,7 @@ msgstr "Αντιγράφει οδηγίες βήμα προς βήμα για ε
 #: src/components/modals/ManageOrderModal/index.tsx:283
 #: src/components/modals/ShareModal/index.tsx:255
 #: src/components/routes/event/CommunityRules/index.tsx:133
-#: src/components/routes/event/Ferries/index.tsx:226
+#: src/components/routes/event/Ferries/index.tsx:232
 #: src/components/routes/settings/ApiKeys/CodeSnippet.tsx:20
 #: src/ee/box-office/components/modals/BoxOfficePinModal/index.tsx:51
 msgid "Copy"
@@ -5514,7 +5550,7 @@ msgstr "Αντιγραφή στοιχείων στον πρώτο συμμετέ
 msgid "Copy Email"
 msgstr "Αντιγραφή Email"
 
-#: src/components/routes/event/Ferries/index.tsx:202
+#: src/components/routes/event/Ferries/index.tsx:208
 msgid "Copy Ferry Schedule"
 msgstr "Αντιγραφή προγράμματος πλοίων"
 
@@ -5528,7 +5564,7 @@ msgstr "Αντιγραφή στοιχείων FPS"
 
 #: src/components/routes/event/CommunityRules/index.tsx:108
 #: src/components/routes/event/CommunityRules/index.tsx:182
-#: src/components/routes/event/Ferries/index.tsx:282
+#: src/components/routes/event/Ferries/index.tsx:307
 msgid "Copy from event"
 msgstr "Αντιγραφή από εκδήλωση"
 
@@ -5637,7 +5673,7 @@ msgstr "Στρογγυλοποίηση γωνιών"
 msgid "Could not add to the lineup. Please try again."
 msgstr "Δεν ήταν δυνατή η προσθήκη στο line-up. Δοκιμάστε ξανά."
 
-#: src/components/routes/event/Ferries/index.tsx:349
+#: src/components/routes/event/Ferries/index.tsx:374
 msgid "Could not cancel the sailing."
 msgstr "Δεν ήταν δυνατή η ακύρωση του δρομολογίου."
 
@@ -5645,11 +5681,11 @@ msgstr "Δεν ήταν δυνατή η ακύρωση του δρομολογί
 msgid "Could not change payment method. Please try again."
 msgstr "Δεν ήταν δυνατή η αλλαγή του τρόπου πληρωμής. Δοκιμάστε ξανά."
 
-#: src/components/routes/event/Ferries/index.tsx:346
+#: src/components/routes/event/Ferries/index.tsx:371
 msgid "Could not confirm the sailing."
 msgstr "Δεν ήταν δυνατή η επιβεβαίωση του δρομολογίου."
 
-#: src/components/routes/event/Ferries/index.tsx:211
+#: src/components/routes/event/Ferries/index.tsx:217
 msgid "Could not copy the ferry schedule. Please try again."
 msgstr "Δεν ήταν δυνατή η αντιγραφή του προγράμματος πλοίων. Δοκιμάστε ξανά."
 
@@ -5665,11 +5701,11 @@ msgstr "Δεν ήταν δυνατή η διαγραφή του {spaceName}"
 msgid "Could not delete location"
 msgstr "Δεν ήταν δυνατή η διαγραφή της τοποθεσίας"
 
-#: src/components/routes/event/Ferries/index.tsx:296
+#: src/components/routes/event/Ferries/index.tsx:321
 msgid "Could not delete the pier. Piers in use cannot be deleted."
 msgstr "Δεν ήταν δυνατή η διαγραφή της προβλήτας. Οι προβλήτες που χρησιμοποιούνται δεν μπορούν να διαγραφούν."
 
-#: src/components/routes/event/Ferries/index.tsx:354
+#: src/components/routes/event/Ferries/index.tsx:379
 msgid "Could not delete the sailing."
 msgstr "Δεν ήταν δυνατή η διαγραφή του δρομολογίου."
 
@@ -5681,7 +5717,7 @@ msgstr "Δεν ήταν δυνατή η λήψη του προτύπου. Δοκ
 msgid "Could not export the run sheet. Please try again."
 msgstr "Δεν ήταν δυνατή η εξαγωγή του προγράμματος ημέρας. Δοκιμάστε ξανά."
 
-#: src/components/routes/my-tickets/index.tsx:131
+#: src/components/routes/my-tickets/index.tsx:269
 msgid "Could not join this ferry waitlist. Please try again."
 msgstr ""
 
@@ -5690,13 +5726,17 @@ msgid "Could not load community rules. Please try again."
 msgstr "Δεν ήταν δυνατή η φόρτωση των κανόνων κοινότητας. Δοκιμάστε ξανά."
 
 #: src/components/routes/event/CommunityRules/index.tsx:121
-#: src/components/routes/event/Ferries/index.tsx:215
+#: src/components/routes/event/Ferries/index.tsx:221
 msgid "Could not load events. Please try again."
 msgstr "Δεν ήταν δυνατή η φόρτωση των εκδηλώσεων. Δοκιμάστε ξανά."
 
-#: src/components/routes/event/Ferries/index.tsx:264
+#: src/components/routes/event/Ferries/index.tsx:276
 msgid "Could not load ferry information. Please try again."
 msgstr "Δεν ήταν δυνατή η φόρτωση των πληροφοριών πλοίων. Δοκιμάστε ξανά."
+
+#: src/components/routes/my-tickets/index.tsx:166
+msgid "Could not load ferry sailings. Please try again."
+msgstr "Δεν ήταν δυνατή η φόρτωση των δρομολογίων. Προσπαθήστε ξανά."
 
 #: src/components/modals/ManageOrderModal/index.tsx:142
 msgid "Could not load payment proof"
@@ -5742,7 +5782,7 @@ msgstr "Δεν ήταν δυνατή η αφαίρεση της χρονοθυρ
 msgid "Could not remove the waitlist entry."
 msgstr ""
 
-#: src/components/routes/event/Ferries/index.tsx:256
+#: src/components/routes/event/Ferries/index.tsx:268
 msgid "Could not reorder piers. Please try again."
 msgstr "Δεν ήταν δυνατή η αλλαγή σειράς των προβλητών. Δοκιμάστε ξανά."
 
@@ -5755,6 +5795,10 @@ msgstr "Δεν ήταν δυνατή η ανάκτηση των στοιχείω
 msgid "Could not save date"
 msgstr "Δεν ήταν δυνατή η αποθήκευση της ημερομηνίας"
 
+#: src/components/routes/event/Ferries/index.tsx:300
+msgid "Could not save the change cutoff."
+msgstr "Δεν ήταν δυνατή η αποθήκευση του χρονικού ορίου αλλαγής."
+
 #: src/components/routes/event/Lineup/PeopleRail.tsx:64
 msgid "Could not save the new order. Please try again."
 msgstr "Δεν ήταν δυνατή η αποθήκευση της νέας σειράς. Δοκιμάστε ξανά."
@@ -5763,7 +5807,7 @@ msgstr "Δεν ήταν δυνατή η αποθήκευση της νέας σ�
 msgid "Could not save the photo order. Please try again."
 msgstr "Δεν ήταν δυνατή η αποθήκευση της σειράς φωτογραφιών. Δοκιμάστε ξανά."
 
-#: src/components/routes/event/Ferries/index.tsx:275
+#: src/components/routes/event/Ferries/index.tsx:287
 msgid "Could not save the refund window."
 msgstr "Δεν ήταν δυνατή η αποθήκευση του χρονικού περιθωρίου επιστροφής χρημάτων."
 
@@ -6208,6 +6252,10 @@ msgstr "Νόμισμα"
 msgid "Current password"
 msgstr "Τρέχων κωδικός"
 
+#: src/components/routes/my-tickets/index.tsx:136
+msgid "Current sailing"
+msgstr "Τρέχον δρομολόγιο"
+
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:88
 msgid "Current year"
 msgstr "Τρέχον έτος"
@@ -6546,7 +6594,7 @@ msgstr "Δεκέμβριος"
 msgid "Decision by {0}"
 msgstr "Απόφαση έως {0}"
 
-#: src/components/routes/event/Ferries/index.tsx:172
+#: src/components/routes/event/Ferries/index.tsx:178
 msgid "Decision deadline"
 msgstr "Προθεσμία απόφασης"
 
@@ -6582,6 +6630,10 @@ msgstr "Προεπιλεγμένη συλλογή πληροφοριών συμ�
 msgid "Default capacity per date"
 msgstr "Προεπιλεγμένη χωρητικότητα ανά ημερομηνία"
 
+#: src/components/routes/event/Ferries/index.tsx:292
+msgid "Default change cutoff in hours"
+msgstr "Προεπιλεγμένο χρονικό όριο αλλαγής σε ώρες"
+
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:136
 msgid "Default check-in list"
 msgstr "Προεπιλεγμένη λίστα check-in"
@@ -6590,7 +6642,7 @@ msgstr "Προεπιλεγμένη λίστα check-in"
 msgid "Default Fee Handling"
 msgstr "Προεπιλεγμένη Διαχείριση Τελών"
 
-#: src/components/routes/event/Ferries/index.tsx:267
+#: src/components/routes/event/Ferries/index.tsx:279
 msgid "Default refund request window in hours"
 msgstr "Προεπιλεγμένο χρονικό περιθώριο αιτήματος επιστροφής χρημάτων σε ώρες"
 
@@ -6757,7 +6809,7 @@ msgstr "Διαγραφή Διοργανωτή"
 msgid "Delete Permanently"
 msgstr "Οριστική διαγραφή"
 
-#: src/components/routes/event/Ferries/index.tsx:295
+#: src/components/routes/event/Ferries/index.tsx:320
 msgid "Delete pier"
 msgstr "Διαγραφή προβλήτας"
 
@@ -6773,7 +6825,7 @@ msgstr "Διαγραφή προφίλ παντού"
 msgid "Delete rule"
 msgstr "Διαγραφή κανόνα"
 
-#: src/components/routes/event/Ferries/index.tsx:353
+#: src/components/routes/event/Ferries/index.tsx:378
 msgid "Delete sailing"
 msgstr "Διαγραφή δρομολογίου"
 
@@ -6801,7 +6853,7 @@ msgstr "Να διαγραφεί αυτή η εκδήλωση και να δια�
 msgid "Delete this event? It will be marked as spam and removed."
 msgstr "Να διαγραφεί αυτή η εκδήλωση; Θα επισημανθεί ως spam και θα αφαιρεθεί."
 
-#: src/components/routes/event/Ferries/index.tsx:295
+#: src/components/routes/event/Ferries/index.tsx:320
 msgid "Delete this pier?"
 msgstr "Διαγραφή αυτής της προβλήτας;"
 
@@ -6821,7 +6873,7 @@ msgstr "Διαγραφή αυτής της ερώτησης; Δεν μπορεί
 msgid "Delete this rule?"
 msgstr "Διαγραφή αυτού του κανόνα;"
 
-#: src/components/routes/event/Ferries/index.tsx:353
+#: src/components/routes/event/Ferries/index.tsx:378
 msgid "Delete this sailing?"
 msgstr "Διαγραφή αυτού του δρομολογίου;"
 
@@ -6872,19 +6924,19 @@ msgstr "Παραδόθηκαν"
 #: src/components/common/AttendeeTicket/index.tsx:140
 #: src/components/routes/event/Ferries/BookingsModal.tsx:73
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
-#: src/components/routes/event/Ferries/index.tsx:166
-#: src/components/routes/event/Ferries/index.tsx:319
-#: src/components/routes/event/Ferries/index.tsx:320
+#: src/components/routes/event/Ferries/index.tsx:170
+#: src/components/routes/event/Ferries/index.tsx:344
+#: src/components/routes/event/Ferries/index.tsx:345
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:169
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:171
 msgid "Departing from"
 msgstr "Αναχώρηση από"
 
-#: src/components/routes/event/Ferries/index.tsx:163
+#: src/components/routes/event/Ferries/index.tsx:167
 msgid "Departure pier"
 msgstr "Προβλήτα αναχώρησης"
 
-#: src/components/routes/event/Ferries/index.tsx:164
+#: src/components/routes/event/Ferries/index.tsx:168
 msgid "Departure time"
 msgstr "Ώρα αναχώρησης"
 
@@ -6901,7 +6953,7 @@ msgstr "Βάθος"
 #: src/components/modals/CreateEventModal/index.tsx:351
 #: src/components/modals/DuplicateEventModal/index.tsx:252
 #: src/components/routes/admin/SpamEvents/index.tsx:317
-#: src/components/routes/event/Ferries/index.tsx:178
+#: src/components/routes/event/Ferries/index.tsx:184
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:206
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:99
@@ -6990,7 +7042,8 @@ msgstr "Διαφορετική τοποθεσία"
 msgid "Different phrase per rule"
 msgstr "Διαφορετική φράση για κάθε κανόνα"
 
-#: src/components/routes/event/Ferries/index.tsx:160
+#: src/components/routes/event/Ferries/index.tsx:164
+#: src/components/routes/my-tickets/index.tsx:112
 msgid "Direction"
 msgstr "Κατεύθυνση"
 
@@ -7608,7 +7661,7 @@ msgstr "Επεξεργασία μέλους"
 msgid "Edit Order Details"
 msgstr "Επεξεργασία Λεπτομερειών Παραγγελίας"
 
-#: src/components/routes/event/Ferries/index.tsx:294
+#: src/components/routes/event/Ferries/index.tsx:319
 msgid "Edit pier"
 msgstr "Επεξεργασία προβλήτας"
 
@@ -7638,11 +7691,11 @@ msgstr "Επεξεργασία Ερώτησης"
 msgid "Edit rule"
 msgstr "Επεξεργασία κανόνα"
 
-#: src/components/routes/event/Ferries/index.tsx:352
+#: src/components/routes/event/Ferries/index.tsx:377
 msgid "Edit sailing"
 msgstr "Επεξεργασία δρομολογίου"
 
-#: src/components/routes/event/Ferries/index.tsx:129
+#: src/components/routes/event/Ferries/index.tsx:132
 msgid "Edit Sailing"
 msgstr "Επεξεργασία δρομολογίου"
 
@@ -8028,11 +8081,11 @@ msgstr "Αγγλικά"
 msgid "Enter a capacity value or choose unlimited."
 msgstr "Εισαγάγετε τιμή χωρητικότητας ή επιλέξτε απεριόριστη."
 
-#: src/components/routes/event/Ferries/index.tsx:113
+#: src/components/routes/event/Ferries/index.tsx:115
 msgid "Enter a confirmation deadline"
 msgstr "Εισαγάγετε προθεσμία επιβεβαίωσης"
 
-#: src/components/routes/event/Ferries/index.tsx:108
+#: src/components/routes/event/Ferries/index.tsx:110
 msgid "Enter a departure time"
 msgstr "Εισαγάγετε ώρα αναχώρησης"
 
@@ -8072,7 +8125,7 @@ msgstr "Δηλώστε πόσο θα μετατοπιστούν οι ώρες."
 msgid "Enter a valid hex colour"
 msgstr "Εισαγάγετε έγκυρο δεκαεξαδικό χρώμα"
 
-#: src/components/routes/event/Ferries/index.tsx:115
+#: src/components/routes/event/Ferries/index.tsx:118
 msgid "Enter a valid price"
 msgstr "Εισαγάγετε έγκυρη τιμή"
 
@@ -8080,7 +8133,7 @@ msgstr "Εισαγάγετε έγκυρη τιμή"
 msgid "Enter a valid refund amount"
 msgstr "Εισαγάγετε ένα έγκυρο ποσό επιστροφής"
 
-#: src/components/routes/event/Ferries/index.tsx:116
+#: src/components/routes/event/Ferries/index.tsx:119
 msgid "Enter a valid sort order"
 msgstr "Εισαγάγετε έγκυρη σειρά ταξινόμησης"
 
@@ -8181,7 +8234,7 @@ msgstr "Εισάγετε μοναδικό κωδικό συνεργάτη"
 
 #: src/components/common/ContactOrganizerModal/index.tsx:83
 #: src/components/routes/auth/Login/index.tsx:248
-#: src/components/routes/my-tickets/index.tsx:311
+#: src/components/routes/my-tickets/index.tsx:450
 msgid "Enter your email"
 msgstr "Εισάγετε το email σας"
 
@@ -8347,7 +8400,7 @@ msgid "Event dashboard"
 msgstr "Πίνακας εκδήλωσης"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:165
-#: src/components/routes/my-tickets/index.tsx:180
+#: src/components/routes/my-tickets/index.tsx:318
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:29
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:368
 msgid "Event Date"
@@ -9213,16 +9266,16 @@ msgid "Fees Bypassed"
 msgstr "Τέλη Παρακαμφθέντα"
 
 #: src/components/layouts/Event/index.tsx:163
-#: src/components/routes/event/Ferries/index.tsx:263
+#: src/components/routes/event/Ferries/index.tsx:275
 msgid "Ferries"
 msgstr "Πλοία"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:88
-#: src/components/routes/event/Ferries/index.tsx:341
+#: src/components/routes/event/Ferries/index.tsx:366
 msgid "Ferry bookings"
 msgstr "Κρατήσεις πλοίου"
 
-#: src/components/routes/event/Ferries/index.tsx:208
+#: src/components/routes/event/Ferries/index.tsx:214
 msgid "Ferry schedule copied"
 msgstr "Το πρόγραμμα πλοίων αντιγράφηκε"
 
@@ -9648,6 +9701,7 @@ msgstr "Μπροστινή πίστα"
 msgid "Front right"
 msgstr "Μπροστά δεξιά"
 
+#: src/components/routes/my-tickets/index.tsx:85
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:187
 msgid "Full"
 msgstr "Γεμάτο"
@@ -9664,7 +9718,7 @@ msgstr "Πλήρης κυριότητα δεδομένων"
 msgid "Full event"
 msgstr "Ολόκληρη η εκδήλωση"
 
-#: src/components/routes/my-tickets/index.tsx:66
+#: src/components/routes/my-tickets/index.tsx:204
 msgid "Full ferry sailings"
 msgstr ""
 
@@ -9679,6 +9733,10 @@ msgstr "μελλοντικές"
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:354
 msgid "Future dates only"
 msgstr "Μόνο μελλοντικές ημερομηνίες"
+
+#: src/components/routes/my-tickets/index.tsx:154
+msgid "Future sailings"
+msgstr "Μελλοντικά δρομολόγια"
 
 #: src/components/layouts/SettingsLayout/index.tsx:65
 #: src/components/routes/settings/Account/index.tsx:70
@@ -9776,16 +9834,18 @@ msgstr "Αγορά Εισιτηρίων"
 msgid "Get your event ready"
 msgstr "Ετοιμάστε την εκδήλωσή σας"
 
-#: src/components/routes/event/Ferries/index.tsx:161
-#: src/components/routes/event/Ferries/index.tsx:307
-#: src/components/routes/my-tickets/index.tsx:89
+#: src/components/routes/event/Ferries/index.tsx:165
+#: src/components/routes/event/Ferries/index.tsx:332
+#: src/components/routes/my-tickets/index.tsx:114
+#: src/components/routes/my-tickets/index.tsx:227
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
 msgid "Getting back"
 msgstr "Επιστροφή"
 
-#: src/components/routes/event/Ferries/index.tsx:161
-#: src/components/routes/event/Ferries/index.tsx:307
-#: src/components/routes/my-tickets/index.tsx:89
+#: src/components/routes/event/Ferries/index.tsx:165
+#: src/components/routes/event/Ferries/index.tsx:332
+#: src/components/routes/my-tickets/index.tsx:113
+#: src/components/routes/my-tickets/index.tsx:227
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
 msgid "Getting there"
 msgstr "Μετάβαση"
@@ -10055,7 +10115,7 @@ msgstr "Χρήσιμο αν η ομάδα σας ταξιδεύει με δια�
 msgid "Helps us understand how the site is used."
 msgstr "Μας βοηθά να κατανοήσουμε πώς χρησιμοποιείται ο ιστότοπος."
 
-#: src/components/routes/my-tickets/index.tsx:357
+#: src/components/routes/my-tickets/index.tsx:496
 msgid "Here are all the tickets associated with your email address."
 msgstr "Εδώ είναι όλα τα εισιτήρια που σχετίζονται με τη διεύθυνση email σας."
 
@@ -10100,8 +10160,8 @@ msgstr "Χρεώσεις πλατφόρμας Hi.Events και ανάλυση Φ
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:108
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:77
-#: src/components/routes/event/Ferries/index.tsx:181
-#: src/components/routes/event/Ferries/index.tsx:339
+#: src/components/routes/event/Ferries/index.tsx:187
+#: src/components/routes/event/Ferries/index.tsx:364
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:47
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:662
 #: src/components/routes/event/Lineup/LineupPreview.tsx:107
@@ -10455,6 +10515,10 @@ msgstr "Επιβεβαιώνω ότι πρόκειται για συναλλακ
 msgid "I have saved my recovery codes somewhere safe"
 msgstr "Έχω αποθηκεύσει τους κωδικούς ανάκτησης σε ασφαλές μέρος"
 
+#: src/components/routes/my-tickets/index.tsx:151
+msgid "I understand"
+msgstr "Κατανοώ"
+
 #: src/components/routes/product-widget/CollectInformation/index.tsx:1035
 msgid "I will"
 msgstr "Θα το κάνω"
@@ -10658,7 +10722,7 @@ msgstr "Συμπεριλάβετε στοιχεία σύνδεσης για τη
 msgid "Include processing fee in refund"
 msgstr "Συμπερίληψη τέλους επεξεργασίας στην επιστροφή"
 
-#: src/components/routes/event/Ferries/index.tsx:173
+#: src/components/routes/event/Ferries/index.tsx:179
 msgid "Include processing fee in refunds if this sailing is cancelled"
 msgstr "Να συμπεριληφθεί το τέλος επεξεργασίας στις επιστροφές χρημάτων αν ακυρωθεί αυτό το δρομολόγιο"
 
@@ -10671,7 +10735,7 @@ msgid "Include this reference with your payment so the organizer can match it to
 msgstr "Συμπεριλάβετε αυτή την αιτιολογία στην πληρωμή σας ώστε ο διοργανωτής να την αντιστοιχίσει στην παραγγελία σας."
 
 #: src/components/common/AttendeeTicket/index.tsx:156
-#: src/components/routes/event/Ferries/index.tsx:339
+#: src/components/routes/event/Ferries/index.tsx:364
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:188
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
@@ -10965,7 +11029,7 @@ msgstr "Συμμετοχή από οπουδήποτε"
 msgid "Join the waitlist for {sailingDate}"
 msgstr ""
 
-#: src/components/routes/my-tickets/index.tsx:134
+#: src/components/routes/my-tickets/index.tsx:272
 msgid "Join waitlist"
 msgstr ""
 
@@ -10982,7 +11046,7 @@ msgstr "Εγγραφή στη Λίστα Αναμονής για {productDisplay
 msgid "Joined"
 msgstr "Εντάχθηκε"
 
-#: src/components/routes/my-tickets/index.tsx:129
+#: src/components/routes/my-tickets/index.tsx:267
 msgid "Joined the ferry waitlist"
 msgstr ""
 
@@ -11307,7 +11371,7 @@ msgstr "Αφήστε ενεργό για πώληση όλων των εισιτ
 msgid "Leave unchecked to send all tickets to your email above."
 msgstr "Αφήστε το μη επιλεγμένο για να σταλούν όλα τα εισιτήρια στο email σας παραπάνω."
 
-#: src/components/routes/my-tickets/index.tsx:111
+#: src/components/routes/my-tickets/index.tsx:249
 msgid "Leave waitlist"
 msgstr ""
 
@@ -11480,7 +11544,7 @@ msgstr "Σύνδεσμος {linkNumber}"
 msgid "Link copied"
 msgstr "Ο σύνδεσμος αντιγράφηκε"
 
-#: src/components/routes/my-tickets/index.tsx:279
+#: src/components/routes/my-tickets/index.tsx:418
 msgid "Link Expired or Invalid"
 msgstr "Ο Σύνδεσμος Έληξε ή Δεν Είναι Έγκυρος"
 
@@ -11576,6 +11640,10 @@ msgstr "Φόρτωση της πιο πρόσφατης έκδοσης"
 msgid "Loaded dates"
 msgstr "Φορτωμένες ημερομηνίες"
 
+#: src/components/routes/my-tickets/index.tsx:123
+msgid "Loading ferry sailings..."
+msgstr "Φόρτωση δρομολογίων πλοίου..."
+
 #: src/components/routes/event/TicketDesigner/TicketPreview.tsx:35
 msgid "Loading preview..."
 msgstr "Φόρτωση προεπισκόπησης..."
@@ -11603,9 +11671,9 @@ msgstr "Φόρτωση Webhooks"
 #: src/components/routes/event/CommunityRules/index.tsx:125
 #: src/components/routes/event/CommunityRules/index.tsx:176
 #: src/components/routes/event/Ferries/BookingsModal.tsx:104
-#: src/components/routes/event/Ferries/index.tsx:217
-#: src/components/routes/event/Ferries/index.tsx:286
-#: src/components/routes/event/Ferries/index.tsx:310
+#: src/components/routes/event/Ferries/index.tsx:223
+#: src/components/routes/event/Ferries/index.tsx:311
+#: src/components/routes/event/Ferries/index.tsx:335
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:29
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:89
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:94
@@ -11630,7 +11698,7 @@ msgstr "Φορτώνει περιεχόμενο από {service}"
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:474
 #: src/components/routes/event/Settings/index.tsx:64
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:150
-#: src/components/routes/my-tickets/index.tsx:191
+#: src/components/routes/my-tickets/index.tsx:329
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:381
 #: src/components/widget/WidgetSections/index.tsx:109
 #: src/utilites/homepageSections.ts:27
@@ -11661,6 +11729,14 @@ msgstr "τοποθεσίες"
 #: src/components/routes/organizer/Locations/index.tsx:31
 msgid "Locations"
 msgstr "Τοποθεσίες"
+
+#: src/components/routes/event/Ferries/index.tsx:175
+msgid "Lock manifest for buyer changes"
+msgstr "Κλείδωμα λίστας επιβατών για αλλαγές από αγοραστές"
+
+#: src/components/routes/my-tickets/index.tsx:86
+msgid "Locked or change deadline passed"
+msgstr "Κλειδωμένο ή έληξε το όριο αλλαγής"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:134
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:172
@@ -11833,6 +11909,10 @@ msgstr "Διαχείριση εισιτηρίων"
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:72
 msgid "Manage your event's waitlist, view stats, and offer tickets to attendees."
 msgstr "Διαχείριση λίστας αναμονής εκδήλωσης, προβολή στατιστικών και προσφορά εισιτηρίων σε συμμετέχοντες."
+
+#: src/components/routes/event/Ferries/index.tsx:364
+msgid "Manifest locked"
+msgstr "Η λίστα επιβατών κλειδώθηκε"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:108
 msgid "Manual offer"
@@ -12051,11 +12131,11 @@ msgstr "Όρθιοι ημιώροφου"
 msgid "Min {min} per order"
 msgstr "Ελάχ. {min} ανά παραγγελία"
 
-#: src/components/routes/event/Ferries/index.tsx:170
+#: src/components/routes/event/Ferries/index.tsx:176
 msgid "Minimum paid passengers"
 msgstr "Ελάχιστος αριθμός επιβατών με πληρωμένο εισιτήριο"
 
-#: src/components/routes/event/Ferries/index.tsx:112
+#: src/components/routes/event/Ferries/index.tsx:114
 msgid "Minimum passengers must be between 1 and capacity"
 msgstr "Ο ελάχιστος αριθμός επιβατών πρέπει να είναι μεταξύ 1 και της χωρητικότητας"
 
@@ -12251,11 +12331,11 @@ msgstr "Μετακίνηση αριστερά"
 msgid "Move photo {position} of {total}"
 msgstr "Μετακίνηση φωτογραφίας {position} από {total}"
 
-#: src/components/routes/event/Ferries/index.tsx:293
+#: src/components/routes/event/Ferries/index.tsx:318
 msgid "Move pier down"
 msgstr "Μετακίνηση προβλήτας κάτω"
 
-#: src/components/routes/event/Ferries/index.tsx:292
+#: src/components/routes/event/Ferries/index.tsx:317
 msgid "Move pier up"
 msgstr "Μετακίνηση προβλήτας πάνω"
 
@@ -12269,6 +12349,10 @@ msgstr "Μετακίνηση σε περιοχή"
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:140
 msgid "Move up"
 msgstr "Μετακίνηση πάνω"
+
+#: src/components/routes/my-tickets/index.tsx:150
+msgid "Moving these guests will close their whole-group waitlist entries for everyone and release any active offers."
+msgstr "Η μετακίνηση αυτών των επισκεπτών θα κλείσει τις εγγραφές στη λίστα αναμονής για όλη την ομάδα και θα αποδεσμεύσει τυχόν ενεργές προσφορές."
 
 #: src/components/forms/QuestionForm/questionTypes.ts:28
 msgid "Multi-select dropdown"
@@ -12312,7 +12396,7 @@ msgstr "Τα κλειδιά μου"
 msgid "My Profile"
 msgstr "Το Προφίλ μου"
 
-#: src/components/routes/my-tickets/index.tsx:355
+#: src/components/routes/my-tickets/index.tsx:494
 msgid "My Tickets"
 msgstr "Τα Εισιτήριά μου"
 
@@ -12513,7 +12597,7 @@ msgid "New widget"
 msgstr "Νέο widget"
 
 #: src/components/routes/event/CommunityRules/index.tsx:129
-#: src/components/routes/event/Ferries/index.tsx:221
+#: src/components/routes/event/Ferries/index.tsx:227
 #: src/components/routes/product-widget/CollectInformation/index.tsx:1030
 #: src/ee/seating/components/SeatPicker/index.tsx:124
 msgid "Next"
@@ -12773,6 +12857,10 @@ msgstr "Δεν βρέθηκαν αιτήματα διαγραφής"
 msgid "No Discount"
 msgstr "Χωρίς Έκπτωση"
 
+#: src/components/routes/my-tickets/index.tsx:132
+msgid "No eligible sailings are available."
+msgstr "Δεν υπάρχουν διαθέσιμα κατάλληλα δρομολόγια."
+
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:105
 msgid "No email"
 msgstr "Χωρίς email"
@@ -12849,6 +12937,10 @@ msgstr "Χωρίς οικονομικά"
 #: src/components/routes/admin/SpamEvents/index.tsx:157
 msgid "No flagged events awaiting review"
 msgstr "Δεν υπάρχουν επισημασμένες εκδηλώσεις σε αναμονή ελέγχου"
+
+#: src/components/routes/my-tickets/index.tsx:156
+msgid "No future sailings are available for this direction."
+msgstr "Δεν υπάρχουν μελλοντικά δρομολόγια για αυτή την κατεύθυνση."
 
 #: src/components/common/BrandingUpsell/IncludedFeatures.tsx:9
 msgid "No Hi.Events branding on your event pages, organizer pages, checkout or embedded widgets"
@@ -12998,7 +13090,7 @@ msgstr "Δεν θα καταγραφεί πληρωμή. Τα εισιτήρια
 msgid "No photo"
 msgstr "Χωρίς φωτογραφία"
 
-#: src/components/routes/event/Ferries/index.tsx:287
+#: src/components/routes/event/Ferries/index.tsx:312
 msgid "No piers yet."
 msgstr "Δεν υπάρχουν ακόμη προβλήτες."
 
@@ -13089,7 +13181,7 @@ msgstr "Δεν βρέθηκαν αποτελέσματα"
 msgid "No rules yet."
 msgstr "Δεν υπάρχουν ακόμη κανόνες."
 
-#: src/components/routes/event/Ferries/index.tsx:311
+#: src/components/routes/event/Ferries/index.tsx:336
 msgid "No sailings yet."
 msgstr "Δεν υπάρχουν ακόμη δρομολόγια."
 
@@ -13141,7 +13233,7 @@ msgstr "Καμία πρόταση"
 msgid "No taxes or fees yet"
 msgstr "Δεν υπάρχουν ακόμη φόροι ή τέλη"
 
-#: src/components/routes/my-tickets/index.tsx:339
+#: src/components/routes/my-tickets/index.tsx:478
 msgid "No Tickets Found"
 msgstr "Δεν Βρέθηκαν Εισιτήρια"
 
@@ -13306,6 +13398,10 @@ msgstr "Μη Επιλέξιμο"
 msgid "Not enough free seats for {0}"
 msgstr "Δεν υπάρχουν αρκετές ελεύθερες θέσεις για {0}"
 
+#: src/components/routes/my-tickets/index.tsx:87
+msgid "Not enough seats for the selected attendees"
+msgstr "Δεν υπάρχουν αρκετές θέσεις για τους επιλεγμένους συμμετέχοντες"
+
 #: src/ee/licensing/licenceNotice.ts:72
 msgid "Not in licence"
 msgstr "Εκτός άδειας"
@@ -13452,11 +13548,11 @@ msgstr "Ρυθμίσεις Ειδοποιήσεων"
 msgid "Notify attendees and stop sales"
 msgstr "Ειδοποίηση συμμετεχόντων και διακοπή πωλήσεων"
 
-#: src/components/routes/event/Ferries/index.tsx:182
+#: src/components/routes/event/Ferries/index.tsx:188
 msgid "Notify booked guests"
 msgstr "Ειδοποίηση επισκεπτών με κράτηση"
 
-#: src/components/routes/my-tickets/index.tsx:103
+#: src/components/routes/my-tickets/index.tsx:241
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:227
 msgid "Notify me if any single seat becomes available"
 msgstr ""
@@ -13750,7 +13846,7 @@ msgstr "Σε Εξέλιξη"
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:32
 #: src/components/routes/event/OccurrencesTab/index.tsx:341
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:482
-#: src/components/routes/my-tickets/index.tsx:157
+#: src/components/routes/my-tickets/index.tsx:295
 #: src/components/routes/product-widget/OccurrenceSelector/index.tsx:393
 #: src/ee/box-office/components/layouts/BoxOffice/ReaderPicker.tsx:16
 #: src/ee/box-office/components/routes/organizer/Payments/TerminalReaders/index.tsx:37
@@ -13835,7 +13931,7 @@ msgstr "Συνεχίστε μόνο αν μόλις ξεκινήσατε τη σ
 msgid "Only members who can manage payments can change these instructions."
 msgstr "Μόνο τα μέλη που μπορούν να διαχειρίζονται πληρωμές μπορούν να αλλάξουν αυτές τις οδηγίες."
 
-#: src/components/routes/my-tickets/index.tsx:104
+#: src/components/routes/my-tickets/index.tsx:242
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:228
 msgid "Only notify me when enough seats are available for the whole group"
 msgstr ""
@@ -14084,7 +14180,7 @@ msgstr "παραγγελία"
 #: src/components/modals/ManageAttendeeModal/index.tsx:159
 #: src/components/routes/event/Ferries/BookingsModal.tsx:111
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:36
-#: src/components/routes/my-tickets/index.tsx:171
+#: src/components/routes/my-tickets/index.tsx:309
 msgid "Order"
 msgstr "Παραγγελία"
 
@@ -14463,11 +14559,11 @@ msgstr "Υπαίθρια"
 msgid "Outgoing Messages"
 msgstr "Εξερχόμενα Μηνύματα"
 
-#: src/components/routes/event/Ferries/index.tsx:333
+#: src/components/routes/event/Ferries/index.tsx:358
 msgid "Overbooked"
 msgstr "Υπεράριθμες κρατήσεις"
 
-#: src/components/routes/event/Ferries/index.tsx:177
+#: src/components/routes/event/Ferries/index.tsx:183
 msgid "Overbooked by {over} seat(s): {committedSeats} booked or waitlist-held, only {bookable} bookable."
 msgstr ""
 
@@ -15228,11 +15324,11 @@ msgstr "Η προβλήτα προστέθηκε"
 msgid "Pier updated"
 msgstr "Η προβλήτα ενημερώθηκε"
 
-#: src/components/routes/event/Ferries/index.tsx:280
+#: src/components/routes/event/Ferries/index.tsx:305
 msgid "Piers"
 msgstr "Προβλήτες"
 
-#: src/components/routes/event/Ferries/index.tsx:214
+#: src/components/routes/event/Ferries/index.tsx:220
 msgid "Piers and sailings will be added to this event."
 msgstr "Οι προβλήτες και τα δρομολόγια θα προστεθούν σε αυτή την εκδήλωση."
 
@@ -15548,7 +15644,7 @@ msgid "Preview with sample data"
 msgstr "Προεπισκόπηση με δείγμα δεδομένων"
 
 #: src/components/routes/event/CommunityRules/index.tsx:128
-#: src/components/routes/event/Ferries/index.tsx:220
+#: src/components/routes/event/Ferries/index.tsx:226
 msgid "Previous"
 msgstr "Προηγούμενο"
 
@@ -15568,7 +15664,7 @@ msgstr "Προηγούμενη φωτογραφία"
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
-#: src/components/routes/event/Ferries/index.tsx:179
+#: src/components/routes/event/Ferries/index.tsx:185
 msgid "Price"
 msgstr "Τιμή"
 
@@ -15639,7 +15735,7 @@ msgid "Print Ticket"
 msgstr "Εκτύπωση Εισιτηρίου"
 
 #: src/components/layouts/Checkout/index.tsx:438
-#: src/components/routes/my-tickets/index.tsx:237
+#: src/components/routes/my-tickets/index.tsx:375
 msgid "Print Tickets"
 msgstr "Εκτύπωση Εισιτηρίων"
 
@@ -15921,7 +16017,7 @@ msgstr "Με τη δημοσίευση, η σελίδα της εκδήλωσή�
 #: src/components/common/WaitlistStats/index.tsx:14
 #: src/components/common/WaitlistTable/index.tsx:28
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:118
-#: src/components/routes/my-tickets/index.tsx:212
+#: src/components/routes/my-tickets/index.tsx:350
 msgid "Purchased"
 msgstr "Αγοράστηκε"
 
@@ -16337,7 +16433,7 @@ msgstr "Επιστροφή σε Εκκρεμότητα"
 msgid "Refund recorded successfully."
 msgstr "Η επιστροφή χρημάτων καταγράφηκε με επιτυχία."
 
-#: src/components/routes/event/Ferries/index.tsx:174
+#: src/components/routes/event/Ferries/index.tsx:180
 msgid "Refund request window override in hours"
 msgstr "Προσαρμοσμένο χρονικό περιθώριο αιτήματος επιστροφής χρημάτων σε ώρες"
 
@@ -16346,11 +16442,11 @@ msgstr "Προσαρμοσμένο χρονικό περιθώριο αιτήμ�
 msgid "Refund Status"
 msgstr "Κατάσταση Επιστροφής"
 
-#: src/components/routes/event/Ferries/index.tsx:114
+#: src/components/routes/event/Ferries/index.tsx:116
 msgid "Refund window must be between 1 and 720 hours"
 msgstr "Το χρονικό περιθώριο επιστροφής χρημάτων πρέπει να είναι από 1 έως 720 ώρες"
 
-#: src/components/routes/event/Ferries/index.tsx:274
+#: src/components/routes/event/Ferries/index.tsx:286
 msgid "Refund window saved"
 msgstr "Το χρονικό περιθώριο επιστροφής χρημάτων αποθηκεύτηκε"
 
@@ -16692,7 +16788,7 @@ msgstr "Η αναφορά δεν βρέθηκε"
 msgid "Reports"
 msgstr "Αναφορές"
 
-#: src/components/routes/my-tickets/index.tsx:288
+#: src/components/routes/my-tickets/index.tsx:427
 msgid "Request a new link"
 msgstr "Αίτημα νέου συνδέσμου"
 
@@ -16737,7 +16833,7 @@ msgstr "Απαίτηση ελέγχου ταυτότητας δύο παραγό
 #: src/components/routes/event/CommunityRules/index.tsx:64
 #: src/components/routes/event/CommunityRules/index.tsx:65
 #: src/components/routes/event/CommunityRules/index.tsx:66
-#: src/components/routes/event/Ferries/index.tsx:107
+#: src/components/routes/event/Ferries/index.tsx:109
 #: src/components/routes/event/Questions/QuestionRow.tsx:127
 #: src/ee/sso/components/SingleSignOn/index.tsx:69
 msgid "Required"
@@ -17133,23 +17229,23 @@ msgstr "Διάρκεια"
 msgid "Runs events: products, orders, attendees, messages and check-in."
 msgstr "Διαχειρίζεται εκδηλώσεις: προϊόντα, παραγγελίες, συμμετέχοντες, μηνύματα και check-in."
 
-#: src/components/routes/event/Ferries/index.tsx:154
+#: src/components/routes/event/Ferries/index.tsx:158
 msgid "Sailing added"
 msgstr "Το δρομολόγιο προστέθηκε"
 
-#: src/components/routes/event/Ferries/index.tsx:349
+#: src/components/routes/event/Ferries/index.tsx:374
 msgid "Sailing cancelled"
 msgstr "Το δρομολόγιο ακυρώθηκε"
 
-#: src/components/routes/event/Ferries/index.tsx:346
+#: src/components/routes/event/Ferries/index.tsx:371
 msgid "Sailing confirmed"
 msgstr "Το δρομολόγιο επιβεβαιώθηκε"
 
-#: src/components/routes/event/Ferries/index.tsx:333
+#: src/components/routes/event/Ferries/index.tsx:358
 msgid "Sailing occupancy"
 msgstr "Πληρότητα δρομολογίου"
 
-#: src/components/routes/event/Ferries/index.tsx:154
+#: src/components/routes/event/Ferries/index.tsx:158
 msgid "Sailing updated"
 msgstr "Το δρομολόγιο ενημερώθηκε"
 
@@ -17313,7 +17409,7 @@ msgstr "Σάββατο"
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:215
 #: src/components/routes/event/CommunityRules/index.tsx:94
 #: src/components/routes/event/Ferries/index.tsx:72
-#: src/components/routes/event/Ferries/index.tsx:185
+#: src/components/routes/event/Ferries/index.tsx:191
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:98
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:273
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:313
@@ -17349,6 +17445,10 @@ msgstr "Εξοικονόμηση {saving}% σε σχέση με τη μηνια�
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:524
 msgid "Save / download QR image"
 msgstr "Αποθήκευση / λήψη εικόνας QR"
+
+#: src/components/routes/event/Ferries/index.tsx:302
+msgid "Save change cutoff"
+msgstr "Αποθήκευση χρονικού ορίου αλλαγής"
 
 #: src/components/common/SettingsPage/index.tsx:143
 #: src/components/common/WidgetEditor/index.tsx:204
@@ -17391,7 +17491,7 @@ msgstr "Αποθήκευση κωδικών"
 msgid "Save fee override"
 msgstr "Αποθήκευση παράκαμψης χρέωσης"
 
-#: src/components/routes/event/Ferries/index.tsx:277
+#: src/components/routes/event/Ferries/index.tsx:289
 msgid "Save refund window"
 msgstr "Αποθήκευση χρονικού περιθωρίου επιστροφής χρημάτων"
 
@@ -17709,7 +17809,7 @@ msgid "Search engine"
 msgstr "Μηχανή αναζήτησης"
 
 #: src/components/routes/event/CommunityRules/index.tsx:122
-#: src/components/routes/event/Ferries/index.tsx:216
+#: src/components/routes/event/Ferries/index.tsx:222
 msgid "Search events"
 msgstr "Αναζήτηση εκδηλώσεων"
 
@@ -17973,7 +18073,7 @@ msgstr "Επιλογή κατηγορίας"
 msgid "Select a date"
 msgstr "Επιλέξτε ημερομηνία"
 
-#: src/components/routes/my-tickets/index.tsx:90
+#: src/components/routes/my-tickets/index.tsx:228
 msgid "Select a full sailing"
 msgstr ""
 
@@ -18003,7 +18103,7 @@ msgid "Select all on {0}"
 msgstr "Επιλογή όλων στις {0}"
 
 #: src/components/routes/event/CommunityRules/index.tsx:125
-#: src/components/routes/event/Ferries/index.tsx:217
+#: src/components/routes/event/Ferries/index.tsx:223
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
 msgid "Select an event"
 msgstr "Επιλογή εκδήλωσης"
@@ -18023,6 +18123,14 @@ msgstr "Επιλέξτε τουλάχιστον έναν χρήστη"
 #: src/components/modals/SendMessageModal/index.tsx:396
 msgid "Select attendee group"
 msgstr "Επιλογή ομάδας συμμετεχόντων"
+
+#: src/components/routes/my-tickets/index.tsx:122
+msgid "Select attendees"
+msgstr "Επιλέξτε συμμετέχοντες"
+
+#: src/components/routes/my-tickets/index.tsx:155
+msgid "Select attendees to choose a sailing."
+msgstr "Επιλέξτε συμμετέχοντες για να επιλέξετε δρομολόγιο."
 
 #: src/components/layouts/CheckIn/tabs/InlineCameraScanner.tsx:157
 msgid "Select camera"
@@ -18212,7 +18320,7 @@ msgid "Sells every product"
 msgstr "Πωλεί όλα τα προϊόντα"
 
 #: src/components/routes/auth/Login/index.tsx:258
-#: src/components/routes/my-tickets/index.tsx:321
+#: src/components/routes/my-tickets/index.tsx:460
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:152
 msgid "Send"
 msgstr "Αποστολή"
@@ -18600,7 +18708,7 @@ msgstr "Κοινοποίηση στοιχείων πληρωμής"
 msgid "Shared Capacity Management"
 msgstr "Διαχείριση Κοινής Χωρητικότητας"
 
-#: src/components/routes/event/Ferries/index.tsx:223
+#: src/components/routes/event/Ferries/index.tsx:229
 msgid "Shift dates by days"
 msgstr "Μετατόπιση ημερομηνιών κατά ημέρες"
 
@@ -19257,7 +19365,8 @@ msgstr "Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξα
 #: src/components/routes/event/CommunityRules/index.tsx:169
 #: src/components/routes/event/CommunityRules/index.tsx:198
 #: src/components/routes/event/Ferries/BookingsModal.tsx:130
-#: src/components/routes/my-tickets/index.tsx:264
+#: src/components/routes/my-tickets/index.tsx:72
+#: src/components/routes/my-tickets/index.tsx:403
 #: src/components/routes/oauth/Connect/index.tsx:65
 #: src/components/routes/oauth/Connect/index.tsx:72
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
@@ -19291,7 +19400,7 @@ msgstr "Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξα
 msgid "Sorry, this promo code is not recognized"
 msgstr "Λυπούμαστε, αυτός ο κωδικός προσφοράς δεν αναγνωρίζεται"
 
-#: src/components/routes/event/Ferries/index.tsx:180
+#: src/components/routes/event/Ferries/index.tsx:186
 msgid "Sort order"
 msgstr "Σειρά ταξινόμησης"
 
@@ -19304,7 +19413,7 @@ msgid "Source"
 msgstr "Πηγή"
 
 #: src/components/routes/event/CommunityRules/index.tsx:125
-#: src/components/routes/event/Ferries/index.tsx:217
+#: src/components/routes/event/Ferries/index.tsx:223
 msgid "Source event"
 msgstr "Εκδήλωση προέλευσης"
 
@@ -19403,12 +19512,12 @@ msgstr "Το προσωπικό μπορεί να αλλάξει την τιμή
 msgid "Staff can't sign in until a PIN is set"
 msgstr "Το προσωπικό δεν μπορεί να συνδεθεί μέχρι να οριστεί PIN"
 
-#: src/components/routes/event/Ferries/index.tsx:169
-#: src/components/routes/event/Ferries/index.tsx:326
+#: src/components/routes/event/Ferries/index.tsx:173
+#: src/components/routes/event/Ferries/index.tsx:351
 msgid "Staff hold"
 msgstr "Θέσεις προσωπικού"
 
-#: src/components/routes/event/Ferries/index.tsx:111
+#: src/components/routes/event/Ferries/index.tsx:113
 msgid "Staff hold must be between 0 and capacity"
 msgstr "Οι θέσεις προσωπικού πρέπει να είναι μεταξύ 0 και της χωρητικότητας"
 
@@ -20138,6 +20247,7 @@ msgid "Target accounts"
 msgstr "Λογαριασμοί-στόχοι"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:134
+#: src/components/routes/my-tickets/index.tsx:157
 msgid "Target sailing"
 msgstr "Δρομολόγιο προορισμού"
 
@@ -20215,8 +20325,8 @@ msgid "Taxes and Fees"
 msgstr "Φόροι και Τέλη"
 
 #: src/components/common/AttendeeTicket/index.tsx:151
-#: src/components/routes/event/Ferries/index.tsx:290
-#: src/components/routes/event/Ferries/index.tsx:320
+#: src/components/routes/event/Ferries/index.tsx:315
+#: src/components/routes/event/Ferries/index.tsx:345
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:173
 msgid "TBC"
 msgstr "Προς επιβεβαίωση"
@@ -20416,6 +20526,10 @@ msgstr "Ο αναγνώστης καρτών αποσυνδέθηκε. Ελέγ�
 msgid "The card was declined"
 msgstr "Η κάρτα απορρίφθηκε"
 
+#: src/components/routes/my-tickets/index.tsx:148
+msgid "The change deadline for your current sailing has passed or it has departed. You can only move to a later sailing with vacant seats; full sailings cannot be boarded."
+msgstr "Το όριο αλλαγής του τρέχοντος δρομολογίου σας έληξε ή το πλοίο αναχώρησε. Μπορείτε να μεταφερθείτε μόνο σε μεταγενέστερο δρομολόγιο με κενές θέσεις· δεν επιτρέπεται επιβίβαση σε πλήρη δρομολόγια."
+
 #: src/components/layouts/CheckIn/index.tsx:89
 msgid "The check-in list you are looking for does not exist."
 msgstr "Η λίστα check-in που αναζητάτε δεν υπάρχει."
@@ -20431,6 +20545,10 @@ msgstr "Το νόμισμα στο οποίο ορίζεται το σταθερ
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:140
 msgid "The currency used for this event's ticket prices."
 msgstr "Το νόμισμα που χρησιμοποιείται για τις τιμές των εισιτηρίων αυτής της εκδήλωσης."
+
+#: src/components/routes/my-tickets/index.tsx:130
+msgid "The current sailing's manifest is locked."
+msgstr "Η λίστα επιβατών του τρέχοντος δρομολογίου είναι κλειδωμένη."
 
 #: src/ee/box-office/components/layouts/BoxOffice/CardTender.tsx:45
 msgid "The customer cancelled on the reader"
@@ -20739,6 +20857,10 @@ msgstr "Θέατρο με τμήματα"
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:193
 msgid "Theme & Colors"
 msgstr "Θέμα & Χρώματα"
+
+#: src/components/routes/my-tickets/index.tsx:125
+msgid "There are no ferry bookings for this direction."
+msgstr "Δεν υπάρχουν κρατήσεις πλοίου για αυτή την κατεύθυνση."
 
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1258
 msgid "There are no products available for this date. Please choose another date."
@@ -21125,7 +21247,7 @@ msgstr "Συνήθως είναι προσωρινό. Δοκιμάστε ξαν�
 msgid "This licence expires on {0}. Renew before then to avoid interruption."
 msgstr "Αυτή η άδεια λήγει στις {0}. Ανανεώστε την πριν από τότε για να αποφύγετε διακοπή."
 
-#: src/components/routes/my-tickets/index.tsx:281
+#: src/components/routes/my-tickets/index.tsx:420
 msgid "This link is invalid or has expired."
 msgstr "Αυτός ο σύνδεσμος δεν είναι έγκυρος ή έχει λήξει."
 
@@ -21345,7 +21467,7 @@ msgstr "Πέμπτη"
 msgid "Tick \"Trust this device\" when you sign in to skip the code on that browser for 30 days."
 msgstr "Επιλέξτε \"Εμπιστεύομαι αυτή τη συσκευή\" κατά τη σύνδεση για να παραλείπεται ο κωδικός σε εκείνο το πρόγραμμα περιήγησης για 30 ημέρες."
 
-#: src/components/routes/my-tickets/index.tsx:203
+#: src/components/routes/my-tickets/index.tsx:341
 #: src/hooks/useAttendeeActions.tsx:116
 msgid "ticket"
 msgstr "εισιτήριο"
@@ -21444,7 +21566,7 @@ msgstr "Τύπος Εισιτηρίου"
 msgid "Ticketing & Sales"
 msgstr "Εισιτήρια & Πωλήσεις"
 
-#: src/components/routes/my-tickets/index.tsx:203
+#: src/components/routes/my-tickets/index.tsx:341
 msgid "tickets"
 msgstr "εισιτήρια"
 
@@ -21456,7 +21578,7 @@ msgstr "εισιτήρια"
 #: src/components/modals/RefundOrderModal/index.tsx:288
 #: src/components/modals/RefundOrderModal/index.tsx:321
 #: src/components/routes/admin/Dashboard/index.tsx:263
-#: src/components/routes/my-tickets/index.tsx:202
+#: src/components/routes/my-tickets/index.tsx:340
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:111
 #: src/utilites/homepageSections.ts:19
 msgid "Tickets"
@@ -21854,6 +21976,7 @@ msgstr "Προσαρμόστε τα φίλτρα για να δείτε περι
 
 #: src/components/common/OrganizerReportTable/index.tsx:267
 #: src/components/common/ReportTable/index.tsx:248
+#: src/components/routes/my-tickets/index.tsx:167
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1121
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:54
 #: src/components/routes/settings/ApiKeys/index.tsx:189
@@ -21872,7 +21995,7 @@ msgid "Try again"
 msgstr "Δοκιμάστε ξανά"
 
 #: src/components/routes/auth/Login/index.tsx:239
-#: src/components/routes/my-tickets/index.tsx:302
+#: src/components/routes/my-tickets/index.tsx:441
 msgid "Try another email"
 msgstr "Δοκιμάστε άλλο email"
 
@@ -22173,6 +22296,10 @@ msgstr "Μη Αποδιδόμενοι Λογαριασμοί"
 msgid "unavailable"
 msgstr "μη διαθέσιμη"
 
+#: src/components/routes/my-tickets/index.tsx:89
+msgid "Unavailable for the selected attendees"
+msgstr "Μη διαθέσιμο για τους επιλεγμένους συμμετέχοντες"
+
 #: src/ee/box-office/components/routes/organizer/Payments/TerminalReaders/index.tsx:41
 msgid "Unavailable, re-register"
 msgstr "Μη διαθέσιμος, καταχωρίστε ξανά"
@@ -22227,7 +22354,7 @@ msgid "Unknown device"
 msgstr "Άγνωστη συσκευή"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
-#: src/components/routes/event/Ferries/index.tsx:320
+#: src/components/routes/event/Ferries/index.tsx:345
 msgid "Unknown pier"
 msgstr "Άγνωστη προβλήτα"
 
@@ -23008,7 +23135,7 @@ msgstr "Μόνο προβολή"
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:57
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:72
 #: src/components/common/WaitlistTable/index.tsx:63
-#: src/components/routes/my-tickets/index.tsx:228
+#: src/components/routes/my-tickets/index.tsx:366
 msgid "View Order"
 msgstr "Προβολή Παραγγελίας"
 
@@ -23136,7 +23263,7 @@ msgstr "Αναμονή επιβεβαίωσης πληρωμής από το Str
 #: src/components/forms/ProductForm/index.tsx:466
 #: src/components/layouts/AuthLayout/AuthShell.tsx:16
 #: src/components/layouts/Event/index.tsx:156
-#: src/components/routes/event/Ferries/index.tsx:342
+#: src/components/routes/event/Ferries/index.tsx:367
 #: src/components/routes/event/Settings/index.tsx:100
 #: src/components/routes/event/Settings/Sections/WaitlistSettings/index.tsx:55
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:73
@@ -23149,7 +23276,7 @@ msgstr "Λίστα Αναμονής"
 msgid "Waitlist Enabled"
 msgstr "Λίστα Αναμονής Ενεργή"
 
-#: src/components/routes/event/Ferries/index.tsx:327
+#: src/components/routes/event/Ferries/index.tsx:352
 msgid "Waitlist entries"
 msgstr ""
 
@@ -23161,7 +23288,7 @@ msgstr ""
 msgid "Waitlist entry removed"
 msgstr ""
 
-#: src/components/routes/event/Ferries/index.tsx:326
+#: src/components/routes/event/Ferries/index.tsx:351
 msgid "Waitlist hold"
 msgstr ""
 
@@ -23206,7 +23333,7 @@ msgstr "Δεν μπορέσαμε να διαγράψουμε την κατηγ�
 msgid "We couldn't disconnect this Stripe account. Please try again."
 msgstr "Δεν ήταν δυνατή η αποσύνδεση αυτού του λογαριασμού Stripe. Δοκιμάστε ξανά."
 
-#: src/components/routes/my-tickets/index.tsx:341
+#: src/components/routes/my-tickets/index.tsx:480
 msgid "We couldn't find any orders associated with this email address."
 msgstr "Δεν βρέθηκαν παραγγελίες συνδεδεμένες με αυτή τη διεύθυνση email."
 
@@ -24160,7 +24287,7 @@ msgstr "Πληρώνετε με ασφάλεια μέσω Stripe. Ακύρωση
 msgid "You'll set the dates and schedule after the event is created."
 msgstr "Θα ορίσετε τις ημερομηνίες και το πρόγραμμα μετά τη δημιουργία της εκδήλωσης."
 
-#: src/components/routes/my-tickets/index.tsx:109
+#: src/components/routes/my-tickets/index.tsx:247
 msgid "You're #{0} on this waitlist."
 msgstr ""
 
@@ -24335,6 +24462,10 @@ msgstr "Η εκδήλωσή σας δεν έχει ακόμη περιγραφή
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:48
 msgid "Your event is live!"
 msgstr "Η εκδήλωσή σας είναι δημοσιευμένη!"
+
+#: src/components/routes/my-tickets/index.tsx:68
+msgid "Your ferry booking has been updated."
+msgstr "Η κράτηση του πλοίου σας ενημερώθηκε."
 
 #: src/ee/licensing/components/LicenceModal/index.tsx:165
 msgid "Your Hi.Events Enterprise licence expired on {expiresAt}. Everything stays on until {graceEndsAt}. Renew before then to avoid interruption."

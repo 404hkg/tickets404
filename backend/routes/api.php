@@ -246,6 +246,7 @@ use HiEvents\Http\Actions\Ferry\CopyFerriesAction;
 use HiEvents\Http\Actions\Ferry\FerryBookingAction;
 use HiEvents\Http\Actions\Ferry\FerryPierAction;
 use HiEvents\Http\Actions\Ferry\FerrySailingAction;
+use HiEvents\Http\Actions\Ferry\Public\FerrySelfServiceActionPublic;
 use HiEvents\Http\Actions\Ferry\Public\FerryWaitlistActionPublic;
 use HiEvents\Http\Actions\Ferry\Public\ProvisionalFerryActionPublic;
 use HiEvents\Http\Actions\Images\CreateImageAction;
@@ -1128,6 +1129,10 @@ $router->prefix('/public')->group(
         $router->post('/ticket-lookup', SendTicketLookupEmailAction::class)
             ->middleware('throttle:10,1,ticket-lookup');
         $router->get('/ticket-lookup/{token}', GetOrdersByLookupTokenAction::class);
+        $router->get('/ticket-lookup/{token}/orders/{order_short_id}/ferry-changes', [FerrySelfServiceActionPublic::class, 'show'])
+            ->middleware('throttle:60,1,public-ferry-self-service-options');
+        $router->post('/ticket-lookup/{token}/orders/{order_short_id}/ferry-changes', [FerrySelfServiceActionPublic::class, 'change'])
+            ->middleware('throttle:10,1,public-ferry-self-service-change');
 
         // Self-service order and attendee edits
         $router->prefix('/events/{event_id}/order/{order_short_id}')->group(function (Router $router): void {

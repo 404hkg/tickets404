@@ -42,6 +42,8 @@ export interface FerrySailing {
     confirmation_status: "CONFIRMED" | "PROVISIONAL" | "CANCELLED_NOT_MET";
     include_processing_fee_on_refund: boolean;
     refund_window_hours: number | null;
+    change_cutoff_hours: number | null;
+    manifest_locked: boolean;
 }
 
 export type FerrySailingInput = Omit<FerrySailing, "id" | "seats_available" | "price" | "booked_count" | "bookable_capacity" | "remaining_seats" | "waitlist_hold" | "waitlist_count" | "paid_opt_in_count" | "confirmation_status"> & {price?: number; notify_guests?: boolean};
@@ -101,9 +103,11 @@ export const ferryClient = {
     copy: async (eventId: IdParam, sourceEventId: number, daysShift: number) =>
         api.post(`${base(eventId)}/copy`, {source_event_id: sourceEventId, days_shift: daysShift}),
     refundWindow: async (eventId: IdParam) =>
-        (await api.get<{refund_window_hours: number}>(`${base(eventId)}/refund-window`)).data,
+        (await api.get<{refund_window_hours: number; ferry_change_cutoff_hours: number}>(`${base(eventId)}/refund-window`)).data,
     saveRefundWindow: async (eventId: IdParam, refundWindowHours: number) =>
         api.put(`${base(eventId)}/refund-window`, {refund_window_hours: refundWindowHours}),
+    saveChangeCutoff: async (eventId: IdParam, hours: number) =>
+        api.put(`${base(eventId)}/refund-window`, {ferry_change_cutoff_hours: hours}),
     confirmSailing: async (eventId: IdParam, sailingId: number) =>
         api.post(`${base(eventId)}/sailings/${sailingId}/confirm`),
     cancelSailing: async (eventId: IdParam, sailingId: number) =>
