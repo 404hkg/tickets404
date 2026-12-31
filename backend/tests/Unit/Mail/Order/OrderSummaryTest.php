@@ -94,6 +94,27 @@ class OrderSummaryTest extends TestCase
         $this->assertStringContainsString('Island', $html);
         $this->assertStringContainsString('Sea Star', $html);
         $this->assertStringContainsString('Be kind', $html);
+        $this->assertStringNotContainsString('Arrival times are estimates only', $html);
+    }
+
+    public function test_order_summary_shows_arrival_estimate_remark_once(): void
+    {
+        $attendees = [
+            (new AttendeeDomainObject)->setId(90)->setFirstName('Alice')->setLastName('Guest'),
+            (new AttendeeDomainObject)->setId(91)->setFirstName('Bob')->setLastName('Guest'),
+        ];
+        $booking = [
+            'direction' => 'OUTBOUND',
+            'departure_pier' => ['name' => 'Central Pier', 'is_tbc' => false],
+            'departs_at' => '2026-11-05T10:00:00+00:00',
+            'arrives_at' => '2026-11-05T11:00:00+00:00',
+            'arrival_label' => 'Island',
+            'boat_name' => null,
+        ];
+        $html = $this->mailFor([], attendees: $attendees, attendeeFerryBookings: [90 => [$booking], 91 => [$booking]])->render();
+
+        $this->assertSame(1, substr_count($html, 'Arrival times are estimates only and depend on boarding progress and sea conditions.'));
+        $this->assertGreaterThan(strpos($html, 'Bob Guest'), strpos($html, 'Arrival times are estimates only'));
     }
 
     public function test_order_summary_renders_return_pier_without_a_blank_departure(): void

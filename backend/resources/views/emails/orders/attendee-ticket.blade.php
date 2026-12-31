@@ -103,6 +103,9 @@
 {{ Currency::format($booking['price'], $event->getCurrency()) }}<br>
 @endif
 @endforeach
+@if(collect($ferryBookings)->contains(fn ($booking) => !empty($booking['arrives_at'])))
+<p>{{ __('Arrival times are estimates only and depend on boarding progress and sea conditions.') }}</p>
+@endif
 </div>
 @endif
 </div>

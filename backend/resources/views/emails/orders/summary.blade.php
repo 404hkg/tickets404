@@ -101,6 +101,9 @@
 </p>
 @endif
 @endforeach
+@if(collect($attendees)->contains(fn ($attendeeTicket) => collect($attendeeTicket['ferryBookings'])->contains(fn ($booking) => !empty($booking['arrives_at']))))
+<p>{{ __('Arrival times are estimates only and depend on boarding progress and sea conditions.') }}</p>
+@endif
 @endif
 
 @if($communityRuleReminders !== [])
