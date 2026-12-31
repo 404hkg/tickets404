@@ -36,6 +36,8 @@ for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
       await checkout.setFirstProductQuantity(2);
       await checkout.continueToCheckout();
       await checkout.fillOrderDetails({firstName: 'Ferry', lastName: 'Buyer', email: buyerEmail});
+      await expect(page.getByRole('radio', {name: /Group boat/})).toBeVisible();
+      await expect(page.getByText('Arrival times are estimates only and depend on boarding progress and sea conditions.')).toHaveCount(0);
       const individual = page.getByLabel('Add names for each guest');
       const individualEmails = page.getByLabel("Send tickets to each guest's own email");
       await expect(individual).not.toBeChecked();
@@ -317,6 +319,9 @@ test('selects ferries for each guest and agrees to rules before completing the o
   await checkout.setFirstProductQuantity(2);
   await checkout.continueToCheckout();
   await checkout.fillOrderDetails({firstName: 'Ferry', lastName: 'Buyer', email: uniqueEmail('ferry')});
+  const arrivalRemark = page.getByText('Arrival times are estimates only and depend on boarding progress and sea conditions.', {exact: true});
+  await expect(arrivalRemark).toHaveCount(1);
+  await expect(arrivalRemark).toBeVisible();
   const sameBoats = page.getByLabel('Same boats for everyone in my group');
   await expect(sameBoats).toBeChecked();
   await expect(page.getByRole('radio', {name: /Paid boat/})).toBeEnabled();
@@ -327,6 +332,7 @@ test('selects ferries for each guest and agrees to rules before completing the o
   await page.getByRole('radio', {name: /Large boat/}).check();
   await page.getByRole('radio', {name: /Home boat/}).check();
   await sameBoats.uncheck();
+  await expect(arrivalRemark).toHaveCount(1);
   await page.getByRole('radio', {name: /Small boat/}).first().check();
   await expect(page.getByRole('radio', {name: /Small boat/}).nth(1)).toBeDisabled();
   await sameBoats.check();

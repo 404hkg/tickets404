@@ -135,6 +135,8 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
 
     return <Stack mt="lg">
         <Text fw={700} size="lg">{t`Ferry selections`}</Text>
+        {directions.some(direction => requirements.sailings[direction].some(sailing => sailing.arrives_at)) &&
+            <Text size="sm" c="dimmed">{t`Arrival times are estimates only and depend on boarding progress and sea conditions.`}</Text>}
         {indices.length > 1 && <Switch
             label={t`Same boats for everyone in my group`}
             checked={sameBoats}

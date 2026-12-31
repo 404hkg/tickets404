@@ -199,6 +199,7 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertStringContainsString('TBC', $html);
         $this->assertStringContainsString('Island', $html);
         $this->assertStringContainsString('Sea Star', $html);
+        $this->assertSame(1, substr_count($html, 'Arrival times are estimates only and depend on boarding progress and sea conditions.'));
         $this->assertStringContainsString('Be kind', $html);
         $this->assertSame(1, substr_count($html, 'border: 1px solid #e5e7eb'));
         $this->assertSame(1, substr_count($html, 'border-top: 1px solid #e5e7eb'));
@@ -271,6 +272,7 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertStringContainsString('Arriving at: Central Pier', $html);
         $this->assertStringNotContainsString('Departing from', $html);
         $this->assertStringNotContainsString('· ·', $html);
+        $this->assertStringNotContainsString('Arrival times are estimates only', $html);
     }
 
     public function test_calendar_has_one_entry_per_distinct_date(): void
