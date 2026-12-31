@@ -19,7 +19,6 @@ trait EventRules
             'organizer_id' => ['required', 'integer'],
             'currency' => [Rule::in(array_values($currencies))],
             'category' => ['nullable', Rule::in(EventCategory::valuesArray())],
-            // todo - Revisit the 50k character limit
             'attributes.*.name' => ['string', 'min:1', 'max:50', 'required'],
             'attributes.*.value' => ['min:1', 'max:1000', 'required'],
             'attributes.*.is_public' => ['boolean', 'required'],
@@ -43,6 +42,8 @@ trait EventRules
         return [
             'title' => ['string', 'required', 'max:150', 'min:1'],
             'description' => ['string', 'min:1', 'max:50000', 'nullable'],
+            'refund_policy' => ['sometimes', 'nullable', 'string', 'max:50000'],
+            'require_refund_policy_acknowledgement' => ['sometimes', 'boolean'],
             'start_date' => [
                 'date',
                 $isRecurring ? 'nullable' : 'required',

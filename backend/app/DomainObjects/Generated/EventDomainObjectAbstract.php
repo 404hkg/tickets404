@@ -33,6 +33,8 @@ abstract class EventDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     final public const CATEGORY = 'category';
     final public const TYPE = 'type';
     final public const RECURRENCE_RULE = 'recurrence_rule';
+    final public const REFUND_POLICY = 'refund_policy';
+    final public const REQUIRE_REFUND_POLICY_ACKNOWLEDGEMENT = 'require_refund_policy_acknowledgement';
 
     protected int $id;
     protected int $account_id;
@@ -57,6 +59,8 @@ abstract class EventDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     protected string $category = 'OTHER';
     protected string $type = 'SINGLE';
     protected array|string|null $recurrence_rule = null;
+    protected ?string $refund_policy = null;
+    protected bool $require_refund_policy_acknowledgement = false;
 
     public function toArray(): array
     {
@@ -84,6 +88,8 @@ abstract class EventDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
                     'category' => $this->category ?? null,
                     'type' => $this->type ?? null,
                     'recurrence_rule' => $this->recurrence_rule ?? null,
+                    'refund_policy' => $this->refund_policy ?? null,
+                    'require_refund_policy_acknowledgement' => $this->require_refund_policy_acknowledgement ?? null,
                 ];
     }
 
@@ -338,5 +344,27 @@ abstract class EventDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     public function getRecurrenceRule(): array|string|null
     {
         return $this->recurrence_rule;
+    }
+
+    public function setRefundPolicy(?string $refund_policy): self
+    {
+        $this->refund_policy = $refund_policy;
+        return $this;
+    }
+
+    public function getRefundPolicy(): ?string
+    {
+        return $this->refund_policy;
+    }
+
+    public function setRequireRefundPolicyAcknowledgement(bool $require_refund_policy_acknowledgement): self
+    {
+        $this->require_refund_policy_acknowledgement = $require_refund_policy_acknowledgement;
+        return $this;
+    }
+
+    public function getRequireRefundPolicyAcknowledgement(): bool
+    {
+        return $this->require_refund_policy_acknowledgement;
     }
 }

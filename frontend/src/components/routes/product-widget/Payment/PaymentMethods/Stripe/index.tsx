@@ -18,15 +18,16 @@ import {isAxiosError} from "axios";
 interface StripePaymentMethodProps {
     enabled: boolean;
     setSubmitHandler: (submitHandler: () => () => Promise<void>) => void;
+    refundPolicyAcknowledged: boolean;
 }
 
-export const StripePaymentMethod = ({enabled, setSubmitHandler}: StripePaymentMethodProps) => {
+export const StripePaymentMethod = ({enabled, setSubmitHandler, refundPolicyAcknowledged}: StripePaymentMethodProps) => {
     const {eventId, orderShortId} = useParams();
     const {
         data: stripeData,
         isFetched: isStripeFetched,
         error: stripePaymentIntentError
-    } = useCreateStripePaymentIntent(eventId, orderShortId);
+    } = useCreateStripePaymentIntent(eventId, orderShortId, refundPolicyAcknowledged);
     const [stripePromise, setStripePromise] = useState<Promise<Stripe | null>>();
     const {data: event} = useGetEventPublic(eventId);
     const {data: order, refetch: refetchOrder} = useGetOrderPublic(eventId, orderShortId, ['event']);
@@ -104,7 +105,7 @@ export const StripePaymentMethod = ({enabled, setSubmitHandler}: StripePaymentMe
                         },
                     },
                 }} stripe={stripePromise}>
-                    <StripeCheckoutForm setSubmitHandler={setSubmitHandler} clientSecret={stripeData.client_secret} />
+                    <StripeCheckoutForm setSubmitHandler={setSubmitHandler} clientSecret={stripeData.client_secret} refundPolicyAcknowledged={refundPolicyAcknowledged}/>
                 </Elements>
             )}
         </>

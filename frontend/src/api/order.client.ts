@@ -23,6 +23,7 @@ export interface AttendeeDetails extends OrderDetails {
 
 export interface FinaliseOrderPayload {
     order: OrderDetails,
+    refund_policy_acknowledged?: boolean,
     individual_attendee_details?: boolean,
     products: (AttendeeDetails & {
         product_price_id: number | string,
@@ -252,13 +253,15 @@ export const orderClientPublic = {
         return await publicApi.get<StripePaymentIntent>(`events/${eventId}/order/${orderShortId}/stripe/payment_intent`);
     },
 
-    createStripePaymentIntent: async (eventId: number, orderShortId: string) => {
+    createStripePaymentIntent: async (eventId: number, orderShortId: string, refundPolicyAcknowledged: boolean) => {
         const response = await publicApi.post<{
             client_secret: string,
             account_id?: string,
             public_key: string,
             stripe_platform?: string,
-        }>(`events/${eventId}/order/${orderShortId}/stripe/payment_intent`);
+        }>(`events/${eventId}/order/${orderShortId}/stripe/payment_intent`, {
+            refund_policy_acknowledged: refundPolicyAcknowledged,
+        });
         return response.data;
     },
 
@@ -271,8 +274,10 @@ export const orderClientPublic = {
         return response.data;
     },
 
-    transitionToOfflinePayment: async (eventId: IdParam, orderShortId: IdParam) => {
-        const response = await publicApi.post<GenericDataResponse<Order>>(`events/${eventId}/order/${orderShortId}/await-offline-payment`);
+    transitionToOfflinePayment: async (eventId: IdParam, orderShortId: IdParam, refundPolicyAcknowledged: boolean) => {
+        const response = await publicApi.post<GenericDataResponse<Order>>(`events/${eventId}/order/${orderShortId}/await-offline-payment`, {
+            refund_policy_acknowledged: refundPolicyAcknowledged,
+        });
         return response.data;
     },
 

@@ -25,6 +25,7 @@ test.describe('read-only and permission spot checks', () => {
   test('a viewer can browse every event page without seeing create or edit controls', async ({ freshAccount, mailpit, publicApi, browser }) => {
     const event = await createLiveEventWithFreeTicket(freshAccount.api, freshAccount.organizerId);
     const order = await createCompletedOrder(publicApi, event);
+    await freshAccount.api.updateRefundPolicy(event.eventId, event.title, 'Refunds available before the event.', true);
     const promoCode = uniqueCode('VIEW');
     await freshAccount.api.createPromoCode(event.eventId, { code: promoCode, discount_type: 'NONE' });
     const checkInList = uniqueShort('Door list');
@@ -45,6 +46,13 @@ test.describe('read-only and permission spot checks', () => {
     await expect(page.getByTestId('view-only-badge')).toBeVisible();
     await expect(page.getByRole('link', { name: /^Attendees/ }).first()).toBeVisible();
     await expect(page.getByRole('link', { name: /^(Event Settings|Homepage Designer|Ticket Designer)$/ })).toHaveCount(0);
+    await page.goto(`${base}/settings`);
+    const policy = page.getByLabel('Refund policy', { exact: true });
+    const acknowledgement = page.getByLabel('Require customers to acknowledge the refund policy');
+    await expect(policy).toHaveValue('Refunds available before the event.');
+    await expect(policy).toBeDisabled();
+    await expect(acknowledgement).toBeChecked();
+    await expect(acknowledgement).toBeDisabled();
     await expectReadOnlyPage(page, `${base}/products`, /Tickets|Products/);
     await expectReadOnlyPage(page, `${base}/orders`, /Orders/);
     await expect(page.getByText(order.buyerEmail).first()).toBeVisible();

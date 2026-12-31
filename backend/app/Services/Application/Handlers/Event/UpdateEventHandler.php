@@ -86,6 +86,12 @@ readonly class UpdateEventHandler
             'timezone' => $eventData->timezone ?? $existingEvent->getTimezone(),
             'currency' => $eventData->currency ?? $existingEvent->getCurrency(),
         ];
+        if ($eventData->refund_policy_provided) {
+            $attributes['refund_policy'] = $eventData->refund_policy;
+        }
+        if ($eventData->require_refund_policy_acknowledgement !== null) {
+            $attributes['require_refund_policy_acknowledgement'] = $eventData->require_refund_policy_acknowledgement;
+        }
 
         $this->eventRepository->updateWhere(
             attributes: $attributes,
@@ -117,7 +123,8 @@ readonly class UpdateEventHandler
         }
 
         $contentChanged = $attributes['title'] !== $existingEvent->getTitle()
-            || $attributes['description'] !== $existingEvent->getDescription();
+            || $attributes['description'] !== $existingEvent->getDescription()
+            || (array_key_exists('refund_policy', $attributes) && $attributes['refund_policy'] !== $existingEvent->getRefundPolicy());
 
         if (! $contentChanged) {
             return;

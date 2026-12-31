@@ -94,6 +94,39 @@ class FerryCheckoutPaymentGuardTest extends TestCase
         return ['free tickets' => [0.0, 9.5], 'discounted tickets' => [7.0, 16.5]];
     }
 
+    public function test_free_order_requires_refund_policy_acknowledgement_before_completion(): void
+    {
+        Event::fake();
+        Mail::fake();
+        Queue::fake();
+        $this->app->instance(DomainEventDispatcherService::class, Mockery::mock(DomainEventDispatcherService::class)->shouldIgnoreMissing());
+        DB::table('events')->where('id', $this->eventId)->update([
+            'refund_policy' => 'No refunds',
+            'require_refund_policy_acknowledgement' => true,
+        ]);
+        DB::table('orders')->where('id', $this->orderId)->update([
+            'first_name' => null, 'last_name' => null, 'email' => null,
+            'total_before_additions' => 0, 'total_gross' => 0,
+        ]);
+        DB::table('order_items')->where('order_id', $this->orderId)->update([
+            'price' => 0, 'total_before_additions' => 0, 'total_gross' => 0,
+        ]);
+        $attendee = [
+            'product_id' => $this->productId, 'product_price_id' => $this->priceId,
+            'first_name' => 'Buyer', 'last_name' => 'Example', 'email' => 'buyer@example.test',
+            'email_confirmation' => 'buyer@example.test',
+            'ferry_sailings' => ['OUTBOUND' => $this->sailingId],
+        ];
+        $payload = ['order' => $attendee, 'products' => [$attendee]];
+        $url = "/public/events/{$this->eventId}/order/{$this->orderShortId}?session_identifier=".self::SESSION;
+
+        $this->putJson($url, $payload)->assertUnprocessable()->assertJsonValidationErrors('refund_policy_acknowledged');
+        $this->assertNull(DB::table('orders')->where('id', $this->orderId)->value('refund_policy_acknowledged_at'));
+        $payload['refund_policy_acknowledged'] = true;
+        $this->putJson($url, $payload)->assertOk()->assertJsonPath('data.status', 'COMPLETED');
+        $this->assertNotNull(DB::table('orders')->where('id', $this->orderId)->value('refund_policy_acknowledged_at'));
+    }
+
     #[DataProvider('ticketTotals')]
     public function test_paid_ferries_are_charged_once_across_resubmission_and_offline_checkout(float $ticketTotal, float $expectedTotal): void
     {

@@ -19,6 +19,7 @@ class CompleteOrderRequest extends BaseRequest
                 'order.email' => ['required', 'email'],
                 'order.email_confirmation' => ['required', 'email', 'same:order.email'],
                 'individual_attendee_details' => ['sometimes', 'boolean'],
+                'refund_policy_acknowledged' => ['sometimes', 'boolean'],
                 'order.questions' => ['array'],
                 'order.address' => ['array'],
                 'order.address.address_line_1' => ['nullable', 'string', 'max:255'],

@@ -25,6 +25,7 @@ use HiEvents\Services\Domain\Ferry\FerryPaymentIntentCancellationService;
 use HiEvents\Services\Domain\Order\OrderApplicationFeeCalculationService;
 use HiEvents\Services\Domain\Order\OrderPaymentMethodPricingService;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
+use HiEvents\Services\Domain\Order\RefundPolicyAcknowledgementService;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\CreatePaymentIntentResponseDTO;
 use HiEvents\Services\Domain\Payment\Stripe\StripePaymentIntentCreationService;
 use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
@@ -33,6 +34,7 @@ use HiEvents\Services\Infrastructure\Stripe\StripeConfigurationService;
 use Illuminate\Config\Repository;
 use Illuminate\Database\DatabaseManager;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Mockery;
 use Psr\Log\NullLogger;
 use Stripe\PaymentIntent;
@@ -42,6 +44,42 @@ use Tests\TestCase;
 
 class CreatePaymentIntentRecoveryTest extends TestCase
 {
+    public function test_acknowledgement_is_checked_before_an_existing_intent_can_be_reused(): void
+    {
+        DB::shouldReceive('transaction')->once()->andReturnUsing(fn ($callback) => $callback());
+        $order = (new OrderDomainObject)->setId(1)->setEventId(2)->setShortId('ord_test')
+            ->setStatus(OrderStatus::RESERVED->name)->setReservedUntil(now()->addHour()->toDateTimeString())
+            ->setStripePayment((new StripePaymentDomainObject)->setId(3)->setPaymentIntentId('pi_existing'));
+        $orders = Mockery::mock(OrderRepositoryInterface::class);
+        $orders->shouldReceive('loadRelation')->andReturnSelf();
+        $orders->shouldReceive('findByShortId')->andReturn($order);
+        $access = Mockery::mock(OrderCheckoutAccessService::class);
+        $access->shouldReceive('resolve')->with($order)->andReturn(OrderCheckoutAccess::PAYMENT_LINK);
+        $locks = Mockery::mock(TransactionLockService::class);
+        $locks->shouldReceive('lockOrder')->once();
+        $settings = Mockery::mock(EventSettingsRepositoryInterface::class);
+        $settings->shouldReceive('findFirstWhere')->andReturn(
+            (new EventSettingDomainObject)->setPaymentProviders([PaymentProviders::STRIPE->value])
+        );
+        $policy = Mockery::mock(RefundPolicyAcknowledgementService::class);
+        $policy->shouldReceive('accept')->once()->with($order, false)
+            ->andThrow(ValidationException::withMessages(['refund_policy_acknowledged' => 'Required']));
+        $pricing = Mockery::mock(OrderPaymentMethodPricingService::class);
+        $pricing->shouldNotReceive('reprice');
+        $stripe = Mockery::mock(StripePaymentIntentCreationService::class);
+        $stripe->shouldNotReceive('retrievePaymentIntentClientSecretWithClient');
+        $handler = new CreatePaymentIntentHandler(
+            $orders, $stripe, $access, Mockery::mock(StripePaymentsRepositoryInterface::class),
+            Mockery::mock(AccountRepositoryInterface::class), Mockery::mock(OrganizerRepositoryInterface::class),
+            Mockery::mock(StripeClientFactory::class), Mockery::mock(StripeConfigurationService::class),
+            Mockery::mock(FerryCheckoutService::class), $locks, $pricing,
+            Mockery::mock(FerryPaymentIntentCancellationService::class), $settings, $policy,
+        );
+
+        $this->expectException(ValidationException::class);
+        $handler->handle('ord_test', 2);
+    }
+
     public function test_replaces_cancelled_reselection_intent_left_by_rolled_back_transaction(): void
     {
         $result = $this->handleExistingIntent(PaymentIntent::STATUS_CANCELED);
@@ -93,6 +131,7 @@ class CreatePaymentIntentRecoveryTest extends TestCase
             pricingService: $pricing,
             paymentIntentCancellationService: Mockery::mock(FerryPaymentIntentCancellationService::class),
             eventSettingsRepository: $eventSettings,
+            refundPolicyAcknowledgementService: Mockery::mock(RefundPolicyAcknowledgementService::class),
         );
 
         $this->expectException(UnauthorizedException::class);
@@ -165,6 +204,7 @@ class CreatePaymentIntentRecoveryTest extends TestCase
             $orders, $stripeService, $access, $payments, $accounts, $organizers,
             $factory, $configuration, $ferries, $locks, $pricing,
             Mockery::mock(FerryPaymentIntentCancellationService::class), $eventSettings,
+            Mockery::mock(RefundPolicyAcknowledgementService::class)->shouldIgnoreMissing(),
         ))->handle('ord_test');
     }
 }

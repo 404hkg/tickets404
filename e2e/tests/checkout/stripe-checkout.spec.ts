@@ -33,4 +33,37 @@ test.describe('stripe checkout', () => {
 
     await expect(page.getByText(`You're going to ${event.title}`)).toBeVisible();
   });
+
+  test('acknowledgement precedes Stripe intent creation and payment', { tag: '@stripe' }, async ({ page, api, account, publicApi }) => {
+    test.slow();
+    const event = await createLiveEventWithPaidTicket(api, account.organizerId, 25);
+    await api.updateRefundPolicy(event.eventId, event.title, 'Refunds available before the event.', true);
+    const buyer = { firstName: 'Buyer', lastName: 'Paid', email: uniqueEmail('stripe-policy') };
+    const intents: boolean[] = [];
+    page.on('request', request => {
+      if (request.method() === 'POST' && request.url().includes('/stripe/payment_intent')) {
+        intents.push(request.postDataJSON().refund_policy_acknowledged);
+      }
+    });
+
+    const checkout = new CheckoutPage(page);
+    await checkout.gotoPublicEvent(event.eventId, event.slug);
+    await checkout.setFirstProductQuantity(1);
+    await checkout.continueToCheckout();
+    await checkout.fillOrderDetails(buyer);
+    await checkout.fillFirstAttendee(buyer);
+    await checkout.continueToPayment();
+    await expect(page.getByText('Refunds available before the event.')).toBeVisible();
+    expect(intents).toEqual([]);
+    await page.getByLabel('I acknowledge the refund policy').check();
+    await expect.poll(() => intents.length).toBeGreaterThan(0);
+    await checkout.payWithStripeTestCard();
+    expect(intents.length).toBeGreaterThanOrEqual(2);
+    expect(intents.every(acknowledged => acknowledged === true)).toBe(true);
+
+    const { orderShortId, sessionId } = parsePaymentReturnUrl(page.url());
+    await deliverPaymentIntentSucceededWebhook(publicApi, { eventId: event.eventId, orderShortId, sessionId });
+    await page.waitForURL(/\/checkout\/\d+\/[^/]+\/summary/, { timeout: 30_000 });
+    await expect(page.getByText(`You're going to ${event.title}`)).toBeVisible();
+  });
 });

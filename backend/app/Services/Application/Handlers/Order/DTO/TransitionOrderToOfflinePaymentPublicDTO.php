@@ -8,5 +8,7 @@ class TransitionOrderToOfflinePaymentPublicDTO extends BaseDTO
 {
     public function __construct(
         public readonly string $orderShortId,
+        public readonly ?int $eventId = null,
+        public readonly bool $refundPolicyAcknowledged = false,
     ) {}
 }

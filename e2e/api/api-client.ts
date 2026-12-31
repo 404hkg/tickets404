@@ -179,6 +179,13 @@ export class ApiClient {
     return unwrap<EventRecord>(this.request.post('events', { headers: jsonHeaders, data: payload }));
   }
 
+  updateRefundPolicy(eventId: number, title: string, policy: string | null, required: boolean): Promise<void> {
+    return check(this.request.put(`events/${eventId}`, {
+      headers: jsonHeaders,
+      data: { title, refund_policy: policy, require_refund_policy_acknowledgement: required },
+    }));
+  }
+
   uploadEventImage(
     eventId: number,
     image: { name: string; mimeType: string; buffer: Buffer },

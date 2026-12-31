@@ -25,5 +25,8 @@ class UpdateEventDTO extends BaseDTO
         public readonly ?string $timezone = null,
         public readonly ?string $currency = null,
         public readonly ?string $status = EventStatus::DRAFT->name,
+        public readonly ?string $refund_policy = null,
+        public readonly bool $refund_policy_provided = false,
+        public readonly ?bool $require_refund_policy_acknowledgement = null,
     ) {}
 }

@@ -18,6 +18,7 @@ test.describe('payment links and payment reporting', () => {
       payment_links_enabled: true,
       payment_link_expiry_hours: 48,
     });
+    await api.updateRefundPolicy(event.eventId, event.title, 'Refunds available before the event.', true);
     const buyerEmail = uniqueEmail('linkbuyer');
     const buyer = { firstName: 'Ray', lastName: 'Registrant', email: buyerEmail };
 
@@ -58,6 +59,8 @@ test.describe('payment links and payment reporting', () => {
       await expect(payerPage.getByRole('heading', { name: 'Pay for this order' })).toBeVisible();
       await expect(payerPage.getByTestId('open-payment-link-modal')).toBeHidden();
 
+      await expect(payerPage.getByText('Refunds available before the event.')).toBeVisible();
+      await payerPage.getByLabel('I acknowledge the refund policy').check();
       await new CheckoutPage(payerPage).chooseOfflinePayment();
 
       await expect(payerPage.getByText('Order placed, payment pending')).toBeVisible();

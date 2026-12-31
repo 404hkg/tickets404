@@ -132,6 +132,8 @@ class CreateEventService
             'title' => StringHelper::stripControlCharacters($eventData->getTitle()),
             'organizer_id' => $eventData->getOrganizerId(),
             'description' => $this->purifier->purify($eventData->getDescription()),
+            'refund_policy' => $eventData->getRefundPolicy(),
+            'require_refund_policy_acknowledgement' => $eventData->getRequireRefundPolicyAcknowledgement(),
             'timezone' => $eventData->getTimezone(),
             'currency' => $eventData->getCurrency(),
             'category' => $eventData->getCategory(),

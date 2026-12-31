@@ -15,6 +15,7 @@ import {
 import {useSelectOrderPaymentMethodPublic} from "../../../../mutations/useSelectOrderPaymentMethodPublic.ts";
 import {Card} from "../../../common/Card";
 import {InlineOrderSummary} from "../../../common/InlineOrderSummary";
+import {RefundPolicy} from "../../../common/RefundPolicy";
 import {showError} from "../../../../utilites/notifications.tsx";
 import {getConfig} from "../../../../utilites/config.ts";
 import classes from "./Payment.module.scss";
@@ -37,6 +38,7 @@ const Payment = () => {
     const [isPaymentLoading, setIsPaymentLoading] = useState(false);
     const [activePaymentMethod, setActivePaymentMethod] = useState<'STRIPE' | 'OFFLINE' | null>(null);
     const [submitHandler, setSubmitHandler] = useState<(() => Promise<void>) | null>(null);
+    const [acknowledgedPolicy, setAcknowledgedPolicy] = useState<string | null>(null);
     const transitionOrderToOfflinePaymentMutation = useTransitionOrderToOfflinePaymentPublic();
     const selectPaymentMethodMutation = useSelectOrderPaymentMethodPublic();
     const paymentLinkModal = usePaymentLinkModal();
@@ -52,6 +54,10 @@ const Payment = () => {
     const isStripeEnabled = checkoutEvent?.settings?.payment_providers?.includes('STRIPE');
     const isOfflineEnabled = checkoutEvent?.settings?.payment_providers?.includes('OFFLINE');
     const isPayingLater = activePaymentMethod === 'OFFLINE';
+    const refundPolicy = checkoutEvent?.refund_policy;
+    const refundPolicyAcknowledged = !!refundPolicy?.trim() && acknowledgedPolicy === refundPolicy;
+    const refundPolicyRequired = !!refundPolicy?.trim() && !!checkoutEvent?.require_refund_policy_acknowledgement;
+    const canProceed = !refundPolicyRequired || refundPolicyAcknowledged;
     const canChangeFerries = order?.status === 'RESERVED' && !order.is_expired
         && !isPaymentLinkPayer && !!order.has_ferry_bookings;
     const ferryChangeLink = canChangeFerries && (
@@ -88,6 +94,7 @@ const Payment = () => {
     };
 
     const handleSubmit = async () => {
+        if (!canProceed) return;
         if (activePaymentMethod === 'STRIPE') {
             handleParentSubmit();
         } else if (activePaymentMethod === 'OFFLINE') {
@@ -95,7 +102,8 @@ const Payment = () => {
 
             await transitionOrderToOfflinePaymentMutation.mutateAsync({
                 eventId,
-                orderShortId
+                orderShortId,
+                refundPolicyAcknowledged,
             }, {
                 onSuccess: () => {
                     const totalCents = Math.round((order?.total_gross || 0) * 100);
@@ -186,10 +194,6 @@ const Payment = () => {
                     </>
                 )}
 
-                {isStripeEnabled && activePaymentMethod === 'STRIPE' && (
-                    <StripePaymentMethod enabled={true} setSubmitHandler={setSubmitHandler}/>
-                )}
-
                 {isOfflineEnabled && activePaymentMethod === 'OFFLINE' && (
                     <OfflinePaymentMethod
                         isPayer={isPaymentLinkPayer}
@@ -199,11 +203,25 @@ const Payment = () => {
                     />
                 )}
 
+                <RefundPolicy
+                    policy={refundPolicy}
+                    required={refundPolicyRequired}
+                    acknowledged={refundPolicyAcknowledged}
+                    onChange={acknowledged => {
+                        setSubmitHandler(null);
+                        setAcknowledgedPolicy(acknowledged ? refundPolicy ?? null : null);
+                    }}
+                />
+
+                {isOrderFetched && checkoutEvent && isStripeEnabled && activePaymentMethod === 'STRIPE' && canProceed && (
+                    <StripePaymentMethod enabled={true} setSubmitHandler={setSubmitHandler} refundPolicyAcknowledged={refundPolicyAcknowledged}/>
+                )}
+
                 <div className={classes.checkoutActions}>
                     <Button
                         className={classes.continueButton}
                         loading={isLoading || isPaymentLoading || selectPaymentMethodMutation.isPending}
-                        disabled={activePaymentMethod === 'STRIPE' && !submitHandler}
+                        disabled={!canProceed || (activePaymentMethod === 'STRIPE' && !submitHandler)}
                         onClick={handleSubmit}
                         data-testid={activePaymentMethod === 'OFFLINE' ? 'offline-payment-button' : undefined}
                     >
