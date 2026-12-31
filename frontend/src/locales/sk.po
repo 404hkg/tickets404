@@ -113,7 +113,7 @@ msgstr "Predvolená {0}"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "{0} doručených · {1} otvorených · {2} kliknutých · {3} vrátených"
 
-#: src/components/routes/product-widget/Payment/index.tsx:220
+#: src/components/routes/product-widget/Payment/index.tsx:219
 msgid "{0} due after you place your order"
 msgstr "{0} na úhradu po odoslaní objednávky"
 
@@ -3631,7 +3631,7 @@ msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Pol
 msgstr "Pokračovaním súhlasíte s <0>Podmienkami služby</0> a <1>Zásadami ochrany osobných údajov</1>."
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:1083
-#: src/components/routes/product-widget/Payment/index.tsx:226
+#: src/components/routes/product-widget/Payment/index.tsx:225
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "Pokračovaním súhlasíte s <0>Podmienkami služby {0}</0>"
 
@@ -4687,6 +4687,14 @@ msgstr "Vymazaním sa odstráni každé vlastné nastavenie pre termín. Dotknut
 msgid "Click Add Elements, then Embed Code, then Embed HTML, and place it on the page."
 msgstr "Kliknite na „Add Elements“, potom na „Embed Code“, potom na „Embed HTML“ a umiestnite prvok na stránku."
 
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:22
+msgid "Click Place order first to reserve the tickets and ferry seats. Do not transfer money yet — the PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen."
+msgstr "Najprv kliknite na Odoslať objednávku, aby ste si rezervovali lístky a miesta na trajekte. Zatiaľ neposielajte peniaze — QR kód PayMe / FPS, platobná referencia a presná suma sa zobrazia ihneď na ďalšej obrazovke."
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+msgid "Click Place order first to reserve your tickets and ferry seats. Do not transfer money yet — your PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen (and be emailed to you)."
+msgstr "Najprv kliknite na Odoslať objednávku, aby ste si rezervovali svoje lístky a miesta na trajekte. Zatiaľ neposielajte peniaze — váš QR kód PayMe / FPS, platobná referencia a presná suma sa zobrazia ihneď na ďalšej obrazovke (a budú vám zaslané e-mailom)."
+
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:61
 msgid "Click seats or drag a box around them, then change their band, mark them accessible or remove them."
 msgstr "Kliknite na miesta alebo ich označte rámčekom, potom zmeňte kategóriu, označte ich ako bezbariérové alebo ich odstráňte."
@@ -4939,7 +4947,7 @@ msgid "Complete Order"
 msgstr "Dokončiť objednávku"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:583
-#: src/components/routes/product-widget/Payment/index.tsx:216
+#: src/components/routes/product-widget/Payment/index.tsx:215
 msgid "Complete Payment"
 msgstr "Dokončiť platbu"
 
@@ -9536,7 +9544,6 @@ msgstr "ID FPS"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:277
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:528
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:39
 msgid "FPS proxy"
 msgstr "Proxy FPS"
 
@@ -10380,7 +10387,7 @@ msgstr "Koľkokrát môže byť tento kód použitý?"
 msgid "How many?"
 msgstr "Koľko?"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:19
 msgid "How PayMe / FPS / Bank transfer works"
 msgstr "Ako funguje PayMe / FPS / bankový prevod"
 
@@ -13960,7 +13967,6 @@ msgid "Open occurrence"
 msgstr "Otvoriť termín"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:550
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:49
 msgid "Open PayMe"
 msgstr "Otvoriť PayMe"
 
@@ -14721,7 +14727,7 @@ msgstr "patrik@acme.com"
 msgid "Paused"
 msgstr "Pozastavené"
 
-#: src/components/routes/product-widget/Payment/index.tsx:214
+#: src/components/routes/product-widget/Payment/index.tsx:213
 msgid "Pay"
 msgstr "Zaplatiť"
 
@@ -14750,7 +14756,6 @@ msgid "Pay with FPS"
 msgstr "Zaplatiť cez FPS"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:543
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:43
 msgid "Pay with PayMe"
 msgstr "Zaplatiť cez PayMe"
 
@@ -14784,7 +14789,6 @@ msgid "PayMe PayLink URL"
 msgstr "URL PayLink PayMe"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:545
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:45
 msgid "PayMe QR code"
 msgstr "QR kód PayMe"
 
@@ -14839,7 +14843,15 @@ msgstr "Platba zlyhala"
 msgid "Payment hold duration"
 msgstr "Trvanie rezervácie platby"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:30
+msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order, and we'll email them to you."
+msgstr "Pokyny na platbu a dlžná suma sa zobrazia ihneď na ďalšej obrazovke po odoslaní objednávky a tiež vám ich pošleme e-mailom."
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
+msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order."
+msgstr "Pokyny na platbu a dlžná suma sa zobrazia ihneď na ďalšej obrazovke po odoslaní objednávky."
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:37
 msgid "Payment is due within {holdHours} hours after placing your order. The ticket sale deadline may be earlier."
 msgstr "Platbu treba uskutočniť do {holdHours} hodín od zadania objednávky. Termín predaja vstupeniek môže byť skorší."
 
@@ -15242,7 +15254,7 @@ msgstr "Pripnite widget k jednému termínu alebo nechajte návštevníkov vybra
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:211
+#: src/components/routes/product-widget/Payment/index.tsx:210
 msgid "Place order"
 msgstr "Odoslať objednávku"
 
@@ -15250,7 +15262,7 @@ msgstr "Odoslať objednávku"
 msgid "Place tables"
 msgstr "Umiestniť stoly"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:25
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
 msgid "Place your order. Your places are held and your tickets are issued, marked as unpaid."
 msgstr "Odošlite objednávku. Vaše miesta sa podržia a vstupenky sa vystavia ako nezaplatené."
 
@@ -15326,7 +15338,7 @@ msgid "Please check your ticket for the updated time. Your tickets are still val
 msgstr "Skontrolujte si na lístku nový čas. Vaše lístky zostávajú platné — nemusíte robiť nič, pokiaľ vám nové časy nevyhovujú. Ak máte otázky, odpovedzte na tento e-mail."
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:480
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:35
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
 msgid "Please complete payment by {0}. Your tickets and ferry seats will be released automatically if payment is not received in time."
 msgstr "Dokončite platbu do {0}. Vaše vstupenky a miesta na trajekte sa automaticky uvoľnia, ak platba nebude prijatá včas."
 
@@ -20530,7 +20542,7 @@ msgstr "Objednávka nebola zaplatená včas, preto boli vaše miesta uvoľnené.
 msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
 msgstr "Objednávka bude označená ako vrátená. Platbu budete musieť zákazníkovi vrátiť sami."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:31
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:32
 msgid "The organizer confirms your order once your payment arrives."
 msgstr "Organizátor potvrdí vašu objednávku, keď príde platba."
 
@@ -24143,14 +24155,6 @@ msgstr "Na začiatok potrebujete aspoň jeden produkt. Bezplatný, platený aleb
 #: src/components/routes/settings/Billing/index.tsx:178
 msgid "You'll pay securely with Stripe. Cancel anytime."
 msgstr "Platíte bezpečne cez Stripe. Zrušiť môžete kedykoľvek."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
-msgid "You'll see how to pay and the amount due on the next screen, and we'll email them to you."
-msgstr "Na ďalšej obrazovke uvidíte, ako zaplatiť a akú sumu, a pošleme vám to aj e-mailom."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:28
-msgid "You'll see how to pay and the amount due on the next screen."
-msgstr "Na ďalšej obrazovke uvidíte, ako zaplatiť a akú sumu."
 
 #: src/components/modals/CreateEventModal/index.tsx:374
 msgid "You'll set the dates and schedule after the event is created."

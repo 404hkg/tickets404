@@ -113,7 +113,7 @@ msgstr "Domyślna {0}"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "{0} dostarczono · {1} otwarto · {2} kliknięto · {3} odrzucono"
 
-#: src/components/routes/product-widget/Payment/index.tsx:220
+#: src/components/routes/product-widget/Payment/index.tsx:219
 msgid "{0} due after you place your order"
 msgstr "{0} do zapłaty po złożeniu zamówienia"
 
@@ -3631,7 +3631,7 @@ msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Pol
 msgstr "Kontynuując, akceptujesz <0>Warunki korzystania z usługi</0> i <1>Politykę prywatności</1>."
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:1083
-#: src/components/routes/product-widget/Payment/index.tsx:226
+#: src/components/routes/product-widget/Payment/index.tsx:225
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "Kontynuując, zgadzasz się na <0>{0} Warunki korzystania z usługi</0>"
 
@@ -4687,6 +4687,14 @@ msgstr "Wyczyszczenie usuwa wszelkie ustawienia własne dla terminu. Terminy, kt
 msgid "Click Add Elements, then Embed Code, then Embed HTML, and place it on the page."
 msgstr "Kliknij „Add Elements”, następnie „Embed Code”, a potem „Embed HTML” i umieść element na stronie."
 
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:22
+msgid "Click Place order first to reserve the tickets and ferry seats. Do not transfer money yet — the PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen."
+msgstr "Najpierw kliknij Złóż zamówienie, aby zarezerwować bilety i miejsca na promie. Nie przekazuj jeszcze pieniędzy — kod QR PayMe / FPS, numer referencyjny płatności i dokładna kwota pojawią się od razu na następnym ekranie."
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+msgid "Click Place order first to reserve your tickets and ferry seats. Do not transfer money yet — your PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen (and be emailed to you)."
+msgstr "Najpierw kliknij Złóż zamówienie, aby zarezerwować swoje bilety i miejsca na promie. Nie przekazuj jeszcze pieniędzy — Twój kod QR PayMe / FPS, numer referencyjny płatności i dokładna kwota pojawią się od razu na następnym ekranie (i zostaną wysłane e-mailem)."
+
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:61
 msgid "Click seats or drag a box around them, then change their band, mark them accessible or remove them."
 msgstr "Kliknij miejsca lub zaznacz je ramką, a następnie zmień kategorię, oznacz jako dostępne lub usuń."
@@ -4939,7 +4947,7 @@ msgid "Complete Order"
 msgstr "Zakończ zamówienie"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:583
-#: src/components/routes/product-widget/Payment/index.tsx:216
+#: src/components/routes/product-widget/Payment/index.tsx:215
 msgid "Complete Payment"
 msgstr "Zakończ płatność"
 
@@ -9536,7 +9544,6 @@ msgstr "Identyfikator FPS"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:277
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:528
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:39
 msgid "FPS proxy"
 msgstr "Proxy FPS"
 
@@ -10380,7 +10387,7 @@ msgstr "Ile razy można użyć tego kodu?"
 msgid "How many?"
 msgstr "Ile?"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:19
 msgid "How PayMe / FPS / Bank transfer works"
 msgstr "Jak działa PayMe / FPS / przelew bankowy"
 
@@ -13960,7 +13967,6 @@ msgid "Open occurrence"
 msgstr "Otwórz termin"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:550
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:49
 msgid "Open PayMe"
 msgstr "Otwórz PayMe"
 
@@ -14721,7 +14727,7 @@ msgstr "patryk@acme.com"
 msgid "Paused"
 msgstr "Wstrzymany"
 
-#: src/components/routes/product-widget/Payment/index.tsx:214
+#: src/components/routes/product-widget/Payment/index.tsx:213
 msgid "Pay"
 msgstr "Zapłać"
 
@@ -14750,7 +14756,6 @@ msgid "Pay with FPS"
 msgstr "Zapłać przez FPS"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:543
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:43
 msgid "Pay with PayMe"
 msgstr "Zapłać przez PayMe"
 
@@ -14784,7 +14789,6 @@ msgid "PayMe PayLink URL"
 msgstr "URL PayLink PayMe"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:545
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:45
 msgid "PayMe QR code"
 msgstr "Kod QR PayMe"
 
@@ -14839,7 +14843,15 @@ msgstr "Płatność nie powiodła się"
 msgid "Payment hold duration"
 msgstr "Czas wstrzymania płatności"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:30
+msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order, and we'll email them to you."
+msgstr "Instrukcje płatności i kwota do zapłaty pojawią się od razu na następnym ekranie po złożeniu zamówienia, a także otrzymasz je e-mailem."
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
+msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order."
+msgstr "Instrukcje płatności i kwota do zapłaty pojawią się od razu na następnym ekranie po złożeniu zamówienia."
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:37
 msgid "Payment is due within {holdHours} hours after placing your order. The ticket sale deadline may be earlier."
 msgstr "Płatność należy uregulować w ciągu {holdHours} godzin od złożenia zamówienia. Termin sprzedaży biletów może upłynąć wcześniej."
 
@@ -15242,7 +15254,7 @@ msgstr "Przypisz widżet do jednego terminu lub pozwól odwiedzającym wybrać."
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:211
+#: src/components/routes/product-widget/Payment/index.tsx:210
 msgid "Place order"
 msgstr "Złóż zamówienie"
 
@@ -15250,7 +15262,7 @@ msgstr "Złóż zamówienie"
 msgid "Place tables"
 msgstr "Rozmieść stoły"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:25
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
 msgid "Place your order. Your places are held and your tickets are issued, marked as unpaid."
 msgstr "Złóż zamówienie. Twoje miejsca zostaną zarezerwowane, a bilety wystawione jako nieopłacone."
 
@@ -15326,7 +15338,7 @@ msgid "Please check your ticket for the updated time. Your tickets are still val
 msgstr "Sprawdź nową godzinę na swoim bilecie. Bilety pozostają ważne — nie musisz nic robić, chyba że nowe godziny Ci nie odpowiadają. Odpowiedz na tego e-maila, jeśli masz pytania."
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:480
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:35
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
 msgid "Please complete payment by {0}. Your tickets and ferry seats will be released automatically if payment is not received in time."
 msgstr "Dokonaj płatności do {0}. Twoje bilety i miejsca na promie zostaną automatycznie zwolnione, jeśli płatność nie wpłynie na czas."
 
@@ -20530,7 +20542,7 @@ msgstr "Zamówienie nie zostało opłacone na czas, więc Twoje miejsca zostały
 msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
 msgstr "Zamówienie zostanie oznaczone jako zwrócone. Musisz samodzielnie zwrócić płatność klientowi."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:31
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:32
 msgid "The organizer confirms your order once your payment arrives."
 msgstr "Organizator potwierdzi zamówienie, gdy wpłynie Twoja płatność."
 
@@ -24143,14 +24155,6 @@ msgstr "Aby rozpocząć, potrzebujesz co najmniej jednego produktu. Może być b
 #: src/components/routes/settings/Billing/index.tsx:178
 msgid "You'll pay securely with Stripe. Cancel anytime."
 msgstr "Płacisz bezpiecznie przez Stripe. Możesz anulować w dowolnym momencie."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
-msgid "You'll see how to pay and the amount due on the next screen, and we'll email them to you."
-msgstr "Na następnym ekranie zobaczysz, jak zapłacić i ile, a my wyślemy to też e-mailem."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:28
-msgid "You'll see how to pay and the amount due on the next screen."
-msgstr "Na następnym ekranie zobaczysz, jak zapłacić i ile."
 
 #: src/components/modals/CreateEventModal/index.tsx:374
 msgid "You'll set the dates and schedule after the event is created."

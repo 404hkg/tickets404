@@ -113,7 +113,7 @@ msgstr "{0}のデフォルト"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "配信 {0} · 開封 {1} · クリック {2} · バウンス {3}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:220
+#: src/components/routes/product-widget/Payment/index.tsx:219
 msgid "{0} due after you place your order"
 msgstr "注文後に {0} のお支払いが必要です"
 
@@ -3631,7 +3631,7 @@ msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Pol
 msgstr "続行すると、<0>利用規約</0>および<1>プライバシーポリシー</1>に同意したものとみなされます。"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:1083
-#: src/components/routes/product-widget/Payment/index.tsx:226
+#: src/components/routes/product-widget/Payment/index.tsx:225
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "続行すると、<0>{0}利用規約</0>に同意したことになります"
 
@@ -4687,6 +4687,14 @@ msgstr "クリアすると、日付ごとの上書きが削除されます。影
 msgid "Click Add Elements, then Embed Code, then Embed HTML, and place it on the page."
 msgstr "「Add Elements」、「Embed Code」、「Embed HTML」の順にクリックし、ページに配置します。"
 
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:22
+msgid "Click Place order first to reserve the tickets and ferry seats. Do not transfer money yet — the PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen."
+msgstr "まず「注文する」をクリックして、チケットとフェリーの座席を予約してください。まだ送金しないでください — PayMe / FPSのQRコード、支払い参照番号、正確な金額は次の画面ですぐに表示されます。"
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+msgid "Click Place order first to reserve your tickets and ferry seats. Do not transfer money yet — your PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen (and be emailed to you)."
+msgstr "まず「注文する」をクリックして、お客様のチケットとフェリーの座席を予約してください。まだ送金しないでください — お客様のPayMe / FPSのQRコード、支払い参照番号、正確な金額は次の画面ですぐに表示されます（メールでも送信されます）。"
+
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:61
 msgid "Click seats or drag a box around them, then change their band, mark them accessible or remove them."
 msgstr "座席をクリックするか、ドラッグして範囲選択し、バンドの変更、バリアフリー対応の設定、削除ができます。"
@@ -4939,7 +4947,7 @@ msgid "Complete Order"
 msgstr "注文を完了"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:583
-#: src/components/routes/product-widget/Payment/index.tsx:216
+#: src/components/routes/product-widget/Payment/index.tsx:215
 msgid "Complete Payment"
 msgstr "お支払いを完了"
 
@@ -9536,7 +9544,6 @@ msgstr "FPS ID"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:277
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:528
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:39
 msgid "FPS proxy"
 msgstr "FPSプロキシ"
 
@@ -10380,7 +10387,7 @@ msgstr "このコードは何回使用できますか？"
 msgid "How many?"
 msgstr "何件ですか？"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:19
 msgid "How PayMe / FPS / Bank transfer works"
 msgstr "PayMe / FPS / 銀行振込の仕組み"
 
@@ -13960,7 +13967,6 @@ msgid "Open occurrence"
 msgstr "開催回を開く"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:550
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:49
 msgid "Open PayMe"
 msgstr "PayMeを開く"
 
@@ -14721,7 +14727,7 @@ msgstr "patrick@acme.com"
 msgid "Paused"
 msgstr "一時停止中"
 
-#: src/components/routes/product-widget/Payment/index.tsx:214
+#: src/components/routes/product-widget/Payment/index.tsx:213
 msgid "Pay"
 msgstr "支払う"
 
@@ -14750,7 +14756,6 @@ msgid "Pay with FPS"
 msgstr "FPSで支払う"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:543
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:43
 msgid "Pay with PayMe"
 msgstr "PayMeで支払う"
 
@@ -14784,7 +14789,6 @@ msgid "PayMe PayLink URL"
 msgstr "PayMe PayLink URL"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:545
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:45
 msgid "PayMe QR code"
 msgstr "PayMe QRコード"
 
@@ -14839,7 +14843,15 @@ msgstr "お支払いに失敗しました"
 msgid "Payment hold duration"
 msgstr "支払い保留期間"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:30
+msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order, and we'll email them to you."
+msgstr "注文確定後、支払い方法とお支払い金額は次の画面ですぐに表示され、メールでもお送りします。"
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
+msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order."
+msgstr "注文確定後、支払い方法とお支払い金額は次の画面ですぐに表示されます。"
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:37
 msgid "Payment is due within {holdHours} hours after placing your order. The ticket sale deadline may be earlier."
 msgstr "注文後{holdHours}時間以内にお支払いください。チケット販売の期限がそれより早い場合があります。"
 
@@ -15242,7 +15254,7 @@ msgstr "ウィジェットを特定の日付に固定するか、訪問者に選
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:211
+#: src/components/routes/product-widget/Payment/index.tsx:210
 msgid "Place order"
 msgstr "注文する"
 
@@ -15250,7 +15262,7 @@ msgstr "注文する"
 msgid "Place tables"
 msgstr "テーブルを配置"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:25
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
 msgid "Place your order. Your places are held and your tickets are issued, marked as unpaid."
 msgstr "注文を確定します。席は確保され、チケットは未払いとして発行されます。"
 
@@ -15326,7 +15338,7 @@ msgid "Please check your ticket for the updated time. Your tickets are still val
 msgstr "更新された時間については、チケットをご確認ください。チケットは引き続き有効です。新しい時間が都合に合わない場合を除き、対応は不要です。ご不明な点がございましたら、このメールにご返信ください。"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:480
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:35
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
 msgid "Please complete payment by {0}. Your tickets and ferry seats will be released automatically if payment is not received in time."
 msgstr "{0}までにお支払いください。期限までに支払いが確認できない場合、チケットとフェリーの座席は自動的に解放されます。"
 
@@ -20530,7 +20542,7 @@ msgstr "期限内に支払いがなかったため、席は解放されました
 msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
 msgstr "注文は返金済みとしてマークされます。お客様への返金は、ご自身で行う必要があります。"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:31
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:32
 msgid "The organizer confirms your order once your payment arrives."
 msgstr "入金が確認されると、主催者が注文を確定します。"
 
@@ -24143,14 +24155,6 @@ msgstr "始めるには、少なくとも1つの商品が必要です。無料�
 #: src/components/routes/settings/Billing/index.tsx:178
 msgid "You'll pay securely with Stripe. Cancel anytime."
 msgstr "Stripeで安全にお支払いいただけます。いつでも解約できます。"
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
-msgid "You'll see how to pay and the amount due on the next screen, and we'll email them to you."
-msgstr "次の画面でお支払い方法と金額が表示され、メールでもお送りします。"
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:28
-msgid "You'll see how to pay and the amount due on the next screen."
-msgstr "次の画面でお支払い方法と金額が表示されます。"
 
 #: src/components/modals/CreateEventModal/index.tsx:374
 msgid "You'll set the dates and schedule after the event is created."

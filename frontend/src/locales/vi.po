@@ -113,7 +113,7 @@ msgstr "Mặc định {0}"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "{0} đã gửi tới · {1} đã mở · {2} đã nhấp · {3} bị trả lại"
 
-#: src/components/routes/product-widget/Payment/index.tsx:220
+#: src/components/routes/product-widget/Payment/index.tsx:219
 msgid "{0} due after you place your order"
 msgstr "{0} cần thanh toán sau khi bạn đặt hàng"
 
@@ -3631,7 +3631,7 @@ msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Pol
 msgstr "Bằng việc tiếp tục, bạn đồng ý với <0>Điều khoản dịch vụ</0> và <1>Chính sách quyền riêng tư</1>."
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:1083
-#: src/components/routes/product-widget/Payment/index.tsx:226
+#: src/components/routes/product-widget/Payment/index.tsx:225
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "Bằng cách tiếp tục, bạn đồng ý với <0>Điều khoản dịch vụ của {0}</0>"
 
@@ -4687,6 +4687,14 @@ msgstr "Việc xóa sẽ loại bỏ mọi tùy chỉnh riêng theo ngày. Các 
 msgid "Click Add Elements, then Embed Code, then Embed HTML, and place it on the page."
 msgstr "Nhấp \"Add Elements\", sau đó \"Embed Code\", rồi \"Embed HTML\", và đặt phần tử lên trang."
 
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:22
+msgid "Click Place order first to reserve the tickets and ferry seats. Do not transfer money yet — the PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen."
+msgstr "Nhấp vào Đặt hàng trước để giữ vé và ghế trên phà. Chưa chuyển tiền — mã QR PayMe / FPS, mã tham chiếu thanh toán và số tiền chính xác sẽ hiện ngay trên màn hình tiếp theo."
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+msgid "Click Place order first to reserve your tickets and ferry seats. Do not transfer money yet — your PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen (and be emailed to you)."
+msgstr "Nhấp vào Đặt hàng trước để giữ vé và ghế trên phà của bạn. Chưa chuyển tiền — mã QR PayMe / FPS, mã tham chiếu thanh toán và số tiền chính xác của bạn sẽ hiện ngay trên màn hình tiếp theo (và được gửi qua email)."
+
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:61
 msgid "Click seats or drag a box around them, then change their band, mark them accessible or remove them."
 msgstr "Nhấp vào ghế hoặc kéo khung quanh chúng, sau đó đổi hạng giá, đánh dấu là ghế tiếp cận hoặc xóa."
@@ -4939,7 +4947,7 @@ msgid "Complete Order"
 msgstr "Hoàn tất đơn hàng"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:583
-#: src/components/routes/product-widget/Payment/index.tsx:216
+#: src/components/routes/product-widget/Payment/index.tsx:215
 msgid "Complete Payment"
 msgstr "Hoàn tất thanh toán"
 
@@ -9536,7 +9544,6 @@ msgstr "ID FPS"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:277
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:528
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:39
 msgid "FPS proxy"
 msgstr "Proxy FPS"
 
@@ -10380,7 +10387,7 @@ msgstr "Mã này có thể được sử dụng bao nhiêu lần?"
 msgid "How many?"
 msgstr "Bao nhiêu?"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:19
 msgid "How PayMe / FPS / Bank transfer works"
 msgstr "Cách hoạt động của PayMe / FPS / Chuyển khoản ngân hàng"
 
@@ -13960,7 +13967,6 @@ msgid "Open occurrence"
 msgstr "Mở ngày"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:550
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:49
 msgid "Open PayMe"
 msgstr "Mở PayMe"
 
@@ -14721,7 +14727,7 @@ msgstr "patrick@acme.com"
 msgid "Paused"
 msgstr "Tạm dừng"
 
-#: src/components/routes/product-widget/Payment/index.tsx:214
+#: src/components/routes/product-widget/Payment/index.tsx:213
 msgid "Pay"
 msgstr "Thanh toán"
 
@@ -14750,7 +14756,6 @@ msgid "Pay with FPS"
 msgstr "Thanh toán bằng FPS"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:543
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:43
 msgid "Pay with PayMe"
 msgstr "Thanh toán bằng PayMe"
 
@@ -14784,7 +14789,6 @@ msgid "PayMe PayLink URL"
 msgstr "URL PayLink PayMe"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:545
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:45
 msgid "PayMe QR code"
 msgstr "Mã QR PayMe"
 
@@ -14839,7 +14843,15 @@ msgstr "Thanh toán thất bại"
 msgid "Payment hold duration"
 msgstr "Thời gian giữ thanh toán"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:30
+msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order, and we'll email them to you."
+msgstr "Hướng dẫn thanh toán và số tiền phải trả sẽ hiện ngay trên màn hình tiếp theo sau khi đặt hàng, và chúng tôi sẽ gửi thông tin này qua email cho bạn."
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
+msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order."
+msgstr "Hướng dẫn thanh toán và số tiền phải trả sẽ hiện ngay trên màn hình tiếp theo sau khi đặt hàng."
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:37
 msgid "Payment is due within {holdHours} hours after placing your order. The ticket sale deadline may be earlier."
 msgstr "Bạn cần thanh toán trong vòng {holdHours} giờ sau khi đặt hàng. Hạn bán vé có thể sớm hơn."
 
@@ -15242,7 +15254,7 @@ msgstr "Cố định widget vào một ngày hoặc để khách truy cập tự
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:211
+#: src/components/routes/product-widget/Payment/index.tsx:210
 msgid "Place order"
 msgstr "Đặt hàng"
 
@@ -15250,7 +15262,7 @@ msgstr "Đặt hàng"
 msgid "Place tables"
 msgstr "Đặt bàn"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:25
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
 msgid "Place your order. Your places are held and your tickets are issued, marked as unpaid."
 msgstr "Đặt hàng. Chỗ của bạn được giữ và vé được phát hành, đánh dấu là chưa thanh toán."
 
@@ -15326,7 +15338,7 @@ msgid "Please check your ticket for the updated time. Your tickets are still val
 msgstr "Vui lòng kiểm tra vé để xem giờ mới. Vé của bạn vẫn còn hiệu lực — bạn không cần làm gì trừ khi giờ mới không phù hợp. Hãy trả lời email này nếu bạn có thắc mắc."
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:480
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:35
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
 msgid "Please complete payment by {0}. Your tickets and ferry seats will be released automatically if payment is not received in time."
 msgstr "Vui lòng hoàn tất thanh toán trước {0}. Vé và chỗ ngồi phà của bạn sẽ tự động được giải phóng nếu không nhận được thanh toán đúng hạn."
 
@@ -20530,7 +20542,7 @@ msgstr "Đơn hàng không được thanh toán kịp thời nên chỗ của b�
 msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
 msgstr "Đơn hàng sẽ được đánh dấu là đã hoàn tiền. Bạn sẽ cần tự hoàn trả khoản thanh toán cho khách hàng."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:31
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:32
 msgid "The organizer confirms your order once your payment arrives."
 msgstr "Ban tổ chức xác nhận đơn hàng khi nhận được thanh toán của bạn."
 
@@ -24143,14 +24155,6 @@ msgstr "Bạn cần ít nhất một sản phẩm để bắt đầu. Miễn ph�
 #: src/components/routes/settings/Billing/index.tsx:178
 msgid "You'll pay securely with Stripe. Cancel anytime."
 msgstr "Bạn thanh toán an toàn qua Stripe. Hủy bất cứ lúc nào."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
-msgid "You'll see how to pay and the amount due on the next screen, and we'll email them to you."
-msgstr "Ở màn hình tiếp theo bạn sẽ thấy cách thanh toán và số tiền cần trả, và chúng tôi sẽ gửi email cho bạn."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:28
-msgid "You'll see how to pay and the amount due on the next screen."
-msgstr "Ở màn hình tiếp theo bạn sẽ thấy cách thanh toán và số tiền cần trả."
 
 #: src/components/modals/CreateEventModal/index.tsx:374
 msgid "You'll set the dates and schedule after the event is created."
