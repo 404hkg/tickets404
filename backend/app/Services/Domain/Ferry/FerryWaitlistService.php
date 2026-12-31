@@ -375,6 +375,14 @@ class FerryWaitlistService
                 $affectedSailingIds[] = (int) $entry->ferry_sailing_id;
             }
             $this->closeCurrentOffers((int) $entry->id, 'RELEASED');
+            if ($entry->preference === 'WHOLE_GROUP') {
+                DB::table('ferry_waitlist_entries')->where('id', $entry->id)->update([
+                    'status' => 'LEFT',
+                    'updated_at' => now(),
+                ]);
+
+                continue;
+            }
             DB::table('ferry_waitlist_entries')->where('id', $entry->id)->update([
                 'attendee_ids' => json_encode($remainingIds),
                 'status' => $remainingIds === [] ? 'LEFT' : ($entry->status === 'OFFERED' ? 'WAITING' : $entry->status),

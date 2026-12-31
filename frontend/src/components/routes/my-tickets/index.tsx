@@ -147,7 +147,7 @@ const FerryChangeControls = ({order, event, token}: {order: Order; event: Event;
                 })}
                 {missed && <Alert color="orange">{t`The change deadline for your current sailing has passed or it has departed. You can only move to a later sailing with vacant seats; full sailings cannot be boarded.`}</Alert>}
                 {closesWholeGroup && <>
-                    <Alert color="orange">{t`These guests will leave their whole-group waitlist. Remaining guests stay on the waitlist; any active offer will be released and may be reissued.`}</Alert>
+                    <Alert color="orange">{t`Moving these guests will close their whole-group waitlist entries for everyone and release any active offers.`}</Alert>
                     <Checkbox label={t`I understand`} checked={acknowledged} disabled={change.isPending} onChange={event => setAcknowledged(event.currentTarget.checked)}/>
                 </>}
                 {!sailings.isLoading && !sailings.isError && <>

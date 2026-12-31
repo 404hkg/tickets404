@@ -166,7 +166,7 @@ class FerrySelfServiceChangeTest extends TestCase
     public function test_moving_provisional_backup_updates_the_backup_sailing(): void
     {
         $provisional = $this->sailing(96, ['confirmation_status' => 'PROVISIONAL']);
-        DB::table('attendee_ferry_bookings')->where('attendee_id', $this->attendees['first']->id)
+        DB::table('attendee_ferry_bookings')->whereIn('attendee_id', [$this->attendees['first']->id, $this->attendees['second']->id])
             ->update(['provisional_sailing_id' => $provisional]);
 
         $this->move($this->target, ['first'])->assertOk();
@@ -175,6 +175,12 @@ class FerrySelfServiceChangeTest extends TestCase
             'attendee_id' => $this->attendees['first']->id,
             'ferry_sailing_id' => $this->target,
             'backup_sailing_id' => $this->target,
+            'provisional_sailing_id' => $provisional,
+        ]);
+        $this->assertDatabaseHas('attendee_ferry_bookings', [
+            'attendee_id' => $this->attendees['second']->id,
+            'ferry_sailing_id' => $this->source,
+            'backup_sailing_id' => $this->source,
             'provisional_sailing_id' => $provisional,
         ]);
     }
@@ -272,12 +278,10 @@ class FerrySelfServiceChangeTest extends TestCase
             'provisional_sailing_id' => $provisional,
         ]);
         $this->assertDatabaseHas('ferry_waitlist_offers', ['id' => $oldOffer, 'status' => 'RELEASED']);
-        $this->assertDatabaseHas('ferry_waitlist_offers', [
-            'ferry_waitlist_entry_id' => $otherEntry, 'held_seats' => 1, 'status' => 'OFFERED',
+        $this->assertDatabaseHas('ferry_waitlist_entries', ['id' => $otherEntry, 'status' => 'LEFT']);
+        $this->assertDatabaseMissing('ferry_waitlist_offers', [
+            'ferry_waitlist_entry_id' => $otherEntry, 'status' => 'OFFERED',
         ]);
-        $this->assertSame([$this->attendees['second']->id], json_decode(
-            DB::table('ferry_waitlist_entries')->where('id', $otherEntry)->value('attendee_ids'), true
-        ));
     }
 
     public function test_moving_one_attendee_releases_shared_offer_and_reoffers_for_remaining_attendee(): void
@@ -320,14 +324,37 @@ class FerrySelfServiceChangeTest extends TestCase
 
         $this->move($this->target, ['first'])->assertOk();
 
-        $this->assertDatabaseHas('ferry_waitlist_entries', ['id' => $entry, 'status' => 'OFFERED']);
-        $this->assertSame([$this->attendees['second']->id], json_decode(
-            DB::table('ferry_waitlist_entries')->where('id', $entry)->value('attendee_ids'), true
-        ));
+        $this->assertDatabaseHas('ferry_waitlist_entries', ['id' => $entry, 'status' => 'LEFT']);
         $this->assertDatabaseHas('ferry_waitlist_offers', ['id' => $offer, 'status' => 'RELEASED']);
-        $this->assertDatabaseHas('ferry_waitlist_offers', [
-            'ferry_waitlist_entry_id' => $entry, 'held_seats' => 1, 'status' => 'OFFERED',
+        $this->assertDatabaseMissing('ferry_waitlist_offers', [
+            'ferry_waitlist_entry_id' => $entry, 'status' => 'OFFERED',
         ]);
+    }
+
+    public function test_moving_part_of_a_waiting_whole_group_closes_the_entry(): void
+    {
+        $wanted = $this->sailing(96);
+        $entry = $this->waitlistEntry($wanted, ['first', 'second'], 'WHOLE_GROUP');
+
+        $this->move($this->target, ['first'])->assertOk();
+
+        $this->assertDatabaseHas('ferry_waitlist_entries', ['id' => $entry, 'status' => 'LEFT']);
+        $this->assertDatabaseMissing('ferry_waitlist_offers', ['ferry_waitlist_entry_id' => $entry, 'status' => 'OFFERED']);
+    }
+
+    public function test_moving_one_attendee_leaves_other_individual_waitlist_entries_untouched(): void
+    {
+        $wanted = $this->sailing(96);
+        $movedEntry = $this->waitlistEntry($wanted, ['first'], 'ANY_SINGLE_SEAT', heldSeats: 1);
+        $otherEntry = $this->waitlistEntry($wanted, ['second'], 'ANY_SINGLE_SEAT', heldSeats: 1);
+        $otherOffer = DB::table('ferry_waitlist_offers')->where('ferry_waitlist_entry_id', $otherEntry)->value('id');
+
+        $this->move($this->target, ['first'])->assertOk();
+
+        $this->assertDatabaseHas('ferry_waitlist_entries', ['id' => $movedEntry, 'status' => 'LEFT']);
+        $this->assertDatabaseHas('ferry_waitlist_offers', ['ferry_waitlist_entry_id' => $movedEntry, 'status' => 'RELEASED']);
+        $this->assertDatabaseHas('ferry_waitlist_entries', ['id' => $otherEntry, 'status' => 'OFFERED']);
+        $this->assertDatabaseHas('ferry_waitlist_offers', ['id' => $otherOffer, 'status' => 'OFFERED', 'held_seats' => 1]);
     }
 
     private function move(int $target, array $names): TestResponse
