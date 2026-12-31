@@ -52,6 +52,16 @@ class UpdateEventSettingsRequestTest extends TestCase
         $this->assertTrue($validator->errors()->has('ticket_design_settings.date_display_mode'));
     }
 
+    public function test_date_only_display_mode_is_accepted(): void
+    {
+        $validator = Validator::make(
+            ['ticket_design_settings' => ['date_display_mode' => TicketDateDisplayMode::DATE_ONLY->value]],
+            (new UpdateEventSettingsRequest)->rules()
+        );
+
+        $this->assertFalse($validator->errors()->has('ticket_design_settings.date_display_mode'));
+    }
+
     public function test_date_display_mode_is_optional(): void
     {
         $validator = Validator::make(

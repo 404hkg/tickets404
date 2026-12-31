@@ -382,7 +382,11 @@ msgstr "{days, plural, one {# deň} few {# dni} many {# dňa} other {# dní}}"
 msgid "{days} days"
 msgstr "{days} dní"
 
-#: src/components/common/Countdown/index.tsx:68
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:31
+msgid "{days} days left"
+msgstr "Zostávajúce dni: {days}"
+
+#: src/components/common/Countdown/index.tsx:76
 msgid "{days} days, {hours} hours, {minutes} minutes, and {seconds} seconds"
 msgstr "{days} dní, {hours} hodín, {minutes} minút a {seconds} sekúnd"
 
@@ -451,9 +455,13 @@ msgstr "{hours} h {remainder} min"
 msgid "{hours} hours"
 msgstr "{hours} hodín"
 
-#: src/components/common/Countdown/index.tsx:70
+#: src/components/common/Countdown/index.tsx:78
 msgid "{hours} hours, {minutes} minutes, and {seconds} seconds"
 msgstr "{hours} hodín, {minutes} minút a {seconds} sekúnd"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:36
+msgid "{hours} hrs left"
+msgstr "Zostávajúce hodiny: {hours}"
 
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:23
 msgid "{itemCount} items"
@@ -504,7 +512,7 @@ msgstr "{min}–{max} na objednávku"
 msgid "{minutes} min"
 msgstr "{minutes} min"
 
-#: src/components/common/Countdown/index.tsx:72
+#: src/components/common/Countdown/index.tsx:80
 msgid "{minutes} minutes and {seconds} seconds"
 msgstr "{minutes} minút a {seconds} sekúnd"
 
@@ -665,6 +673,10 @@ msgstr "{sold} predaných · {left} zostáva na všetky dátumy"
 msgid "{sold} sold · unlimited"
 msgstr "{sold} predaných · neobmedzené"
 
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:40
+msgid "{timer} left"
+msgstr "Zostáva {timer}"
+
 #: src/components/modals/DuplicateEventModal/index.tsx:108
 msgid "{title} (Copy)"
 msgstr "{title} (kópia)"
@@ -766,7 +778,7 @@ msgstr "<0>Webhooky okamžite upozorňujú externé služby, keď nastanú udalo
 msgid "≈ {0} at current rate"
 msgstr "≈ {0} pri aktuálnom kurze"
 
-#: src/components/common/Countdown/index.tsx:34
+#: src/components/common/Countdown/index.tsx:42
 msgid "0 minutes and 0 seconds"
 msgstr "0 minút a 0 sekúnd"
 
@@ -805,6 +817,10 @@ msgstr "1 deň po dátume začiatku"
 msgid "1 day before event"
 msgstr "1 deň pred udalosťou"
 
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:31
+msgid "1 day left"
+msgstr "Zostáva 1 deň"
+
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:28
 msgid "1 hour"
 msgstr "1 hodina"
@@ -812,6 +828,10 @@ msgstr "1 hodina"
 #: src/components/modals/SendMessageModal/index.tsx:124
 msgid "1 hour before event"
 msgstr "1 hodinu pred udalosťou"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:36
+msgid "1 hr left"
+msgstr "Zostáva 1 hodina"
 
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:23
 msgid "1 item"
@@ -1702,7 +1722,7 @@ msgstr "Iba doplnky"
 msgid "Added"
 msgstr "Pridané"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:89
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:103
 msgid "Added at checkout"
 msgstr "Pridané pri platbe"
 
@@ -2181,7 +2201,7 @@ msgid "Amazing, Event, Keywords..."
 msgstr "Úžasné, Udalosť, Kľúčové slová..."
 
 #: src/components/common/OrdersTable/index.tsx:287
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:227
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:310
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:69
 msgid "Amount"
 msgstr "Suma"
@@ -2756,6 +2776,7 @@ msgstr "Príchod nesmie byť pred odchodom"
 msgid "Arrival pier"
 msgstr "Príchodové mólo"
 
+#: src/components/common/AttendeeTicket/index.tsx:163
 #: src/components/routes/event/Ferries/index.tsx:170
 msgid "Arrival time"
 msgstr "Čas príchodu"
@@ -2764,8 +2785,8 @@ msgstr "Čas príchodu"
 msgid "Arrival times are estimates only and depend on boarding progress and sea conditions."
 msgstr "Časy príchodu sú iba orientačné a závisia od priebehu nástupu a podmienok na mori."
 
-#: src/components/common/AttendeeTicket/index.tsx:140
-#: src/components/common/AttendeeTicket/index.tsx:153
+#: src/components/common/AttendeeTicket/index.tsx:148
+#: src/components/common/AttendeeTicket/index.tsx:161
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
 #: src/components/routes/event/Ferries/index.tsx:171
@@ -3076,7 +3097,7 @@ msgstr "dostupné"
 msgid "Available"
 msgstr "Dostupné"
 
-#: src/components/common/AttendeeTicket/index.tsx:191
+#: src/components/common/AttendeeTicket/index.tsx:196
 msgid "Available once payment completes"
 msgstr "K dispozícii po dokončení platby"
 
@@ -3279,7 +3300,7 @@ msgid "Bar"
 msgstr "Bar"
 
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:306
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:95
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:109
 msgid "Base price"
 msgstr "Základná cena"
 
@@ -4933,7 +4954,7 @@ msgstr "Kľúčové slová oddelené čiarkou popisujúce udalosť. Tieto budú 
 msgid "Commission"
 msgstr "Provízia"
 
-#: src/components/common/AttendeeTicket/index.tsx:172
+#: src/components/common/AttendeeTicket/index.tsx:177
 msgid "Community reminders"
 msgstr "Pripomienky komunity"
 
@@ -5438,7 +5459,7 @@ msgstr "Konverzia"
 msgid "Cookie settings"
 msgstr "Nastavenia cookies"
 
-#: src/components/common/AttendeeTicket/index.tsx:231
+#: src/components/common/AttendeeTicket/index.tsx:236
 #: src/components/common/CopyButton/index.tsx:14
 #: src/components/common/OfflinePaymentDetails/index.tsx:31
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:84
@@ -5582,7 +5603,7 @@ msgstr "Kopírovať kľúč"
 msgid "Copy link"
 msgstr "Kopírovať odkaz"
 
-#: src/components/common/AttendeeTicket/index.tsx:231
+#: src/components/common/AttendeeTicket/index.tsx:236
 #: src/components/modals/ShareModal/index.tsx:171
 msgid "Copy Link"
 msgstr "Kopírovať odkaz"
@@ -6450,6 +6471,7 @@ msgid "Dashboard"
 msgstr "Panel"
 
 #: src/components/common/AdminOrdersTable/index.tsx:94
+#: src/components/common/AttendeeTicket/index.tsx:110
 #: src/components/common/CheckInListTable/index.tsx:107
 #: src/components/common/OrderDetails/index.tsx:44
 #: src/components/common/WaitlistTable/index.tsx:187
@@ -6928,8 +6950,8 @@ msgstr "doručené"
 msgid "Delivered"
 msgstr "Doručené"
 
-#: src/components/common/AttendeeTicket/index.tsx:138
-#: src/components/common/AttendeeTicket/index.tsx:140
+#: src/components/common/AttendeeTicket/index.tsx:146
+#: src/components/common/AttendeeTicket/index.tsx:148
 #: src/components/routes/event/Ferries/BookingsModal.tsx:73
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/index.tsx:171
@@ -6944,6 +6966,7 @@ msgstr "Odchod z"
 msgid "Departure pier"
 msgstr "Mólo odchodu"
 
+#: src/components/common/AttendeeTicket/index.tsx:145
 #: src/components/routes/event/Ferries/index.tsx:169
 msgid "Departure time"
 msgstr "Čas odchodu"
@@ -7095,7 +7118,7 @@ msgstr "Zahodiť neuložené zmeny tohto widgetu?"
 msgid "Discard your unsaved changes?"
 msgstr "Zahodiť neuložené zmeny?"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:183
+#: src/components/routes/event/TicketDesigner/index.tsx:184
 msgid "Disclaimers, contact info or a thank-you note, on a single line"
 msgstr "Upozornenia, kontaktné údaje alebo poďakovanie, v jednom riadku"
 
@@ -9268,7 +9291,7 @@ msgstr "Poplatok aktualizovaný"
 #: src/components/common/OrdersTable/index.tsx:298
 #: src/components/forms/ProductForm/index.tsx:497
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:54
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:97
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:111
 #: src/components/routes/settings/TaxesAndFees/index.tsx:131
 msgid "Fees"
 msgstr "Poplatky"
@@ -9551,11 +9574,11 @@ msgstr "Rodina písma"
 msgid "Food & Drink"
 msgstr "Jedlo a nápoje"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:180
+#: src/components/routes/event/TicketDesigner/index.tsx:181
 msgid "Footer"
 msgstr "Päta"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:182
+#: src/components/routes/event/TicketDesigner/index.tsx:183
 msgid "Footer Text"
 msgstr "Text päty"
 
@@ -9616,7 +9639,7 @@ msgstr "Proxy FPS"
 msgid "FPS proxy type"
 msgstr "Typ proxy FPS"
 
-#: src/components/common/AttendeeTicket/index.tsx:166
+#: src/components/common/AttendeeTicket/index.tsx:171
 #: src/components/common/Currency/index.tsx:89
 #: src/components/common/Currency/index.tsx:128
 #: src/components/common/OrderSummary/index.tsx:71
@@ -9624,8 +9647,8 @@ msgstr "Typ proxy FPS"
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:160
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:170
 #: src/components/forms/ProductForm/index.tsx:296
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:166
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:243
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:248
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:326
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:37
 #: src/ee/box-office/components/layouts/BoxOffice/ProductTile.tsx:54
 #: src/ee/box-office/utilites/boxOfficeTender.ts:15
@@ -10308,7 +10331,7 @@ msgstr "Skryť sekciu"
 msgid "Hide sold out dates and times"
 msgstr "Skryť vypredané dátumy a časy"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:174
+#: src/components/routes/event/TicketDesigner/index.tsx:175
 msgid "Hide the date"
 msgstr "Skryť dátum"
 
@@ -10750,7 +10773,7 @@ msgstr "Zahrnúť dane a poplatky do ceny"
 msgid "Include this reference with your payment so the organizer can match it to your order."
 msgstr "Uveďte túto referenciu pri platbe, aby ju organizátor mohol priradiť k vašej objednávke."
 
-#: src/components/common/AttendeeTicket/index.tsx:156
+#: src/components/common/AttendeeTicket/index.tsx:165
 #: src/components/routes/event/Ferries/index.tsx:365
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:190
 #: src/components/routes/settings/Billing/index.tsx:143
@@ -11704,8 +11727,8 @@ msgstr "Načítava sa…"
 msgid "Loads content from {service}"
 msgstr "Načítava obsah z {service}"
 
-#: src/components/common/AttendeeTicket/index.tsx:120
-#: src/components/common/AttendeeTicket/index.tsx:127
+#: src/components/common/AttendeeTicket/index.tsx:122
+#: src/components/common/AttendeeTicket/index.tsx:129
 #: src/components/common/LocationPicker/index.tsx:173
 #: src/components/common/LocationPicker/index.tsx:221
 #: src/components/common/LocationPicker/index.tsx:294
@@ -11996,7 +12019,7 @@ msgstr "Max. správ / 24 h"
 msgid "Max Recipients / Message"
 msgstr "Max. príjemcov / správa"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:76
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:90
 msgid "Maximum {cap} per order"
 msgstr "Maximálne {cap} na objednávku"
 
@@ -13884,7 +13907,7 @@ msgstr "Online aj osobne"
 msgid "Online & in-person — see schedule"
 msgstr "Online aj osobne — pozrite rozvrh"
 
-#: src/components/common/AttendeeTicket/index.tsx:127
+#: src/components/common/AttendeeTicket/index.tsx:129
 #: src/components/modals/ManageOccurrenceModal/index.tsx:151
 #: src/components/widget/WidgetSections/index.tsx:59
 msgid "Online event"
@@ -13903,7 +13926,7 @@ msgstr "Podrobnosti online udalosti"
 msgid "Online ticket sales for events with reserved seating keep working."
 msgstr "Online predaj vstupeniek na podujatia s rezervovanými miestami naďalej funguje."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:76
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:90
 msgid "Only {cap} available"
 msgstr "K dispozícii len {cap}"
 
@@ -13975,6 +13998,10 @@ msgstr "Odoslať iba objednávkam s týmito stavmi"
 #: src/components/routes/event/TicketDesigner/index.tsx:172
 msgid "Only show start date and time"
 msgstr "Zobraziť iba dátum a čas začiatku"
+
+#: src/components/routes/event/TicketDesigner/index.tsx:173
+msgid "Only show the date"
+msgstr "Zobraziť iba dátum"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:486
 msgid "Only shown as an add-on to the products it's attached to"
@@ -14559,9 +14586,9 @@ msgstr "Iné zoznamy (lístok nie je zahrnutý)"
 msgid "Other OIDC provider"
 msgstr "Iný poskytovateľ OIDC"
 
-#: src/components/common/AttendeeTicket/index.tsx:155
-msgid "Outbound"
-msgstr "Tam"
+#: src/components/common/AttendeeTicket/index.tsx:143
+msgid "Outbound ferry"
+msgstr "Trajekt tam"
 
 #: src/components/routes/admin/DeletionRequests/index.tsx:121
 msgid "Outcome"
@@ -14859,7 +14886,7 @@ msgstr "Zaplatiť túto objednávku"
 msgid "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
 msgstr "Zaplaťte podľa pokynov nižšie. {registrantName} dostal(a) podrobnosti objednávky e-mailom a organizátor objednávku potvrdí, keď vaša platba dorazí."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:226
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:309
 msgid "Pay what you want"
 msgstr "Zaplaťte, koľko chcete"
 
@@ -15676,7 +15703,7 @@ msgstr "Predchádzajúci mesiac"
 msgid "Previous photo"
 msgstr "Predchádzajúca fotka"
 
-#: src/components/common/AttendeeTicket/index.tsx:165
+#: src/components/common/AttendeeTicket/index.tsx:170
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
@@ -15755,7 +15782,7 @@ msgstr "Vytlačiť lístok"
 msgid "Print Tickets"
 msgstr "Vytlačiť lístky"
 
-#: src/components/common/AttendeeTicket/index.tsx:220
+#: src/components/common/AttendeeTicket/index.tsx:225
 msgid "Print to PDF"
 msgstr "Tlačiť do PDF"
 
@@ -17059,9 +17086,9 @@ msgstr "Zopakovať všetko"
 msgid "Retry Job"
 msgstr "Zopakovať úlohu"
 
-#: src/components/common/AttendeeTicket/index.tsx:155
-msgid "Return"
-msgstr "Späť"
+#: src/components/common/AttendeeTicket/index.tsx:143
+msgid "Return ferry"
+msgstr "Trajekt späť"
 
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:62
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:80
@@ -17344,6 +17371,10 @@ msgstr "Predaj je pozastavený"
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:122
 msgid "Sales by licence year"
 msgstr "Predaj podľa licenčného roka"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:123
+msgid "Sales end"
+msgstr "Predaj končí"
 
 #: src/components/common/ProductPriceAvailability/index.tsx:25
 #: src/components/common/ProductPriceAvailability/index.tsx:64
@@ -17890,7 +17921,7 @@ msgstr "Vyhľadáva sa..."
 msgid "Seasonal"
 msgstr "Sezónne"
 
-#: src/components/common/AttendeeTicket/index.tsx:133
+#: src/components/common/AttendeeTicket/index.tsx:135
 #: src/components/modals/ManageAttendeeModal/index.tsx:170
 #: src/ee/seating/components/ManualSeatField/index.tsx:42
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:339
@@ -18786,7 +18817,7 @@ msgstr "Zobrazovať poznámky o účastníkoch neprihlásenému personálu"
 msgid "Show available product quantity"
 msgstr "Zobraziť dostupné množstvo produktu"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:173
+#: src/components/routes/event/TicketDesigner/index.tsx:174
 msgid "Show entire date range"
 msgstr "Zobraziť celý rozsah dátumov"
 
@@ -20292,7 +20323,7 @@ msgstr "Cielené na účastníkov z {0} vybraných termínov."
 #: src/components/common/OrdersTable/index.tsx:297
 #: src/components/forms/TaxAndFeeForm/index.tsx:21
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:89
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:100
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:114
 msgid "Tax"
 msgstr "Daň"
 
@@ -20353,7 +20384,7 @@ msgstr "Dane a poplatky"
 msgid "Taxes and Fees"
 msgstr "Dane a poplatky"
 
-#: src/components/common/AttendeeTicket/index.tsx:151
+#: src/components/common/AttendeeTicket/index.tsx:159
 #: src/components/routes/event/Ferries/index.tsx:316
 #: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
@@ -20460,7 +20491,7 @@ msgstr "Testovacie prihlásenie"
 msgid "Text"
 msgstr "Text"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:184
+#: src/components/routes/event/TicketDesigner/index.tsx:185
 msgid "Thank you for attending!"
 msgstr "Ďakujeme za účasť!"
 
@@ -21364,8 +21395,8 @@ msgstr "Platnosť tohto platobného odkazu vypršala"
 msgid "This preview shows how your email will look with sample data. Actual emails will use real values."
 msgstr "Tento náhľad ukazuje, ako bude váš e-mail vyzerať so vzorovými dátami. Skutočné e-maily budú používať reálne hodnoty."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:195
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:265
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:278
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:349
 msgid "This price uses the lower available total. It may change if you switch between card and offline payment."
 msgstr "Táto cena používa najnižšiu dostupnú celkovú sumu. Môže sa zmeniť pri prepnutí medzi platbou kartou a offline platbou."
 
@@ -21434,7 +21465,7 @@ msgstr "Táto možnosť prihlásenia nie je dostupná"
 msgid "This space is reserved for wheelchair users and guests with access needs."
 msgstr "Toto miesto je vyhradené pre používateľov invalidných vozíkov a hostí so špecifickými potrebami."
 
-#: src/components/common/AttendeeTicket/index.tsx:191
+#: src/components/common/AttendeeTicket/index.tsx:196
 msgid "This ticket is no longer valid"
 msgstr "Táto vstupenka už nie je platná"
 
@@ -21501,7 +21532,7 @@ msgstr "Pri prihlásení zaškrtnite \"Dôverovať tomuto zariadeniu\" a v tomto
 msgid "ticket"
 msgstr "lístok"
 
-#: src/components/common/AttendeeTicket/index.tsx:130
+#: src/components/common/AttendeeTicket/index.tsx:132
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:442
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:580
 #: src/components/forms/ProductForm/index.tsx:227
@@ -21546,7 +21577,7 @@ msgstr "Držitelia lístkov"
 msgid "Ticket Holders"
 msgstr "Držitelia lístkov"
 
-#: src/components/common/AttendeeTicket/index.tsx:205
+#: src/components/common/AttendeeTicket/index.tsx:210
 msgid "Ticket ID"
 msgstr "ID lístka"
 
@@ -21871,7 +21902,7 @@ msgstr "celkom"
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:99
 #: src/components/modals/ManageOrderModal/index.tsx:149
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:359
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:102
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:116
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:114
 msgid "Total"
 msgstr "Celkom"

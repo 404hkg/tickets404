@@ -177,6 +177,21 @@
   border-radius: 8px;
 }
 
+.ferryOutbound {
+  border-color: var(--accent);
+}
+
+.ferryReturn {
+  color: var(--ticket-muted);
+  font-size: 13px;
+}
+
+.ferryLabel {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
 .ferryHeading {
   display: flex;
   flex-wrap: wrap;
@@ -211,7 +226,12 @@
 }
 
 .ferryTime {
+  font-size: 17px;
   font-weight: 600;
+}
+
+.ferryReturn .ferryTime {
+  font-size: 13px;
 }
 
 .ferryArrival {

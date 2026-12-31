@@ -107,8 +107,10 @@ export const AttendeeTicket = ({
 
                             {dateDisplayMode !== 'HIDDEN' && (
                                 <TicketField
-                                    label={t`Date & Time`}
-                                    value={dateDisplayMode === 'DATE_RANGE'
+                                    label={dateDisplayMode === 'DATE_ONLY' ? t`Date` : t`Date & Time`}
+                                    value={dateDisplayMode === 'DATE_ONLY'
+                                        ? formatDateWithLocale(ticketOccurrence?.start_date ?? event.start_date, 'shortDate', event.timezone)
+                                        : dateDisplayMode === 'DATE_RANGE'
                                         ? <EventDateRange event={event} occurrence={ticketOccurrence}/>
                                         : prettyDate(ticketOccurrence?.start_date ?? event.start_date, event.timezone, true)}
                                     meta={ticketOccurrence?.label}
@@ -133,9 +135,15 @@ export const AttendeeTicket = ({
                                 <TicketField label={t`Seat`} value={attendee.seat_label} emphasis/>
                             )}
 
-                            {attendee.ferry_bookings?.map(booking => (
-                                <div key={booking.direction} className={classes.ferryBooking}>
-                                    {booking.direction === 'RETURN' && booking.arrival_label && <p>{t`Departing from`}: {booking.arrival_label}</p>}
+                            {attendee.ferry_bookings?.slice().sort((a, b) =>
+                                Number(a.direction === 'RETURN') - Number(b.direction === 'RETURN')
+                            ).map(booking => (
+                                <div key={booking.sailing_id} className={`${classes.ferryBooking} ${booking.direction === 'RETURN' ? classes.ferryReturn : classes.ferryOutbound}`}>
+                                    <div className={classes.ferryLabel}>
+                                        {booking.direction === 'OUTBOUND' ? t`Outbound ferry` : t`Return ferry`}
+                                    </div>
+                                    <p className={classes.ferryTime}>{t`Departure time`}: {prettyDate(booking.departs_at, event.timezone, true)}</p>
+                                    {booking.direction === 'RETURN' && booking.arrival_label && <p className={classes.ferryArrival}>{t`Departing from`}: {booking.arrival_label}</p>}
                                     <div className={classes.ferryHeading}>
                                         {booking.direction === 'OUTBOUND' ? t`Departing from` : t`Arriving at`}:{' '}
                                         <span
@@ -150,14 +158,11 @@ export const AttendeeTicket = ({
                                         </span>
                                         {booking.departure_pier.is_tbc && <span className={classes.ferryTbc}>{t`TBC`}</span>}
                                     </div>
-                                    {booking.direction === 'OUTBOUND' && booking.arrival_label && <p>{t`Arriving at`}: {booking.arrival_label}</p>}
-                                    <p className={classes.ferryTime}>
-                                        {booking.direction === 'OUTBOUND' ? t`Outbound` : t`Return`} · {prettyDate(booking.departs_at, event.timezone, true)}
-                                        {booking.price != null && <> · {booking.price > 0 ? formatCurrency(booking.price, event.currency) : t`Included`}</>}
-                                    </p>
+                                    {booking.direction === 'OUTBOUND' && booking.arrival_label && <p className={classes.ferryArrival}>{t`Arriving at`}: {booking.arrival_label}</p>}
                                     {(booking.arrives_at || booking.boat_name) && <p className={classes.ferryArrival}>
-                                        {[booking.arrives_at && formatDateWithLocale(booking.arrives_at, 'timeOnly', event.timezone), booking.boat_name].filter(Boolean).join(' · ')}
+                                        {[booking.arrives_at && `${t`Arrival time`}: ${formatDateWithLocale(booking.arrives_at, 'timeOnly', event.timezone)}`, booking.boat_name].filter(Boolean).join(' · ')}
                                     </p>}
+                                    {booking.price != null && <p className={classes.ferryArrival}>{booking.price > 0 ? formatCurrency(booking.price, event.currency) : t`Included`}</p>}
                                 </div>
                             ))}
 

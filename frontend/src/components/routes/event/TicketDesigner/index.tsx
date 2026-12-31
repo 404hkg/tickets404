@@ -170,6 +170,7 @@ const TicketDesigner = () => {
                     disabled={isDisabled}
                     data={[
                         {value: 'START_DATE_TIME', label: t`Only show start date and time`},
+                        {value: 'DATE_ONLY', label: t`Only show the date`},
                         {value: 'DATE_RANGE', label: t`Show entire date range`},
                         {value: 'HIDDEN', label: t`Hide the date`},
                     ]}

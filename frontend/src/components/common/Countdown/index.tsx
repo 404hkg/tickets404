@@ -12,6 +12,10 @@ interface CountdownProps {
     className?: string;
     closeToExpiryClassName?: string;
     displayType?: 'short' | 'long';
+    initialTimeLeft?: string;
+    initialCloseToExpiry?: boolean;
+    formatRemaining?: (remainingMilliseconds: number) => string;
+    suppressHydrationWarning?: boolean;
 }
 
 export const Countdown = ({
@@ -19,10 +23,14 @@ export const Countdown = ({
                               onExpiry,
                               className = '',
                               displayType = 'long',
-                              closeToExpiryClassName = ''
+                              closeToExpiryClassName = '',
+                              initialTimeLeft,
+                              initialCloseToExpiry = false,
+                              formatRemaining,
+                              suppressHydrationWarning = false,
                           }: CountdownProps) => {
-    const [timeLeft, setTimeLeft] = useState('');
-    const [closeToExpiry, setCloseToExpiry] = useState(false);
+    const [timeLeft, setTimeLeft] = useState(initialTimeLeft ?? '');
+    const [closeToExpiry, setCloseToExpiry] = useState(initialCloseToExpiry);
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -42,11 +50,11 @@ export const Countdown = ({
             const minutes = Math.floor((diff / 1000 / 60) % 60);
             const seconds = Math.floor((diff / 1000) % 60);
 
-            if (!closeToExpiry) {
-                setCloseToExpiry(days === 0 && hours === 0 && minutes < 5)
-            }
+            setCloseToExpiry(isCloseToExpiry => isCloseToExpiry || (days === 0 && hours === 0 && minutes < 5));
 
-            if (displayType === 'short') {
+            if (formatRemaining) {
+                setTimeLeft(formatRemaining(diff));
+            } else if (displayType === 'short') {
                 const totalHours = days * 24 + hours;
                 const formattedMinutes = String(minutes).padStart(2, '0');
 
@@ -77,11 +85,13 @@ export const Countdown = ({
         return () => {
             clearInterval(interval);
         };
-    }, [targetDate, onExpiry, displayType]);
+    }, [targetDate, onExpiry, displayType, formatRemaining]);
 
     return (
         <span className={classNames(className, closeToExpiry ? closeToExpiryClassName : '')}>
-             {timeLeft === '' ? '--:--' : timeLeft}
+             {suppressHydrationWarning
+                 ? <span suppressHydrationWarning>{timeLeft === '' ? '--:--' : timeLeft}</span>
+                 : timeLeft === '' ? '--:--' : timeLeft}
         </span>
     );
 };

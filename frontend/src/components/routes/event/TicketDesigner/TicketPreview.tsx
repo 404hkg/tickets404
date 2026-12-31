@@ -10,7 +10,7 @@ import classes from './TicketPreview.module.scss';
 export interface TicketDesignSettings {
     accent_color: string;
     footer_text: string;
-    date_display_mode: 'START_DATE_TIME' | 'DATE_RANGE' | 'HIDDEN';
+    date_display_mode: 'START_DATE_TIME' | 'DATE_ONLY' | 'DATE_RANGE' | 'HIDDEN';
     enabled: boolean;
 }
 
