@@ -60,7 +60,7 @@ msgstr "{0} {1} is already checked in"
 msgid "{0} {1} is already checked in · {seatLabel}"
 msgstr "{0} {1} is already checked in · {seatLabel}"
 
-#: src/components/routes/event/Ferries/index.tsx:349
+#: src/components/routes/event/Ferries/index.tsx:354
 msgid "{0} / {1} paid"
 msgstr "{0} / {1} paid"
 
@@ -604,9 +604,9 @@ msgstr "{radius}px"
 msgid "{remaining} left"
 msgstr "{remaining} left"
 
-#: src/components/routes/my-tickets/index.tsx:86
-msgid "{remainingSeats} seats available"
-msgstr "{remainingSeats} seats available"
+#: src/components/routes/my-tickets/index.tsx:94
+msgid "{remainingSeats} vacant seats"
+msgstr "{remainingSeats} vacant seats"
 
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:555
 msgid "{repeatSlots} already scheduled"
@@ -1534,7 +1534,7 @@ msgid "Add photos"
 msgstr "Add photos"
 
 #: src/components/routes/event/Ferries/index.tsx:48
-#: src/components/routes/event/Ferries/index.tsx:303
+#: src/components/routes/event/Ferries/index.tsx:308
 msgid "Add Pier"
 msgstr "Add Pier"
 
@@ -1563,7 +1563,7 @@ msgid "Add rule"
 msgstr "Add rule"
 
 #: src/components/routes/event/Ferries/index.tsx:132
-#: src/components/routes/event/Ferries/index.tsx:328
+#: src/components/routes/event/Ferries/index.tsx:333
 msgid "Add Sailing"
 msgstr "Add Sailing"
 
@@ -2765,8 +2765,8 @@ msgstr "Arrival time"
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
 #: src/components/routes/event/Ferries/index.tsx:170
-#: src/components/routes/event/Ferries/index.tsx:340
-#: src/components/routes/event/Ferries/index.tsx:341
+#: src/components/routes/event/Ferries/index.tsx:345
+#: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:171
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
 msgid "Arriving at"
@@ -3067,7 +3067,8 @@ msgid "available"
 msgstr "available"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:169
-#: src/components/routes/event/Ferries/index.tsx:352
+#: src/components/routes/event/Ferries/index.tsx:357
+#: src/components/routes/my-tickets/index.tsx:90
 msgid "Available"
 msgstr "Available"
 
@@ -3384,12 +3385,12 @@ msgid "Body is required"
 msgstr "Body is required"
 
 #: src/components/routes/event/Ferries/index.tsx:182
-#: src/components/routes/event/Ferries/index.tsx:352
+#: src/components/routes/event/Ferries/index.tsx:357
 msgid "Bookable capacity"
 msgstr "Bookable capacity"
 
 #: src/components/routes/event/Ferries/index.tsx:182
-#: src/components/routes/event/Ferries/index.tsx:346
+#: src/components/routes/event/Ferries/index.tsx:351
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:81
 #: src/components/routes/event/OccurrencesTab/index.tsx:394
 msgid "Booked"
@@ -3605,6 +3606,18 @@ msgstr "Buyers can send a payment link to whoever is paying, such as their finan
 msgid "Buyers can't continue until they answer."
 msgstr "Buyers can't continue until they answer."
 
+#: src/components/routes/event/Ferries/index.tsx:292
+msgid "Buyers cannot move onto a sailing within this many hours of departure, unless overridden."
+msgstr "Buyers cannot move onto a sailing within this many hours of departure, unless overridden."
+
+#: src/components/routes/event/Ferries/index.tsx:174
+msgid "Buyers cannot move onto this sailing within this many hours of departure. Leave blank to use the event default."
+msgstr "Buyers cannot move onto this sailing within this many hours of departure. Leave blank to use the event default."
+
+#: src/components/routes/event/Ferries/index.tsx:175
+msgid "Buyers cannot move onto this sailing. They can only move off it to a later sailing once its change cutoff has passed."
+msgstr "Buyers cannot move onto this sailing. They can only move off it to a later sailing once its change cutoff has passed."
+
 #: src/ee/seating/components/routes/event/Seating/BandProductsCard.tsx:87
 msgid "Buyers choosing a seat in a band can buy any ticket linked to it. Linked tickets are sold by seat, so their own quantity is ignored."
 msgstr "Buyers choosing a seat in a band can buy any ticket linked to it. Linked tickets are sold by seat, so their own quantity is ignored."
@@ -3780,7 +3793,7 @@ msgstr "Can't use your authenticator app or recovery codes?"
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:67
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1173
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:64
-#: src/components/routes/my-tickets/index.tsx:130
+#: src/components/routes/my-tickets/index.tsx:170
 #: src/components/routes/oauth/Connect/index.tsx:166
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:69
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:85
@@ -3860,7 +3873,7 @@ msgstr "Cancel Order"
 msgid "Cancel Order {0}"
 msgstr "Cancel Order {0}"
 
-#: src/components/routes/event/Ferries/index.tsx:370
+#: src/components/routes/event/Ferries/index.tsx:375
 msgid "Cancel sailing now"
 msgstr "Cancel sailing now"
 
@@ -3873,7 +3886,7 @@ msgstr "Cancel selected tickets"
 msgid "Cancel the account deletion to make changes."
 msgstr "Cancel the account deletion to make changes."
 
-#: src/components/routes/event/Ferries/index.tsx:368
+#: src/components/routes/event/Ferries/index.tsx:373
 msgid "Cancel this provisional sailing now?"
 msgstr "Cancel this provisional sailing now?"
 
@@ -3925,7 +3938,7 @@ msgstr "Cancelling {0} date(s). This may take a moment to complete."
 #: src/components/common/CapacityHelp/index.tsx:118
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:42
 #: src/components/routes/event/Ferries/index.tsx:172
-#: src/components/routes/event/Ferries/index.tsx:346
+#: src/components/routes/event/Ferries/index.tsx:351
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:63
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:512
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1122
@@ -4078,7 +4091,7 @@ msgstr "Change cutoff must be between 0 and 720 hours"
 msgid "Change cutoff override in hours"
 msgstr "Change cutoff override in hours"
 
-#: src/components/routes/event/Ferries/index.tsx:294
+#: src/components/routes/event/Ferries/index.tsx:299
 msgid "Change cutoff saved"
 msgstr "Change cutoff saved"
 
@@ -4099,9 +4112,9 @@ msgstr "Change duration"
 msgid "Change email"
 msgstr "Change email"
 
-#: src/components/routes/my-tickets/index.tsx:97
-#: src/components/routes/my-tickets/index.tsx:98
-#: src/components/routes/my-tickets/index.tsx:132
+#: src/components/routes/my-tickets/index.tsx:109
+#: src/components/routes/my-tickets/index.tsx:110
+#: src/components/routes/my-tickets/index.tsx:172
 msgid "Change ferry sailing"
 msgstr "Change ferry sailing"
 
@@ -4264,7 +4277,7 @@ msgid "Check your event page"
 msgstr "Check your event page"
 
 #: src/components/routes/auth/Login/index.tsx:231
-#: src/components/routes/my-tickets/index.tsx:392
+#: src/components/routes/my-tickets/index.tsx:432
 msgid "Check your inbox! If tickets are associated with this email, you'll receive a link to view them."
 msgstr "Check your inbox! If tickets are associated with this email, you'll receive a link to view them."
 
@@ -5075,7 +5088,7 @@ msgstr "Configured Discount"
 msgid "Confirm"
 msgstr "Confirm"
 
-#: src/components/routes/event/Ferries/index.tsx:367
+#: src/components/routes/event/Ferries/index.tsx:372
 msgid "Confirm anyway"
 msgstr "Confirm anyway"
 
@@ -5125,7 +5138,7 @@ msgstr "Confirm Password"
 msgid "Confirm Spam"
 msgstr "Confirm Spam"
 
-#: src/components/routes/event/Ferries/index.tsx:365
+#: src/components/routes/event/Ferries/index.tsx:370
 msgid "Confirm this sailing even if it is below the minimum?"
 msgstr "Confirm this sailing even if it is below the minimum?"
 
@@ -5543,7 +5556,7 @@ msgstr "Copy FPS details"
 
 #: src/components/routes/event/CommunityRules/index.tsx:108
 #: src/components/routes/event/CommunityRules/index.tsx:182
-#: src/components/routes/event/Ferries/index.tsx:302
+#: src/components/routes/event/Ferries/index.tsx:307
 msgid "Copy from event"
 msgstr "Copy from event"
 
@@ -5652,7 +5665,7 @@ msgstr "Corner radius"
 msgid "Could not add to the lineup. Please try again."
 msgstr "Could not add to the lineup. Please try again."
 
-#: src/components/routes/event/Ferries/index.tsx:369
+#: src/components/routes/event/Ferries/index.tsx:374
 msgid "Could not cancel the sailing."
 msgstr "Could not cancel the sailing."
 
@@ -5660,7 +5673,7 @@ msgstr "Could not cancel the sailing."
 msgid "Could not change payment method. Please try again."
 msgstr "Could not change payment method. Please try again."
 
-#: src/components/routes/event/Ferries/index.tsx:366
+#: src/components/routes/event/Ferries/index.tsx:371
 msgid "Could not confirm the sailing."
 msgstr "Could not confirm the sailing."
 
@@ -5680,11 +5693,11 @@ msgstr "Could not delete {spaceName}"
 msgid "Could not delete location"
 msgstr "Could not delete location"
 
-#: src/components/routes/event/Ferries/index.tsx:316
+#: src/components/routes/event/Ferries/index.tsx:321
 msgid "Could not delete the pier. Piers in use cannot be deleted."
 msgstr "Could not delete the pier. Piers in use cannot be deleted."
 
-#: src/components/routes/event/Ferries/index.tsx:374
+#: src/components/routes/event/Ferries/index.tsx:379
 msgid "Could not delete the sailing."
 msgstr "Could not delete the sailing."
 
@@ -5696,7 +5709,7 @@ msgstr "Could not download the template. Please try again."
 msgid "Could not export the run sheet. Please try again."
 msgstr "Could not export the run sheet. Please try again."
 
-#: src/components/routes/my-tickets/index.tsx:229
+#: src/components/routes/my-tickets/index.tsx:269
 msgid "Could not join this ferry waitlist. Please try again."
 msgstr "Could not join this ferry waitlist. Please try again."
 
@@ -5709,11 +5722,11 @@ msgstr "Could not load community rules. Please try again."
 msgid "Could not load events. Please try again."
 msgstr "Could not load events. Please try again."
 
-#: src/components/routes/event/Ferries/index.tsx:271
+#: src/components/routes/event/Ferries/index.tsx:276
 msgid "Could not load ferry information. Please try again."
 msgstr "Could not load ferry information. Please try again."
 
-#: src/components/routes/my-tickets/index.tsx:128
+#: src/components/routes/my-tickets/index.tsx:166
 msgid "Could not load ferry sailings. Please try again."
 msgstr "Could not load ferry sailings. Please try again."
 
@@ -5761,7 +5774,7 @@ msgstr "Could not remove the time slot"
 msgid "Could not remove the waitlist entry."
 msgstr "Could not remove the waitlist entry."
 
-#: src/components/routes/event/Ferries/index.tsx:263
+#: src/components/routes/event/Ferries/index.tsx:268
 msgid "Could not reorder piers. Please try again."
 msgstr "Could not reorder piers. Please try again."
 
@@ -5774,7 +5787,7 @@ msgstr "Could not retrieve address details"
 msgid "Could not save date"
 msgstr "Could not save date"
 
-#: src/components/routes/event/Ferries/index.tsx:295
+#: src/components/routes/event/Ferries/index.tsx:300
 msgid "Could not save the change cutoff."
 msgstr "Could not save the change cutoff."
 
@@ -5786,7 +5799,7 @@ msgstr "Could not save the new order. Please try again."
 msgid "Could not save the photo order. Please try again."
 msgstr "Could not save the photo order. Please try again."
 
-#: src/components/routes/event/Ferries/index.tsx:282
+#: src/components/routes/event/Ferries/index.tsx:287
 msgid "Could not save the refund window."
 msgstr "Could not save the refund window."
 
@@ -6231,6 +6244,10 @@ msgstr "Currency"
 msgid "Current password"
 msgstr "Current password"
 
+#: src/components/routes/my-tickets/index.tsx:136
+msgid "Current sailing"
+msgstr "Current sailing"
+
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:88
 msgid "Current year"
 msgstr "Current year"
@@ -6605,7 +6622,7 @@ msgstr "Default attendee information collection"
 msgid "Default capacity per date"
 msgstr "Default capacity per date"
 
-#: src/components/routes/event/Ferries/index.tsx:287
+#: src/components/routes/event/Ferries/index.tsx:292
 msgid "Default change cutoff in hours"
 msgstr "Default change cutoff in hours"
 
@@ -6617,7 +6634,7 @@ msgstr "Default check-in list"
 msgid "Default Fee Handling"
 msgstr "Default Fee Handling"
 
-#: src/components/routes/event/Ferries/index.tsx:274
+#: src/components/routes/event/Ferries/index.tsx:279
 msgid "Default refund request window in hours"
 msgstr "Default refund request window in hours"
 
@@ -6784,7 +6801,7 @@ msgstr "Delete Organizer"
 msgid "Delete Permanently"
 msgstr "Delete Permanently"
 
-#: src/components/routes/event/Ferries/index.tsx:315
+#: src/components/routes/event/Ferries/index.tsx:320
 msgid "Delete pier"
 msgstr "Delete pier"
 
@@ -6800,7 +6817,7 @@ msgstr "Delete profile everywhere"
 msgid "Delete rule"
 msgstr "Delete rule"
 
-#: src/components/routes/event/Ferries/index.tsx:373
+#: src/components/routes/event/Ferries/index.tsx:378
 msgid "Delete sailing"
 msgstr "Delete sailing"
 
@@ -6828,7 +6845,7 @@ msgstr "Delete this event and immediately delete the account {accountLabel}? Thi
 msgid "Delete this event? It will be marked as spam and removed."
 msgstr "Delete this event? It will be marked as spam and removed."
 
-#: src/components/routes/event/Ferries/index.tsx:315
+#: src/components/routes/event/Ferries/index.tsx:320
 msgid "Delete this pier?"
 msgstr "Delete this pier?"
 
@@ -6848,7 +6865,7 @@ msgstr "Delete this question? This cannot be undone."
 msgid "Delete this rule?"
 msgstr "Delete this rule?"
 
-#: src/components/routes/event/Ferries/index.tsx:373
+#: src/components/routes/event/Ferries/index.tsx:378
 msgid "Delete this sailing?"
 msgstr "Delete this sailing?"
 
@@ -6900,8 +6917,8 @@ msgstr "Delivered"
 #: src/components/routes/event/Ferries/BookingsModal.tsx:73
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/index.tsx:170
-#: src/components/routes/event/Ferries/index.tsx:339
-#: src/components/routes/event/Ferries/index.tsx:340
+#: src/components/routes/event/Ferries/index.tsx:344
+#: src/components/routes/event/Ferries/index.tsx:345
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:169
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:171
 msgid "Departing from"
@@ -7018,7 +7035,7 @@ msgid "Different phrase per rule"
 msgstr "Different phrase per rule"
 
 #: src/components/routes/event/Ferries/index.tsx:164
-#: src/components/routes/my-tickets/index.tsx:100
+#: src/components/routes/my-tickets/index.tsx:112
 msgid "Direction"
 msgstr "Direction"
 
@@ -7636,7 +7653,7 @@ msgstr "Edit member"
 msgid "Edit Order Details"
 msgstr "Edit Order Details"
 
-#: src/components/routes/event/Ferries/index.tsx:314
+#: src/components/routes/event/Ferries/index.tsx:319
 msgid "Edit pier"
 msgstr "Edit pier"
 
@@ -7666,7 +7683,7 @@ msgstr "Edit Question"
 msgid "Edit rule"
 msgstr "Edit rule"
 
-#: src/components/routes/event/Ferries/index.tsx:372
+#: src/components/routes/event/Ferries/index.tsx:377
 msgid "Edit sailing"
 msgstr "Edit sailing"
 
@@ -8209,7 +8226,7 @@ msgstr "Enter unique affiliate code"
 
 #: src/components/common/ContactOrganizerModal/index.tsx:83
 #: src/components/routes/auth/Login/index.tsx:248
-#: src/components/routes/my-tickets/index.tsx:410
+#: src/components/routes/my-tickets/index.tsx:450
 msgid "Enter your email"
 msgstr "Enter your email"
 
@@ -8375,7 +8392,7 @@ msgid "Event dashboard"
 msgstr "Event dashboard"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:165
-#: src/components/routes/my-tickets/index.tsx:278
+#: src/components/routes/my-tickets/index.tsx:318
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:29
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:368
 msgid "Event Date"
@@ -9241,12 +9258,12 @@ msgid "Fees Bypassed"
 msgstr "Fees Bypassed"
 
 #: src/components/layouts/Event/index.tsx:163
-#: src/components/routes/event/Ferries/index.tsx:270
+#: src/components/routes/event/Ferries/index.tsx:275
 msgid "Ferries"
 msgstr "Ferries"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:88
-#: src/components/routes/event/Ferries/index.tsx:361
+#: src/components/routes/event/Ferries/index.tsx:366
 msgid "Ferry bookings"
 msgstr "Ferry bookings"
 
@@ -9677,7 +9694,7 @@ msgstr "Front pit"
 msgid "Front right"
 msgstr "Front right"
 
-#: src/components/routes/my-tickets/index.tsx:84
+#: src/components/routes/my-tickets/index.tsx:85
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:187
 msgid "Full"
 msgstr "Full"
@@ -9694,7 +9711,7 @@ msgstr "Full data ownership"
 msgid "Full event"
 msgstr "Full event"
 
-#: src/components/routes/my-tickets/index.tsx:164
+#: src/components/routes/my-tickets/index.tsx:204
 msgid "Full ferry sailings"
 msgstr "Full ferry sailings"
 
@@ -9709,6 +9726,10 @@ msgstr "future"
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:354
 msgid "Future dates only"
 msgstr "Future dates only"
+
+#: src/components/routes/my-tickets/index.tsx:154
+msgid "Future sailings"
+msgstr "Future sailings"
 
 #: src/components/layouts/SettingsLayout/index.tsx:65
 #: src/components/routes/settings/Account/index.tsx:70
@@ -9807,17 +9828,17 @@ msgid "Get your event ready"
 msgstr "Get your event ready"
 
 #: src/components/routes/event/Ferries/index.tsx:165
-#: src/components/routes/event/Ferries/index.tsx:327
-#: src/components/routes/my-tickets/index.tsx:102
-#: src/components/routes/my-tickets/index.tsx:187
+#: src/components/routes/event/Ferries/index.tsx:332
+#: src/components/routes/my-tickets/index.tsx:114
+#: src/components/routes/my-tickets/index.tsx:227
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
 msgid "Getting back"
 msgstr "Getting back"
 
 #: src/components/routes/event/Ferries/index.tsx:165
-#: src/components/routes/event/Ferries/index.tsx:327
-#: src/components/routes/my-tickets/index.tsx:101
-#: src/components/routes/my-tickets/index.tsx:187
+#: src/components/routes/event/Ferries/index.tsx:332
+#: src/components/routes/my-tickets/index.tsx:113
+#: src/components/routes/my-tickets/index.tsx:227
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
 msgid "Getting there"
 msgstr "Getting there"
@@ -10087,7 +10108,7 @@ msgstr "Helpful if your group is taking different ferries."
 msgid "Helps us understand how the site is used."
 msgstr "Helps us understand how the site is used."
 
-#: src/components/routes/my-tickets/index.tsx:456
+#: src/components/routes/my-tickets/index.tsx:496
 msgid "Here are all the tickets associated with your email address."
 msgstr "Here are all the tickets associated with your email address."
 
@@ -10133,7 +10154,7 @@ msgstr "Hi.Events platform fees and VAT breakdown by transaction"
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:108
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:77
 #: src/components/routes/event/Ferries/index.tsx:187
-#: src/components/routes/event/Ferries/index.tsx:359
+#: src/components/routes/event/Ferries/index.tsx:364
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:47
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:662
 #: src/components/routes/event/Lineup/LineupPreview.tsx:107
@@ -10487,7 +10508,7 @@ msgstr "I confirm this is a transactional message related to this event"
 msgid "I have saved my recovery codes somewhere safe"
 msgstr "I have saved my recovery codes somewhere safe"
 
-#: src/components/routes/my-tickets/index.tsx:124
+#: src/components/routes/my-tickets/index.tsx:151
 msgid "I understand"
 msgstr "I understand"
 
@@ -10530,10 +10551,6 @@ msgstr "If fewer seats open than your group needs, single-seat offers may go to 
 #: src/components/common/WidgetEditor/installGuides.ts:42
 msgid "If the widget doesn't appear, a security plugin may be removing scripts. Allow scripts from this site in its settings."
 msgstr "If the widget doesn't appear, a security plugin may be removing scripts. Allow scripts from this site in its settings."
-
-#: src/components/routes/my-tickets/index.tsx:123
-msgid "If these guests share a whole-group waitlist with other guests, that waitlist and any active offer will be cancelled."
-msgstr "If these guests share a whole-group waitlist with other guests, that waitlist and any active offer will be cancelled."
 
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:174
 msgid "If you cancel within 30 days, access comes back, but your events stay unpublished until you publish them again."
@@ -10711,7 +10728,7 @@ msgid "Include this reference with your payment so the organizer can match it to
 msgstr "Include this reference with your payment so the organizer can match it to your order."
 
 #: src/components/common/AttendeeTicket/index.tsx:156
-#: src/components/routes/event/Ferries/index.tsx:359
+#: src/components/routes/event/Ferries/index.tsx:364
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:188
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
@@ -11005,7 +11022,7 @@ msgstr "Join from anywhere"
 msgid "Join the waitlist for {sailingDate}"
 msgstr "Join the waitlist for {sailingDate}"
 
-#: src/components/routes/my-tickets/index.tsx:232
+#: src/components/routes/my-tickets/index.tsx:272
 msgid "Join waitlist"
 msgstr "Join waitlist"
 
@@ -11022,7 +11039,7 @@ msgstr "Join Waitlist for {productDisplayName}"
 msgid "Joined"
 msgstr "Joined"
 
-#: src/components/routes/my-tickets/index.tsx:227
+#: src/components/routes/my-tickets/index.tsx:267
 msgid "Joined the ferry waitlist"
 msgstr "Joined the ferry waitlist"
 
@@ -11307,10 +11324,6 @@ msgstr "Leave “from” as today to start right away."
 msgid "Leave blank to use the default word \"Invoice\""
 msgstr "Leave blank to use the default word \"Invoice\""
 
-#: src/components/routes/event/Ferries/index.tsx:174
-msgid "Leave blank to use the event default."
-msgstr "Leave blank to use the event default."
-
 #: src/components/common/WidgetEditor/ContentFields.tsx:115
 msgid "Leave both empty to show everything that's on sale."
 msgstr "Leave both empty to show everything that's on sale."
@@ -11351,7 +11364,7 @@ msgstr "Leave on to sell every ticket and product on the event. Turn off to pick
 msgid "Leave unchecked to send all tickets to your email above."
 msgstr "Leave unchecked to send all tickets to your email above."
 
-#: src/components/routes/my-tickets/index.tsx:209
+#: src/components/routes/my-tickets/index.tsx:249
 msgid "Leave waitlist"
 msgstr "Leave waitlist"
 
@@ -11524,7 +11537,7 @@ msgstr "Link {linkNumber}"
 msgid "Link copied"
 msgstr "Link copied"
 
-#: src/components/routes/my-tickets/index.tsx:378
+#: src/components/routes/my-tickets/index.tsx:418
 msgid "Link Expired or Invalid"
 msgstr "Link Expired or Invalid"
 
@@ -11620,6 +11633,10 @@ msgstr "Load latest version"
 msgid "Loaded dates"
 msgstr "Loaded dates"
 
+#: src/components/routes/my-tickets/index.tsx:123
+msgid "Loading ferry sailings..."
+msgstr "Loading ferry sailings..."
+
 #: src/components/routes/event/TicketDesigner/TicketPreview.tsx:35
 msgid "Loading preview..."
 msgstr "Loading preview..."
@@ -11648,8 +11665,8 @@ msgstr "Loading Webhooks"
 #: src/components/routes/event/CommunityRules/index.tsx:176
 #: src/components/routes/event/Ferries/BookingsModal.tsx:104
 #: src/components/routes/event/Ferries/index.tsx:223
-#: src/components/routes/event/Ferries/index.tsx:306
-#: src/components/routes/event/Ferries/index.tsx:330
+#: src/components/routes/event/Ferries/index.tsx:311
+#: src/components/routes/event/Ferries/index.tsx:335
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:29
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:89
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:94
@@ -11674,7 +11691,7 @@ msgstr "Loads content from {service}"
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:474
 #: src/components/routes/event/Settings/index.tsx:64
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:150
-#: src/components/routes/my-tickets/index.tsx:289
+#: src/components/routes/my-tickets/index.tsx:329
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:381
 #: src/components/widget/WidgetSections/index.tsx:109
 #: src/utilites/homepageSections.ts:27
@@ -11710,9 +11727,9 @@ msgstr "Locations"
 msgid "Lock manifest for buyer changes"
 msgstr "Lock manifest for buyer changes"
 
-#: src/components/routes/my-tickets/index.tsx:85
-msgid "Locked / Boarding closed"
-msgstr "Locked / Boarding closed"
+#: src/components/routes/my-tickets/index.tsx:86
+msgid "Locked or change deadline passed"
+msgstr "Locked or change deadline passed"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:134
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:172
@@ -11885,6 +11902,10 @@ msgstr "Manage tickets"
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:72
 msgid "Manage your event's waitlist, view stats, and offer tickets to attendees."
 msgstr "Manage your event's waitlist, view stats, and offer tickets to attendees."
+
+#: src/components/routes/event/Ferries/index.tsx:364
+msgid "Manifest locked"
+msgstr "Manifest locked"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:108
 msgid "Manual offer"
@@ -12303,11 +12324,11 @@ msgstr "Move left"
 msgid "Move photo {position} of {total}"
 msgstr "Move photo {position} of {total}"
 
-#: src/components/routes/event/Ferries/index.tsx:313
+#: src/components/routes/event/Ferries/index.tsx:318
 msgid "Move pier down"
 msgstr "Move pier down"
 
-#: src/components/routes/event/Ferries/index.tsx:312
+#: src/components/routes/event/Ferries/index.tsx:317
 msgid "Move pier up"
 msgstr "Move pier up"
 
@@ -12364,7 +12385,7 @@ msgstr "My keys"
 msgid "My Profile"
 msgstr "My Profile"
 
-#: src/components/routes/my-tickets/index.tsx:454
+#: src/components/routes/my-tickets/index.tsx:494
 msgid "My Tickets"
 msgstr "My Tickets"
 
@@ -12825,6 +12846,10 @@ msgstr "No deletion requests found"
 msgid "No Discount"
 msgstr "No Discount"
 
+#: src/components/routes/my-tickets/index.tsx:132
+msgid "No eligible sailings are available."
+msgstr "No eligible sailings are available."
+
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:105
 msgid "No email"
 msgstr "No email"
@@ -12901,6 +12926,10 @@ msgstr "No financials"
 #: src/components/routes/admin/SpamEvents/index.tsx:157
 msgid "No flagged events awaiting review"
 msgstr "No flagged events awaiting review"
+
+#: src/components/routes/my-tickets/index.tsx:156
+msgid "No future sailings are available for this direction."
+msgstr "No future sailings are available for this direction."
 
 #: src/components/common/BrandingUpsell/IncludedFeatures.tsx:9
 msgid "No Hi.Events branding on your event pages, organizer pages, checkout or embedded widgets"
@@ -13050,7 +13079,7 @@ msgstr "No payment will be recorded. The tickets are issued free of charge and t
 msgid "No photo"
 msgstr "No photo"
 
-#: src/components/routes/event/Ferries/index.tsx:307
+#: src/components/routes/event/Ferries/index.tsx:312
 msgid "No piers yet."
 msgstr "No piers yet."
 
@@ -13141,7 +13170,7 @@ msgstr "No results found"
 msgid "No rules yet."
 msgstr "No rules yet."
 
-#: src/components/routes/event/Ferries/index.tsx:331
+#: src/components/routes/event/Ferries/index.tsx:336
 msgid "No sailings yet."
 msgstr "No sailings yet."
 
@@ -13193,7 +13222,7 @@ msgstr "No suggestions"
 msgid "No taxes or fees yet"
 msgstr "No taxes or fees yet"
 
-#: src/components/routes/my-tickets/index.tsx:438
+#: src/components/routes/my-tickets/index.tsx:478
 msgid "No Tickets Found"
 msgstr "No Tickets Found"
 
@@ -13358,6 +13387,10 @@ msgstr "Not Eligible"
 msgid "Not enough free seats for {0}"
 msgstr "Not enough free seats for {0}"
 
+#: src/components/routes/my-tickets/index.tsx:87
+msgid "Not enough seats for the selected attendees"
+msgstr "Not enough seats for the selected attendees"
+
 #: src/ee/licensing/licenceNotice.ts:72
 msgid "Not in licence"
 msgstr "Not in licence"
@@ -13508,7 +13541,7 @@ msgstr "Notify attendees and stop sales"
 msgid "Notify booked guests"
 msgstr "Notify booked guests"
 
-#: src/components/routes/my-tickets/index.tsx:201
+#: src/components/routes/my-tickets/index.tsx:241
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:227
 msgid "Notify me if any single seat becomes available"
 msgstr "Notify me if any single seat becomes available"
@@ -13802,7 +13835,7 @@ msgstr "Ongoing"
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:32
 #: src/components/routes/event/OccurrencesTab/index.tsx:341
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:482
-#: src/components/routes/my-tickets/index.tsx:255
+#: src/components/routes/my-tickets/index.tsx:295
 #: src/components/routes/product-widget/OccurrenceSelector/index.tsx:393
 #: src/ee/box-office/components/layouts/BoxOffice/ReaderPicker.tsx:16
 #: src/ee/box-office/components/routes/organizer/Payments/TerminalReaders/index.tsx:37
@@ -13887,7 +13920,7 @@ msgstr "Only continue if you just started connecting from an app on this compute
 msgid "Only members who can manage payments can change these instructions."
 msgstr "Only members who can manage payments can change these instructions."
 
-#: src/components/routes/my-tickets/index.tsx:202
+#: src/components/routes/my-tickets/index.tsx:242
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:228
 msgid "Only notify me when enough seats are available for the whole group"
 msgstr "Only notify me when enough seats are available for the whole group"
@@ -14137,7 +14170,7 @@ msgstr "order"
 #: src/components/modals/ManageAttendeeModal/index.tsx:159
 #: src/components/routes/event/Ferries/BookingsModal.tsx:111
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:36
-#: src/components/routes/my-tickets/index.tsx:269
+#: src/components/routes/my-tickets/index.tsx:309
 msgid "Order"
 msgstr "Order"
 
@@ -14516,7 +14549,7 @@ msgstr "Outdoors"
 msgid "Outgoing Messages"
 msgstr "Outgoing Messages"
 
-#: src/components/routes/event/Ferries/index.tsx:353
+#: src/components/routes/event/Ferries/index.tsx:358
 msgid "Overbooked"
 msgstr "Overbooked"
 
@@ -15275,7 +15308,7 @@ msgstr "Pier added"
 msgid "Pier updated"
 msgstr "Pier updated"
 
-#: src/components/routes/event/Ferries/index.tsx:300
+#: src/components/routes/event/Ferries/index.tsx:305
 msgid "Piers"
 msgstr "Piers"
 
@@ -15686,7 +15719,7 @@ msgid "Print Ticket"
 msgstr "Print Ticket"
 
 #: src/components/layouts/Checkout/index.tsx:438
-#: src/components/routes/my-tickets/index.tsx:335
+#: src/components/routes/my-tickets/index.tsx:375
 msgid "Print Tickets"
 msgstr "Print Tickets"
 
@@ -15968,7 +16001,7 @@ msgstr "Publishing makes your event page public and opens it up for registration
 #: src/components/common/WaitlistStats/index.tsx:14
 #: src/components/common/WaitlistTable/index.tsx:28
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:118
-#: src/components/routes/my-tickets/index.tsx:310
+#: src/components/routes/my-tickets/index.tsx:350
 msgid "Purchased"
 msgstr "Purchased"
 
@@ -16397,7 +16430,7 @@ msgstr "Refund Status"
 msgid "Refund window must be between 1 and 720 hours"
 msgstr "Refund window must be between 1 and 720 hours"
 
-#: src/components/routes/event/Ferries/index.tsx:281
+#: src/components/routes/event/Ferries/index.tsx:286
 msgid "Refund window saved"
 msgstr "Refund window saved"
 
@@ -16739,7 +16772,7 @@ msgstr "Report not found"
 msgid "Reports"
 msgstr "Reports"
 
-#: src/components/routes/my-tickets/index.tsx:387
+#: src/components/routes/my-tickets/index.tsx:427
 msgid "Request a new link"
 msgstr "Request a new link"
 
@@ -17184,15 +17217,15 @@ msgstr "Runs events: products, orders, attendees, messages and check-in."
 msgid "Sailing added"
 msgstr "Sailing added"
 
-#: src/components/routes/event/Ferries/index.tsx:369
+#: src/components/routes/event/Ferries/index.tsx:374
 msgid "Sailing cancelled"
 msgstr "Sailing cancelled"
 
-#: src/components/routes/event/Ferries/index.tsx:366
+#: src/components/routes/event/Ferries/index.tsx:371
 msgid "Sailing confirmed"
 msgstr "Sailing confirmed"
 
-#: src/components/routes/event/Ferries/index.tsx:353
+#: src/components/routes/event/Ferries/index.tsx:358
 msgid "Sailing occupancy"
 msgstr "Sailing occupancy"
 
@@ -17397,7 +17430,7 @@ msgstr "Save {saving}% vs monthly"
 msgid "Save / download QR image"
 msgstr "Save / download QR image"
 
-#: src/components/routes/event/Ferries/index.tsx:297
+#: src/components/routes/event/Ferries/index.tsx:302
 msgid "Save change cutoff"
 msgstr "Save change cutoff"
 
@@ -17442,7 +17475,7 @@ msgstr "Save codes"
 msgid "Save fee override"
 msgstr "Save fee override"
 
-#: src/components/routes/event/Ferries/index.tsx:284
+#: src/components/routes/event/Ferries/index.tsx:289
 msgid "Save refund window"
 msgstr "Save refund window"
 
@@ -18024,7 +18057,7 @@ msgstr "Select a category"
 msgid "Select a date"
 msgstr "Select a date"
 
-#: src/components/routes/my-tickets/index.tsx:188
+#: src/components/routes/my-tickets/index.tsx:228
 msgid "Select a full sailing"
 msgstr "Select a full sailing"
 
@@ -18075,9 +18108,13 @@ msgstr "Select at least one user"
 msgid "Select attendee group"
 msgstr "Select attendee group"
 
-#: src/components/routes/my-tickets/index.tsx:110
+#: src/components/routes/my-tickets/index.tsx:122
 msgid "Select attendees"
 msgstr "Select attendees"
+
+#: src/components/routes/my-tickets/index.tsx:155
+msgid "Select attendees to choose a sailing."
+msgstr "Select attendees to choose a sailing."
 
 #: src/components/layouts/CheckIn/tabs/InlineCameraScanner.tsx:157
 msgid "Select camera"
@@ -18267,7 +18304,7 @@ msgid "Sells every product"
 msgstr "Sells every product"
 
 #: src/components/routes/auth/Login/index.tsx:258
-#: src/components/routes/my-tickets/index.tsx:420
+#: src/components/routes/my-tickets/index.tsx:460
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:152
 msgid "Send"
 msgstr "Send"
@@ -19312,8 +19349,8 @@ msgstr "Something went wrong. Please try again later."
 #: src/components/routes/event/CommunityRules/index.tsx:169
 #: src/components/routes/event/CommunityRules/index.tsx:198
 #: src/components/routes/event/Ferries/BookingsModal.tsx:130
-#: src/components/routes/my-tickets/index.tsx:71
-#: src/components/routes/my-tickets/index.tsx:363
+#: src/components/routes/my-tickets/index.tsx:72
+#: src/components/routes/my-tickets/index.tsx:403
 #: src/components/routes/oauth/Connect/index.tsx:65
 #: src/components/routes/oauth/Connect/index.tsx:72
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
@@ -19460,7 +19497,7 @@ msgid "Staff can't sign in until a PIN is set"
 msgstr "Staff can't sign in until a PIN is set"
 
 #: src/components/routes/event/Ferries/index.tsx:173
-#: src/components/routes/event/Ferries/index.tsx:346
+#: src/components/routes/event/Ferries/index.tsx:351
 msgid "Staff hold"
 msgstr "Staff hold"
 
@@ -20194,7 +20231,7 @@ msgid "Target accounts"
 msgstr "Target accounts"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:134
-#: src/components/routes/my-tickets/index.tsx:126
+#: src/components/routes/my-tickets/index.tsx:157
 msgid "Target sailing"
 msgstr "Target sailing"
 
@@ -20272,8 +20309,8 @@ msgid "Taxes and Fees"
 msgstr "Taxes and Fees"
 
 #: src/components/common/AttendeeTicket/index.tsx:151
-#: src/components/routes/event/Ferries/index.tsx:310
-#: src/components/routes/event/Ferries/index.tsx:340
+#: src/components/routes/event/Ferries/index.tsx:315
+#: src/components/routes/event/Ferries/index.tsx:345
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:173
 msgid "TBC"
 msgstr "TBC"
@@ -20473,6 +20510,10 @@ msgstr "The card reader went offline. Check its power and Wi-Fi."
 msgid "The card was declined"
 msgstr "The card was declined"
 
+#: src/components/routes/my-tickets/index.tsx:148
+msgid "The change deadline for your current sailing has passed or it has departed. You can only move to a later sailing with vacant seats; full sailings cannot be boarded."
+msgstr "The change deadline for your current sailing has passed or it has departed. You can only move to a later sailing with vacant seats; full sailings cannot be boarded."
+
 #: src/components/layouts/CheckIn/index.tsx:89
 msgid "The check-in list you are looking for does not exist."
 msgstr "The check-in list you are looking for does not exist."
@@ -20488,6 +20529,10 @@ msgstr "The currency in which the fixed fee is defined. It will be converted to 
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:140
 msgid "The currency used for this event's ticket prices."
 msgstr "The currency used for this event's ticket prices."
+
+#: src/components/routes/my-tickets/index.tsx:130
+msgid "The current sailing's manifest is locked."
+msgstr "The current sailing's manifest is locked."
 
 #: src/ee/box-office/components/layouts/BoxOffice/CardTender.tsx:45
 msgid "The customer cancelled on the reader"
@@ -20797,6 +20842,10 @@ msgstr "Theatre with sections"
 msgid "Theme & Colors"
 msgstr "Theme & Colors"
 
+#: src/components/routes/my-tickets/index.tsx:125
+msgid "There are no ferry bookings for this direction."
+msgstr "There are no ferry bookings for this direction."
+
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1258
 msgid "There are no products available for this date. Please choose another date."
 msgstr "There are no products available for this date. Please choose another date."
@@ -20852,6 +20901,10 @@ msgstr "These details will replace any existing location on the affected dates a
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:123
 msgid "These events are not available"
 msgstr "These events are not available"
+
+#: src/components/routes/my-tickets/index.tsx:150
+msgid "These guests will leave their whole-group waitlist. Remaining guests stay on the waitlist; any active offer will be released and may be reissued."
+msgstr "These guests will leave their whole-group waitlist. Remaining guests stay on the waitlist; any active offer will be released and may be reissued."
 
 #: src/components/forms/ProductForm/index.tsx:355
 msgid "These prices apply across all dates in your schedule, and each tier's quantity can be per date or a total across all dates. Sale dates on tiers apply globally. You can override prices and per-date quantities for individual dates on the <0>Occurrence Schedule page</0>."
@@ -21182,7 +21235,7 @@ msgstr "This is usually temporary. Try again in a moment."
 msgid "This licence expires on {0}. Renew before then to avoid interruption."
 msgstr "This licence expires on {0}. Renew before then to avoid interruption."
 
-#: src/components/routes/my-tickets/index.tsx:380
+#: src/components/routes/my-tickets/index.tsx:420
 msgid "This link is invalid or has expired."
 msgstr "This link is invalid or has expired."
 
@@ -21402,7 +21455,7 @@ msgstr "Thursday"
 msgid "Tick \"Trust this device\" when you sign in to skip the code on that browser for 30 days."
 msgstr "Tick \"Trust this device\" when you sign in to skip the code on that browser for 30 days."
 
-#: src/components/routes/my-tickets/index.tsx:301
+#: src/components/routes/my-tickets/index.tsx:341
 #: src/hooks/useAttendeeActions.tsx:116
 msgid "ticket"
 msgstr "ticket"
@@ -21501,7 +21554,7 @@ msgstr "Ticket Type"
 msgid "Ticketing & Sales"
 msgstr "Ticketing & Sales"
 
-#: src/components/routes/my-tickets/index.tsx:301
+#: src/components/routes/my-tickets/index.tsx:341
 msgid "tickets"
 msgstr "tickets"
 
@@ -21513,7 +21566,7 @@ msgstr "tickets"
 #: src/components/modals/RefundOrderModal/index.tsx:288
 #: src/components/modals/RefundOrderModal/index.tsx:321
 #: src/components/routes/admin/Dashboard/index.tsx:263
-#: src/components/routes/my-tickets/index.tsx:300
+#: src/components/routes/my-tickets/index.tsx:340
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:111
 #: src/utilites/homepageSections.ts:19
 msgid "Tickets"
@@ -21911,6 +21964,7 @@ msgstr "Try adjusting your filters to see more dates."
 
 #: src/components/common/OrganizerReportTable/index.tsx:267
 #: src/components/common/ReportTable/index.tsx:248
+#: src/components/routes/my-tickets/index.tsx:167
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1121
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:54
 #: src/components/routes/settings/ApiKeys/index.tsx:189
@@ -21929,7 +21983,7 @@ msgid "Try again"
 msgstr "Try again"
 
 #: src/components/routes/auth/Login/index.tsx:239
-#: src/components/routes/my-tickets/index.tsx:401
+#: src/components/routes/my-tickets/index.tsx:441
 msgid "Try another email"
 msgstr "Try another email"
 
@@ -22230,6 +22284,10 @@ msgstr "Unattributed Accounts"
 msgid "unavailable"
 msgstr "unavailable"
 
+#: src/components/routes/my-tickets/index.tsx:89
+msgid "Unavailable for the selected attendees"
+msgstr "Unavailable for the selected attendees"
+
 #: src/ee/box-office/components/routes/organizer/Payments/TerminalReaders/index.tsx:41
 msgid "Unavailable, re-register"
 msgstr "Unavailable, re-register"
@@ -22284,7 +22342,7 @@ msgid "Unknown device"
 msgstr "Unknown device"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
-#: src/components/routes/event/Ferries/index.tsx:340
+#: src/components/routes/event/Ferries/index.tsx:345
 msgid "Unknown pier"
 msgstr "Unknown pier"
 
@@ -23065,7 +23123,7 @@ msgstr "View only"
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:57
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:72
 #: src/components/common/WaitlistTable/index.tsx:63
-#: src/components/routes/my-tickets/index.tsx:326
+#: src/components/routes/my-tickets/index.tsx:366
 msgid "View Order"
 msgstr "View Order"
 
@@ -23193,7 +23251,7 @@ msgstr "Waiting for Stripe to confirm your payment…"
 #: src/components/forms/ProductForm/index.tsx:466
 #: src/components/layouts/AuthLayout/AuthShell.tsx:16
 #: src/components/layouts/Event/index.tsx:156
-#: src/components/routes/event/Ferries/index.tsx:362
+#: src/components/routes/event/Ferries/index.tsx:367
 #: src/components/routes/event/Settings/index.tsx:100
 #: src/components/routes/event/Settings/Sections/WaitlistSettings/index.tsx:55
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:73
@@ -23206,7 +23264,7 @@ msgstr "Waitlist"
 msgid "Waitlist Enabled"
 msgstr "Waitlist Enabled"
 
-#: src/components/routes/event/Ferries/index.tsx:347
+#: src/components/routes/event/Ferries/index.tsx:352
 msgid "Waitlist entries"
 msgstr "Waitlist entries"
 
@@ -23218,7 +23276,7 @@ msgstr "Waitlist entry rejoined"
 msgid "Waitlist entry removed"
 msgstr "Waitlist entry removed"
 
-#: src/components/routes/event/Ferries/index.tsx:346
+#: src/components/routes/event/Ferries/index.tsx:351
 msgid "Waitlist hold"
 msgstr "Waitlist hold"
 
@@ -23263,7 +23321,7 @@ msgstr "We couldn't delete the category. Please try again."
 msgid "We couldn't disconnect this Stripe account. Please try again."
 msgstr "We couldn't disconnect this Stripe account. Please try again."
 
-#: src/components/routes/my-tickets/index.tsx:440
+#: src/components/routes/my-tickets/index.tsx:480
 msgid "We couldn't find any orders associated with this email address."
 msgstr "We couldn't find any orders associated with this email address."
 
@@ -24225,7 +24283,7 @@ msgstr "You'll see how to pay and the amount due on the next screen."
 msgid "You'll set the dates and schedule after the event is created."
 msgstr "You'll set the dates and schedule after the event is created."
 
-#: src/components/routes/my-tickets/index.tsx:207
+#: src/components/routes/my-tickets/index.tsx:247
 msgid "You're #{0} on this waitlist."
 msgstr "You're #{0} on this waitlist."
 
@@ -24401,7 +24459,7 @@ msgstr "Your event has no description yet."
 msgid "Your event is live!"
 msgstr "Your event is live!"
 
-#: src/components/routes/my-tickets/index.tsx:67
+#: src/components/routes/my-tickets/index.tsx:68
 msgid "Your ferry booking has been updated."
 msgstr "Your ferry booking has been updated."
 
@@ -24598,10 +24656,6 @@ msgstr "Your recovery codes and trusted devices will be removed."
 #: src/components/modals/RefundOrderModal/index.tsx:161
 msgid "Your refund is processing."
 msgstr "Your refund is processing."
-
-#: src/components/routes/my-tickets/index.tsx:121
-msgid "Your sailing has departed. Full sailings cannot be boarded; choose a future sailing with vacant seats."
-msgstr "Your sailing has departed. Full sailings cannot be boarded; choose a future sailing with vacant seats."
 
 #: src/hooks/useCheckInController.tsx:78
 msgid "Your saved date filter is no longer available — showing all dates."

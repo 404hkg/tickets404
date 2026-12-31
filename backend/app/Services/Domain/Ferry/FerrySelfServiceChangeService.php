@@ -7,6 +7,7 @@ use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\DomainObjects\Status\OrderPaymentStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Repository\FerryBookingRepository;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -80,16 +81,15 @@ class FerrySelfServiceChangeService
             }
 
             $attendeeIds = $bookings->pluck('attendee_id')->map(fn ($id) => (int) $id)->all();
+            if ($this->waitlist->availableSeats($eventId, $targetSailingId) < $bookings->count()) {
+                $this->rejectTarget(__('The selected ferry sailing is full.'));
+            }
             $waitlistSailingIds = $this->waitlist->releaseEntriesForMovedAttendees(
                 $eventId,
                 (int) $order->id,
                 $direction,
-                $targetSailingId,
                 $attendeeIds,
             );
-            if ($this->waitlist->availableSeats($eventId, $targetSailingId) < $bookings->count()) {
-                $this->rejectTarget(__('The selected ferry sailing is full.'));
-            }
 
             foreach ($bookings as $booking) {
                 $this->moveBooking($booking, $targetSailingId);
@@ -132,7 +132,7 @@ class FerrySelfServiceChangeService
         return $query->first() ?? abort(404);
     }
 
-    private function bookings(object $order): \Illuminate\Database\Query\Builder
+    private function bookings(object $order): Builder
     {
         return FerryBookingRepository::activeBookingsQuery((int) $order->event_id)
             ->join('attendees', 'attendees.id', '=', 'attendee_ferry_bookings.attendee_id')

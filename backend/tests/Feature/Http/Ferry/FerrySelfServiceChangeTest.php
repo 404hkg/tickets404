@@ -2,20 +2,20 @@
 
 namespace Tests\Feature\Http\Ferry;
 
+use HiEvents\Mail\Ferry\FerrySailingChangedMail;
 use HiEvents\Models\Order;
 use HiEvents\Services\Domain\Ferry\FerrySailingChangeNotificationService;
 use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Testing\TestResponse;
 use Mockery;
-use Tests\Concerns\ActsAsAccountUsers;
 use Tests\Feature\Support\InsertsRecurringEventRows;
 use Tests\TestCase;
 
 class FerrySelfServiceChangeTest extends TestCase
 {
-    use ActsAsAccountUsers;
     use DatabaseTransactions;
     use InsertsRecurringEventRows;
 
@@ -37,14 +37,13 @@ class FerrySelfServiceChangeTest extends TestCase
     {
         parent::setUp();
         Mail::fake();
-        ['account' => $account] = $this->actingAsAccountUser();
-        $organizerId = $this->insertAccountAndOrganizer('Ferry organizer', 'ferry-self@test.example', $account->id);
-        $this->eventId = $this->insertEvent($account->id, 1, $organizerId, 'Ferry event', 'RECURRING');
+        $this->insertAccountAndOrganizer();
+        $this->eventId = $this->insertEvent();
         DB::table('events')->where('id', $this->eventId)->update(['timezone' => 'UTC']);
-        $occurrenceId = $this->insertOccurrence($this->eventId, now()->addDays(30)->toDateTimeString());
-        $productId = $this->insertProduct($this->eventId, 'Admission');
-        $priceId = $this->insertPrice($productId);
-        $this->orderId = $this->insertOrder($this->eventId, 'COMPLETED', null);
+        $occurrenceId = $this->insertOccurrence(daysAhead: 30);
+        $productId = $this->insertProduct();
+        $priceId = $this->insertPrice($productId, null);
+        $this->orderId = $this->insertOrder('COMPLETED');
         DB::table('orders')->where('id', $this->orderId)->update([
             'email' => 'buyer@test.example',
             'payment_status' => 'PAYMENT_RECEIVED',
@@ -56,12 +55,14 @@ class FerrySelfServiceChangeTest extends TestCase
         $this->source = $this->sailing(48);
         $this->target = $this->sailing(72);
         foreach (['first', 'second'] as $name) {
-            $id = $this->insertAttendee($this->orderId, $this->eventId, $productId, $priceId, $occurrenceId, 'ACTIVE');
-            $this->attendees[$name] = DB::table('attendees')->where('id', $id)->first(['id', 'short_id']);
+            $this->insertAttendee($this->orderId, $productId, $priceId, $occurrenceId);
+            $this->attendees[$name] = DB::table('attendees')->where('order_id', $this->orderId)
+                ->orderByDesc('id')->first(['id', 'short_id']);
+            $id = $this->attendees[$name]->id;
             DB::table('attendee_ferry_bookings')->insert([
-                'attendee_id' => $id, 'order_id' => $this->orderId, 'ferry_sailing_id' => $this->source,
+                'event_id' => $this->eventId, 'attendee_id' => $id, 'order_id' => $this->orderId, 'ferry_sailing_id' => $this->source,
                 'direction' => 'OUTBOUND', 'backup_sailing_id' => $this->source, 'price_fixed' => true,
-                'status' => 'RESERVED', 'created_at' => now(), 'updated_at' => now(),
+                'price' => 0, 'status' => 'RESERVED', 'created_at' => now(), 'updated_at' => now(),
             ]);
         }
         DB::table('ticket_lookup_tokens')->insert([
@@ -86,6 +87,13 @@ class FerrySelfServiceChangeTest extends TestCase
         $this->assertBooking('first', $this->target);
         $this->assertBooking('second', $this->source);
         $notifications->shouldHaveReceived('queueMovedGuestAfterCommit')->once();
+    }
+
+    public function test_move_queues_sailing_change_email(): void
+    {
+        $this->move($this->target, ['first'])->assertOk();
+
+        Mail::assertQueued(FerrySailingChangedMail::class);
     }
 
     public function test_rejects_foreign_tokens_orders_and_attendees(): void
@@ -141,6 +149,36 @@ class FerrySelfServiceChangeTest extends TestCase
         $this->assertSame(0, DB::table('ferry_waitlist_offers')->count());
     }
 
+    public function test_locked_source_inside_cutoff_only_allows_later_departure(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->source)
+            ->update(['departs_at' => now()->addHour(), 'manifest_locked' => true]);
+        $earlier = $this->sailing(0);
+        $this->waitlistEntry($this->source, ['second'], 'ANY_SINGLE_SEAT');
+
+        $this->move($earlier, ['first'])->assertJsonValidationErrorFor('target_sailing_id');
+        $this->move($this->target, ['first'])->assertOk();
+
+        $this->assertBooking('first', $this->target);
+        $this->assertSame(0, DB::table('ferry_waitlist_offers')->count());
+    }
+
+    public function test_moving_provisional_backup_updates_the_backup_sailing(): void
+    {
+        $provisional = $this->sailing(96, ['confirmation_status' => 'PROVISIONAL']);
+        DB::table('attendee_ferry_bookings')->where('attendee_id', $this->attendees['first']->id)
+            ->update(['provisional_sailing_id' => $provisional]);
+
+        $this->move($this->target, ['first'])->assertOk();
+
+        $this->assertDatabaseHas('attendee_ferry_bookings', [
+            'attendee_id' => $this->attendees['first']->id,
+            'ferry_sailing_id' => $this->target,
+            'backup_sailing_id' => $this->target,
+            'provisional_sailing_id' => $provisional,
+        ]);
+    }
+
     public function test_no_new_waitlist_offer_within_twelve_hours(): void
     {
         $soon = $this->sailing(11);
@@ -155,15 +193,121 @@ class FerrySelfServiceChangeTest extends TestCase
         $this->assertDatabaseHas('ferry_waitlist_offers', ['ferry_waitlist_entry_id' => $laterEntry]);
     }
 
-    public function test_moving_one_attendee_keeps_the_others_waitlist_hold(): void
+    public function test_swap_inside_twelve_hours_and_offers_the_freed_later_sailing(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->source)->update([
+            'departs_at' => now()->addHours(13), 'capacity' => 1,
+        ]);
+        DB::table('event_ferry_sailings')->where('id', $this->target)->update(['departs_at' => now()->addHours(11)]);
+        DB::table('attendee_ferry_bookings')->where('attendee_id', $this->attendees['second']->id)
+            ->update(['ferry_sailing_id' => $this->target]);
+        $entry = $this->waitlistEntry($this->source, ['second'], 'ANY_SINGLE_SEAT');
+
+        $this->move($this->target, ['first'])->assertOk();
+
+        $this->assertBooking('first', $this->target);
+        $this->assertDatabaseHas('ferry_waitlist_offers', [
+            'ferry_waitlist_entry_id' => $entry, 'status' => 'OFFERED',
+        ]);
+    }
+
+    public function test_offer_claim_updates_backup_and_preserves_other_memberships(): void
+    {
+        $this->assertClaimUpdatesOtherMemberships(false);
+    }
+
+    public function test_late_offer_claim_updates_backup_and_preserves_other_memberships(): void
+    {
+        $this->assertClaimUpdatesOtherMemberships(true);
+    }
+
+    public function test_partial_offer_claim_keeps_other_attendees_on_that_waitlist(): void
+    {
+        $entry = $this->waitlistEntry($this->target, ['first', 'second'], 'ANY_SINGLE_SEAT', heldSeats: 1);
+        DB::table('ferry_waitlist_offers')->where('ferry_waitlist_entry_id', $entry)
+            ->update(['token_hash' => hash('sha256', 'partial-claim-token')]);
+        DB::table('ferry_waitlist_offers')->insert([
+            'ferry_waitlist_entry_id' => $entry, 'token_hash' => hash('sha256', 'old-offer'),
+            'token_encrypted' => 'unused', 'attendee_ids' => json_encode([$this->attendees['first']->id]),
+            'held_seats' => 1, 'status' => 'EXPIRED', 'expires_at' => now()->subHour(),
+            'created_at' => now()->subHours(13), 'updated_at' => now(),
+        ]);
+
+        $result = app(FerryWaitlistService::class)->processOfferAction(
+            'partial-claim-token', $this->eventId, 'claim', [$this->attendees['first']->short_id]
+        );
+
+        $this->assertSame('CLAIMED', $result['status']);
+        $this->assertSame([$this->attendees['second']->id], json_decode(
+            DB::table('ferry_waitlist_entries')->where('id', $entry)->value('attendee_ids'), true
+        ));
+        $this->assertDatabaseHas('ferry_waitlist_offers', [
+            'ferry_waitlist_entry_id' => $entry, 'held_seats' => 1, 'status' => 'OFFERED',
+        ]);
+        $this->assertSame(
+            'UNAVAILABLE',
+            app(FerryWaitlistService::class)->processOfferAction('old-offer', $this->eventId, 'claim')['status']
+        );
+    }
+
+    private function assertClaimUpdatesOtherMemberships(bool $late): void
+    {
+        $provisional = $this->sailing(100, ['confirmation_status' => 'PROVISIONAL']);
+        DB::table('attendee_ferry_bookings')->where('attendee_id', $this->attendees['first']->id)
+            ->update(['provisional_sailing_id' => $provisional]);
+        $entry = $this->waitlistEntry($this->target, ['first'], 'ANY_SINGLE_SEAT', heldSeats: 1);
+        DB::table('ferry_waitlist_offers')->where('ferry_waitlist_entry_id', $entry)
+            ->update(['token_hash' => hash('sha256', 'claim-token'), 'expires_at' => $late ? now()->subMinute() : now()->addHour()]);
+        $otherSailing = $this->sailing(96);
+        $otherEntry = $this->waitlistEntry($otherSailing, ['first', 'second'], 'WHOLE_GROUP', heldSeats: 2);
+        $oldOffer = DB::table('ferry_waitlist_offers')->where('ferry_waitlist_entry_id', $otherEntry)->value('id');
+
+        $result = app(FerryWaitlistService::class)->processOfferAction('claim-token', $this->eventId, 'claim');
+
+        $this->assertSame('CLAIMED', $result['status']);
+        $this->assertDatabaseHas('attendee_ferry_bookings', [
+            'attendee_id' => $this->attendees['first']->id,
+            'ferry_sailing_id' => $this->target,
+            'backup_sailing_id' => $this->target,
+            'provisional_sailing_id' => $provisional,
+        ]);
+        $this->assertDatabaseHas('ferry_waitlist_offers', ['id' => $oldOffer, 'status' => 'RELEASED']);
+        $this->assertDatabaseHas('ferry_waitlist_offers', [
+            'ferry_waitlist_entry_id' => $otherEntry, 'held_seats' => 1, 'status' => 'OFFERED',
+        ]);
+        $this->assertSame([$this->attendees['second']->id], json_decode(
+            DB::table('ferry_waitlist_entries')->where('id', $otherEntry)->value('attendee_ids'), true
+        ));
+    }
+
+    public function test_moving_one_attendee_releases_shared_offer_and_reoffers_for_remaining_attendee(): void
     {
         $entry = $this->waitlistEntry($this->target, ['first', 'second'], 'ANY_SINGLE_SEAT', heldSeats: 2);
+        $offer = DB::table('ferry_waitlist_offers')->where('ferry_waitlist_entry_id', $entry)->value('id');
 
         $this->move($this->target, ['first'])->assertOk();
 
         $this->assertDatabaseHas('ferry_waitlist_entries', ['id' => $entry, 'status' => 'OFFERED']);
+        $this->assertSame([$this->attendees['second']->id], json_decode(
+            DB::table('ferry_waitlist_entries')->where('id', $entry)->value('attendee_ids'), true
+        ));
+        $this->assertDatabaseHas('ferry_waitlist_offers', ['id' => $offer, 'status' => 'RELEASED']);
         $this->assertDatabaseHas('ferry_waitlist_offers', [
             'ferry_waitlist_entry_id' => $entry, 'held_seats' => 1, 'status' => 'OFFERED',
+        ]);
+    }
+
+    public function test_self_service_cannot_consume_held_seats(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->target)->update(['capacity' => 2]);
+        $entry = $this->waitlistEntry($this->target, ['first', 'second'], 'WHOLE_GROUP', heldSeats: 2);
+
+        $this->move($this->target, ['first'])->assertJsonValidationErrorFor('target_sailing_id');
+
+        $this->assertBooking('first', $this->source);
+        $this->assertDatabaseHas('ferry_waitlist_entries', ['id' => $entry, 'status' => 'OFFERED']);
+        $this->assertDatabaseHas('ferry_waitlist_offers', [
+            'ferry_waitlist_entry_id' => $entry, 'held_seats' => 2, 'status' => 'OFFERED',
         ]);
     }
 
@@ -171,15 +315,22 @@ class FerrySelfServiceChangeTest extends TestCase
     {
         $wanted = $this->sailing(96);
         $entry = $this->waitlistEntry($wanted, ['first', 'second'], 'WHOLE_GROUP', heldSeats: 2);
+        $offer = DB::table('ferry_waitlist_offers')->where('ferry_waitlist_entry_id', $entry)->value('id');
         $this->getJson($this->url)->assertJsonCount(2, 'whole_group_waitlist_attendee_ids.OUTBOUND');
 
         $this->move($this->target, ['first'])->assertOk();
 
-        $this->assertDatabaseHas('ferry_waitlist_entries', ['id' => $entry, 'status' => 'LEFT']);
-        $this->assertDatabaseHas('ferry_waitlist_offers', ['ferry_waitlist_entry_id' => $entry, 'status' => 'RELEASED']);
+        $this->assertDatabaseHas('ferry_waitlist_entries', ['id' => $entry, 'status' => 'OFFERED']);
+        $this->assertSame([$this->attendees['second']->id], json_decode(
+            DB::table('ferry_waitlist_entries')->where('id', $entry)->value('attendee_ids'), true
+        ));
+        $this->assertDatabaseHas('ferry_waitlist_offers', ['id' => $offer, 'status' => 'RELEASED']);
+        $this->assertDatabaseHas('ferry_waitlist_offers', [
+            'ferry_waitlist_entry_id' => $entry, 'held_seats' => 1, 'status' => 'OFFERED',
+        ]);
     }
 
-    private function move(int $target, array $names): \Illuminate\Testing\TestResponse
+    private function move(int $target, array $names): TestResponse
     {
         return $this->postJson($this->url, [
             'target_sailing_id' => $target,

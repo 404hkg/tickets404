@@ -296,32 +296,7 @@ class FerryWaitlistService
                 return ['status' => 'UNAVAILABLE', 'message' => __('This sailing is no longer available.')];
             }
 
-            DB::table('attendee_ferry_bookings')
-                ->where('event_id', $entry->event_id)
-                ->whereIn('attendee_id', $attendees->pluck('id'))
-                ->where('direction', $sailing->direction)
-                ->whereIn('status', ['RESERVED', 'CONFIRMED'])
-                ->update([
-                    'ferry_sailing_id' => $sailing->id,
-                    'price_fixed' => true,
-                    'updated_at' => now(),
-                ]);
-            DB::table('ferry_waitlist_offers')->where('id', $offer->id)->update(['status' => 'CLAIMED', 'updated_at' => now()]);
-            DB::table('ferry_waitlist_entries')->where('id', $entry->id)->update(['status' => 'CLAIMED', 'updated_at' => now()]);
-            $this->offerAvailableSeatsLocked((int) $entry->event_id, $sailing);
-
-            foreach (array_unique($sourceSailingIds) as $sourceSailingId) {
-                if ($sourceSailingId !== (int) $sailing->id) {
-                    $source = DB::table('event_ferry_sailings')
-                        ->where('event_id', $entry->event_id)
-                        ->where('id', $sourceSailingId)
-                        ->first();
-                    if ($source !== null) {
-                        $this->offerAvailableSeatsLocked((int) $entry->event_id, $source);
-                    }
-                }
-            }
-
+            $this->completeClaim($offer, $entry, $sailing, $attendees->pluck('id')->map(fn ($id) => (int) $id)->all(), $sourceSailingIds);
             $this->queueEmail($entry, $sailing, 'CLAIMED', null);
 
             return ['status' => 'CLAIMED'];
@@ -377,7 +352,6 @@ class FerryWaitlistService
         int $eventId,
         int $orderId,
         string $direction,
-        int $targetSailingId,
         array $attendeeIds,
     ): array {
         $affectedSailingIds = [];
@@ -386,11 +360,10 @@ class FerryWaitlistService
             ->where('ferry_waitlist_entries.event_id', $eventId)
             ->where('ferry_waitlist_entries.order_id', $orderId)
             ->where('event_ferry_sailings.direction', $direction)
-            ->whereNull('event_ferry_sailings.deleted_at')
             ->whereIn('ferry_waitlist_entries.status', ['WAITING', 'OFFERED', 'EXPIRED_KEPT_FIRST', 'PAUSED'])
             ->orderBy('ferry_waitlist_entries.id')
             ->lockForUpdate()
-            ->get(['ferry_waitlist_entries.*']);
+            ->get(['ferry_waitlist_entries.*', 'event_ferry_sailings.deleted_at as sailing_deleted_at']);
 
         foreach ($entries as $entry) {
             $entryAttendeeIds = array_map('intval', json_decode($entry->attendee_ids, true) ?? []);
@@ -398,46 +371,13 @@ class FerryWaitlistService
             if (count($remainingIds) === count($entryAttendeeIds)) {
                 continue;
             }
-            $affectedSailingIds[] = (int) $entry->ferry_sailing_id;
-
-            if ($entry->preference === 'WHOLE_GROUP' || $remainingIds === []) {
-                $this->closeCurrentOffers((int) $entry->id, 'RELEASED');
-                DB::table('ferry_waitlist_entries')->where('id', $entry->id)->update([
-                    'status' => 'LEFT',
-                    'updated_at' => now(),
-                ]);
-
-                continue;
+            if ($entry->sailing_deleted_at === null) {
+                $affectedSailingIds[] = (int) $entry->ferry_sailing_id;
             }
-
-            $status = $entry->status;
-            $offers = DB::table('ferry_waitlist_offers')
-                ->where('ferry_waitlist_entry_id', $entry->id)
-                ->where('status', 'OFFERED')
-                ->lockForUpdate()
-                ->get();
-            foreach ($offers as $offer) {
-                $offeredIds = array_map('intval', json_decode($offer->attendee_ids, true) ?? []);
-                $remainingOfferedIds = array_values(array_diff($offeredIds, $attendeeIds));
-                $movedOfferedCount = count($offeredIds) - count($remainingOfferedIds);
-                $heldSeats = (int) $offer->held_seats;
-                if ((int) $entry->ferry_sailing_id === $targetSailingId) {
-                    $heldSeats = max(0, $heldSeats - $movedOfferedCount);
-                }
-                $heldSeats = min($heldSeats, count($remainingOfferedIds));
-                if ($heldSeats === 0) {
-                    $status = 'WAITING';
-                }
-                DB::table('ferry_waitlist_offers')->where('id', $offer->id)->update([
-                    'attendee_ids' => json_encode($remainingOfferedIds),
-                    'held_seats' => $heldSeats,
-                    'status' => $heldSeats === 0 ? 'RELEASED' : 'OFFERED',
-                    'updated_at' => now(),
-                ]);
-            }
+            $this->closeCurrentOffers((int) $entry->id, 'RELEASED');
             DB::table('ferry_waitlist_entries')->where('id', $entry->id)->update([
                 'attendee_ids' => json_encode($remainingIds),
-                'status' => $status,
+                'status' => $remainingIds === [] ? 'LEFT' : ($entry->status === 'OFFERED' ? 'WAITING' : $entry->status),
                 'updated_at' => now(),
             ]);
         }
@@ -800,6 +740,11 @@ class FerryWaitlistService
 
     private function handleLateClaim(object $offer, object $entry, object $sailing): array
     {
+        if (DB::table('ferry_waitlist_offers')->where('ferry_waitlist_entry_id', $entry->id)
+            ->where('id', '!=', $offer->id)->where('status', 'OFFERED')->exists()) {
+            return ['status' => 'UNAVAILABLE', 'message' => __('This ferry offer is no longer available.')];
+        }
+
         $justExpired = $offer->status === 'OFFERED';
         if ($justExpired) {
             DB::table('ferry_waitlist_offers')->where('id', $offer->id)->update(['status' => 'EXPIRED', 'updated_at' => now()]);
@@ -835,40 +780,17 @@ class FerryWaitlistService
             $this->lockSailings((int) $entry->event_id, [...$sourceSailingIds, (int) $sailing->id]);
             if ($selectedIds === [] || $this->isLeavingBlocked((int) $entry->event_id, $sourceSailingIds, $sailing)
                 || $this->availableSeatsLocked(
-                (int) $entry->event_id,
-                $sailing,
-                (int) $offer->id,
-            ) < count($selectedIds)) {
+                    (int) $entry->event_id,
+                    $sailing,
+                    (int) $offer->id,
+                ) < count($selectedIds)) {
                 $selectedIds = [];
             }
             if ($selectedIds !== []) {
-                $updated = DB::table('attendee_ferry_bookings')
-                    ->whereIn('attendee_id', $selectedIds)
-                    ->where('event_id', $entry->event_id)
-                    ->where('direction', $sailing->direction)
-                    ->whereIn('status', ['RESERVED', 'CONFIRMED'])
-                    ->update(['ferry_sailing_id' => $sailing->id, 'price_fixed' => true, 'updated_at' => now()]);
-                if ($updated === count($selectedIds)) {
-                    DB::table('ferry_waitlist_offers')->where('id', $offer->id)->update([
-                        'status' => 'CLAIMED',
-                        'updated_at' => now(),
-                    ]);
-                    DB::table('ferry_waitlist_entries')->where('id', $entry->id)->update(['status' => 'CLAIMED', 'updated_at' => now()]);
-                    foreach ($sourceSailingIds as $sourceSailingId) {
-                        if ($sourceSailingId !== (int) $sailing->id) {
-                            $source = DB::table('event_ferry_sailings')
-                                ->where('event_id', $entry->event_id)
-                                ->where('id', $sourceSailingId)
-                                ->first();
-                            if ($source !== null) {
-                                $this->offerAvailableSeatsLocked((int) $entry->event_id, $source);
-                            }
-                        }
-                    }
-                    $this->queueEmail($entry, $sailing, 'CLAIMED', null);
+                $this->completeClaim($offer, $entry, $sailing, $selectedIds, $sourceSailingIds);
+                $this->queueEmail($entry, $sailing, 'CLAIMED', null);
 
-                    return ['status' => 'CLAIMED', 'message' => __('The sailing was still available, so your booking was updated.')];
-                }
+                return ['status' => 'CLAIMED', 'message' => __('The sailing was still available, so your booking was updated.')];
             }
         }
 
@@ -896,6 +818,49 @@ class FerryWaitlistService
             'message' => __('Your 12-hour window passed and this seat has been offered to the next guest. You are still first for the next seat that opens up.'),
             'position' => (int) $entry->position,
         ];
+    }
+
+    private function completeClaim(object $offer, object $entry, object $sailing, array $attendeeIds, array $sourceSailingIds): void
+    {
+        $bookingIds = DB::table('attendee_ferry_bookings')
+            ->where('event_id', $entry->event_id)
+            ->where('order_id', $entry->order_id)
+            ->whereIn('attendee_id', $attendeeIds)
+            ->where('direction', $sailing->direction)
+            ->whereIn('status', ['RESERVED', 'CONFIRMED'])
+            ->whereNull('provisional_sailing_id')
+            ->pluck('id');
+        DB::table('attendee_ferry_bookings')
+            ->where('event_id', $entry->event_id)
+            ->where('order_id', $entry->order_id)
+            ->whereIn('attendee_id', $attendeeIds)
+            ->where('direction', $sailing->direction)
+            ->whereIn('status', ['RESERVED', 'CONFIRMED'])
+            ->update([
+                'ferry_sailing_id' => $sailing->id,
+                'backup_sailing_id' => DB::raw('CASE WHEN provisional_sailing_id IS NULL THEN NULL ELSE '.(int) $sailing->id.' END'),
+                'price_fixed' => true,
+                'updated_at' => now(),
+            ]);
+        DB::table('ferry_provisional_action_tokens')->whereIn('booking_id', $bookingIds)
+            ->where('action', 'KEEP_BACKUP')->whereNull('used_at')->update(['used_at' => now(), 'updated_at' => now()]);
+        $remainingIds = array_values(array_diff(array_map('intval', json_decode($entry->attendee_ids, true) ?? []), $attendeeIds));
+        DB::table('ferry_waitlist_offers')->where('id', $offer->id)->update(['status' => 'CLAIMED', 'updated_at' => now()]);
+        DB::table('ferry_waitlist_entries')->where('id', $entry->id)->update([
+            'attendee_ids' => json_encode($remainingIds),
+            'status' => $remainingIds === [] ? 'CLAIMED' : 'WAITING',
+            'updated_at' => now(),
+        ]);
+        $affected = $this->releaseEntriesForMovedAttendees((int) $entry->event_id, (int) $entry->order_id, $sailing->direction, $attendeeIds);
+        $sailingIds = array_unique([...$sourceSailingIds, (int) $sailing->id, ...$affected]);
+        sort($sailingIds);
+        foreach ($sailingIds as $sailingId) {
+            $affectedSailing = DB::table('event_ferry_sailings')->where('event_id', $entry->event_id)
+                ->where('id', $sailingId)->whereNull('deleted_at')->first();
+            if ($affectedSailing !== null) {
+                $this->offerAvailableSeatsLocked((int) $entry->event_id, $affectedSailing);
+            }
+        }
     }
 
     private function lockSailing(int $eventId, int $sailingId): object

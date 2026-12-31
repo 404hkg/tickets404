@@ -57,11 +57,12 @@ const FerryChangeControls = ({order, event, token}: {order: Order; event: Event;
     });
     const change = useMutation({
         mutationFn: () => ticketLookupClient.changeFerry(token, order.short_id, Number(target), selected),
-        onSuccess: () => {
+        onSuccess: data => {
             setOpened(false);
             setSelected([]);
             setTarget(null);
             setAcknowledged(false);
+            queryClient.setQueryData(['ferry-changes', token, order.short_id], data);
             queryClient.invalidateQueries({queryKey: [GET_ORDERS_BY_LOOKUP_TOKEN_QUERY_KEY, token]});
             queryClient.invalidateQueries({queryKey: ['ferry-changes', token, order.short_id]});
             showSuccess(t`Your ferry booking has been updated.`);
@@ -76,28 +77,39 @@ const FerryChangeControls = ({order, event, token}: {order: Order; event: Event;
     if (!order.has_ferry_bookings) return null;
 
     const attendees = sailings.data?.attendees[direction] ?? [];
-    const missed = attendees.some(attendee => selected.includes(attendee.short_id) &&
-        new Date(attendee.current_sailing.departs_at).getTime() <= Date.now());
+    const selectedAttendees = attendees.filter(attendee => selected.includes(attendee.short_id));
+    const missed = selectedAttendees.some(attendee => attendee.missed_current_sailing);
     const closesWholeGroup = selected.some(id => sailings.data?.whole_group_waitlist_attendee_ids[direction].includes(id));
     const options = (sailings.data?.sailings[direction] ?? []).map(sailing => {
         const remainingSeats = sailing.remaining_seats;
         const status = sailing.online_status === 'FULL' ? t`Full`
-            : sailing.online_status === 'CLOSED' ? t`Locked / Boarding closed`
-                : t`${remainingSeats} seats available`;
+            : sailing.online_status === 'CLOSED' ? t`Locked or change deadline passed`
+                : selected.length > remainingSeats ? t`Not enough seats for the selected attendees`
+                    : selectedAttendees.some(attendee => !attendee.eligible_sailing_ids.includes(sailing.id))
+                        ? t`Unavailable for the selected attendees`
+                        : t`Available`;
         return {
             value: String(sailing.id),
-            label: `${prettyDate(sailing.departs_at, event.timezone, true)} · ${sailing.departure_pier.name} · ${status}`,
-            disabled: sailing.online_status !== 'AVAILABLE' || sailing.remaining_seats < selected.length ||
-                attendees.some(attendee => selected.includes(attendee.short_id) && !attendee.eligible_sailing_ids.includes(sailing.id)),
+            label: `${prettyDate(sailing.departs_at, event.timezone, true)} · ${sailing.departure_pier.name}`,
+            description: `${status} · ${t`${remainingSeats} vacant seats`}`,
+            disabled: !selected.length || sailing.online_status !== 'AVAILABLE' || remainingSeats < selected.length ||
+                selectedAttendees.some(attendee => !attendee.eligible_sailing_ids.includes(sailing.id)),
         };
     });
     const targetOption = options.find(option => option.value === target);
+    const close = () => {
+        if (change.isPending) return;
+        setOpened(false);
+        setSelected([]);
+        setTarget(null);
+        setAcknowledged(false);
+    };
 
     return <>
         <Button mt="md" variant="default" onClick={() => setOpened(true)}>{t`Change ferry sailing`}</Button>
-        <Modal opened={opened} onClose={() => setOpened(false)} heading={t`Change ferry sailing`}>
+        <Modal opened={opened} onClose={close} heading={t`Change ferry sailing`} closeOnEscape={!change.isPending} withCloseButton={!change.isPending}>
             <Stack>
-                <Select label={t`Direction`} value={direction} data={[
+                <Select label={t`Direction`} value={direction} disabled={change.isPending} data={[
                     {value: 'OUTBOUND', label: t`Getting there`},
                     {value: 'RETURN', label: t`Getting back`},
                 ]} onChange={value => {
@@ -108,27 +120,55 @@ const FerryChangeControls = ({order, event, token}: {order: Order; event: Event;
                     setAcknowledged(false);
                 }}/>
                 <Text fw={500}>{t`Select attendees`}</Text>
-                {attendees.map(attendee => <Checkbox key={attendee.short_id}
-                    label={`${attendee.first_name} ${attendee.last_name}`}
-                    checked={selected.includes(attendee.short_id)}
-                    onChange={event => {
-                        const checked = event.currentTarget.checked;
-                        setSelected(current => checked
-                            ? [...current, attendee.short_id]
-                            : current.filter(id => id !== attendee.short_id));
-                        setAcknowledged(false);
-                    }}/>)}
-                {missed && <Alert color="orange">{t`Your sailing has departed. Full sailings cannot be boarded; choose a future sailing with vacant seats.`}</Alert>}
+                {sailings.isLoading && <Text>{t`Loading ferry sailings...`}</Text>}
+                {!sailings.isLoading && !sailings.isError && !attendees.length &&
+                    <Text c="dimmed">{t`There are no ferry bookings for this direction.`}</Text>}
+                {attendees.map(attendee => {
+                    const checked = selected.includes(attendee.short_id);
+                    const current = prettyDate(attendee.current_sailing.departs_at, event.timezone, true);
+                    const reason = attendee.unavailable_reason === 'MANIFEST_LOCKED'
+                        ? t`The current sailing's manifest is locked.`
+                        : attendee.unavailable_reason === 'NO_AVAILABLE_SAILINGS'
+                            ? t`No eligible sailings are available.`
+                            : null;
+                    return <Checkbox key={attendee.short_id}
+                        label={`${attendee.first_name} ${attendee.last_name}`}
+                        description={`${t`Current sailing`}: ${current} · ${attendee.current_sailing.departure_pier.name}${reason ? ` · ${reason}` : ''}`}
+                        checked={checked}
+                        disabled={change.isPending}
+                        onChange={event => {
+                            const checked = event.currentTarget.checked;
+                            setSelected(current => checked
+                                ? [...current, attendee.short_id]
+                                : current.filter(id => id !== attendee.short_id));
+                            setTarget(null);
+                            setAcknowledged(false);
+                        }}/>;
+                })}
+                {missed && <Alert color="orange">{t`The change deadline for your current sailing has passed or it has departed. You can only move to a later sailing with vacant seats; full sailings cannot be boarded.`}</Alert>}
                 {closesWholeGroup && <>
-                    <Alert color="orange">{t`If these guests share a whole-group waitlist with other guests, that waitlist and any active offer will be cancelled.`}</Alert>
-                    <Checkbox label={t`I understand`} checked={acknowledged} onChange={event => setAcknowledged(event.currentTarget.checked)}/>
+                    <Alert color="orange">{t`These guests will leave their whole-group waitlist. Remaining guests stay on the waitlist; any active offer will be released and may be reissued.`}</Alert>
+                    <Checkbox label={t`I understand`} checked={acknowledged} disabled={change.isPending} onChange={event => setAcknowledged(event.currentTarget.checked)}/>
                 </>}
-                <Select label={t`Target sailing`} data={options} value={target} onChange={setTarget}
-                    disabled={sailings.isLoading || sailings.isError}/>
-                {sailings.isError && <Text c="red">{t`Could not load ferry sailings. Please try again.`}</Text>}
+                {!sailings.isLoading && !sailings.isError && <>
+                    <Text fw={500}>{t`Future sailings`}</Text>
+                    {!selected.length && <Text size="sm" c="dimmed">{t`Select attendees to choose a sailing.`}</Text>}
+                    {!options.length && <Text c="dimmed">{t`No future sailings are available for this direction.`}</Text>}
+                    <Radio.Group value={target ?? ''} onChange={setTarget} aria-label={t`Target sailing`}>
+                        <Stack gap="sm">
+                            {options.map(option => <Radio key={option.value} value={option.value}
+                                label={option.label} description={option.description}
+                                disabled={option.disabled || change.isPending}/>)}
+                        </Stack>
+                    </Radio.Group>
+                </>}
+                {sailings.isError && <Group>
+                    <Text c="red">{t`Could not load ferry sailings. Please try again.`}</Text>
+                    <Button variant="default" onClick={() => sailings.refetch()}>{t`Try again`}</Button>
+                </Group>}
                 <ModalFooter>
-                    <Button variant="default" onClick={() => setOpened(false)}>{t`Cancel`}</Button>
-                    <Button loading={change.isPending} disabled={!selected.length || !targetOption || targetOption.disabled || (closesWholeGroup && !acknowledged)}
+                    <Button variant="default" disabled={change.isPending} onClick={close}>{t`Cancel`}</Button>
+                    <Button loading={change.isPending} disabled={sailings.isError || selectedAttendees.length !== selected.length || selectedAttendees.some(attendee => !attendee.can_change) || !selected.length || !targetOption || targetOption.disabled || (closesWholeGroup && !acknowledged)}
                         onClick={() => change.mutate()}>{t`Change ferry sailing`}</Button>
                 </ModalFooter>
             </Stack>

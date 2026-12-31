@@ -19,6 +19,11 @@ export interface FerryChangeOptions {
         first_name: string;
         last_name: string;
         current_sailing: FerryChangeSailing;
+        backup_sailing_id: number | null;
+        provisional_sailing_id: number | null;
+        missed_current_sailing: boolean;
+        can_change: boolean;
+        unavailable_reason: 'MANIFEST_LOCKED' | 'NO_AVAILABLE_SAILINGS' | null;
         eligible_sailing_ids: number[];
     }[]>;
 }
@@ -42,7 +47,7 @@ export const ticketLookupClient = {
     },
 
     changeFerry: async (token: string, orderShortId: string, targetSailingId: number, attendeeShortIds: string[]) => {
-        const response = await api.post(`public/ticket-lookup/${token}/orders/${orderShortId}/ferry-changes`, {
+        const response = await api.post<FerryChangeOptions>(`public/ticket-lookup/${token}/orders/${orderShortId}/ferry-changes`, {
             target_sailing_id: targetSailingId,
             attendee_short_ids: attendeeShortIds,
         });

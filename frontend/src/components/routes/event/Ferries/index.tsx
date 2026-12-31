@@ -171,8 +171,8 @@ function SailingModal({sailing, direction, piers, actions, timezone, onClose}: {
                 <TextInput label={t`Boat name`} {...form.getInputProps("boat_name")}/>
                 <NumberInput label={t`Capacity`} required min={1} max={500} allowDecimal={false} {...form.getInputProps("capacity")}/>
                 <NumberInput label={t`Staff hold`} required min={0} max={Number(form.values.capacity)} allowDecimal={false} {...form.getInputProps("staff_hold")}/>
-                <NumberInput label={t`Change cutoff override in hours`} description={t`Leave blank to use the event default.`} min={0} max={720} allowDecimal={false} {...form.getInputProps("change_cutoff_hours")}/>
-                <Checkbox label={t`Lock manifest for buyer changes`} {...form.getInputProps("manifest_locked", {type: "checkbox"})}/>
+                <NumberInput label={t`Change cutoff override in hours`} description={t`Buyers cannot move onto this sailing within this many hours of departure. Leave blank to use the event default.`} min={0} max={720} allowDecimal={false} {...form.getInputProps("change_cutoff_hours")}/>
+                <Checkbox label={t`Lock manifest for buyer changes`} description={t`Buyers cannot move onto this sailing. They can only move off it to a later sailing once its change cutoff has passed.`} {...form.getInputProps("manifest_locked", {type: "checkbox"})}/>
                 <NumberInput label={t`Minimum paid passengers`} min={1} max={Number(form.values.capacity)} allowDecimal={false} {...form.getInputProps("min_passengers")}/>
                 {form.values.min_passengers != null && <>
                     <TextInput type="datetime-local" label={t`Decision deadline`} description={timezone} required {...form.getInputProps("confirmation_deadline_at")}/>
@@ -248,7 +248,12 @@ function FerryContent() {
     const [bookingsSailing, setBookingsSailing] = useState<FerrySailing | null>(null);
     const [waitlistSailing, setWaitlistSailing] = useState<FerrySailing | null>(null);
     const [refundWindowValue, setRefundWindowValue] = useState<number | string>("");
-    const [changeCutoffValue, setChangeCutoffValue] = useState<number | string>("");
+    const [changeCutoffValue, setChangeCutoffValue] = useState<number | string | null>(null);
+    const displayedChangeCutoff = changeCutoffValue ?? actions.refundWindow.data?.ferry_change_cutoff_hours ?? 2;
+    const validChangeCutoff = String(displayedChangeCutoff).trim() !== ""
+        && Number.isInteger(Number(displayedChangeCutoff))
+        && Number(displayedChangeCutoff) >= 0
+        && Number(displayedChangeCutoff) <= 720;
     const piers = [...(actions.piers.data ?? [])].sort((a, b) => a.sort_order - b.sort_order);
     const pierById = new Map(piers.map(pier => [pier.id, pier]));
 
@@ -268,7 +273,7 @@ function FerryContent() {
     return (
         <PageBody>
             <PageTitle>{t`Ferries`}</PageTitle>
-            {(actions.piers.isError || actions.sailings.isError) && <Alert color="red">{t`Could not load ferry information. Please try again.`}</Alert>}
+            {(actions.piers.isError || actions.sailings.isError || actions.refundWindow.isError) && <Alert color="red">{t`Could not load ferry information. Please try again.`}</Alert>}
             <Stack gap="xl">
                 <Group align="end">
                     <NumberInput label={t`Default refund request window in hours`} min={1} max={720} allowDecimal={false}
@@ -284,14 +289,14 @@ function FerryContent() {
                     }}>{t`Save refund window`}</Button></WriteAccess>
                 </Group>
                 <Group align="end">
-                    <NumberInput label={t`Default change cutoff in hours`} min={0} max={720} allowDecimal={false}
-                        value={changeCutoffValue === "" ? actions.refundWindow.data?.ferry_change_cutoff_hours ?? 2 : changeCutoffValue}
+                    <NumberInput label={t`Default change cutoff in hours`} description={t`Buyers cannot move onto a sailing within this many hours of departure, unless overridden.`} min={0} max={720} allowDecimal={false}
+                        disabled={!actions.refundWindow.isSuccess || actions.saveChangeCutoff.isPending}
+                        value={displayedChangeCutoff}
                         onChange={setChangeCutoffValue}/>
-                    <WriteAccess><Button disabled={!actions.refundWindow.isSuccess} loading={actions.saveChangeCutoff.isPending} onClick={() => {
-                        const hours = Number(changeCutoffValue === "" ? actions.refundWindow.data?.ferry_change_cutoff_hours ?? 2 : changeCutoffValue);
-                        if (!Number.isInteger(hours) || hours < 0 || hours > 720) return;
+                    <WriteAccess><Button disabled={!actions.refundWindow.isSuccess || !validChangeCutoff} loading={actions.saveChangeCutoff.isPending} onClick={() => {
+                        const hours = Number(displayedChangeCutoff);
                         actions.saveChangeCutoff.mutate(hours, {
-                            onSuccess: () => {setChangeCutoffValue(""); showSuccess(t`Change cutoff saved`);},
+                            onSuccess: () => {setChangeCutoffValue(null); showSuccess(t`Change cutoff saved`);},
                             onError: () => showError(t`Could not save the change cutoff.`),
                         });
                     }}>{t`Save change cutoff`}</Button></WriteAccess>
@@ -356,7 +361,7 @@ function FerryContent() {
                                             <Progress.Section value={capacity > 0 ? Math.min(sailing.waitlist_hold / capacity * 100, Math.max(0, 100 - (staff + guests) / capacity * 100)) : 0} color="violet"/>
                                         </Progress.Root>}
                                     </Table.Td>
-                                    <Table.Td>{can("VIEW_FINANCIALS") && sailing.price != null && (Number(sailing.price) === 0 ? t`Included` : `${event?.currency ?? ""} ${Number(sailing.price).toFixed(2)}`)} {sailing.is_hidden && <Badge>{t`Hidden`}</Badge>}</Table.Td>
+                                    <Table.Td>{can("VIEW_FINANCIALS") && sailing.price != null && (Number(sailing.price) === 0 ? t`Included` : `${event?.currency ?? ""} ${Number(sailing.price).toFixed(2)}`)} {sailing.is_hidden && <Badge>{t`Hidden`}</Badge>} {sailing.manifest_locked && <Badge>{t`Manifest locked`}</Badge>}</Table.Td>
                                     <Table.Td><Group justify="flex-end" gap="xs">
                                         <Button variant="subtle" onClick={() => setBookingsSailing(sailing)}>{t`Ferry bookings`}</Button>
                                         <Button variant="subtle" onClick={() => setWaitlistSailing(sailing)}>{t`Waitlist`} ({sailing.waitlist_count})</Button>

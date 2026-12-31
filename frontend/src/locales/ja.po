@@ -60,7 +60,7 @@ msgstr "{0} {1}はすでにチェックイン済みです"
 msgid "{0} {1} is already checked in · {seatLabel}"
 msgstr "{0} {1}はすでにチェックイン済みです · {seatLabel}"
 
-#: src/components/routes/event/Ferries/index.tsx:349
+#: src/components/routes/event/Ferries/index.tsx:354
 msgid "{0} / {1} paid"
 msgstr "{0} / {1} 名支払い済み"
 
@@ -604,9 +604,9 @@ msgstr "{radius}px"
 msgid "{remaining} left"
 msgstr "残り{remaining}"
 
-#: src/components/routes/my-tickets/index.tsx:86
-msgid "{remainingSeats} seats available"
-msgstr ""
+#: src/components/routes/my-tickets/index.tsx:94
+msgid "{remainingSeats} vacant seats"
+msgstr "空席 {remainingSeats} 席"
 
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:555
 msgid "{repeatSlots} already scheduled"
@@ -1534,7 +1534,7 @@ msgid "Add photos"
 msgstr "写真を追加"
 
 #: src/components/routes/event/Ferries/index.tsx:48
-#: src/components/routes/event/Ferries/index.tsx:303
+#: src/components/routes/event/Ferries/index.tsx:308
 msgid "Add Pier"
 msgstr "桟橋を追加"
 
@@ -1563,7 +1563,7 @@ msgid "Add rule"
 msgstr "ルールを追加"
 
 #: src/components/routes/event/Ferries/index.tsx:132
-#: src/components/routes/event/Ferries/index.tsx:328
+#: src/components/routes/event/Ferries/index.tsx:333
 msgid "Add Sailing"
 msgstr "便を追加"
 
@@ -2765,8 +2765,8 @@ msgstr "到着時刻"
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
 #: src/components/routes/event/Ferries/index.tsx:170
-#: src/components/routes/event/Ferries/index.tsx:340
-#: src/components/routes/event/Ferries/index.tsx:341
+#: src/components/routes/event/Ferries/index.tsx:345
+#: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:171
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
 msgid "Arriving at"
@@ -3067,7 +3067,8 @@ msgid "available"
 msgstr "利用可能"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:169
-#: src/components/routes/event/Ferries/index.tsx:352
+#: src/components/routes/event/Ferries/index.tsx:357
+#: src/components/routes/my-tickets/index.tsx:90
 msgid "Available"
 msgstr "利用可能"
 
@@ -3384,12 +3385,12 @@ msgid "Body is required"
 msgstr "本文は必須です"
 
 #: src/components/routes/event/Ferries/index.tsx:182
-#: src/components/routes/event/Ferries/index.tsx:352
+#: src/components/routes/event/Ferries/index.tsx:357
 msgid "Bookable capacity"
 msgstr "予約可能な定員"
 
 #: src/components/routes/event/Ferries/index.tsx:182
-#: src/components/routes/event/Ferries/index.tsx:346
+#: src/components/routes/event/Ferries/index.tsx:351
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:81
 #: src/components/routes/event/OccurrencesTab/index.tsx:394
 msgid "Booked"
@@ -3605,6 +3606,18 @@ msgstr "購入者は、経理部門など支払いをする人に支払いリン
 msgid "Buyers can't continue until they answer."
 msgstr "購入者は回答するまで先に進めません。"
 
+#: src/components/routes/event/Ferries/index.tsx:292
+msgid "Buyers cannot move onto a sailing within this many hours of departure, unless overridden."
+msgstr "別途設定されていない限り、購入者は出航前の指定時間内に便を変更できません。"
+
+#: src/components/routes/event/Ferries/index.tsx:174
+msgid "Buyers cannot move onto this sailing within this many hours of departure. Leave blank to use the event default."
+msgstr "購入者は出航前の指定時間内にこの便へ変更できません。空欄の場合はイベントのデフォルト値を使用します。"
+
+#: src/components/routes/event/Ferries/index.tsx:175
+msgid "Buyers cannot move onto this sailing. They can only move off it to a later sailing once its change cutoff has passed."
+msgstr "購入者はこの便へ変更できません。変更期限を過ぎると、この便から後の便へ変更することのみ可能です。"
+
 #: src/ee/seating/components/routes/event/Seating/BandProductsCard.tsx:87
 msgid "Buyers choosing a seat in a band can buy any ticket linked to it. Linked tickets are sold by seat, so their own quantity is ignored."
 msgstr "バンド内の座席を選んだ購入者は、そのバンドに紐付けられたどのチケットでも購入できます。紐付けられたチケットは座席単位で販売されるため、チケット自体の数量は無視されます。"
@@ -3780,7 +3793,7 @@ msgstr "認証アプリまたはリカバリーコードを使用できません
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:67
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1173
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:64
-#: src/components/routes/my-tickets/index.tsx:130
+#: src/components/routes/my-tickets/index.tsx:170
 #: src/components/routes/oauth/Connect/index.tsx:166
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:69
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:85
@@ -3860,7 +3873,7 @@ msgstr "注文をキャンセル"
 msgid "Cancel Order {0}"
 msgstr "注文{0}をキャンセル"
 
-#: src/components/routes/event/Ferries/index.tsx:370
+#: src/components/routes/event/Ferries/index.tsx:375
 msgid "Cancel sailing now"
 msgstr "今すぐ運航をキャンセル"
 
@@ -3873,7 +3886,7 @@ msgstr "選択したチケットをキャンセル"
 msgid "Cancel the account deletion to make changes."
 msgstr "変更するには、アカウントの削除をキャンセルしてください。"
 
-#: src/components/routes/event/Ferries/index.tsx:368
+#: src/components/routes/event/Ferries/index.tsx:373
 msgid "Cancel this provisional sailing now?"
 msgstr "この仮運航を今すぐキャンセルしますか？"
 
@@ -3925,7 +3938,7 @@ msgstr "{0}件の日付をキャンセル中です。完了までしばらくお
 #: src/components/common/CapacityHelp/index.tsx:118
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:42
 #: src/components/routes/event/Ferries/index.tsx:172
-#: src/components/routes/event/Ferries/index.tsx:346
+#: src/components/routes/event/Ferries/index.tsx:351
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:63
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:512
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1122
@@ -4072,15 +4085,15 @@ msgstr "{0}を変更"
 
 #: src/components/routes/event/Ferries/index.tsx:117
 msgid "Change cutoff must be between 0 and 720 hours"
-msgstr ""
+msgstr "変更期限は0〜720時間にしてください"
 
 #: src/components/routes/event/Ferries/index.tsx:174
 msgid "Change cutoff override in hours"
-msgstr ""
+msgstr "変更期限の個別設定（時間）"
 
-#: src/components/routes/event/Ferries/index.tsx:294
+#: src/components/routes/event/Ferries/index.tsx:299
 msgid "Change cutoff saved"
-msgstr ""
+msgstr "変更期限を保存しました"
 
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:167
 #: src/ee/box-office/components/layouts/BoxOffice/OccurrenceSwitchSheet.tsx:39
@@ -4099,11 +4112,11 @@ msgstr "所要時間を変更"
 msgid "Change email"
 msgstr "メールアドレスを変更"
 
-#: src/components/routes/my-tickets/index.tsx:97
-#: src/components/routes/my-tickets/index.tsx:98
-#: src/components/routes/my-tickets/index.tsx:132
+#: src/components/routes/my-tickets/index.tsx:109
+#: src/components/routes/my-tickets/index.tsx:110
+#: src/components/routes/my-tickets/index.tsx:172
 msgid "Change ferry sailing"
-msgstr ""
+msgstr "フェリーの便を変更"
 
 #: src/components/routes/settings/Security/ChangePasswordModal.tsx:36
 #: src/components/routes/settings/Security/ChangePasswordModal.tsx:61
@@ -4264,7 +4277,7 @@ msgid "Check your event page"
 msgstr "イベントページを確認"
 
 #: src/components/routes/auth/Login/index.tsx:231
-#: src/components/routes/my-tickets/index.tsx:392
+#: src/components/routes/my-tickets/index.tsx:432
 msgid "Check your inbox! If tickets are associated with this email, you'll receive a link to view them."
 msgstr "受信トレイをご確認ください！このメールアドレスに関連付けられたチケットがある場合、チケットを表示するためのリンクが届きます。"
 
@@ -5075,7 +5088,7 @@ msgstr "設定済みの割引"
 msgid "Confirm"
 msgstr "確認"
 
-#: src/components/routes/event/Ferries/index.tsx:367
+#: src/components/routes/event/Ferries/index.tsx:372
 msgid "Confirm anyway"
 msgstr "それでも確定する"
 
@@ -5125,7 +5138,7 @@ msgstr "パスワードを確認"
 msgid "Confirm Spam"
 msgstr "スパムを確定"
 
-#: src/components/routes/event/Ferries/index.tsx:365
+#: src/components/routes/event/Ferries/index.tsx:370
 msgid "Confirm this sailing even if it is below the minimum?"
 msgstr "最低人数に達していなくてもこの運航を確定しますか？"
 
@@ -5543,7 +5556,7 @@ msgstr "FPS情報をコピー"
 
 #: src/components/routes/event/CommunityRules/index.tsx:108
 #: src/components/routes/event/CommunityRules/index.tsx:182
-#: src/components/routes/event/Ferries/index.tsx:302
+#: src/components/routes/event/Ferries/index.tsx:307
 msgid "Copy from event"
 msgstr "イベントからコピー"
 
@@ -5652,7 +5665,7 @@ msgstr "角の丸み"
 msgid "Could not add to the lineup. Please try again."
 msgstr "ラインナップに追加できませんでした。もう一度お試しください。"
 
-#: src/components/routes/event/Ferries/index.tsx:369
+#: src/components/routes/event/Ferries/index.tsx:374
 msgid "Could not cancel the sailing."
 msgstr "運航をキャンセルできませんでした。"
 
@@ -5660,7 +5673,7 @@ msgstr "運航をキャンセルできませんでした。"
 msgid "Could not change payment method. Please try again."
 msgstr "支払い方法を変更できませんでした。もう一度お試しください。"
 
-#: src/components/routes/event/Ferries/index.tsx:366
+#: src/components/routes/event/Ferries/index.tsx:371
 msgid "Could not confirm the sailing."
 msgstr "運航を確定できませんでした。"
 
@@ -5680,11 +5693,11 @@ msgstr "{spaceName} を削除できませんでした"
 msgid "Could not delete location"
 msgstr "場所を削除できませんでした"
 
-#: src/components/routes/event/Ferries/index.tsx:316
+#: src/components/routes/event/Ferries/index.tsx:321
 msgid "Could not delete the pier. Piers in use cannot be deleted."
 msgstr "桟橋を削除できませんでした。使用中の桟橋は削除できません。"
 
-#: src/components/routes/event/Ferries/index.tsx:374
+#: src/components/routes/event/Ferries/index.tsx:379
 msgid "Could not delete the sailing."
 msgstr "便を削除できませんでした。"
 
@@ -5696,7 +5709,7 @@ msgstr "テンプレートをダウンロードできませんでした。もう
 msgid "Could not export the run sheet. Please try again."
 msgstr "進行表をエクスポートできませんでした。もう一度お試しください。"
 
-#: src/components/routes/my-tickets/index.tsx:229
+#: src/components/routes/my-tickets/index.tsx:269
 msgid "Could not join this ferry waitlist. Please try again."
 msgstr "このフェリーのキャンセル待ちに登録できませんでした。もう一度お試しください。"
 
@@ -5709,13 +5722,13 @@ msgstr "コミュニティルールを読み込めませんでした。もう一
 msgid "Could not load events. Please try again."
 msgstr "イベントを読み込めませんでした。もう一度お試しください。"
 
-#: src/components/routes/event/Ferries/index.tsx:271
+#: src/components/routes/event/Ferries/index.tsx:276
 msgid "Could not load ferry information. Please try again."
 msgstr "フェリー情報を読み込めませんでした。もう一度お試しください。"
 
-#: src/components/routes/my-tickets/index.tsx:128
+#: src/components/routes/my-tickets/index.tsx:166
 msgid "Could not load ferry sailings. Please try again."
-msgstr ""
+msgstr "フェリー便を読み込めませんでした。もう一度お試しください。"
 
 #: src/components/modals/ManageOrderModal/index.tsx:142
 msgid "Could not load payment proof"
@@ -5761,7 +5774,7 @@ msgstr "時間枠を削除できませんでした"
 msgid "Could not remove the waitlist entry."
 msgstr "キャンセル待ちの登録を削除できませんでした。"
 
-#: src/components/routes/event/Ferries/index.tsx:263
+#: src/components/routes/event/Ferries/index.tsx:268
 msgid "Could not reorder piers. Please try again."
 msgstr "桟橋の順序を変更できませんでした。もう一度お試しください。"
 
@@ -5774,9 +5787,9 @@ msgstr "住所の詳細を取得できませんでした"
 msgid "Could not save date"
 msgstr "日付を保存できませんでした"
 
-#: src/components/routes/event/Ferries/index.tsx:295
+#: src/components/routes/event/Ferries/index.tsx:300
 msgid "Could not save the change cutoff."
-msgstr ""
+msgstr "変更期限を保存できませんでした。"
 
 #: src/components/routes/event/Lineup/PeopleRail.tsx:64
 msgid "Could not save the new order. Please try again."
@@ -5786,7 +5799,7 @@ msgstr "新しい並び順を保存できませんでした。もう一度お試
 msgid "Could not save the photo order. Please try again."
 msgstr "写真の並び順を保存できませんでした。もう一度お試しください。"
 
-#: src/components/routes/event/Ferries/index.tsx:282
+#: src/components/routes/event/Ferries/index.tsx:287
 msgid "Could not save the refund window."
 msgstr "返金申請期限を保存できませんでした。"
 
@@ -6231,6 +6244,10 @@ msgstr "通貨"
 msgid "Current password"
 msgstr "現在のパスワード"
 
+#: src/components/routes/my-tickets/index.tsx:136
+msgid "Current sailing"
+msgstr "現在の便"
+
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:88
 msgid "Current year"
 msgstr "今年度"
@@ -6605,9 +6622,9 @@ msgstr "デフォルトの参加者情報の収集"
 msgid "Default capacity per date"
 msgstr "日付ごとのデフォルト定員"
 
-#: src/components/routes/event/Ferries/index.tsx:287
+#: src/components/routes/event/Ferries/index.tsx:292
 msgid "Default change cutoff in hours"
-msgstr ""
+msgstr "デフォルトの変更期限（時間）"
 
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:136
 msgid "Default check-in list"
@@ -6617,7 +6634,7 @@ msgstr "デフォルトのチェックインリスト"
 msgid "Default Fee Handling"
 msgstr "デフォルトの手数料の扱い"
 
-#: src/components/routes/event/Ferries/index.tsx:274
+#: src/components/routes/event/Ferries/index.tsx:279
 msgid "Default refund request window in hours"
 msgstr "デフォルトの返金申請期限（時間）"
 
@@ -6784,7 +6801,7 @@ msgstr "主催者を削除"
 msgid "Delete Permanently"
 msgstr "完全に削除"
 
-#: src/components/routes/event/Ferries/index.tsx:315
+#: src/components/routes/event/Ferries/index.tsx:320
 msgid "Delete pier"
 msgstr "桟橋を削除"
 
@@ -6800,7 +6817,7 @@ msgstr "プロフィールをすべての場所から削除"
 msgid "Delete rule"
 msgstr "ルールを削除"
 
-#: src/components/routes/event/Ferries/index.tsx:373
+#: src/components/routes/event/Ferries/index.tsx:378
 msgid "Delete sailing"
 msgstr "便を削除"
 
@@ -6828,7 +6845,7 @@ msgstr "このイベントを削除し、アカウント{accountLabel}を直ち�
 msgid "Delete this event? It will be marked as spam and removed."
 msgstr "このイベントを削除しますか？スパムとしてマークされ、削除されます。"
 
-#: src/components/routes/event/Ferries/index.tsx:315
+#: src/components/routes/event/Ferries/index.tsx:320
 msgid "Delete this pier?"
 msgstr "この桟橋を削除しますか？"
 
@@ -6848,7 +6865,7 @@ msgstr "この質問を削除しますか？この操作は元に戻せません
 msgid "Delete this rule?"
 msgstr "このルールを削除しますか？"
 
-#: src/components/routes/event/Ferries/index.tsx:373
+#: src/components/routes/event/Ferries/index.tsx:378
 msgid "Delete this sailing?"
 msgstr "この便を削除しますか？"
 
@@ -6900,8 +6917,8 @@ msgstr "配信済み"
 #: src/components/routes/event/Ferries/BookingsModal.tsx:73
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/index.tsx:170
-#: src/components/routes/event/Ferries/index.tsx:339
-#: src/components/routes/event/Ferries/index.tsx:340
+#: src/components/routes/event/Ferries/index.tsx:344
+#: src/components/routes/event/Ferries/index.tsx:345
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:169
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:171
 msgid "Departing from"
@@ -7018,7 +7035,7 @@ msgid "Different phrase per rule"
 msgstr "ルールごとに異なるフレーズ"
 
 #: src/components/routes/event/Ferries/index.tsx:164
-#: src/components/routes/my-tickets/index.tsx:100
+#: src/components/routes/my-tickets/index.tsx:112
 msgid "Direction"
 msgstr "方向"
 
@@ -7636,7 +7653,7 @@ msgstr "メンバーを編集"
 msgid "Edit Order Details"
 msgstr "注文の詳細を編集"
 
-#: src/components/routes/event/Ferries/index.tsx:314
+#: src/components/routes/event/Ferries/index.tsx:319
 msgid "Edit pier"
 msgstr "桟橋を編集"
 
@@ -7666,7 +7683,7 @@ msgstr "質問を編集"
 msgid "Edit rule"
 msgstr "ルールを編集"
 
-#: src/components/routes/event/Ferries/index.tsx:372
+#: src/components/routes/event/Ferries/index.tsx:377
 msgid "Edit sailing"
 msgstr "便を編集"
 
@@ -8209,7 +8226,7 @@ msgstr "一意のアフィリエイトコードを入力"
 
 #: src/components/common/ContactOrganizerModal/index.tsx:83
 #: src/components/routes/auth/Login/index.tsx:248
-#: src/components/routes/my-tickets/index.tsx:410
+#: src/components/routes/my-tickets/index.tsx:450
 msgid "Enter your email"
 msgstr "メールアドレスを入力"
 
@@ -8375,7 +8392,7 @@ msgid "Event dashboard"
 msgstr "イベントダッシュボード"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:165
-#: src/components/routes/my-tickets/index.tsx:278
+#: src/components/routes/my-tickets/index.tsx:318
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:29
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:368
 msgid "Event Date"
@@ -9241,12 +9258,12 @@ msgid "Fees Bypassed"
 msgstr "手数料を免除"
 
 #: src/components/layouts/Event/index.tsx:163
-#: src/components/routes/event/Ferries/index.tsx:270
+#: src/components/routes/event/Ferries/index.tsx:275
 msgid "Ferries"
 msgstr "フェリー"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:88
-#: src/components/routes/event/Ferries/index.tsx:361
+#: src/components/routes/event/Ferries/index.tsx:366
 msgid "Ferry bookings"
 msgstr "フェリー予約"
 
@@ -9677,7 +9694,7 @@ msgstr "前方ピット"
 msgid "Front right"
 msgstr "前方右"
 
-#: src/components/routes/my-tickets/index.tsx:84
+#: src/components/routes/my-tickets/index.tsx:85
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:187
 msgid "Full"
 msgstr "満席"
@@ -9694,7 +9711,7 @@ msgstr "データの完全な所有権"
 msgid "Full event"
 msgstr "イベント全体"
 
-#: src/components/routes/my-tickets/index.tsx:164
+#: src/components/routes/my-tickets/index.tsx:204
 msgid "Full ferry sailings"
 msgstr "満席のフェリー便"
 
@@ -9709,6 +9726,10 @@ msgstr "今後"
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:354
 msgid "Future dates only"
 msgstr "今後の日付のみ"
+
+#: src/components/routes/my-tickets/index.tsx:154
+msgid "Future sailings"
+msgstr "今後の便"
 
 #: src/components/layouts/SettingsLayout/index.tsx:65
 #: src/components/routes/settings/Account/index.tsx:70
@@ -9807,17 +9828,17 @@ msgid "Get your event ready"
 msgstr "イベントの準備をしましょう"
 
 #: src/components/routes/event/Ferries/index.tsx:165
-#: src/components/routes/event/Ferries/index.tsx:327
-#: src/components/routes/my-tickets/index.tsx:102
-#: src/components/routes/my-tickets/index.tsx:187
+#: src/components/routes/event/Ferries/index.tsx:332
+#: src/components/routes/my-tickets/index.tsx:114
+#: src/components/routes/my-tickets/index.tsx:227
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
 msgid "Getting back"
 msgstr "帰り"
 
 #: src/components/routes/event/Ferries/index.tsx:165
-#: src/components/routes/event/Ferries/index.tsx:327
-#: src/components/routes/my-tickets/index.tsx:101
-#: src/components/routes/my-tickets/index.tsx:187
+#: src/components/routes/event/Ferries/index.tsx:332
+#: src/components/routes/my-tickets/index.tsx:113
+#: src/components/routes/my-tickets/index.tsx:227
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
 msgid "Getting there"
 msgstr "行き"
@@ -10087,7 +10108,7 @@ msgstr "グループが別々のフェリーに乗る場合に便利です。"
 msgid "Helps us understand how the site is used."
 msgstr "サイトの利用状況を把握するために役立ちます。"
 
-#: src/components/routes/my-tickets/index.tsx:456
+#: src/components/routes/my-tickets/index.tsx:496
 msgid "Here are all the tickets associated with your email address."
 msgstr "こちらが、お客様のメールアドレスに関連付けられたすべてのチケットです。"
 
@@ -10133,7 +10154,7 @@ msgstr "取引ごとのHi.Eventsプラットフォーム手数料とVATの内訳
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:108
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:77
 #: src/components/routes/event/Ferries/index.tsx:187
-#: src/components/routes/event/Ferries/index.tsx:359
+#: src/components/routes/event/Ferries/index.tsx:364
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:47
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:662
 #: src/components/routes/event/Lineup/LineupPreview.tsx:107
@@ -10487,9 +10508,9 @@ msgstr "これがこのイベントに関する取引メッセージであるこ
 msgid "I have saved my recovery codes somewhere safe"
 msgstr "リカバリーコードを安全な場所に保存しました"
 
-#: src/components/routes/my-tickets/index.tsx:124
+#: src/components/routes/my-tickets/index.tsx:151
 msgid "I understand"
-msgstr ""
+msgstr "理解しました"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:1035
 msgid "I will"
@@ -10530,10 +10551,6 @@ msgstr "グループに必要な席数より少ない空席が出た場合、後
 #: src/components/common/WidgetEditor/installGuides.ts:42
 msgid "If the widget doesn't appear, a security plugin may be removing scripts. Allow scripts from this site in its settings."
 msgstr "ウィジェットが表示されない場合、セキュリティプラグインがスクリプトを削除している可能性があります。プラグインの設定でこのサイトのスクリプトを許可してください。"
-
-#: src/components/routes/my-tickets/index.tsx:123
-msgid "If these guests share a whole-group waitlist with other guests, that waitlist and any active offer will be cancelled."
-msgstr ""
 
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:174
 msgid "If you cancel within 30 days, access comes back, but your events stay unpublished until you publish them again."
@@ -10711,7 +10728,7 @@ msgid "Include this reference with your payment so the organizer can match it to
 msgstr "主催者が注文と照合できるよう、お支払いの際にこの参照番号を記載してください。"
 
 #: src/components/common/AttendeeTicket/index.tsx:156
-#: src/components/routes/event/Ferries/index.tsx:359
+#: src/components/routes/event/Ferries/index.tsx:364
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:188
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
@@ -11005,7 +11022,7 @@ msgstr "どこからでも参加"
 msgid "Join the waitlist for {sailingDate}"
 msgstr "{sailingDate}のキャンセル待ちに登録"
 
-#: src/components/routes/my-tickets/index.tsx:232
+#: src/components/routes/my-tickets/index.tsx:272
 msgid "Join waitlist"
 msgstr "キャンセル待ちに登録"
 
@@ -11022,7 +11039,7 @@ msgstr "{productDisplayName}のキャンセル待ちに登録"
 msgid "Joined"
 msgstr "登録日"
 
-#: src/components/routes/my-tickets/index.tsx:227
+#: src/components/routes/my-tickets/index.tsx:267
 msgid "Joined the ferry waitlist"
 msgstr "フェリーのキャンセル待ちに登録しました"
 
@@ -11307,10 +11324,6 @@ msgstr "すぐに開始する場合は、「開始」を今日のままにして
 msgid "Leave blank to use the default word \"Invoice\""
 msgstr "空欄の場合は、デフォルトの\"請求書\"という語が使用されます"
 
-#: src/components/routes/event/Ferries/index.tsx:174
-msgid "Leave blank to use the event default."
-msgstr ""
-
 #: src/components/common/WidgetEditor/ContentFields.tsx:115
 msgid "Leave both empty to show everything that's on sale."
 msgstr "両方を空欄にすると、販売中のものがすべて表示されます。"
@@ -11351,7 +11364,7 @@ msgstr "オンのままにすると、イベントのすべてのチケットと
 msgid "Leave unchecked to send all tickets to your email above."
 msgstr "すべてのチケットを上記のメールアドレスに送る場合は、チェックを外したままにしてください。"
 
-#: src/components/routes/my-tickets/index.tsx:209
+#: src/components/routes/my-tickets/index.tsx:249
 msgid "Leave waitlist"
 msgstr "キャンセル待ちを解除"
 
@@ -11524,7 +11537,7 @@ msgstr "リンク {linkNumber}"
 msgid "Link copied"
 msgstr "リンクをコピーしました"
 
-#: src/components/routes/my-tickets/index.tsx:378
+#: src/components/routes/my-tickets/index.tsx:418
 msgid "Link Expired or Invalid"
 msgstr "リンクの有効期限が切れているか、無効です"
 
@@ -11620,6 +11633,10 @@ msgstr "最新バージョンを読み込む"
 msgid "Loaded dates"
 msgstr "読み込み済みの日付"
 
+#: src/components/routes/my-tickets/index.tsx:123
+msgid "Loading ferry sailings..."
+msgstr "フェリー便を読み込み中..."
+
 #: src/components/routes/event/TicketDesigner/TicketPreview.tsx:35
 msgid "Loading preview..."
 msgstr "プレビューを読み込み中..."
@@ -11648,8 +11665,8 @@ msgstr "Webhookを読み込み中"
 #: src/components/routes/event/CommunityRules/index.tsx:176
 #: src/components/routes/event/Ferries/BookingsModal.tsx:104
 #: src/components/routes/event/Ferries/index.tsx:223
-#: src/components/routes/event/Ferries/index.tsx:306
-#: src/components/routes/event/Ferries/index.tsx:330
+#: src/components/routes/event/Ferries/index.tsx:311
+#: src/components/routes/event/Ferries/index.tsx:335
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:29
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:89
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:94
@@ -11674,7 +11691,7 @@ msgstr "{service} からコンテンツを読み込みます"
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:474
 #: src/components/routes/event/Settings/index.tsx:64
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:150
-#: src/components/routes/my-tickets/index.tsx:289
+#: src/components/routes/my-tickets/index.tsx:329
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:381
 #: src/components/widget/WidgetSections/index.tsx:109
 #: src/utilites/homepageSections.ts:27
@@ -11708,11 +11725,11 @@ msgstr "場所"
 
 #: src/components/routes/event/Ferries/index.tsx:175
 msgid "Lock manifest for buyer changes"
-msgstr ""
+msgstr "購入者による変更に対して乗船者名簿をロック"
 
-#: src/components/routes/my-tickets/index.tsx:85
-msgid "Locked / Boarding closed"
-msgstr ""
+#: src/components/routes/my-tickets/index.tsx:86
+msgid "Locked or change deadline passed"
+msgstr "ロック済み、または変更期限切れ"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:134
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:172
@@ -11885,6 +11902,10 @@ msgstr "チケットを管理"
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:72
 msgid "Manage your event's waitlist, view stats, and offer tickets to attendees."
 msgstr "イベントのキャンセル待ちを管理し、統計を確認し、参加者にチケットを提供します。"
+
+#: src/components/routes/event/Ferries/index.tsx:364
+msgid "Manifest locked"
+msgstr "乗船者名簿をロック済み"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:108
 msgid "Manual offer"
@@ -12303,11 +12324,11 @@ msgstr "左へ移動"
 msgid "Move photo {position} of {total}"
 msgstr "{total}枚中{position}枚目の写真を移動"
 
-#: src/components/routes/event/Ferries/index.tsx:313
+#: src/components/routes/event/Ferries/index.tsx:318
 msgid "Move pier down"
 msgstr "桟橋を下へ移動"
 
-#: src/components/routes/event/Ferries/index.tsx:312
+#: src/components/routes/event/Ferries/index.tsx:317
 msgid "Move pier up"
 msgstr "桟橋を上へ移動"
 
@@ -12364,7 +12385,7 @@ msgstr "自分のキー"
 msgid "My Profile"
 msgstr "マイプロフィール"
 
-#: src/components/routes/my-tickets/index.tsx:454
+#: src/components/routes/my-tickets/index.tsx:494
 msgid "My Tickets"
 msgstr "マイチケット"
 
@@ -12825,6 +12846,10 @@ msgstr "削除リクエストが見つかりません"
 msgid "No Discount"
 msgstr "割引なし"
 
+#: src/components/routes/my-tickets/index.tsx:132
+msgid "No eligible sailings are available."
+msgstr "対象となる便がありません。"
+
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:105
 msgid "No email"
 msgstr "メールなし"
@@ -12901,6 +12926,10 @@ msgstr "財務情報なし"
 #: src/components/routes/admin/SpamEvents/index.tsx:157
 msgid "No flagged events awaiting review"
 msgstr "レビュー待ちのフラグ付きイベントはありません"
+
+#: src/components/routes/my-tickets/index.tsx:156
+msgid "No future sailings are available for this direction."
+msgstr "この方向の今後の便はありません。"
 
 #: src/components/common/BrandingUpsell/IncludedFeatures.tsx:9
 msgid "No Hi.Events branding on your event pages, organizer pages, checkout or embedded widgets"
@@ -13050,7 +13079,7 @@ msgstr "支払いは記録されません。チケットは無料で発行され
 msgid "No photo"
 msgstr "写真なし"
 
-#: src/components/routes/event/Ferries/index.tsx:307
+#: src/components/routes/event/Ferries/index.tsx:312
 msgid "No piers yet."
 msgstr "桟橋はまだありません。"
 
@@ -13141,7 +13170,7 @@ msgstr "結果が見つかりません"
 msgid "No rules yet."
 msgstr "ルールはまだありません。"
 
-#: src/components/routes/event/Ferries/index.tsx:331
+#: src/components/routes/event/Ferries/index.tsx:336
 msgid "No sailings yet."
 msgstr "便はまだありません。"
 
@@ -13193,7 +13222,7 @@ msgstr "候補はありません"
 msgid "No taxes or fees yet"
 msgstr "税金や手数料はまだありません"
 
-#: src/components/routes/my-tickets/index.tsx:438
+#: src/components/routes/my-tickets/index.tsx:478
 msgid "No Tickets Found"
 msgstr "チケットが見つかりません"
 
@@ -13358,6 +13387,10 @@ msgstr "対象外"
 msgid "Not enough free seats for {0}"
 msgstr "{0}に必要な空席が足りません"
 
+#: src/components/routes/my-tickets/index.tsx:87
+msgid "Not enough seats for the selected attendees"
+msgstr "選択した参加者の座席が足りません"
+
 #: src/ee/licensing/licenceNotice.ts:72
 msgid "Not in licence"
 msgstr "ライセンス対象外"
@@ -13508,7 +13541,7 @@ msgstr "参加者に通知して販売を停止"
 msgid "Notify booked guests"
 msgstr "予約済みのゲストに通知"
 
-#: src/components/routes/my-tickets/index.tsx:201
+#: src/components/routes/my-tickets/index.tsx:241
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:227
 msgid "Notify me if any single seat becomes available"
 msgstr "1席でも空きが出たら通知する"
@@ -13802,7 +13835,7 @@ msgstr "開催中"
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:32
 #: src/components/routes/event/OccurrencesTab/index.tsx:341
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:482
-#: src/components/routes/my-tickets/index.tsx:255
+#: src/components/routes/my-tickets/index.tsx:295
 #: src/components/routes/product-widget/OccurrenceSelector/index.tsx:393
 #: src/ee/box-office/components/layouts/BoxOffice/ReaderPicker.tsx:16
 #: src/ee/box-office/components/routes/organizer/Payments/TerminalReaders/index.tsx:37
@@ -13887,7 +13920,7 @@ msgstr "このコンピューター上のアプリ（Claude Code や Cursor な�
 msgid "Only members who can manage payments can change these instructions."
 msgstr "この案内を変更できるのは、支払いを管理できるメンバーのみです。"
 
-#: src/components/routes/my-tickets/index.tsx:202
+#: src/components/routes/my-tickets/index.tsx:242
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:228
 msgid "Only notify me when enough seats are available for the whole group"
 msgstr "グループ全員分の席が空いた場合のみ通知する"
@@ -14137,7 +14170,7 @@ msgstr "注文"
 #: src/components/modals/ManageAttendeeModal/index.tsx:159
 #: src/components/routes/event/Ferries/BookingsModal.tsx:111
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:36
-#: src/components/routes/my-tickets/index.tsx:269
+#: src/components/routes/my-tickets/index.tsx:309
 msgid "Order"
 msgstr "注文"
 
@@ -14516,7 +14549,7 @@ msgstr "屋外"
 msgid "Outgoing Messages"
 msgstr "送信済みメッセージ"
 
-#: src/components/routes/event/Ferries/index.tsx:353
+#: src/components/routes/event/Ferries/index.tsx:358
 msgid "Overbooked"
 msgstr "定員超過"
 
@@ -15275,7 +15308,7 @@ msgstr "桟橋を追加しました"
 msgid "Pier updated"
 msgstr "桟橋を更新しました"
 
-#: src/components/routes/event/Ferries/index.tsx:300
+#: src/components/routes/event/Ferries/index.tsx:305
 msgid "Piers"
 msgstr "桟橋"
 
@@ -15686,7 +15719,7 @@ msgid "Print Ticket"
 msgstr "チケットを印刷"
 
 #: src/components/layouts/Checkout/index.tsx:438
-#: src/components/routes/my-tickets/index.tsx:335
+#: src/components/routes/my-tickets/index.tsx:375
 msgid "Print Tickets"
 msgstr "チケットを印刷"
 
@@ -15968,7 +16001,7 @@ msgstr "公開すると、イベントページが一般に公開され、登録
 #: src/components/common/WaitlistStats/index.tsx:14
 #: src/components/common/WaitlistTable/index.tsx:28
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:118
-#: src/components/routes/my-tickets/index.tsx:310
+#: src/components/routes/my-tickets/index.tsx:350
 msgid "Purchased"
 msgstr "購入済み"
 
@@ -16397,7 +16430,7 @@ msgstr "返金ステータス"
 msgid "Refund window must be between 1 and 720 hours"
 msgstr "返金申請期限は1〜720時間にしてください"
 
-#: src/components/routes/event/Ferries/index.tsx:281
+#: src/components/routes/event/Ferries/index.tsx:286
 msgid "Refund window saved"
 msgstr "返金申請期限を保存しました"
 
@@ -16739,7 +16772,7 @@ msgstr "レポートが見つかりません"
 msgid "Reports"
 msgstr "レポート"
 
-#: src/components/routes/my-tickets/index.tsx:387
+#: src/components/routes/my-tickets/index.tsx:427
 msgid "Request a new link"
 msgstr "新しいリンクをリクエスト"
 
@@ -17184,15 +17217,15 @@ msgstr "イベントを運営：商品、注文、参加者、メッセージ、
 msgid "Sailing added"
 msgstr "便を追加しました"
 
-#: src/components/routes/event/Ferries/index.tsx:369
+#: src/components/routes/event/Ferries/index.tsx:374
 msgid "Sailing cancelled"
 msgstr "運航をキャンセルしました"
 
-#: src/components/routes/event/Ferries/index.tsx:366
+#: src/components/routes/event/Ferries/index.tsx:371
 msgid "Sailing confirmed"
 msgstr "運航を確定しました"
 
-#: src/components/routes/event/Ferries/index.tsx:353
+#: src/components/routes/event/Ferries/index.tsx:358
 msgid "Sailing occupancy"
 msgstr "便の乗船状況"
 
@@ -17397,9 +17430,9 @@ msgstr "月払いより{saving}%お得"
 msgid "Save / download QR image"
 msgstr "QR画像を保存 / ダウンロード"
 
-#: src/components/routes/event/Ferries/index.tsx:297
+#: src/components/routes/event/Ferries/index.tsx:302
 msgid "Save change cutoff"
-msgstr ""
+msgstr "変更期限を保存"
 
 #: src/components/common/SettingsPage/index.tsx:143
 #: src/components/common/WidgetEditor/index.tsx:204
@@ -17442,7 +17475,7 @@ msgstr "コードを保存"
 msgid "Save fee override"
 msgstr "手数料の上書きを保存"
 
-#: src/components/routes/event/Ferries/index.tsx:284
+#: src/components/routes/event/Ferries/index.tsx:289
 msgid "Save refund window"
 msgstr "返金申請期限を保存"
 
@@ -18024,7 +18057,7 @@ msgstr "カテゴリーを選択"
 msgid "Select a date"
 msgstr "日付を選択"
 
-#: src/components/routes/my-tickets/index.tsx:188
+#: src/components/routes/my-tickets/index.tsx:228
 msgid "Select a full sailing"
 msgstr "満席の便を選択"
 
@@ -18075,9 +18108,13 @@ msgstr "ユーザーを1人以上選択してください"
 msgid "Select attendee group"
 msgstr "参加者グループを選択"
 
-#: src/components/routes/my-tickets/index.tsx:110
+#: src/components/routes/my-tickets/index.tsx:122
 msgid "Select attendees"
-msgstr ""
+msgstr "参加者を選択"
+
+#: src/components/routes/my-tickets/index.tsx:155
+msgid "Select attendees to choose a sailing."
+msgstr "便を選ぶには参加者を選択してください。"
 
 #: src/components/layouts/CheckIn/tabs/InlineCameraScanner.tsx:157
 msgid "Select camera"
@@ -18267,7 +18304,7 @@ msgid "Sells every product"
 msgstr "すべての商品を販売"
 
 #: src/components/routes/auth/Login/index.tsx:258
-#: src/components/routes/my-tickets/index.tsx:420
+#: src/components/routes/my-tickets/index.tsx:460
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:152
 msgid "Send"
 msgstr "送信"
@@ -19312,8 +19349,8 @@ msgstr "問題が発生しました。しばらくしてからもう一度お試
 #: src/components/routes/event/CommunityRules/index.tsx:169
 #: src/components/routes/event/CommunityRules/index.tsx:198
 #: src/components/routes/event/Ferries/BookingsModal.tsx:130
-#: src/components/routes/my-tickets/index.tsx:71
-#: src/components/routes/my-tickets/index.tsx:363
+#: src/components/routes/my-tickets/index.tsx:72
+#: src/components/routes/my-tickets/index.tsx:403
 #: src/components/routes/oauth/Connect/index.tsx:65
 #: src/components/routes/oauth/Connect/index.tsx:72
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
@@ -19460,7 +19497,7 @@ msgid "Staff can't sign in until a PIN is set"
 msgstr "PINが設定されるまで、スタッフはサインインできません"
 
 #: src/components/routes/event/Ferries/index.tsx:173
-#: src/components/routes/event/Ferries/index.tsx:346
+#: src/components/routes/event/Ferries/index.tsx:351
 msgid "Staff hold"
 msgstr "スタッフ用確保席"
 
@@ -20194,7 +20231,7 @@ msgid "Target accounts"
 msgstr "対象アカウント"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:134
-#: src/components/routes/my-tickets/index.tsx:126
+#: src/components/routes/my-tickets/index.tsx:157
 msgid "Target sailing"
 msgstr "移動先の便"
 
@@ -20272,8 +20309,8 @@ msgid "Taxes and Fees"
 msgstr "税金と手数料"
 
 #: src/components/common/AttendeeTicket/index.tsx:151
-#: src/components/routes/event/Ferries/index.tsx:310
-#: src/components/routes/event/Ferries/index.tsx:340
+#: src/components/routes/event/Ferries/index.tsx:315
+#: src/components/routes/event/Ferries/index.tsx:345
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:173
 msgid "TBC"
 msgstr "未定"
@@ -20473,6 +20510,10 @@ msgstr "カードリーダーがオフラインになりました。電源とWi-
 msgid "The card was declined"
 msgstr "カードが拒否されました"
 
+#: src/components/routes/my-tickets/index.tsx:148
+msgid "The change deadline for your current sailing has passed or it has departed. You can only move to a later sailing with vacant seats; full sailings cannot be boarded."
+msgstr "現在の便の変更期限が過ぎているか、便が出航しています。空席のある後の便にのみ変更できます。満席の便には乗船できません。"
+
 #: src/components/layouts/CheckIn/index.tsx:89
 msgid "The check-in list you are looking for does not exist."
 msgstr "お探しのチェックインリストは存在しません。"
@@ -20488,6 +20529,10 @@ msgstr "固定手数料が定義されている通貨。チェックアウト時
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:140
 msgid "The currency used for this event's ticket prices."
 msgstr "このイベントのチケット価格に使用する通貨。"
+
+#: src/components/routes/my-tickets/index.tsx:130
+msgid "The current sailing's manifest is locked."
+msgstr "現在の便の乗船者名簿はロックされています。"
 
 #: src/ee/box-office/components/layouts/BoxOffice/CardTender.tsx:45
 msgid "The customer cancelled on the reader"
@@ -20797,6 +20842,10 @@ msgstr "セクション付きの劇場"
 msgid "Theme & Colors"
 msgstr "テーマとカラー"
 
+#: src/components/routes/my-tickets/index.tsx:125
+msgid "There are no ferry bookings for this direction."
+msgstr "この方向のフェリー予約はありません。"
+
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1258
 msgid "There are no products available for this date. Please choose another date."
 msgstr "この日付に利用できる商品はありません。別の日付を選択してください。"
@@ -20852,6 +20901,10 @@ msgstr "これらの詳細は、対象の日付にある既存の場所を置き
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:123
 msgid "These events are not available"
 msgstr "これらのイベントはご利用いただけません"
+
+#: src/components/routes/my-tickets/index.tsx:150
+msgid "These guests will leave their whole-group waitlist. Remaining guests stay on the waitlist; any active offer will be released and may be reissued."
+msgstr "これらの参加者はグループ全体のキャンセル待ちから外れます。他の参加者は残り、有効なオファーは解除され、再発行される場合があります。"
 
 #: src/components/forms/ProductForm/index.tsx:355
 msgid "These prices apply across all dates in your schedule, and each tier's quantity can be per date or a total across all dates. Sale dates on tiers apply globally. You can override prices and per-date quantities for individual dates on the <0>Occurrence Schedule page</0>."
@@ -21182,7 +21235,7 @@ msgstr "通常は一時的な問題です。しばらくしてからもう一度
 msgid "This licence expires on {0}. Renew before then to avoid interruption."
 msgstr "このライセンスは{0}に期限切れになります。中断を避けるため、それまでに更新してください。"
 
-#: src/components/routes/my-tickets/index.tsx:380
+#: src/components/routes/my-tickets/index.tsx:420
 msgid "This link is invalid or has expired."
 msgstr "このリンクは無効か、期限切れです。"
 
@@ -21402,7 +21455,7 @@ msgstr "木曜日"
 msgid "Tick \"Trust this device\" when you sign in to skip the code on that browser for 30 days."
 msgstr "サインイン時に\"このデバイスを信頼する\"にチェックを入れると、そのブラウザでは30日間コードの入力が不要になります。"
 
-#: src/components/routes/my-tickets/index.tsx:301
+#: src/components/routes/my-tickets/index.tsx:341
 #: src/hooks/useAttendeeActions.tsx:116
 msgid "ticket"
 msgstr "チケット"
@@ -21501,7 +21554,7 @@ msgstr "チケットタイプ"
 msgid "Ticketing & Sales"
 msgstr "チケット販売"
 
-#: src/components/routes/my-tickets/index.tsx:301
+#: src/components/routes/my-tickets/index.tsx:341
 msgid "tickets"
 msgstr "チケット"
 
@@ -21513,7 +21566,7 @@ msgstr "チケット"
 #: src/components/modals/RefundOrderModal/index.tsx:288
 #: src/components/modals/RefundOrderModal/index.tsx:321
 #: src/components/routes/admin/Dashboard/index.tsx:263
-#: src/components/routes/my-tickets/index.tsx:300
+#: src/components/routes/my-tickets/index.tsx:340
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:111
 #: src/utilites/homepageSections.ts:19
 msgid "Tickets"
@@ -21911,6 +21964,7 @@ msgstr "フィルターを調整して、より多くの日付を表示してみ
 
 #: src/components/common/OrganizerReportTable/index.tsx:267
 #: src/components/common/ReportTable/index.tsx:248
+#: src/components/routes/my-tickets/index.tsx:167
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1121
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:54
 #: src/components/routes/settings/ApiKeys/index.tsx:189
@@ -21929,7 +21983,7 @@ msgid "Try again"
 msgstr "もう一度試す"
 
 #: src/components/routes/auth/Login/index.tsx:239
-#: src/components/routes/my-tickets/index.tsx:401
+#: src/components/routes/my-tickets/index.tsx:441
 msgid "Try another email"
 msgstr "別のメールアドレスを試す"
 
@@ -22230,6 +22284,10 @@ msgstr "未帰属のアカウント"
 msgid "unavailable"
 msgstr "利用不可"
 
+#: src/components/routes/my-tickets/index.tsx:89
+msgid "Unavailable for the selected attendees"
+msgstr "選択した参加者は利用できません"
+
 #: src/ee/box-office/components/routes/organizer/Payments/TerminalReaders/index.tsx:41
 msgid "Unavailable, re-register"
 msgstr "利用不可、再登録してください"
@@ -22284,7 +22342,7 @@ msgid "Unknown device"
 msgstr "不明なデバイス"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
-#: src/components/routes/event/Ferries/index.tsx:340
+#: src/components/routes/event/Ferries/index.tsx:345
 msgid "Unknown pier"
 msgstr "不明な桟橋"
 
@@ -23065,7 +23123,7 @@ msgstr "閲覧のみ"
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:57
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:72
 #: src/components/common/WaitlistTable/index.tsx:63
-#: src/components/routes/my-tickets/index.tsx:326
+#: src/components/routes/my-tickets/index.tsx:366
 msgid "View Order"
 msgstr "注文を表示"
 
@@ -23193,7 +23251,7 @@ msgstr "Stripeによる支払い確認を待っています…"
 #: src/components/forms/ProductForm/index.tsx:466
 #: src/components/layouts/AuthLayout/AuthShell.tsx:16
 #: src/components/layouts/Event/index.tsx:156
-#: src/components/routes/event/Ferries/index.tsx:362
+#: src/components/routes/event/Ferries/index.tsx:367
 #: src/components/routes/event/Settings/index.tsx:100
 #: src/components/routes/event/Settings/Sections/WaitlistSettings/index.tsx:55
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:73
@@ -23206,7 +23264,7 @@ msgstr "キャンセル待ち"
 msgid "Waitlist Enabled"
 msgstr "キャンセル待ちが有効"
 
-#: src/components/routes/event/Ferries/index.tsx:347
+#: src/components/routes/event/Ferries/index.tsx:352
 msgid "Waitlist entries"
 msgstr "キャンセル待ちの登録"
 
@@ -23218,7 +23276,7 @@ msgstr "キャンセル待ちに再登録しました"
 msgid "Waitlist entry removed"
 msgstr "キャンセル待ちの登録を削除しました"
 
-#: src/components/routes/event/Ferries/index.tsx:346
+#: src/components/routes/event/Ferries/index.tsx:351
 msgid "Waitlist hold"
 msgstr "キャンセル待ち用の仮確保"
 
@@ -23263,7 +23321,7 @@ msgstr "カテゴリーを削除できませんでした。もう一度お試し
 msgid "We couldn't disconnect this Stripe account. Please try again."
 msgstr "このStripeアカウントの接続を解除できませんでした。もう一度お試しください。"
 
-#: src/components/routes/my-tickets/index.tsx:440
+#: src/components/routes/my-tickets/index.tsx:480
 msgid "We couldn't find any orders associated with this email address."
 msgstr "このメールアドレスに関連付けられた注文が見つかりませんでした。"
 
@@ -24225,7 +24283,7 @@ msgstr "次の画面でお支払い方法と金額が表示されます。"
 msgid "You'll set the dates and schedule after the event is created."
 msgstr "日付とスケジュールは、イベントの作成後に設定します。"
 
-#: src/components/routes/my-tickets/index.tsx:207
+#: src/components/routes/my-tickets/index.tsx:247
 msgid "You're #{0} on this waitlist."
 msgstr "キャンセル待ちの順番は{0}番です。"
 
@@ -24401,9 +24459,9 @@ msgstr "イベントにはまだ説明がありません。"
 msgid "Your event is live!"
 msgstr "イベントが公開されました！"
 
-#: src/components/routes/my-tickets/index.tsx:67
+#: src/components/routes/my-tickets/index.tsx:68
 msgid "Your ferry booking has been updated."
-msgstr ""
+msgstr "フェリーの予約を更新しました。"
 
 #: src/ee/licensing/components/LicenceModal/index.tsx:165
 msgid "Your Hi.Events Enterprise licence expired on {expiresAt}. Everything stays on until {graceEndsAt}. Renew before then to avoid interruption."
@@ -24598,10 +24656,6 @@ msgstr "リカバリーコードと信頼済みデバイスは削除されます
 #: src/components/modals/RefundOrderModal/index.tsx:161
 msgid "Your refund is processing."
 msgstr "返金を処理中です。"
-
-#: src/components/routes/my-tickets/index.tsx:121
-msgid "Your sailing has departed. Full sailings cannot be boarded; choose a future sailing with vacant seats."
-msgstr ""
 
 #: src/hooks/useCheckInController.tsx:78
 msgid "Your saved date filter is no longer available — showing all dates."
