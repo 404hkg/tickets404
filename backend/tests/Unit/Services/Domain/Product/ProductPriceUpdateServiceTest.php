@@ -293,12 +293,60 @@ class ProductPriceUpdateServiceTest extends TestCase
         $this->assertSame([2 => 1, 1 => 2], $orders);
     }
 
-    private function createExistingPrice(int $id, int $quantitySold, string $label): MockInterface
+    public function test_updates_bundle_configuration_for_a_price_tier(): void
+    {
+        $existingPrices = new Collection([$this->createExistingPrice(id: 1, quantitySold: 0, label: 'Bundle')]);
+        [$product, $event] = $this->createProductAndEvent($existingPrices);
+        $isBundle = false;
+
+        $this->productPriceRepository->shouldReceive('updateWhere')->once()->with(
+            Mockery::on(function (array $attributes) use (&$isBundle) {
+                $isBundle = $attributes['is_bundle'];
+
+                return true;
+            }),
+            ['id' => 1, 'product_id' => 1],
+        );
+
+        $productsData = $this->createUpsertDTO(ProductPriceType::PAID, [
+            new ProductPriceDTO(price: 20.00, id: 1, is_bundle: true),
+        ]);
+
+        $this->service->updatePrices($product, $productsData, $existingPrices, $event);
+        $this->assertTrue($isBundle);
+    }
+
+    public function test_preserves_bundle_configuration_when_existing_client_omits_it(): void
+    {
+        $existingPrice = $this->createExistingPrice(id: 1, quantitySold: 0, label: 'Bundle', isBundle: true);
+        $existingPrices = new Collection([$existingPrice]);
+        [$product, $event] = $this->createProductAndEvent($existingPrices);
+        $isBundle = false;
+
+        $this->productPriceRepository->shouldReceive('updateWhere')->once()->with(
+            Mockery::on(function (array $attributes) use (&$isBundle) {
+                $isBundle = $attributes['is_bundle'];
+
+                return true;
+            }),
+            ['id' => 1, 'product_id' => 1],
+        );
+
+        $productsData = $this->createUpsertDTO(ProductPriceType::PAID, [
+            new ProductPriceDTO(price: 20.00, id: 1),
+        ]);
+
+        $this->service->updatePrices($product, $productsData, $existingPrices, $event);
+        $this->assertTrue($isBundle);
+    }
+
+    private function createExistingPrice(int $id, int $quantitySold, string $label, bool $isBundle = false): MockInterface
     {
         $price = Mockery::mock(ProductPriceDomainObject::class);
         $price->shouldReceive('getId')->andReturn($id);
         $price->shouldReceive('getQuantitySold')->andReturn($quantitySold);
         $price->shouldReceive('getLabel')->andReturn($label);
+        $price->shouldReceive('getIsBundle')->andReturn($isBundle);
 
         return $price;
     }

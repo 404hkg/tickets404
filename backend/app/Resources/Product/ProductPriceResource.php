@@ -29,6 +29,7 @@ class ProductPriceResource extends BaseResource
             'is_sold_out' => $this->isSoldOut(),
             'is_locked_behind_earlier_tier' => $this->isLockedBehindEarlierTier(),
             'is_hidden' => $this->getIsHidden(),
+            'is_bundle' => $this->getIsBundle(),
             'off_sale_reason' => $this->getOffSaleReason(),
             'price_including_taxes_and_fees' => $this->getPriceIncludingTaxAndServiceFee(),
         ];

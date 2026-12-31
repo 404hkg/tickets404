@@ -186,6 +186,12 @@ export const ProductPriceTierForm = ({form, product, event, isSeated}: ProductPr
                                 isSeated={isSeated}
                                 testId={`product-tier-${index}-quantity-applies-to`}
                             />
+                            <Switch
+                                mt="sm"
+                                {...form.getInputProps(`prices.${index}.is_bundle`, {type: 'checkbox'})}
+                                label={t`Sell this tier as a bundle`}
+                                description={t`All tickets in this tier must be resold together.`}
+                            />
                             <InputGroup>
                                 <DateTimeField
                                     {...form.getInputProps(`prices.${index}.sale_start_date`)}

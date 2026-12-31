@@ -39733,6 +39733,9 @@
               "null"
             ]
           },
+          "is_bundle": {
+            "type": "boolean"
+          },
           "off_sale_reason": {
             "type": [
               "string",
@@ -39758,6 +39761,7 @@
           "is_sold_out",
           "is_locked_behind_earlier_tier",
           "is_hidden",
+          "is_bundle",
           "off_sale_reason",
           "price_including_taxes_and_fees"
         ],
@@ -39841,6 +39845,9 @@
           "is_sold_out": {
             "type": "boolean"
           },
+          "is_bundle": {
+            "type": "boolean"
+          },
           "quantity_applies_to": {
             "type": "string",
             "enum": [
@@ -39884,6 +39891,7 @@
           "is_after_sale_end_date",
           "is_available",
           "is_sold_out",
+          "is_bundle",
           "quantity_applies_to",
           "is_locked_behind_earlier_tier",
           "band_prices"
@@ -44139,6 +44147,9 @@
                   "maximum": 2147483647
                 },
                 "is_hidden": {
+                  "type": "boolean"
+                },
+                "is_bundle": {
                   "type": "boolean"
                 },
                 "quantity_applies_to": {

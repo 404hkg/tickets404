@@ -47,6 +47,7 @@ class ProductPriceUpdateService
                 initial_quantity_available: $productsData->prices->first()->initial_quantity_available,
                 id: $existingPrices->first()->getId(),
                 quantity_applies_to: $productsData->prices->first()->quantity_applies_to,
+                is_bundle: $productsData->prices->first()->is_bundle,
             )]);
         } else {
             $prices = $productsData->prices;
@@ -75,6 +76,11 @@ class ProductPriceUpdateService
                 'is_hidden' => $price->is_hidden,
                 'order' => $order++,
             ];
+
+            $existingPrice = $price->id === null
+                ? null
+                : $existingPrices->first(fn (ProductPriceDomainObject $existingPrice) => $existingPrice->getId() === $price->id);
+            $attributes['is_bundle'] = $price->is_bundle ?? $existingPrice?->getIsBundle() ?? false;
 
             if ($price->id === null) {
                 $this->productPriceRepository->create($attributes);

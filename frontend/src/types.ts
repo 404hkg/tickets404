@@ -1264,6 +1264,7 @@ export interface ProductPrice {
     quantity_sold?: number;
     quantity_applies_to?: ProductQuantityAppliesTo;
     is_hidden?: boolean;
+    is_bundle?: boolean;
     quantity_remaining?: number;
     band_prices?: Record<string, number>;
 }
