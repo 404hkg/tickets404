@@ -60,7 +60,7 @@ msgstr "{0} {1}은(는) 이미 체크인되었습니다"
 msgid "{0} {1} is already checked in · {seatLabel}"
 msgstr "{0} {1}은(는) 이미 체크인되었습니다 · {seatLabel}"
 
-#: src/components/routes/event/Ferries/index.tsx:329
+#: src/components/routes/event/Ferries/index.tsx:354
 msgid "{0} / {1} paid"
 msgstr "{0} / {1} 결제 완료"
 
@@ -113,7 +113,7 @@ msgstr "{0} 기본값"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "전달 {0} · 열람 {1} · 클릭 {2} · 반송 {3}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:219
+#: src/components/routes/product-widget/Payment/index.tsx:237
 msgid "{0} due after you place your order"
 msgstr "주문 후 결제할 금액 {0}"
 
@@ -162,7 +162,7 @@ msgstr "{0} 로고"
 msgid "{0} must now sign in with {providerName}"
 msgstr "{0}님은 이제 {providerName}(으)로 로그인해야 합니다"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1009
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1016
 msgid "{0} of {1}"
 msgstr "{0}/{1}"
 
@@ -283,7 +283,7 @@ msgstr "{0}석 판매"
 msgid "{0} standing"
 msgstr "{0}석 입석"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:864
+#: src/components/routes/product-widget/CollectInformation/index.tsx:871
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:93
 msgid "{0} tickets"
 msgstr "티켓 {0}장"
@@ -604,6 +604,10 @@ msgstr "{radius}px"
 msgid "{remaining} left"
 msgstr "{remaining}개 남음"
 
+#: src/components/routes/my-tickets/index.tsx:94
+msgid "{remainingSeats} vacant seats"
+msgstr "빈 좌석 {remainingSeats}석"
+
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:555
 msgid "{repeatSlots} already scheduled"
 msgstr "{repeatSlots}개는 이미 일정에 있습니다"
@@ -838,7 +842,7 @@ msgstr "선택할 좌석 1개"
 msgid "1 slot"
 msgstr "1개 시간대"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:863
+#: src/components/routes/product-widget/CollectInformation/index.tsx:870
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:92
 msgid "1 ticket"
 msgstr "티켓 1장"
@@ -1499,7 +1503,7 @@ msgstr "위치 추가"
 msgid "Add multiple times if you run several sessions per day."
 msgstr "하루에 여러 세션을 진행하는 경우 시간을 여러 개 추가하세요."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:737
+#: src/components/routes/product-widget/CollectInformation/index.tsx:744
 msgid "Add names for each guest"
 msgstr "각 게스트의 이름 추가"
 
@@ -1530,7 +1534,7 @@ msgid "Add photos"
 msgstr "사진 추가"
 
 #: src/components/routes/event/Ferries/index.tsx:48
-#: src/components/routes/event/Ferries/index.tsx:283
+#: src/components/routes/event/Ferries/index.tsx:308
 msgid "Add Pier"
 msgstr "선착장 추가"
 
@@ -1558,8 +1562,8 @@ msgstr "리더기 추가"
 msgid "Add rule"
 msgstr "규칙 추가"
 
-#: src/components/routes/event/Ferries/index.tsx:129
-#: src/components/routes/event/Ferries/index.tsx:308
+#: src/components/routes/event/Ferries/index.tsx:132
+#: src/components/routes/event/Ferries/index.tsx:333
 msgid "Add Sailing"
 msgstr "운항 추가"
 
@@ -1729,8 +1733,8 @@ msgstr "주소 1"
 
 #: src/components/common/LocationPicker/index.tsx:237
 #: src/components/modals/LocationEditModal/index.tsx:144
-#: src/components/routes/product-widget/CollectInformation/index.tsx:787
-#: src/components/routes/product-widget/CollectInformation/index.tsx:788
+#: src/components/routes/product-widget/CollectInformation/index.tsx:794
+#: src/components/routes/product-widget/CollectInformation/index.tsx:795
 msgid "Address Line 1"
 msgstr "주소 1"
 
@@ -1740,8 +1744,8 @@ msgstr "주소 2"
 
 #: src/components/common/LocationPicker/index.tsx:242
 #: src/components/modals/LocationEditModal/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:792
-#: src/components/routes/product-widget/CollectInformation/index.tsx:793
+#: src/components/routes/product-widget/CollectInformation/index.tsx:799
+#: src/components/routes/product-widget/CollectInformation/index.tsx:800
 msgid "Address Line 2"
 msgstr "주소 2"
 
@@ -2242,7 +2246,7 @@ msgstr "강조 표시된 상품에 표시할 선택적 메시지입니다. 예: 
 msgid "An organizer gives access to all of its events, including new ones."
 msgstr "주최자를 선택하면 새 이벤트를 포함한 모든 이벤트에 접근할 수 있습니다."
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:97
+#: src/components/forms/StripeCheckoutForm/index.tsx:98
 msgid "An unexpected error occurred."
 msgstr "예기치 않은 오류가 발생했습니다."
 
@@ -2744,15 +2748,15 @@ msgstr "구역 옵션"
 msgid "Areas"
 msgstr "구역"
 
-#: src/components/routes/event/Ferries/index.tsx:109
+#: src/components/routes/event/Ferries/index.tsx:111
 msgid "Arrival must not be before departure"
 msgstr "도착은 출발보다 빠를 수 없습니다"
 
-#: src/components/routes/event/Ferries/index.tsx:163
+#: src/components/routes/event/Ferries/index.tsx:167
 msgid "Arrival pier"
 msgstr "도착 선착장"
 
-#: src/components/routes/event/Ferries/index.tsx:165
+#: src/components/routes/event/Ferries/index.tsx:169
 msgid "Arrival time"
 msgstr "도착 시간"
 
@@ -2760,9 +2764,9 @@ msgstr "도착 시간"
 #: src/components/common/AttendeeTicket/index.tsx:153
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
-#: src/components/routes/event/Ferries/index.tsx:166
-#: src/components/routes/event/Ferries/index.tsx:320
-#: src/components/routes/event/Ferries/index.tsx:321
+#: src/components/routes/event/Ferries/index.tsx:170
+#: src/components/routes/event/Ferries/index.tsx:345
+#: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:171
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
 msgid "Arriving at"
@@ -2887,7 +2891,7 @@ msgstr "참가자"
 
 #: src/components/common/AttendeeTicket/index.tsx:101
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:98
-#: src/components/routes/product-widget/CollectInformation/index.tsx:894
+#: src/components/routes/product-widget/CollectInformation/index.tsx:901
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:365
 msgid "Attendee"
 msgstr "참가자"
@@ -3063,7 +3067,8 @@ msgid "available"
 msgstr "이용 가능"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:169
-#: src/components/routes/event/Ferries/index.tsx:332
+#: src/components/routes/event/Ferries/index.tsx:357
+#: src/components/routes/my-tickets/index.tsx:90
 msgid "Available"
 msgstr "이용 가능"
 
@@ -3149,11 +3154,11 @@ msgstr "뒤로"
 msgid "Back to Accounts"
 msgstr "계정으로 돌아가기"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:170
-#: src/components/routes/product-widget/CollectInformation/index.tsx:573
-#: src/components/routes/product-widget/CollectInformation/index.tsx:603
-#: src/components/routes/product-widget/CollectInformation/index.tsx:632
-#: src/components/routes/product-widget/CollectInformation/index.tsx:644
+#: src/components/forms/StripeCheckoutForm/index.tsx:171
+#: src/components/routes/product-widget/CollectInformation/index.tsx:580
+#: src/components/routes/product-widget/CollectInformation/index.tsx:610
+#: src/components/routes/product-widget/CollectInformation/index.tsx:639
+#: src/components/routes/product-widget/CollectInformation/index.tsx:651
 msgid "Back to Event"
 msgstr "이벤트로 돌아가기"
 
@@ -3328,7 +3333,7 @@ msgstr "노출 순위"
 msgid "Billing"
 msgstr "등급"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:781
+#: src/components/routes/product-widget/CollectInformation/index.tsx:788
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:338
 msgid "Billing Address"
 msgstr "청구지 주소"
@@ -3365,7 +3370,7 @@ msgstr "Bluesky"
 msgid "Blurred cover"
 msgstr "흐린 커버"
 
-#: src/components/routes/event/Ferries/index.tsx:167
+#: src/components/routes/event/Ferries/index.tsx:171
 msgid "Boat name"
 msgstr "선박 이름"
 
@@ -3379,13 +3384,13 @@ msgstr "본문"
 msgid "Body is required"
 msgstr "본문을 입력해 주세요"
 
-#: src/components/routes/event/Ferries/index.tsx:176
-#: src/components/routes/event/Ferries/index.tsx:332
+#: src/components/routes/event/Ferries/index.tsx:182
+#: src/components/routes/event/Ferries/index.tsx:357
 msgid "Bookable capacity"
 msgstr "예약 가능 정원"
 
-#: src/components/routes/event/Ferries/index.tsx:176
-#: src/components/routes/event/Ferries/index.tsx:326
+#: src/components/routes/event/Ferries/index.tsx:182
+#: src/components/routes/event/Ferries/index.tsx:351
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:81
 #: src/components/routes/event/OccurrencesTab/index.tsx:394
 msgid "Booked"
@@ -3601,6 +3606,18 @@ msgstr "구매자는 재무팀 등 결제할 사람에게 결제 링크를 보�
 msgid "Buyers can't continue until they answer."
 msgstr "구매자는 답변해야 계속할 수 있습니다."
 
+#: src/components/routes/event/Ferries/index.tsx:292
+msgid "Buyers cannot move onto a sailing within this many hours of departure, unless overridden."
+msgstr "별도 설정이 없으면 구매자는 출항 전 이 시간 이내에 해당 운항편으로 변경할 수 없습니다."
+
+#: src/components/routes/event/Ferries/index.tsx:174
+msgid "Buyers cannot move onto this sailing within this many hours of departure. Leave blank to use the event default."
+msgstr "구매자는 출항 전 이 시간 이내에 이 운항편으로 변경할 수 없습니다. 비워 두면 이벤트 기본값을 사용합니다."
+
+#: src/components/routes/event/Ferries/index.tsx:175
+msgid "Buyers cannot move onto this sailing. They can only move off it to a later sailing once its change cutoff has passed."
+msgstr "구매자는 이 운항편으로 변경할 수 없습니다. 변경 마감 시간이 지나면 이후 운항편으로만 변경할 수 있습니다."
+
 #: src/ee/seating/components/routes/event/Seating/BandProductsCard.tsx:87
 msgid "Buyers choosing a seat in a band can buy any ticket linked to it. Linked tickets are sold by seat, so their own quantity is ignored."
 msgstr "특정 등급의 좌석을 선택한 구매자는 그 등급에 연결된 모든 티켓을 구매할 수 있습니다. 연결된 티켓은 좌석 단위로 판매되므로 자체 수량은 무시됩니다."
@@ -3630,8 +3647,8 @@ msgstr "계속하면 당사의 <0>서비스 약관</0> 및 <1>개인정보 처�
 msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgstr "계속하면 <0>서비스 약관</0> 및 <1>개인정보 처리방침</1>에 동의하는 것으로 간주됩니다."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1083
-#: src/components/routes/product-widget/Payment/index.tsx:225
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1101
+#: src/components/routes/product-widget/Payment/index.tsx:243
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "계속 진행하면 <0>{0} 서비스 약관</0>에 동의하는 것입니다"
 
@@ -3761,8 +3778,8 @@ msgstr "인증 앱이나 복구 코드를 사용할 수 없나요?"
 #: src/components/routes/event/CommunityRules/index.tsx:132
 #: src/components/routes/event/Ferries/BookingsModal.tsx:147
 #: src/components/routes/event/Ferries/index.tsx:71
-#: src/components/routes/event/Ferries/index.tsx:184
-#: src/components/routes/event/Ferries/index.tsx:225
+#: src/components/routes/event/Ferries/index.tsx:190
+#: src/components/routes/event/Ferries/index.tsx:231
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:380
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:221
@@ -3776,6 +3793,7 @@ msgstr "인증 앱이나 복구 코드를 사용할 수 없나요?"
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:67
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1173
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:64
+#: src/components/routes/my-tickets/index.tsx:170
 #: src/components/routes/oauth/Connect/index.tsx:166
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:69
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:85
@@ -3855,7 +3873,7 @@ msgstr "주문 취소"
 msgid "Cancel Order {0}"
 msgstr "주문 {0} 취소"
 
-#: src/components/routes/event/Ferries/index.tsx:350
+#: src/components/routes/event/Ferries/index.tsx:375
 msgid "Cancel sailing now"
 msgstr "지금 운항 취소"
 
@@ -3868,7 +3886,7 @@ msgstr "선택한 티켓 취소"
 msgid "Cancel the account deletion to make changes."
 msgstr "변경하려면 계정 삭제를 취소하세요."
 
-#: src/components/routes/event/Ferries/index.tsx:348
+#: src/components/routes/event/Ferries/index.tsx:373
 msgid "Cancel this provisional sailing now?"
 msgstr "이 임시 운항을 지금 취소하시겠습니까?"
 
@@ -3919,8 +3937,8 @@ msgstr "{0}개 날짜를 취소하는 중입니다. 완료까지 잠시 시간�
 #: src/components/common/CapacityHelp/index.tsx:63
 #: src/components/common/CapacityHelp/index.tsx:118
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:42
-#: src/components/routes/event/Ferries/index.tsx:168
-#: src/components/routes/event/Ferries/index.tsx:326
+#: src/components/routes/event/Ferries/index.tsx:172
+#: src/components/routes/event/Ferries/index.tsx:351
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:63
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:512
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1122
@@ -3953,7 +3971,7 @@ msgstr "정원 관리"
 msgid "Capacity must be 0 or greater"
 msgstr "정원은 0 이상이어야 합니다"
 
-#: src/components/routes/event/Ferries/index.tsx:110
+#: src/components/routes/event/Ferries/index.tsx:112
 msgid "Capacity must be between 1 and 500"
 msgstr "수용 인원은 1명에서 500명 사이여야 합니다"
 
@@ -4037,7 +4055,7 @@ msgstr "카테고리 순서가 성공적으로 변경되었습니다."
 #: src/components/common/WidgetEditor/ContentFields.tsx:178
 #: src/components/modals/CreateEventModal/index.tsx:449
 #: src/components/routes/event/products.tsx:146
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:88
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:115
 msgid "Category"
 msgstr "카테고리"
 
@@ -4055,7 +4073,7 @@ msgstr "의자"
 
 #: src/components/common/LocationPicker/index.tsx:201
 #: src/components/modals/ManageOrderModal/index.tsx:210
-#: src/components/routes/product-widget/Payment/index.tsx:59
+#: src/components/routes/product-widget/Payment/index.tsx:65
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:268
 #: src/ee/seating/components/AttendeeSeatField/index.tsx:64
 msgid "Change"
@@ -4064,6 +4082,18 @@ msgstr "변경"
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:189
 msgid "change {0}"
 msgstr "거스름돈 {0}"
+
+#: src/components/routes/event/Ferries/index.tsx:117
+msgid "Change cutoff must be between 0 and 720 hours"
+msgstr "변경 마감 시간은 0~720시간이어야 합니다"
+
+#: src/components/routes/event/Ferries/index.tsx:174
+msgid "Change cutoff override in hours"
+msgstr "변경 마감 시간 개별 설정(시간)"
+
+#: src/components/routes/event/Ferries/index.tsx:299
+msgid "Change cutoff saved"
+msgstr "변경 마감 시간이 저장되었습니다"
 
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:167
 #: src/ee/box-office/components/layouts/BoxOffice/OccurrenceSwitchSheet.tsx:39
@@ -4081,6 +4111,12 @@ msgstr "소요 시간 변경"
 #: src/components/routes/settings/Profile/index.tsx:288
 msgid "Change email"
 msgstr "이메일 변경"
+
+#: src/components/routes/my-tickets/index.tsx:109
+#: src/components/routes/my-tickets/index.tsx:110
+#: src/components/routes/my-tickets/index.tsx:172
+msgid "Change ferry sailing"
+msgstr "페리 운항 변경"
 
 #: src/components/routes/settings/Security/ChangePasswordModal.tsx:36
 #: src/components/routes/settings/Security/ChangePasswordModal.tsx:61
@@ -4241,7 +4277,7 @@ msgid "Check your event page"
 msgstr "이벤트 페이지 확인"
 
 #: src/components/routes/auth/Login/index.tsx:231
-#: src/components/routes/my-tickets/index.tsx:293
+#: src/components/routes/my-tickets/index.tsx:432
 msgid "Check your inbox! If tickets are associated with this email, you'll receive a link to view them."
 msgstr "받은 편지함을 확인하세요! 이 이메일과 연결된 티켓이 있다면 확인 링크를 받으실 수 있습니다."
 
@@ -4640,8 +4676,8 @@ msgstr "2층석"
 #: src/components/common/CheckoutQuestion/index.tsx:205
 #: src/components/common/LocationPicker/index.tsx:249
 #: src/components/modals/LocationEditModal/index.tsx:148
-#: src/components/routes/product-widget/CollectInformation/index.tsx:801
-#: src/components/routes/product-widget/CollectInformation/index.tsx:802
+#: src/components/routes/product-widget/CollectInformation/index.tsx:808
+#: src/components/routes/product-widget/CollectInformation/index.tsx:809
 msgid "City"
 msgstr "도시"
 
@@ -4942,12 +4978,12 @@ msgstr "회사"
 msgid "complete"
 msgstr "완료"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1061
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1079
 msgid "Complete Order"
 msgstr "주문 완료"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:583
-#: src/components/routes/product-widget/Payment/index.tsx:215
+#: src/components/routes/product-widget/CollectInformation/index.tsx:590
+#: src/components/routes/product-widget/Payment/index.tsx:233
 msgid "Complete Payment"
 msgstr "결제 완료"
 
@@ -4961,11 +4997,11 @@ msgstr "판매 완료"
 msgid "Complete Stripe setup"
 msgstr "Stripe 설정 완료"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:678
+#: src/components/routes/product-widget/CollectInformation/index.tsx:685
 msgid "Complete your order to secure your tickets. This offer is time-limited, so don't wait too long."
 msgstr "티켓을 확보하려면 주문을 완료하세요. 이 제안은 시간 제한이 있으니 서둘러 주세요."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:581
+#: src/components/routes/product-widget/CollectInformation/index.tsx:588
 msgid "Complete your payment to secure your tickets."
 msgstr "티켓을 확보하려면 결제를 완료하세요."
 
@@ -4975,7 +5011,7 @@ msgstr "티켓을 확보하려면 결제를 완료하세요."
 #: src/components/routes/admin/DeletionRequests/index.tsx:86
 #: src/components/routes/event/Ferries/BookingsModal.tsx:19
 #: src/components/routes/event/orders.tsx:31
-#: src/components/routes/my-tickets/index.tsx:37
+#: src/components/routes/my-tickets/index.tsx:40
 msgid "Completed"
 msgstr "완료됨"
 
@@ -5060,7 +5096,7 @@ msgstr "설정된 할인"
 msgid "Confirm"
 msgstr "확인"
 
-#: src/components/routes/event/Ferries/index.tsx:347
+#: src/components/routes/event/Ferries/index.tsx:372
 msgid "Confirm anyway"
 msgstr "그래도 확정"
 
@@ -5068,11 +5104,11 @@ msgstr "그래도 확정"
 msgid "Confirm comp"
 msgstr "초대권 확인"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:726
-#: src/components/routes/product-widget/CollectInformation/index.tsx:727
-#: src/components/routes/product-widget/CollectInformation/index.tsx:727
-#: src/components/routes/product-widget/CollectInformation/index.tsx:942
-#: src/components/routes/product-widget/CollectInformation/index.tsx:943
+#: src/components/routes/product-widget/CollectInformation/index.tsx:733
+#: src/components/routes/product-widget/CollectInformation/index.tsx:734
+#: src/components/routes/product-widget/CollectInformation/index.tsx:734
+#: src/components/routes/product-widget/CollectInformation/index.tsx:949
+#: src/components/routes/product-widget/CollectInformation/index.tsx:950
 msgid "Confirm Email Address"
 msgstr "이메일 주소 확인"
 
@@ -5110,7 +5146,7 @@ msgstr "비밀번호 확인"
 msgid "Confirm Spam"
 msgstr "스팸 확정"
 
-#: src/components/routes/event/Ferries/index.tsx:345
+#: src/components/routes/event/Ferries/index.tsx:370
 msgid "Confirm this sailing even if it is below the minimum?"
 msgstr "최소 인원에 미달해도 이 운항을 확정하시겠습니까?"
 
@@ -5334,7 +5370,7 @@ msgstr "결제 계속하기"
 msgid "Continue to Checkout"
 msgstr "결제로 계속"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1060
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1078
 msgid "Continue to community rules"
 msgstr "커뮤니티 규칙으로 계속"
 
@@ -5356,7 +5392,7 @@ msgstr "다음 단계로 계속"
 msgid "Continue to payment"
 msgstr "결제 계속하기"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1061
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1079
 msgid "Continue to Payment"
 msgstr "결제로 계속"
 
@@ -5418,7 +5454,7 @@ msgstr "쿠키 설정"
 msgid "Copied"
 msgstr "복사됨"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:904
+#: src/components/routes/product-widget/CollectInformation/index.tsx:911
 msgid "Copied from above"
 msgstr "위에서 복사됨"
 
@@ -5447,7 +5483,7 @@ msgstr "ChatGPT, Claude, Cursor 또는 사이트 빌더의 AI 어시스턴트에
 #: src/components/modals/ManageOrderModal/index.tsx:283
 #: src/components/modals/ShareModal/index.tsx:255
 #: src/components/routes/event/CommunityRules/index.tsx:133
-#: src/components/routes/event/Ferries/index.tsx:226
+#: src/components/routes/event/Ferries/index.tsx:232
 #: src/components/routes/settings/ApiKeys/CodeSnippet.tsx:20
 #: src/ee/box-office/components/modals/BoxOfficePinModal/index.tsx:51
 msgid "Copy"
@@ -5505,7 +5541,7 @@ msgstr "명령어 복사"
 msgid "Copy customer link"
 msgstr "고객 링크 복사"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:768
+#: src/components/routes/product-widget/CollectInformation/index.tsx:775
 msgid "Copy details to first attendee"
 msgstr "첫 번째 참가자에게 정보 복사"
 
@@ -5514,7 +5550,7 @@ msgstr "첫 번째 참가자에게 정보 복사"
 msgid "Copy Email"
 msgstr "이메일 복사"
 
-#: src/components/routes/event/Ferries/index.tsx:202
+#: src/components/routes/event/Ferries/index.tsx:208
 msgid "Copy Ferry Schedule"
 msgstr "페리 운항 시간표 복사"
 
@@ -5528,7 +5564,7 @@ msgstr "FPS 정보 복사"
 
 #: src/components/routes/event/CommunityRules/index.tsx:108
 #: src/components/routes/event/CommunityRules/index.tsx:182
-#: src/components/routes/event/Ferries/index.tsx:282
+#: src/components/routes/event/Ferries/index.tsx:307
 msgid "Copy from event"
 msgstr "이벤트에서 복사"
 
@@ -5637,19 +5673,19 @@ msgstr "모서리 둥글기"
 msgid "Could not add to the lineup. Please try again."
 msgstr "라인업에 추가하지 못했습니다. 다시 시도해 주세요."
 
-#: src/components/routes/event/Ferries/index.tsx:349
+#: src/components/routes/event/Ferries/index.tsx:374
 msgid "Could not cancel the sailing."
 msgstr "운항을 취소할 수 없습니다."
 
-#: src/components/routes/product-widget/Payment/index.tsx:124
+#: src/components/routes/product-widget/Payment/index.tsx:132
 msgid "Could not change payment method. Please try again."
 msgstr "결제 방법을 변경할 수 없습니다. 다시 시도해 주세요."
 
-#: src/components/routes/event/Ferries/index.tsx:346
+#: src/components/routes/event/Ferries/index.tsx:371
 msgid "Could not confirm the sailing."
 msgstr "운항을 확정할 수 없습니다."
 
-#: src/components/routes/event/Ferries/index.tsx:211
+#: src/components/routes/event/Ferries/index.tsx:217
 msgid "Could not copy the ferry schedule. Please try again."
 msgstr "페리 운항 시간표를 복사하지 못했습니다. 다시 시도해 주세요."
 
@@ -5665,11 +5701,11 @@ msgstr "{spaceName}을(를) 삭제할 수 없습니다"
 msgid "Could not delete location"
 msgstr "위치를 삭제할 수 없습니다"
 
-#: src/components/routes/event/Ferries/index.tsx:296
+#: src/components/routes/event/Ferries/index.tsx:321
 msgid "Could not delete the pier. Piers in use cannot be deleted."
 msgstr "선착장을 삭제하지 못했습니다. 사용 중인 선착장은 삭제할 수 없습니다."
 
-#: src/components/routes/event/Ferries/index.tsx:354
+#: src/components/routes/event/Ferries/index.tsx:379
 msgid "Could not delete the sailing."
 msgstr "운항을 삭제하지 못했습니다."
 
@@ -5681,7 +5717,7 @@ msgstr "템플릿을 다운로드할 수 없습니다. 다시 시도해 주세�
 msgid "Could not export the run sheet. Please try again."
 msgstr "진행표를 내보낼 수 없습니다. 다시 시도해 주세요."
 
-#: src/components/routes/my-tickets/index.tsx:131
+#: src/components/routes/my-tickets/index.tsx:269
 msgid "Could not join this ferry waitlist. Please try again."
 msgstr ""
 
@@ -5690,13 +5726,17 @@ msgid "Could not load community rules. Please try again."
 msgstr "커뮤니티 규칙을 불러오지 못했습니다. 다시 시도해 주세요."
 
 #: src/components/routes/event/CommunityRules/index.tsx:121
-#: src/components/routes/event/Ferries/index.tsx:215
+#: src/components/routes/event/Ferries/index.tsx:221
 msgid "Could not load events. Please try again."
 msgstr "이벤트를 불러오지 못했습니다. 다시 시도해 주세요."
 
-#: src/components/routes/event/Ferries/index.tsx:264
+#: src/components/routes/event/Ferries/index.tsx:276
 msgid "Could not load ferry information. Please try again."
 msgstr "페리 정보를 불러오지 못했습니다. 다시 시도해 주세요."
+
+#: src/components/routes/my-tickets/index.tsx:166
+msgid "Could not load ferry sailings. Please try again."
+msgstr "페리 운항을 불러오지 못했습니다. 다시 시도해 주세요."
 
 #: src/components/modals/ManageOrderModal/index.tsx:142
 msgid "Could not load payment proof"
@@ -5742,7 +5782,7 @@ msgstr "시간대를 제거할 수 없습니다"
 msgid "Could not remove the waitlist entry."
 msgstr ""
 
-#: src/components/routes/event/Ferries/index.tsx:256
+#: src/components/routes/event/Ferries/index.tsx:268
 msgid "Could not reorder piers. Please try again."
 msgstr "선착장 순서를 변경하지 못했습니다. 다시 시도해 주세요."
 
@@ -5755,6 +5795,10 @@ msgstr "주소 정보를 가져올 수 없습니다"
 msgid "Could not save date"
 msgstr "날짜를 저장할 수 없습니다"
 
+#: src/components/routes/event/Ferries/index.tsx:300
+msgid "Could not save the change cutoff."
+msgstr "변경 마감 시간을 저장하지 못했습니다."
+
 #: src/components/routes/event/Lineup/PeopleRail.tsx:64
 msgid "Could not save the new order. Please try again."
 msgstr "새 순서를 저장할 수 없습니다. 다시 시도해 주세요."
@@ -5763,7 +5807,7 @@ msgstr "새 순서를 저장할 수 없습니다. 다시 시도해 주세요."
 msgid "Could not save the photo order. Please try again."
 msgstr "사진 순서를 저장하지 못했습니다. 다시 시도해 주세요."
 
-#: src/components/routes/event/Ferries/index.tsx:275
+#: src/components/routes/event/Ferries/index.tsx:287
 msgid "Could not save the refund window."
 msgstr "환불 요청 기간을 저장할 수 없습니다."
 
@@ -5832,7 +5876,7 @@ msgstr "인증 이메일을 보낼 수 없습니다. 다시 시도해 주세요.
 #: src/components/common/CheckoutQuestion/index.tsx:217
 #: src/components/common/LocationPicker/index.tsx:268
 #: src/components/modals/LocationEditModal/index.tsx:157
-#: src/components/routes/product-widget/CollectInformation/index.tsx:821
+#: src/components/routes/product-widget/CollectInformation/index.tsx:828
 msgid "Country"
 msgstr "국가"
 
@@ -6175,7 +6219,7 @@ msgstr "이벤트를 생성하는 중입니다. 잠시만 기다려 주세요"
 msgid "Creating your organizer profile, please wait"
 msgstr "주최자 프로필을 생성하는 중입니다. 잠시만 기다려 주세요"
 
-#: src/components/routes/product-widget/Payment/index.tsx:172
+#: src/components/routes/product-widget/Payment/index.tsx:180
 msgid "Credit card"
 msgstr "신용카드"
 
@@ -6194,7 +6238,7 @@ msgstr "CTA 레이블을 입력해 주세요"
 #: src/components/modals/CreateOrganizerModal/index.tsx:50
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:186
 #: src/components/routes/admin/Dashboard/index.tsx:205
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:138
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:169
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:51
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:99
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:33
@@ -6207,6 +6251,10 @@ msgstr "통화"
 #: src/components/routes/settings/Security/ChangePasswordModal.tsx:40
 msgid "Current password"
 msgstr "현재 비밀번호"
+
+#: src/components/routes/my-tickets/index.tsx:136
+msgid "Current sailing"
+msgstr "현재 운항편"
 
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:88
 msgid "Current year"
@@ -6287,6 +6335,10 @@ msgstr "고객에게 환불 확인 이메일이 발송됩니다"
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:108
 msgid "Customers"
 msgstr "고객"
+
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:89
+msgid "Customers must acknowledge the policy before completing their order."
+msgstr "고객은 주문을 완료하기 전에 정책에 동의해야 합니다."
 
 #: src/components/common/WidgetEditor/index.tsx:281
 msgid "Customise"
@@ -6492,7 +6544,7 @@ msgstr "날짜"
 msgid "Dates & lineup"
 msgstr "일정 및 라인업"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:106
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:137
 msgid "Dates are managed per occurrence"
 msgstr "날짜는 회차별로 관리됩니다"
 
@@ -6546,7 +6598,7 @@ msgstr "12월"
 msgid "Decision by {0}"
 msgstr "{0}까지 결정"
 
-#: src/components/routes/event/Ferries/index.tsx:172
+#: src/components/routes/event/Ferries/index.tsx:178
 msgid "Decision deadline"
 msgstr "결정 기한"
 
@@ -6582,6 +6634,10 @@ msgstr "기본 참가자 정보 수집"
 msgid "Default capacity per date"
 msgstr "날짜별 기본 정원"
 
+#: src/components/routes/event/Ferries/index.tsx:292
+msgid "Default change cutoff in hours"
+msgstr "기본 변경 마감 시간(시간)"
+
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:136
 msgid "Default check-in list"
 msgstr "기본 체크인 목록"
@@ -6590,7 +6646,7 @@ msgstr "기본 체크인 목록"
 msgid "Default Fee Handling"
 msgstr "기본 수수료 처리"
 
-#: src/components/routes/event/Ferries/index.tsx:267
+#: src/components/routes/event/Ferries/index.tsx:279
 msgid "Default refund request window in hours"
 msgstr "기본 환불 요청 기간(시간)"
 
@@ -6757,7 +6813,7 @@ msgstr "주최자 삭제"
 msgid "Delete Permanently"
 msgstr "영구 삭제"
 
-#: src/components/routes/event/Ferries/index.tsx:295
+#: src/components/routes/event/Ferries/index.tsx:320
 msgid "Delete pier"
 msgstr "선착장 삭제"
 
@@ -6773,7 +6829,7 @@ msgstr "모든 곳에서 프로필 삭제"
 msgid "Delete rule"
 msgstr "규칙 삭제"
 
-#: src/components/routes/event/Ferries/index.tsx:353
+#: src/components/routes/event/Ferries/index.tsx:378
 msgid "Delete sailing"
 msgstr "운항 삭제"
 
@@ -6801,7 +6857,7 @@ msgstr "이 이벤트를 삭제하고 계정 {accountLabel}을(를) 즉시 삭�
 msgid "Delete this event? It will be marked as spam and removed."
 msgstr "이 이벤트를 삭제하시겠습니까? 스팸으로 표시되고 제거됩니다."
 
-#: src/components/routes/event/Ferries/index.tsx:295
+#: src/components/routes/event/Ferries/index.tsx:320
 msgid "Delete this pier?"
 msgstr "이 선착장을 삭제하시겠습니까?"
 
@@ -6821,7 +6877,7 @@ msgstr "이 질문을 삭제하시겠습니까? 되돌릴 수 없습니다."
 msgid "Delete this rule?"
 msgstr "이 규칙을 삭제하시겠습니까?"
 
-#: src/components/routes/event/Ferries/index.tsx:353
+#: src/components/routes/event/Ferries/index.tsx:378
 msgid "Delete this sailing?"
 msgstr "이 운항을 삭제하시겠습니까?"
 
@@ -6872,19 +6928,19 @@ msgstr "전달됨"
 #: src/components/common/AttendeeTicket/index.tsx:140
 #: src/components/routes/event/Ferries/BookingsModal.tsx:73
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
-#: src/components/routes/event/Ferries/index.tsx:166
-#: src/components/routes/event/Ferries/index.tsx:319
-#: src/components/routes/event/Ferries/index.tsx:320
+#: src/components/routes/event/Ferries/index.tsx:170
+#: src/components/routes/event/Ferries/index.tsx:344
+#: src/components/routes/event/Ferries/index.tsx:345
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:169
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:171
 msgid "Departing from"
 msgstr "출발지"
 
-#: src/components/routes/event/Ferries/index.tsx:163
+#: src/components/routes/event/Ferries/index.tsx:167
 msgid "Departure pier"
 msgstr "출발 선착장"
 
-#: src/components/routes/event/Ferries/index.tsx:164
+#: src/components/routes/event/Ferries/index.tsx:168
 msgid "Departure time"
 msgstr "출발 시간"
 
@@ -6901,10 +6957,10 @@ msgstr "깊이"
 #: src/components/modals/CreateEventModal/index.tsx:351
 #: src/components/modals/DuplicateEventModal/index.tsx:252
 #: src/components/routes/admin/SpamEvents/index.tsx:317
-#: src/components/routes/event/Ferries/index.tsx:178
+#: src/components/routes/event/Ferries/index.tsx:184
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:206
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:99
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:126
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:107
 msgid "Description"
 msgstr "설명"
@@ -6939,7 +6995,7 @@ msgstr "데스크톱"
 #: src/components/modals/ManageOrderModal/index.tsx:369
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:103
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:417
-#: src/components/routes/product-widget/CollectInformation/index.tsx:662
+#: src/components/routes/product-widget/CollectInformation/index.tsx:669
 #: src/components/routes/product-widget/SelectProducts/index.tsx:578
 msgid "Details"
 msgstr "상세 정보"
@@ -6990,7 +7046,8 @@ msgstr "다른 위치"
 msgid "Different phrase per rule"
 msgstr "규칙마다 다른 문구"
 
-#: src/components/routes/event/Ferries/index.tsx:160
+#: src/components/routes/event/Ferries/index.tsx:164
+#: src/components/routes/my-tickets/index.tsx:112
 msgid "Direction"
 msgstr "방향"
 
@@ -7608,7 +7665,7 @@ msgstr "멤버 편집"
 msgid "Edit Order Details"
 msgstr "주문 정보 수정"
 
-#: src/components/routes/event/Ferries/index.tsx:294
+#: src/components/routes/event/Ferries/index.tsx:319
 msgid "Edit pier"
 msgstr "선착장 수정"
 
@@ -7638,11 +7695,11 @@ msgstr "질문 수정"
 msgid "Edit rule"
 msgstr "규칙 수정"
 
-#: src/components/routes/event/Ferries/index.tsx:352
+#: src/components/routes/event/Ferries/index.tsx:377
 msgid "Edit sailing"
 msgstr "운항 수정"
 
-#: src/components/routes/event/Ferries/index.tsx:129
+#: src/components/routes/event/Ferries/index.tsx:132
 msgid "Edit Sailing"
 msgstr "운항 수정"
 
@@ -7758,11 +7815,11 @@ msgstr "이메일 및 템플릿"
 msgid "Email address"
 msgstr "이메일 주소"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:717
-#: src/components/routes/product-widget/CollectInformation/index.tsx:718
-#: src/components/routes/product-widget/CollectInformation/index.tsx:718
-#: src/components/routes/product-widget/CollectInformation/index.tsx:932
-#: src/components/routes/product-widget/CollectInformation/index.tsx:933
+#: src/components/routes/product-widget/CollectInformation/index.tsx:724
+#: src/components/routes/product-widget/CollectInformation/index.tsx:725
+#: src/components/routes/product-widget/CollectInformation/index.tsx:725
+#: src/components/routes/product-widget/CollectInformation/index.tsx:939
+#: src/components/routes/product-widget/CollectInformation/index.tsx:940
 msgid "Email Address"
 msgstr "이메일 주소"
 
@@ -7771,8 +7828,8 @@ msgstr "이메일 주소"
 msgid "Email address copied to clipboard"
 msgstr "이메일 주소가 클립보드에 복사되었습니다"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:149
-#: src/components/routes/product-widget/CollectInformation/index.tsx:157
+#: src/components/routes/product-widget/CollectInformation/index.tsx:151
+#: src/components/routes/product-widget/CollectInformation/index.tsx:159
 msgid "Email addresses do not match"
 msgstr "이메일 주소가 일치하지 않습니다"
 
@@ -7963,7 +8020,7 @@ msgstr "종료 시간은 자정을 넘길 수 있습니다. 여러 명은 세미
 #: src/components/common/AdminEventsTable/index.tsx:109
 #: src/components/modals/DuplicateEventModal/index.tsx:243
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:453
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:128
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:159
 msgid "End Date"
 msgstr "종료일"
 
@@ -8028,11 +8085,11 @@ msgstr "영어"
 msgid "Enter a capacity value or choose unlimited."
 msgstr "정원 값을 입력하거나 무제한을 선택하세요."
 
-#: src/components/routes/event/Ferries/index.tsx:113
+#: src/components/routes/event/Ferries/index.tsx:115
 msgid "Enter a confirmation deadline"
 msgstr "확정 기한을 입력하세요"
 
-#: src/components/routes/event/Ferries/index.tsx:108
+#: src/components/routes/event/Ferries/index.tsx:110
 msgid "Enter a departure time"
 msgstr "출발 시간을 입력하세요"
 
@@ -8072,7 +8129,7 @@ msgstr "이동할 시간을 입력하세요."
 msgid "Enter a valid hex colour"
 msgstr "올바른 16진수 색상을 입력하세요"
 
-#: src/components/routes/event/Ferries/index.tsx:115
+#: src/components/routes/event/Ferries/index.tsx:118
 msgid "Enter a valid price"
 msgstr "올바른 가격을 입력하세요"
 
@@ -8080,7 +8137,7 @@ msgstr "올바른 가격을 입력하세요"
 msgid "Enter a valid refund amount"
 msgstr "유효한 환불 금액을 입력하세요"
 
-#: src/components/routes/event/Ferries/index.tsx:116
+#: src/components/routes/event/Ferries/index.tsx:119
 msgid "Enter a valid sort order"
 msgstr "올바른 정렬 순서를 입력하세요"
 
@@ -8181,7 +8238,7 @@ msgstr "고유한 제휴 코드 입력"
 
 #: src/components/common/ContactOrganizerModal/index.tsx:83
 #: src/components/routes/auth/Login/index.tsx:248
-#: src/components/routes/my-tickets/index.tsx:311
+#: src/components/routes/my-tickets/index.tsx:450
 msgid "Enter your email"
 msgstr "이메일 입력"
 
@@ -8275,7 +8332,7 @@ msgstr "필수"
 msgid "Estimated total"
 msgstr "예상 합계"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:139
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:170
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:138
 msgid "EUR"
 msgstr "EUR"
@@ -8347,7 +8404,7 @@ msgid "Event dashboard"
 msgstr "이벤트 대시보드"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:165
-#: src/components/routes/my-tickets/index.tsx:180
+#: src/components/routes/my-tickets/index.tsx:318
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:29
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:368
 msgid "Event Date"
@@ -8375,7 +8432,7 @@ msgid "Event deleted successfully"
 msgstr "이벤트가 성공적으로 삭제되었습니다"
 
 #: src/components/routes/event/Settings/index.tsx:52
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:72
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:99
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:793
 msgid "Event Details"
 msgstr "이벤트 상세 정보"
@@ -9213,25 +9270,25 @@ msgid "Fees Bypassed"
 msgstr "수수료 면제됨"
 
 #: src/components/layouts/Event/index.tsx:163
-#: src/components/routes/event/Ferries/index.tsx:263
+#: src/components/routes/event/Ferries/index.tsx:275
 msgid "Ferries"
 msgstr "페리"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:88
-#: src/components/routes/event/Ferries/index.tsx:341
+#: src/components/routes/event/Ferries/index.tsx:366
 msgid "Ferry bookings"
 msgstr "페리 예약"
 
-#: src/components/routes/event/Ferries/index.tsx:208
+#: src/components/routes/event/Ferries/index.tsx:214
 msgid "Ferry schedule copied"
 msgstr "페리 운항 시간표를 복사했습니다"
 
 #: src/components/common/InlineOrderSummary/index.tsx:140
 #: src/components/common/OrderSummary/index.tsx:58
-#: src/components/forms/StripeCheckoutForm/index.tsx:199
+#: src/components/forms/StripeCheckoutForm/index.tsx:200
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:137
-#: src/components/routes/product-widget/Payment/index.tsx:59
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:79
+#: src/components/routes/product-widget/Payment/index.tsx:65
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:80
 msgid "Ferry selections"
 msgstr "페리 선택"
 
@@ -9257,7 +9314,7 @@ msgstr "좌석 줄이기"
 msgid "File is too large. Maximum size is 5MB."
 msgstr "파일이 너무 큽니다. 최대 크기는 5MB입니다."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:760
+#: src/components/routes/product-widget/CollectInformation/index.tsx:767
 msgid "Fill in your details above first"
 msgstr "먼저 위의 정보를 입력해 주세요"
 
@@ -9363,9 +9420,9 @@ msgstr "첫 인보이스 번호"
 #: src/components/modals/ManageAttendeeModal/index.tsx:226
 #: src/components/modals/ManageOrderModal/index.tsx:330
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:34
-#: src/components/routes/product-widget/CollectInformation/index.tsx:700
-#: src/components/routes/product-widget/CollectInformation/index.tsx:700
-#: src/components/routes/product-widget/CollectInformation/index.tsx:915
+#: src/components/routes/product-widget/CollectInformation/index.tsx:707
+#: src/components/routes/product-widget/CollectInformation/index.tsx:707
+#: src/components/routes/product-widget/CollectInformation/index.tsx:922
 #: src/components/routes/settings/Profile/index.tsx:199
 #: src/components/routes/settings/Profile/index.tsx:200
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:182
@@ -9378,8 +9435,8 @@ msgstr "이름"
 #: src/components/modals/JoinWaitlistModal/index.tsx:180
 #: src/components/routes/auth/AcceptInvitation/index.tsx:226
 #: src/components/routes/auth/Register/index.tsx:139
-#: src/components/routes/product-widget/CollectInformation/index.tsx:699
-#: src/components/routes/product-widget/CollectInformation/index.tsx:914
+#: src/components/routes/product-widget/CollectInformation/index.tsx:706
+#: src/components/routes/product-widget/CollectInformation/index.tsx:921
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:55
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:55
 msgid "First Name"
@@ -9648,6 +9705,7 @@ msgstr "앞쪽 스탠딩"
 msgid "Front right"
 msgstr "앞쪽 오른쪽"
 
+#: src/components/routes/my-tickets/index.tsx:85
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:187
 msgid "Full"
 msgstr "매진"
@@ -9664,7 +9722,7 @@ msgstr "완전한 데이터 소유권"
 msgid "Full event"
 msgstr "전체 이벤트"
 
-#: src/components/routes/my-tickets/index.tsx:66
+#: src/components/routes/my-tickets/index.tsx:204
 msgid "Full ferry sailings"
 msgstr ""
 
@@ -9679,6 +9737,10 @@ msgstr "예정"
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:354
 msgid "Future dates only"
 msgstr "예정된 날짜만"
+
+#: src/components/routes/my-tickets/index.tsx:154
+msgid "Future sailings"
+msgstr "향후 운항편"
 
 #: src/components/layouts/SettingsLayout/index.tsx:65
 #: src/components/routes/settings/Account/index.tsx:70
@@ -9776,16 +9838,18 @@ msgstr "티켓 구매하기"
 msgid "Get your event ready"
 msgstr "이벤트 준비하기"
 
-#: src/components/routes/event/Ferries/index.tsx:161
-#: src/components/routes/event/Ferries/index.tsx:307
-#: src/components/routes/my-tickets/index.tsx:89
+#: src/components/routes/event/Ferries/index.tsx:165
+#: src/components/routes/event/Ferries/index.tsx:332
+#: src/components/routes/my-tickets/index.tsx:114
+#: src/components/routes/my-tickets/index.tsx:227
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
 msgid "Getting back"
 msgstr "돌아오는 편"
 
-#: src/components/routes/event/Ferries/index.tsx:161
-#: src/components/routes/event/Ferries/index.tsx:307
-#: src/components/routes/my-tickets/index.tsx:89
+#: src/components/routes/event/Ferries/index.tsx:165
+#: src/components/routes/event/Ferries/index.tsx:332
+#: src/components/routes/my-tickets/index.tsx:113
+#: src/components/routes/my-tickets/index.tsx:227
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
 msgid "Getting there"
 msgstr "가는 편"
@@ -9845,7 +9909,7 @@ msgstr "프로필로 돌아가기"
 msgid "Go back to the app you were connecting and start again."
 msgstr "연결하던 앱으로 돌아가 다시 시작하세요."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:620
+#: src/components/routes/product-widget/CollectInformation/index.tsx:627
 msgid "Go to Event Page"
 msgstr "이벤트 페이지로 이동"
 
@@ -10047,7 +10111,7 @@ msgstr "hello@awesome-events.com"
 msgid "Help us improve by telling us why you're leaving"
 msgstr "떠나시는 이유를 알려주시면 서비스 개선에 도움이 됩니다"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:738
+#: src/components/routes/product-widget/CollectInformation/index.tsx:745
 msgid "Helpful if your group is taking different ferries."
 msgstr "그룹 구성원이 서로 다른 페리를 이용할 때 유용합니다."
 
@@ -10055,7 +10119,7 @@ msgstr "그룹 구성원이 서로 다른 페리를 이용할 때 유용합니�
 msgid "Helps us understand how the site is used."
 msgstr "사이트 사용 방식을 이해하는 데 도움이 됩니다."
 
-#: src/components/routes/my-tickets/index.tsx:357
+#: src/components/routes/my-tickets/index.tsx:496
 msgid "Here are all the tickets associated with your email address."
 msgstr "회원님의 이메일 주소와 연결된 모든 티켓입니다."
 
@@ -10100,8 +10164,8 @@ msgstr "거래별 Hi.Events 플랫폼 수수료 및 부가가치세 내역"
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:108
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:77
-#: src/components/routes/event/Ferries/index.tsx:181
-#: src/components/routes/event/Ferries/index.tsx:339
+#: src/components/routes/event/Ferries/index.tsx:187
+#: src/components/routes/event/Ferries/index.tsx:364
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:47
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:662
 #: src/components/routes/event/Lineup/LineupPreview.tsx:107
@@ -10431,7 +10495,11 @@ msgstr "헝가리어"
 msgid "I acknowledge my responsibilities as a data controller"
 msgstr "데이터 관리자로서의 책임을 인지하고 동의합니다"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1014
+#: src/components/common/RefundPolicy/index.tsx:19
+msgid "I acknowledge the refund policy"
+msgstr "환불 정책에 동의합니다"
+
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1021
 msgid "I agree"
 msgstr "동의합니다"
 
@@ -10455,7 +10523,11 @@ msgstr "이 메시지가 이 이벤트와 관련된 거래성 메시지임을 �
 msgid "I have saved my recovery codes somewhere safe"
 msgstr "복구 코드를 안전한 곳에 저장했습니다"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1035
+#: src/components/routes/my-tickets/index.tsx:151
+msgid "I understand"
+msgstr "이해했습니다"
+
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1042
 msgid "I will"
 msgstr "공유하겠습니다"
 
@@ -10658,7 +10730,7 @@ msgstr "온라인 이벤트 접속 정보를 포함하세요. 이 정보는 주�
 msgid "Include processing fee in refund"
 msgstr "환불에 처리 수수료 포함"
 
-#: src/components/routes/event/Ferries/index.tsx:173
+#: src/components/routes/event/Ferries/index.tsx:179
 msgid "Include processing fee in refunds if this sailing is cancelled"
 msgstr "이 운항 취소 시 환불에 처리 수수료 포함"
 
@@ -10671,7 +10743,7 @@ msgid "Include this reference with your payment so the organizer can match it to
 msgstr "주최자가 주문과 대조할 수 있도록 결제 시 이 참조 번호를 포함하세요."
 
 #: src/components/common/AttendeeTicket/index.tsx:156
-#: src/components/routes/event/Ferries/index.tsx:339
+#: src/components/routes/event/Ferries/index.tsx:364
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:188
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
@@ -10896,7 +10968,7 @@ msgstr "결제 안내 위에 표시되므로 각 입금을 주문과 대조할 �
 msgid "Italian"
 msgstr "이탈리아어"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:894
+#: src/components/routes/product-widget/CollectInformation/index.tsx:901
 msgid "Item"
 msgstr "항목"
 
@@ -10965,7 +11037,7 @@ msgstr "어디서든 참여하세요"
 msgid "Join the waitlist for {sailingDate}"
 msgstr ""
 
-#: src/components/routes/my-tickets/index.tsx:134
+#: src/components/routes/my-tickets/index.tsx:272
 msgid "Join waitlist"
 msgstr ""
 
@@ -10982,7 +11054,7 @@ msgstr "{productDisplayName} 대기자 명단 등록"
 msgid "Joined"
 msgstr "등록됨"
 
-#: src/components/routes/my-tickets/index.tsx:129
+#: src/components/routes/my-tickets/index.tsx:267
 msgid "Joined the ferry waitlist"
 msgstr ""
 
@@ -11033,7 +11105,7 @@ msgstr "계속 편집"
 msgid "Keep it short — banners show a single line. {0}/200"
 msgstr "짧게 작성하세요 — 배너는 한 줄만 표시됩니다. {0}/200"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:835
+#: src/components/routes/product-widget/CollectInformation/index.tsx:842
 msgid "Keep me updated on news and events from {0}"
 msgstr "{0}의 소식과 이벤트 업데이트 받기"
 
@@ -11197,11 +11269,11 @@ msgstr "성"
 #: src/components/modals/JoinWaitlistModal/index.tsx:185
 #: src/components/routes/auth/AcceptInvitation/index.tsx:232
 #: src/components/routes/auth/Register/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:706
-#: src/components/routes/product-widget/CollectInformation/index.tsx:707
-#: src/components/routes/product-widget/CollectInformation/index.tsx:707
-#: src/components/routes/product-widget/CollectInformation/index.tsx:921
-#: src/components/routes/product-widget/CollectInformation/index.tsx:922
+#: src/components/routes/product-widget/CollectInformation/index.tsx:713
+#: src/components/routes/product-widget/CollectInformation/index.tsx:714
+#: src/components/routes/product-widget/CollectInformation/index.tsx:714
+#: src/components/routes/product-widget/CollectInformation/index.tsx:928
+#: src/components/routes/product-widget/CollectInformation/index.tsx:929
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:62
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:62
 msgid "Last Name"
@@ -11271,7 +11343,7 @@ msgstr "기본 단어 \"인보이스\"를 사용하려면 비워 두세요"
 msgid "Leave both empty to show everything that's on sale."
 msgstr "둘 다 비워 두면 판매 중인 모든 항목이 표시됩니다."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1075
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1093
 msgid "Leave checkout"
 msgstr "결제 나가기"
 
@@ -11303,11 +11375,11 @@ msgstr "켜 두면 이벤트의 모든 티켓에 적용됩니다. 특정 티켓�
 msgid "Leave on to sell every ticket and product on the event. Turn off to pick specific ones."
 msgstr "이벤트의 모든 티켓과 상품을 판매하려면 켜 두세요. 특정 항목을 선택하려면 끄세요."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:748
+#: src/components/routes/product-widget/CollectInformation/index.tsx:755
 msgid "Leave unchecked to send all tickets to your email above."
 msgstr "모든 티켓을 위에 입력한 이메일로 받으려면 선택하지 마세요."
 
-#: src/components/routes/my-tickets/index.tsx:111
+#: src/components/routes/my-tickets/index.tsx:249
 msgid "Leave waitlist"
 msgstr ""
 
@@ -11480,7 +11552,7 @@ msgstr "링크 {linkNumber}"
 msgid "Link copied"
 msgstr "링크가 복사되었습니다"
 
-#: src/components/routes/my-tickets/index.tsx:279
+#: src/components/routes/my-tickets/index.tsx:418
 msgid "Link Expired or Invalid"
 msgstr "링크가 만료되었거나 유효하지 않습니다"
 
@@ -11576,6 +11648,10 @@ msgstr "최신 버전 불러오기"
 msgid "Loaded dates"
 msgstr "불러온 날짜"
 
+#: src/components/routes/my-tickets/index.tsx:123
+msgid "Loading ferry sailings..."
+msgstr "페리 운항편을 불러오는 중..."
+
 #: src/components/routes/event/TicketDesigner/TicketPreview.tsx:35
 msgid "Loading preview..."
 msgstr "미리보기 불러오는 중..."
@@ -11603,9 +11679,9 @@ msgstr "웹훅 불러오는 중"
 #: src/components/routes/event/CommunityRules/index.tsx:125
 #: src/components/routes/event/CommunityRules/index.tsx:176
 #: src/components/routes/event/Ferries/BookingsModal.tsx:104
-#: src/components/routes/event/Ferries/index.tsx:217
-#: src/components/routes/event/Ferries/index.tsx:286
-#: src/components/routes/event/Ferries/index.tsx:310
+#: src/components/routes/event/Ferries/index.tsx:223
+#: src/components/routes/event/Ferries/index.tsx:311
+#: src/components/routes/event/Ferries/index.tsx:335
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:29
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:89
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:94
@@ -11630,7 +11706,7 @@ msgstr "{service}에서 콘텐츠를 불러옵니다"
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:474
 #: src/components/routes/event/Settings/index.tsx:64
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:150
-#: src/components/routes/my-tickets/index.tsx:191
+#: src/components/routes/my-tickets/index.tsx:329
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:381
 #: src/components/widget/WidgetSections/index.tsx:109
 #: src/utilites/homepageSections.ts:27
@@ -11661,6 +11737,14 @@ msgstr "위치"
 #: src/components/routes/organizer/Locations/index.tsx:31
 msgid "Locations"
 msgstr "위치"
+
+#: src/components/routes/event/Ferries/index.tsx:175
+msgid "Lock manifest for buyer changes"
+msgstr "구매자의 변경에 대해 승객 명부 잠금"
+
+#: src/components/routes/my-tickets/index.tsx:86
+msgid "Locked or change deadline passed"
+msgstr "잠겼거나 변경 기한이 지남"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:134
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:172
@@ -11810,7 +11894,7 @@ msgid "Manage people, stages and times on the"
 msgstr "인물, 무대, 시간 관리는 다음에서:"
 
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:107
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:115
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:146
 msgid "Manage schedule"
 msgstr "일정 관리"
 
@@ -11833,6 +11917,10 @@ msgstr "티켓 관리"
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:72
 msgid "Manage your event's waitlist, view stats, and offer tickets to attendees."
 msgstr "이벤트의 대기자 명단을 관리하고, 통계를 확인하고, 참가자에게 티켓을 제안하세요."
+
+#: src/components/routes/event/Ferries/index.tsx:364
+msgid "Manifest locked"
+msgstr "승객 명부 잠김"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:108
 msgid "Manual offer"
@@ -12051,11 +12139,11 @@ msgstr "메자닌 스탠딩"
 msgid "Min {min} per order"
 msgstr "주문당 최소 {min}개"
 
-#: src/components/routes/event/Ferries/index.tsx:170
+#: src/components/routes/event/Ferries/index.tsx:176
 msgid "Minimum paid passengers"
 msgstr "최소 유료 승객 수"
 
-#: src/components/routes/event/Ferries/index.tsx:112
+#: src/components/routes/event/Ferries/index.tsx:114
 msgid "Minimum passengers must be between 1 and capacity"
 msgstr "최소 승객 수는 1명 이상 정원 이하여야 합니다"
 
@@ -12251,11 +12339,11 @@ msgstr "왼쪽으로 이동"
 msgid "Move photo {position} of {total}"
 msgstr "사진 {total}장 중 {position}번째 이동"
 
-#: src/components/routes/event/Ferries/index.tsx:293
+#: src/components/routes/event/Ferries/index.tsx:318
 msgid "Move pier down"
 msgstr "선착장 아래로 이동"
 
-#: src/components/routes/event/Ferries/index.tsx:292
+#: src/components/routes/event/Ferries/index.tsx:317
 msgid "Move pier up"
 msgstr "선착장 위로 이동"
 
@@ -12269,6 +12357,10 @@ msgstr "구역으로 이동"
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:140
 msgid "Move up"
 msgstr "위로 이동"
+
+#: src/components/routes/my-tickets/index.tsx:150
+msgid "Moving these guests will close their whole-group waitlist entries for everyone and release any active offers."
+msgstr "이 참석자들을 변경하면 전체 그룹의 대기 명단 등록이 종료되고 활성 제안이 모두 해제됩니다."
 
 #: src/components/forms/QuestionForm/questionTypes.ts:28
 msgid "Multi-select dropdown"
@@ -12312,7 +12404,7 @@ msgstr "내 키"
 msgid "My Profile"
 msgstr "내 프로필"
 
-#: src/components/routes/my-tickets/index.tsx:355
+#: src/components/routes/my-tickets/index.tsx:494
 msgid "My Tickets"
 msgstr "내 티켓"
 
@@ -12332,7 +12424,7 @@ msgstr "내 티켓"
 #: src/components/routes/event/Ferries/index.tsx:61
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:279
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:71
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:81
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:108
 #: src/components/routes/organizer/People/index.tsx:119
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:279
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:226
@@ -12513,8 +12605,8 @@ msgid "New widget"
 msgstr "새 위젯"
 
 #: src/components/routes/event/CommunityRules/index.tsx:129
-#: src/components/routes/event/Ferries/index.tsx:221
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1030
+#: src/components/routes/event/Ferries/index.tsx:227
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1037
 #: src/ee/seating/components/SeatPicker/index.tsx:124
 msgid "Next"
 msgstr "다음"
@@ -12547,16 +12639,16 @@ msgstr "다음으로 티켓을 추가하고 이벤트 페이지를 설정합니�
 msgid "Next: {nextFormatted}"
 msgstr "다음: {nextFormatted}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:144
+#: src/components/routes/product-widget/Payment/index.tsx:152
 msgid "Next: how to pay"
 msgstr "다음: 결제 방법"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:664
+#: src/components/routes/product-widget/CollectInformation/index.tsx:671
 msgid "Next: payment"
 msgstr "다음: 결제"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:665
-#: src/components/routes/product-widget/Payment/index.tsx:144
+#: src/components/routes/product-widget/CollectInformation/index.tsx:672
+#: src/components/routes/product-widget/Payment/index.tsx:152
 msgid "Next: review your order"
 msgstr "다음: 주문 확인"
 
@@ -12773,6 +12865,10 @@ msgstr "삭제 요청이 없습니다"
 msgid "No Discount"
 msgstr "할인 없음"
 
+#: src/components/routes/my-tickets/index.tsx:132
+msgid "No eligible sailings are available."
+msgstr "이용 가능한 적격 운항편이 없습니다."
+
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:105
 msgid "No email"
 msgstr "이메일 없음"
@@ -12849,6 +12945,10 @@ msgstr "재무 정보 없음"
 #: src/components/routes/admin/SpamEvents/index.tsx:157
 msgid "No flagged events awaiting review"
 msgstr "검토 대기 중인 신고된 이벤트가 없습니다"
+
+#: src/components/routes/my-tickets/index.tsx:156
+msgid "No future sailings are available for this direction."
+msgstr "이 방향에 향후 운항편이 없습니다."
 
 #: src/components/common/BrandingUpsell/IncludedFeatures.tsx:9
 msgid "No Hi.Events branding on your event pages, organizer pages, checkout or embedded widgets"
@@ -12980,7 +13080,7 @@ msgstr "결제된 주문 없음"
 msgid "No past events"
 msgstr "지난 이벤트가 없습니다"
 
-#: src/components/routes/product-widget/Payment/index.tsx:132
+#: src/components/routes/product-widget/Payment/index.tsx:140
 msgid "No payment methods are currently available. Please contact the event organizer for assistance."
 msgstr "현재 이용 가능한 결제 수단이 없습니다. 도움이 필요하시면 이벤트 주최자에게 문의해 주세요."
 
@@ -12998,7 +13098,7 @@ msgstr "결제가 기록되지 않습니다. 티켓이 무료로 발급되며 �
 msgid "No photo"
 msgstr "사진 없음"
 
-#: src/components/routes/event/Ferries/index.tsx:287
+#: src/components/routes/event/Ferries/index.tsx:312
 msgid "No piers yet."
 msgstr "아직 선착장이 없습니다."
 
@@ -13089,7 +13189,7 @@ msgstr "결과가 없습니다"
 msgid "No rules yet."
 msgstr "아직 규칙이 없습니다."
 
-#: src/components/routes/event/Ferries/index.tsx:311
+#: src/components/routes/event/Ferries/index.tsx:336
 msgid "No sailings yet."
 msgstr "아직 운항이 없습니다."
 
@@ -13141,7 +13241,7 @@ msgstr "추천 항목 없음"
 msgid "No taxes or fees yet"
 msgstr "아직 세금 또는 수수료가 없습니다"
 
-#: src/components/routes/my-tickets/index.tsx:339
+#: src/components/routes/my-tickets/index.tsx:478
 msgid "No Tickets Found"
 msgstr "티켓을 찾을 수 없습니다"
 
@@ -13306,6 +13406,10 @@ msgstr "대상 아님"
 msgid "Not enough free seats for {0}"
 msgstr "{0}에 대한 빈 좌석이 부족합니다"
 
+#: src/components/routes/my-tickets/index.tsx:87
+msgid "Not enough seats for the selected attendees"
+msgstr "선택한 참가자를 위한 좌석이 부족합니다"
+
 #: src/ee/licensing/licenceNotice.ts:72
 msgid "Not in licence"
 msgstr "라이선스 미포함"
@@ -13452,11 +13556,11 @@ msgstr "알림 설정"
 msgid "Notify attendees and stop sales"
 msgstr "참가자에게 알리고 판매 중지"
 
-#: src/components/routes/event/Ferries/index.tsx:182
+#: src/components/routes/event/Ferries/index.tsx:188
 msgid "Notify booked guests"
 msgstr "예약한 게스트에게 알림"
 
-#: src/components/routes/my-tickets/index.tsx:103
+#: src/components/routes/my-tickets/index.tsx:241
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:227
 msgid "Notify me if any single seat becomes available"
 msgstr ""
@@ -13603,7 +13707,7 @@ msgstr "오프라인"
 msgid "Offline only"
 msgstr "오프라인만"
 
-#: src/components/routes/product-widget/Payment/index.tsx:107
+#: src/components/routes/product-widget/Payment/index.tsx:115
 msgid "Offline payment failed. Please try again or contact the event organizer."
 msgstr "무통장 결제에 실패했습니다. 다시 시도하시거나 이벤트 주최자에게 문의해 주세요."
 
@@ -13750,7 +13854,7 @@ msgstr "진행 중"
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:32
 #: src/components/routes/event/OccurrencesTab/index.tsx:341
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:482
-#: src/components/routes/my-tickets/index.tsx:157
+#: src/components/routes/my-tickets/index.tsx:295
 #: src/components/routes/product-widget/OccurrenceSelector/index.tsx:393
 #: src/ee/box-office/components/layouts/BoxOffice/ReaderPicker.tsx:16
 #: src/ee/box-office/components/routes/organizer/Payments/TerminalReaders/index.tsx:37
@@ -13835,7 +13939,7 @@ msgstr "이 컴퓨터의 앱(예: Claude Code 또는 Cursor)에서 방금 연결
 msgid "Only members who can manage payments can change these instructions."
 msgstr "결제를 관리할 수 있는 구성원만 이 안내를 변경할 수 있습니다."
 
-#: src/components/routes/my-tickets/index.tsx:104
+#: src/components/routes/my-tickets/index.tsx:242
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:228
 msgid "Only notify me when enough seats are available for the whole group"
 msgstr ""
@@ -14084,7 +14188,7 @@ msgstr "주문"
 #: src/components/modals/ManageAttendeeModal/index.tsx:159
 #: src/components/routes/event/Ferries/BookingsModal.tsx:111
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:36
-#: src/components/routes/my-tickets/index.tsx:171
+#: src/components/routes/my-tickets/index.tsx:309
 msgid "Order"
 msgstr "주문"
 
@@ -14113,7 +14217,7 @@ msgid "Order answers"
 msgstr "주문 답변"
 
 #: src/components/modals/CancelOrderModal/index.tsx:47
-#: src/components/routes/product-widget/CollectInformation/index.tsx:600
+#: src/components/routes/product-widget/CollectInformation/index.tsx:607
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:422
 msgid "Order cancelled"
 msgstr "주문이 취소되었습니다"
@@ -14123,7 +14227,7 @@ msgid "Order Cancelled"
 msgstr "주문 취소됨"
 
 #: src/components/layouts/Checkout/index.tsx:376
-#: src/components/routes/product-widget/CollectInformation/index.tsx:590
+#: src/components/routes/product-widget/CollectInformation/index.tsx:597
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:432
 msgid "Order complete"
 msgstr "주문 완료"
@@ -14183,7 +14287,7 @@ msgstr "주문이 결제 완료로 표시되었습니다"
 msgid "Order Marked as Paid"
 msgstr "결제 완료로 표시된 주문"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:615
+#: src/components/routes/product-widget/CollectInformation/index.tsx:622
 msgid "Order not found"
 msgstr "주문을 찾을 수 없습니다"
 
@@ -14264,7 +14368,7 @@ msgstr "주문 수정됨"
 msgid "Order updated successfully"
 msgstr "주문이 성공적으로 수정되었습니다"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:570
+#: src/components/routes/product-widget/CollectInformation/index.tsx:577
 msgid "Order was cancelled"
 msgstr "주문이 취소되었습니다"
 
@@ -14463,11 +14567,11 @@ msgstr "아웃도어"
 msgid "Outgoing Messages"
 msgstr "발신 메시지"
 
-#: src/components/routes/event/Ferries/index.tsx:333
+#: src/components/routes/event/Ferries/index.tsx:358
 msgid "Overbooked"
 msgstr "초과 예약"
 
-#: src/components/routes/event/Ferries/index.tsx:177
+#: src/components/routes/event/Ferries/index.tsx:183
 msgid "Overbooked by {over} seat(s): {committedSeats} booked or waitlist-held, only {bookable} bookable."
 msgstr ""
 
@@ -14521,7 +14625,7 @@ msgstr "페이지 주소"
 msgid "Page layout"
 msgstr "페이지 레이아웃"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:168
+#: src/components/forms/StripeCheckoutForm/index.tsx:169
 msgid "Page no longer available"
 msgstr "더 이상 이용할 수 없는 페이지입니다"
 
@@ -14727,7 +14831,7 @@ msgstr "patrick@acme.com"
 msgid "Paused"
 msgstr "일시중지됨"
 
-#: src/components/routes/product-widget/Payment/index.tsx:213
+#: src/components/routes/product-widget/Payment/index.tsx:231
 msgid "Pay"
 msgstr "결제"
 
@@ -14739,7 +14843,7 @@ msgstr "결제 기한"
 msgid "Pay by {0}"
 msgstr "결제 기한 {0}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:143
+#: src/components/routes/product-widget/Payment/index.tsx:151
 msgid "Pay for this order"
 msgstr "이 주문 결제하기"
 
@@ -14772,7 +14876,7 @@ msgstr "페이로드"
 msgid "PayMe"
 msgstr "PayMe"
 
-#: src/components/routes/product-widget/Payment/index.tsx:181
+#: src/components/routes/product-widget/Payment/index.tsx:189
 msgid "PayMe / FPS / Bank transfer"
 msgstr "PayMe / FPS / 은행 송금"
 
@@ -14798,7 +14902,7 @@ msgstr "PayMe QR 이미지 URL"
 
 #: src/components/common/OrdersTable/index.tsx:314
 #: src/components/common/ProgressStepper/index.tsx:19
-#: src/components/routes/product-widget/Payment/index.tsx:144
+#: src/components/routes/product-widget/Payment/index.tsx:152
 msgid "Payment"
 msgstr "결제"
 
@@ -14866,7 +14970,7 @@ msgstr "결제 링크가 생성되었습니다"
 
 #: src/components/modals/ManageOrderModal/index.tsx:377
 #: src/components/routes/product-widget/OrderSummaryAndProducts/SubmitPaymentProof/index.tsx:65
-#: src/components/routes/product-widget/Payment/index.tsx:162
+#: src/components/routes/product-widget/Payment/index.tsx:170
 msgid "Payment method"
 msgstr "결제 수단"
 
@@ -14918,7 +15022,7 @@ msgstr "주최자 검토용 결제 증빙 제출됨"
 msgid "Payment provider"
 msgstr "결제 제공업체"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:156
+#: src/components/forms/StripeCheckoutForm/index.tsx:157
 msgid "Payment received"
 msgstr "결제 완료"
 
@@ -14952,7 +15056,7 @@ msgstr "결제 요청: {0}"
 msgid "Payment Status"
 msgstr "결제 상태"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:122
+#: src/components/forms/StripeCheckoutForm/index.tsx:123
 msgid "Payment succeeded!"
 msgstr "결제가 완료되었습니다!"
 
@@ -14960,7 +15064,7 @@ msgstr "결제가 완료되었습니다!"
 msgid "Payment Terms"
 msgstr "결제 조건"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:58
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:59
 msgid "Payments not available"
 msgstr "결제를 이용할 수 없습니다"
 
@@ -15228,11 +15332,11 @@ msgstr "선착장을 추가했습니다"
 msgid "Pier updated"
 msgstr "선착장을 수정했습니다"
 
-#: src/components/routes/event/Ferries/index.tsx:280
+#: src/components/routes/event/Ferries/index.tsx:305
 msgid "Piers"
 msgstr "선착장"
 
-#: src/components/routes/event/Ferries/index.tsx:214
+#: src/components/routes/event/Ferries/index.tsx:220
 msgid "Piers and sailings will be added to this event."
 msgstr "선착장과 운항이 이 이벤트에 추가됩니다."
 
@@ -15254,7 +15358,7 @@ msgstr "위젯을 특정 날짜에 고정하거나 방문자가 선택하도록 
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:210
+#: src/components/routes/product-widget/Payment/index.tsx:228
 msgid "Place order"
 msgstr "주문하기"
 
@@ -15396,7 +15500,7 @@ msgstr "{0} 등록 비용 {amount}을(를) 결제해 주세요. 결제 정보와
 msgid "Please provide an image."
 msgstr "이미지를 제공해 주세요."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:76
 msgid "Please restart the checkout process."
 msgstr "결제 절차를 다시 시작해 주세요."
 
@@ -15548,7 +15652,7 @@ msgid "Preview with sample data"
 msgstr "샘플 데이터로 미리보기"
 
 #: src/components/routes/event/CommunityRules/index.tsx:128
-#: src/components/routes/event/Ferries/index.tsx:220
+#: src/components/routes/event/Ferries/index.tsx:226
 msgid "Previous"
 msgstr "이전"
 
@@ -15568,7 +15672,7 @@ msgstr "이전 사진"
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
-#: src/components/routes/event/Ferries/index.tsx:179
+#: src/components/routes/event/Ferries/index.tsx:185
 msgid "Price"
 msgstr "가격"
 
@@ -15639,7 +15743,7 @@ msgid "Print Ticket"
 msgstr "티켓 인쇄"
 
 #: src/components/layouts/Checkout/index.tsx:438
-#: src/components/routes/my-tickets/index.tsx:237
+#: src/components/routes/my-tickets/index.tsx:375
 msgid "Print Tickets"
 msgstr "티켓 인쇄"
 
@@ -15921,7 +16025,7 @@ msgstr "게시하면 이벤트 페이지가 공개되고 등록을 받을 수 �
 #: src/components/common/WaitlistStats/index.tsx:14
 #: src/components/common/WaitlistTable/index.tsx:28
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:118
-#: src/components/routes/my-tickets/index.tsx:212
+#: src/components/routes/my-tickets/index.tsx:350
 msgid "Purchased"
 msgstr "구매됨"
 
@@ -16333,11 +16437,16 @@ msgstr "환불 대기 중"
 msgid "Refund Pending"
 msgstr "환불 대기 중"
 
+#: src/components/common/RefundPolicy/index.tsx:15
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:79
+msgid "Refund policy"
+msgstr "환불 정책"
+
 #: src/components/modals/RefundOrderModal/index.tsx:161
 msgid "Refund recorded successfully."
 msgstr "환불이 기록되었습니다."
 
-#: src/components/routes/event/Ferries/index.tsx:174
+#: src/components/routes/event/Ferries/index.tsx:180
 msgid "Refund request window override in hours"
 msgstr "맞춤 환불 요청 기간(시간)"
 
@@ -16346,11 +16455,11 @@ msgstr "맞춤 환불 요청 기간(시간)"
 msgid "Refund Status"
 msgstr "환불 상태"
 
-#: src/components/routes/event/Ferries/index.tsx:114
+#: src/components/routes/event/Ferries/index.tsx:116
 msgid "Refund window must be between 1 and 720 hours"
 msgstr "환불 요청 기간은 1시간에서 720시간 사이여야 합니다"
 
-#: src/components/routes/event/Ferries/index.tsx:274
+#: src/components/routes/event/Ferries/index.tsx:286
 msgid "Refund window saved"
 msgstr "환불 요청 기간을 저장했습니다"
 
@@ -16692,7 +16801,7 @@ msgstr "보고서를 찾을 수 없습니다"
 msgid "Reports"
 msgstr "보고서"
 
-#: src/components/routes/my-tickets/index.tsx:288
+#: src/components/routes/my-tickets/index.tsx:427
 msgid "Request a new link"
 msgstr "새 링크 요청"
 
@@ -16707,6 +16816,10 @@ msgstr "요청자"
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:381
 msgid "Require Billing Address"
 msgstr "청구지 주소 필수"
+
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:88
+msgid "Require customers to acknowledge the refund policy"
+msgstr "고객의 환불 정책 동의 필수"
 
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:102
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:114
@@ -16737,7 +16850,7 @@ msgstr "2단계 인증 필수로 지정"
 #: src/components/routes/event/CommunityRules/index.tsx:64
 #: src/components/routes/event/CommunityRules/index.tsx:65
 #: src/components/routes/event/CommunityRules/index.tsx:66
-#: src/components/routes/event/Ferries/index.tsx:107
+#: src/components/routes/event/Ferries/index.tsx:109
 #: src/components/routes/event/Questions/QuestionRow.tsx:127
 #: src/ee/sso/components/SingleSignOn/index.tsx:69
 msgid "Required"
@@ -16942,8 +17055,8 @@ msgstr "작업 재시도"
 msgid "Return"
 msgstr "귀환편"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:61
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:79
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:62
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:80
 msgid "Return to Event"
 msgstr "이벤트로 돌아가기"
 
@@ -17009,7 +17122,7 @@ msgstr "자동 검사에서 스팸 가능성이 있는 것으로 표시된 이�
 msgid "Review security settings"
 msgstr "보안 설정 검토"
 
-#: src/components/routes/product-widget/Payment/index.tsx:143
+#: src/components/routes/product-widget/Payment/index.tsx:151
 msgid "Review the order, then choose how to pay"
 msgstr "주문을 확인한 후 결제 방법을 선택하세요"
 
@@ -17133,23 +17246,23 @@ msgstr "실행"
 msgid "Runs events: products, orders, attendees, messages and check-in."
 msgstr "이벤트 운영: 상품, 주문, 참석자, 메시지 및 체크인."
 
-#: src/components/routes/event/Ferries/index.tsx:154
+#: src/components/routes/event/Ferries/index.tsx:158
 msgid "Sailing added"
 msgstr "운항을 추가했습니다"
 
-#: src/components/routes/event/Ferries/index.tsx:349
+#: src/components/routes/event/Ferries/index.tsx:374
 msgid "Sailing cancelled"
 msgstr "운항 취소됨"
 
-#: src/components/routes/event/Ferries/index.tsx:346
+#: src/components/routes/event/Ferries/index.tsx:371
 msgid "Sailing confirmed"
 msgstr "운항 확정됨"
 
-#: src/components/routes/event/Ferries/index.tsx:333
+#: src/components/routes/event/Ferries/index.tsx:358
 msgid "Sailing occupancy"
 msgstr "운항편 탑승 현황"
 
-#: src/components/routes/event/Ferries/index.tsx:154
+#: src/components/routes/event/Ferries/index.tsx:158
 msgid "Sailing updated"
 msgstr "운항을 수정했습니다"
 
@@ -17313,12 +17426,12 @@ msgstr "토요일"
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:215
 #: src/components/routes/event/CommunityRules/index.tsx:94
 #: src/components/routes/event/Ferries/index.tsx:72
-#: src/components/routes/event/Ferries/index.tsx:185
+#: src/components/routes/event/Ferries/index.tsx:191
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:98
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:273
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:313
 #: src/components/routes/event/Settings/Sections/EmailSettings/GeneralEmailSettings.tsx:81
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:153
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:184
 #: src/components/routes/event/Settings/Sections/HomepageAndCheckoutSettings/index.tsx:141
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:193
 #: src/components/routes/event/Settings/Sections/MiscSettings/index.tsx:94
@@ -17349,6 +17462,10 @@ msgstr "월간 대비 {saving}% 절약"
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:524
 msgid "Save / download QR image"
 msgstr "QR 이미지 저장 / 다운로드"
+
+#: src/components/routes/event/Ferries/index.tsx:302
+msgid "Save change cutoff"
+msgstr "변경 마감 시간 저장"
 
 #: src/components/common/SettingsPage/index.tsx:143
 #: src/components/common/WidgetEditor/index.tsx:204
@@ -17391,7 +17508,7 @@ msgstr "코드 저장"
 msgid "Save fee override"
 msgstr "수수료 재정의 저장"
 
-#: src/components/routes/event/Ferries/index.tsx:277
+#: src/components/routes/event/Ferries/index.tsx:289
 msgid "Save refund window"
 msgstr "환불 요청 기간 저장"
 
@@ -17709,7 +17826,7 @@ msgid "Search engine"
 msgstr "검색 엔진"
 
 #: src/components/routes/event/CommunityRules/index.tsx:122
-#: src/components/routes/event/Ferries/index.tsx:216
+#: src/components/routes/event/Ferries/index.tsx:222
 msgid "Search events"
 msgstr "이벤트 검색"
 
@@ -17965,7 +18082,7 @@ msgstr "확인함"
 msgid "Select {0}"
 msgstr "{0} 선택"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:89
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:116
 msgid "Select a category"
 msgstr "카테고리 선택"
 
@@ -17973,7 +18090,7 @@ msgstr "카테고리 선택"
 msgid "Select a date"
 msgstr "날짜 선택"
 
-#: src/components/routes/my-tickets/index.tsx:90
+#: src/components/routes/my-tickets/index.tsx:228
 msgid "Select a full sailing"
 msgstr ""
 
@@ -18003,7 +18120,7 @@ msgid "Select all on {0}"
 msgstr "{0}의 항목 모두 선택"
 
 #: src/components/routes/event/CommunityRules/index.tsx:125
-#: src/components/routes/event/Ferries/index.tsx:217
+#: src/components/routes/event/Ferries/index.tsx:223
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
 msgid "Select an event"
 msgstr "이벤트 선택"
@@ -18023,6 +18140,14 @@ msgstr "사용자를 하나 이상 선택하세요"
 #: src/components/modals/SendMessageModal/index.tsx:396
 msgid "Select attendee group"
 msgstr "참가자 그룹 선택"
+
+#: src/components/routes/my-tickets/index.tsx:122
+msgid "Select attendees"
+msgstr "참가자 선택"
+
+#: src/components/routes/my-tickets/index.tsx:155
+msgid "Select attendees to choose a sailing."
+msgstr "운항편을 선택하려면 참가자를 선택하세요."
 
 #: src/components/layouts/CheckIn/tabs/InlineCameraScanner.tsx:157
 msgid "Select camera"
@@ -18212,7 +18337,7 @@ msgid "Sells every product"
 msgstr "모든 상품 판매"
 
 #: src/components/routes/auth/Login/index.tsx:258
-#: src/components/routes/my-tickets/index.tsx:321
+#: src/components/routes/my-tickets/index.tsx:460
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:152
 msgid "Send"
 msgstr "보내기"
@@ -18290,7 +18415,7 @@ msgstr "재무팀 등 결제할 사람에게 이 링크를 보내세요. 결제 
 msgid "Send this link to whoever is paying, such as your finance team. They'll see the amount due, the payment reference and how to pay. Your tickets aren't shown to them."
 msgstr "재무팀 등 결제할 사람에게 이 링크를 보내세요. 결제 금액, 결제 참조 번호, 결제 방법을 볼 수 있습니다. 회원님의 티켓은 표시되지 않습니다."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:747
+#: src/components/routes/product-widget/CollectInformation/index.tsx:754
 msgid "Send tickets to each guest's own email"
 msgstr "각 게스트의 이메일로 티켓 보내기"
 
@@ -18600,7 +18725,7 @@ msgstr "결제 정보 공유"
 msgid "Shared Capacity Management"
 msgstr "공유 정원 관리"
 
-#: src/components/routes/event/Ferries/index.tsx:223
+#: src/components/routes/event/Ferries/index.tsx:229
 msgid "Shift dates by days"
 msgstr "날짜를 일수만큼 이동"
 
@@ -18779,6 +18904,10 @@ msgstr "판매한 주문에 표시됩니다"
 #: src/components/modals/CreateOrganizerModal/index.tsx:32
 msgid "Shown on your public page, tickets and emails."
 msgstr "공개 페이지, 티켓 및 이메일에 표시됩니다."
+
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:80
+msgid "Shown to customers before they complete their order."
+msgstr "고객이 주문을 완료하기 전에 표시됩니다."
 
 #: src/components/forms/CheckInListForm/index.tsx:146
 msgid "Shown to staff the first time they open the check-in page."
@@ -19212,10 +19341,10 @@ msgstr "\"Zapier\"나 \"웹사이트 동기화\"처럼 어디에서 사용되는
 #: src/components/modals/RefundOrderModal/index.tsx:131
 #: src/components/modals/RefundOrderModal/index.tsx:136
 #: src/components/routes/auth/AcceptInvitation/index.tsx:61
-#: src/components/routes/product-widget/CollectInformation/index.tsx:328
-#: src/components/routes/product-widget/CollectInformation/index.tsx:629
-#: src/components/routes/product-widget/CollectInformation/index.tsx:641
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:74
+#: src/components/routes/product-widget/CollectInformation/index.tsx:333
+#: src/components/routes/product-widget/CollectInformation/index.tsx:636
+#: src/components/routes/product-widget/CollectInformation/index.tsx:648
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
 msgid "Something went wrong"
 msgstr "문제가 발생했습니다"
 
@@ -19232,7 +19361,7 @@ msgstr "문제가 발생했습니다. 다시 시도하시거나 문제가 계속
 msgid "Something went wrong! Please try again"
 msgstr "문제가 발생했습니다! 다시 시도해 주세요"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:131
+#: src/components/forms/StripeCheckoutForm/index.tsx:132
 msgid "Something went wrong."
 msgstr "문제가 발생했습니다."
 
@@ -19241,9 +19370,9 @@ msgid "Something went wrong. Please try again later."
 msgstr "문제가 발생했습니다. 나중에 다시 시도해 주세요."
 
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:30
-#: src/components/forms/StripeCheckoutForm/index.tsx:68
-#: src/components/forms/StripeCheckoutForm/index.tsx:77
-#: src/components/forms/StripeCheckoutForm/index.tsx:80
+#: src/components/forms/StripeCheckoutForm/index.tsx:69
+#: src/components/forms/StripeCheckoutForm/index.tsx:78
+#: src/components/forms/StripeCheckoutForm/index.tsx:81
 #: src/components/layouts/Event/index.tsx:104
 #: src/components/layouts/OrganizerLayout/index.tsx:146
 #: src/components/routes/admin/DeletionRequests/index.tsx:64
@@ -19257,10 +19386,11 @@ msgstr "문제가 발생했습니다. 나중에 다시 시도해 주세요."
 #: src/components/routes/event/CommunityRules/index.tsx:169
 #: src/components/routes/event/CommunityRules/index.tsx:198
 #: src/components/routes/event/Ferries/BookingsModal.tsx:130
-#: src/components/routes/my-tickets/index.tsx:264
+#: src/components/routes/my-tickets/index.tsx:72
+#: src/components/routes/my-tickets/index.tsx:403
 #: src/components/routes/oauth/Connect/index.tsx:65
 #: src/components/routes/oauth/Connect/index.tsx:72
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:76
 #: src/components/routes/product-widget/SelectProducts/index.tsx:383
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:79
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:30
@@ -19291,7 +19421,7 @@ msgstr "문제가 발생했습니다. 다시 시도해 주세요."
 msgid "Sorry, this promo code is not recognized"
 msgstr "죄송합니다. 인식할 수 없는 프로모션 코드입니다"
 
-#: src/components/routes/event/Ferries/index.tsx:180
+#: src/components/routes/event/Ferries/index.tsx:186
 msgid "Sort order"
 msgstr "정렬 순서"
 
@@ -19304,7 +19434,7 @@ msgid "Source"
 msgstr "소스"
 
 #: src/components/routes/event/CommunityRules/index.tsx:125
-#: src/components/routes/event/Ferries/index.tsx:217
+#: src/components/routes/event/Ferries/index.tsx:223
 msgid "Source event"
 msgstr "원본 이벤트"
 
@@ -19403,12 +19533,12 @@ msgstr "스태프가 판매 중 항목의 가격을 변경할 수 있습니다"
 msgid "Staff can't sign in until a PIN is set"
 msgstr "PIN이 설정될 때까지 스태프는 로그인할 수 없습니다"
 
-#: src/components/routes/event/Ferries/index.tsx:169
-#: src/components/routes/event/Ferries/index.tsx:326
+#: src/components/routes/event/Ferries/index.tsx:173
+#: src/components/routes/event/Ferries/index.tsx:351
 msgid "Staff hold"
 msgstr "직원 예약 좌석"
 
-#: src/components/routes/event/Ferries/index.tsx:111
+#: src/components/routes/event/Ferries/index.tsx:113
 msgid "Staff hold must be between 0 and capacity"
 msgstr "직원 예약 좌석은 0 이상 수용 인원 이하여야 합니다"
 
@@ -19531,7 +19661,7 @@ msgstr "시작 날짜"
 #: src/components/common/AdminEventsTable/index.tsx:98
 #: src/components/modals/DuplicateEventModal/index.tsx:238
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:448
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:123
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:154
 msgid "Start Date"
 msgstr "시작일"
 
@@ -19612,8 +19742,8 @@ msgstr "내일 시작"
 #: src/components/common/CheckoutQuestion/index.tsx:208
 #: src/components/common/LocationPicker/index.tsx:254
 #: src/components/modals/LocationEditModal/index.tsx:149
-#: src/components/routes/product-widget/CollectInformation/index.tsx:807
-#: src/components/routes/product-widget/CollectInformation/index.tsx:808
+#: src/components/routes/product-widget/CollectInformation/index.tsx:814
+#: src/components/routes/product-widget/CollectInformation/index.tsx:815
 msgid "State or Region"
 msgstr "주/지역"
 
@@ -19781,7 +19911,7 @@ msgstr "Stripe 미연결"
 msgid "Stripe Payment ID"
 msgstr "Stripe 결제 ID"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:59
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:60
 msgid "Stripe payments are not enabled for this event."
 msgstr "이 이벤트에는 Stripe 결제가 활성화되어 있지 않습니다."
 
@@ -19919,7 +20049,7 @@ msgstr "체크인 목록이 성공적으로 수정되었습니다"
 msgid "Successfully Updated Email Settings"
 msgstr "이메일 설정이 성공적으로 수정되었습니다"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:61
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:68
 msgid "Successfully Updated Event"
 msgstr "이벤트가 성공적으로 수정되었습니다"
 
@@ -20007,7 +20137,7 @@ msgstr "웹훅이 성공적으로 수정되었습니다"
 msgid "Summary"
 msgstr "요약"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:82
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:109
 msgid "Summer Music Festival {0}"
 msgstr "여름 음악 페스티벌 {0}"
 
@@ -20138,6 +20268,7 @@ msgid "Target accounts"
 msgstr "대상 계정"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:134
+#: src/components/routes/my-tickets/index.tsx:157
 msgid "Target sailing"
 msgstr "이동할 운항편"
 
@@ -20215,8 +20346,8 @@ msgid "Taxes and Fees"
 msgstr "세금 및 수수료"
 
 #: src/components/common/AttendeeTicket/index.tsx:151
-#: src/components/routes/event/Ferries/index.tsx:290
-#: src/components/routes/event/Ferries/index.tsx:320
+#: src/components/routes/event/Ferries/index.tsx:315
+#: src/components/routes/event/Ferries/index.tsx:345
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:173
 msgid "TBC"
 msgstr "추후 확정"
@@ -20416,6 +20547,10 @@ msgstr "카드 리더기가 오프라인 상태가 되었습니다. 전원과 Wi
 msgid "The card was declined"
 msgstr "카드가 거절되었습니다"
 
+#: src/components/routes/my-tickets/index.tsx:148
+msgid "The change deadline for your current sailing has passed or it has departed. You can only move to a later sailing with vacant seats; full sailings cannot be boarded."
+msgstr "현재 운항편의 변경 기한이 지났거나 운항편이 출항했습니다. 빈 좌석이 있는 이후 운항편으로만 변경할 수 있으며 만석 운항편에는 탑승할 수 없습니다."
+
 #: src/components/layouts/CheckIn/index.tsx:89
 msgid "The check-in list you are looking for does not exist."
 msgstr "찾고 있는 체크인 목록이 존재하지 않습니다."
@@ -20428,9 +20563,13 @@ msgstr "코드는 10분 후 만료됩니다. 이메일이 보이지 않으면 �
 msgid "The currency in which the fixed fee is defined. It will be converted to the order currency at checkout."
 msgstr "고정 수수료가 정의된 통화입니다. 결제 시 주문 통화로 환산됩니다."
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:140
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:171
 msgid "The currency used for this event's ticket prices."
 msgstr "이 이벤트의 티켓 가격에 사용되는 통화입니다."
+
+#: src/components/routes/my-tickets/index.tsx:130
+msgid "The current sailing's manifest is locked."
+msgstr "현재 운항편의 승객 명부가 잠겨 있습니다."
 
 #: src/ee/box-office/components/layouts/BoxOffice/CardTender.tsx:45
 msgid "The customer cancelled on the reader"
@@ -20522,7 +20661,7 @@ msgstr "{0}의 최대 상품 수는 {1}입니다"
 msgid "The new event keeps this event's repeat schedule. You can change its dates after duplicating."
 msgstr "새 이벤트는 이 이벤트의 반복 일정을 유지합니다. 복제 후 날짜를 변경할 수 있습니다."
 
-#: src/components/routes/product-widget/Payment/index.tsx:185
+#: src/components/routes/product-widget/Payment/index.tsx:193
 msgid "The order starts with the lower available total. Your total may change if you switch between Credit card and PayMe / FPS / Bank transfer."
 msgstr "주문에는 이용 가능한 더 낮은 총액이 먼저 적용됩니다. 신용카드와 PayMe / FPS / 은행 송금 간에 전환하면 총액이 변경될 수 있습니다."
 
@@ -20690,7 +20829,7 @@ msgstr "테스트 로그인이 취소되었습니다."
 msgid "The tickets could not be linked"
 msgstr "티켓을 연결할 수 없습니다"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:149
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:180
 msgid "The timezone used for this event's dates and times."
 msgstr "이 이벤트의 날짜와 시간에 사용되는 시간대입니다."
 
@@ -20739,6 +20878,10 @@ msgstr "구역이 있는 극장"
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:193
 msgid "Theme & Colors"
 msgstr "테마 및 색상"
+
+#: src/components/routes/my-tickets/index.tsx:125
+msgid "There are no ferry bookings for this direction."
+msgstr "이 방향의 페리 예약이 없습니다."
 
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1258
 msgid "There are no products available for this date. Please choose another date."
@@ -20851,7 +20994,7 @@ msgstr "답변이 너무 깁니다. 저장하기 전에 줄여 주세요."
 
 #: src/components/common/CheckoutQuestion/index.tsx:285
 #: src/components/forms/QuestionForm/index.tsx:44
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1068
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1086
 msgid "This answer means you can't register for this event."
 msgstr "이 답변으로는 이 이벤트에 등록할 수 없습니다."
 
@@ -21047,7 +21190,7 @@ msgstr "이 행사는 좌석 배치도의 자체 사본을 유지합니다."
 msgid "This event only"
 msgstr "이 이벤트만"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:107
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:138
 msgid "This event's dates and times are set on the occurrence schedule."
 msgstr "이 이벤트의 날짜와 시간은 회차 일정에서 설정됩니다."
 
@@ -21125,7 +21268,7 @@ msgstr "일반적으로 일시적인 문제입니다. 잠시 후 다시 시도�
 msgid "This licence expires on {0}. Renew before then to avoid interruption."
 msgstr "이 라이선스는 {0}에 만료됩니다. 중단을 피하려면 그 전에 갱신하세요."
 
-#: src/components/routes/my-tickets/index.tsx:281
+#: src/components/routes/my-tickets/index.tsx:420
 msgid "This link is invalid or has expired."
 msgstr "이 링크는 유효하지 않거나 만료되었습니다."
 
@@ -21153,7 +21296,7 @@ msgstr "이 이름은 최종 사용자에게 표시됩니다"
 msgid "This occurrence is at capacity"
 msgstr "이 회차는 정원이 가득 찼습니다"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:157
+#: src/components/forms/StripeCheckoutForm/index.tsx:158
 msgid "This order has already been paid."
 msgstr "이 주문은 이미 결제되었습니다."
 
@@ -21165,7 +21308,7 @@ msgstr "이 주문은 이미 환불되었습니다."
 msgid "This order has been cancelled."
 msgstr "이 주문은 취소되었습니다."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:558
+#: src/components/routes/product-widget/CollectInformation/index.tsx:565
 msgid "This order has expired. Please start again."
 msgstr "이 주문은 만료되었습니다. 다시 시작해 주세요."
 
@@ -21177,15 +21320,15 @@ msgstr "이 주문은 처리 중입니다."
 msgid "This order is complete."
 msgstr "이 주문은 완료되었습니다."
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:169
+#: src/components/forms/StripeCheckoutForm/index.tsx:170
 msgid "This order page is no longer available."
 msgstr "이 주문 페이지는 더 이상 이용할 수 없습니다."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:571
+#: src/components/routes/product-widget/CollectInformation/index.tsx:578
 msgid "This order was abandoned. You can start a new order anytime."
 msgstr "이 주문은 중단되었습니다. 언제든지 새 주문을 시작할 수 있습니다."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:601
+#: src/components/routes/product-widget/CollectInformation/index.tsx:608
 msgid "This order was cancelled. You can start a new order anytime."
 msgstr "이 주문은 취소되었습니다. 언제든지 새 주문을 시작할 수 있습니다."
 
@@ -21345,7 +21488,7 @@ msgstr "목요일"
 msgid "Tick \"Trust this device\" when you sign in to skip the code on that browser for 30 days."
 msgstr "로그인할 때 \"이 기기를 신뢰\"를 선택하면 해당 브라우저에서 30일 동안 코드 입력을 건너뜁니다."
 
-#: src/components/routes/my-tickets/index.tsx:203
+#: src/components/routes/my-tickets/index.tsx:341
 #: src/hooks/useAttendeeActions.tsx:116
 msgid "ticket"
 msgstr "티켓"
@@ -21444,7 +21587,7 @@ msgstr "티켓 유형"
 msgid "Ticketing & Sales"
 msgstr "티케팅 및 판매"
 
-#: src/components/routes/my-tickets/index.tsx:203
+#: src/components/routes/my-tickets/index.tsx:341
 msgid "tickets"
 msgstr "티켓"
 
@@ -21456,7 +21599,7 @@ msgstr "티켓"
 #: src/components/modals/RefundOrderModal/index.tsx:288
 #: src/components/modals/RefundOrderModal/index.tsx:321
 #: src/components/routes/admin/Dashboard/index.tsx:263
-#: src/components/routes/my-tickets/index.tsx:202
+#: src/components/routes/my-tickets/index.tsx:340
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:111
 #: src/utilites/homepageSections.ts:19
 msgid "Tickets"
@@ -21615,7 +21758,7 @@ msgstr "타임테이블"
 #: src/components/modals/CreateOrganizerModal/index.tsx:59
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:177
 #: src/components/routes/auth/AcceptInvitation/index.tsx:243
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:147
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:178
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:146
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:395
 #: src/components/routes/settings/Account/index.tsx:96
@@ -21854,6 +21997,7 @@ msgstr "필터를 조정하여 더 많은 날짜를 확인하세요."
 
 #: src/components/common/OrganizerReportTable/index.tsx:267
 #: src/components/common/ReportTable/index.tsx:248
+#: src/components/routes/my-tickets/index.tsx:167
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1121
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:54
 #: src/components/routes/settings/ApiKeys/index.tsx:189
@@ -21872,7 +22016,7 @@ msgid "Try again"
 msgstr "다시 시도"
 
 #: src/components/routes/auth/Login/index.tsx:239
-#: src/components/routes/my-tickets/index.tsx:302
+#: src/components/routes/my-tickets/index.tsx:441
 msgid "Try another email"
 msgstr "다른 이메일 시도"
 
@@ -22038,8 +22182,8 @@ msgstr "확인하려면 계정 이름을 입력하세요"
 msgid "Type the code your authenticator app shows for {0}."
 msgstr "{0}에 대해 인증 앱에 표시되는 코드를 입력하세요."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1025
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1041
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1032
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1048
 msgid "Type the confirmation phrase: {0}"
 msgstr "확인 문구를 입력하세요: {0}"
 
@@ -22173,6 +22317,10 @@ msgstr "유입 경로 미확인 계정"
 msgid "unavailable"
 msgstr "이용 불가"
 
+#: src/components/routes/my-tickets/index.tsx:89
+msgid "Unavailable for the selected attendees"
+msgstr "선택한 참가자는 이용할 수 없음"
+
 #: src/ee/box-office/components/routes/organizer/Payments/TerminalReaders/index.tsx:41
 msgid "Unavailable, re-register"
 msgstr "사용 불가, 다시 등록하세요"
@@ -22227,7 +22375,7 @@ msgid "Unknown device"
 msgstr "알 수 없는 기기"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
-#: src/components/routes/event/Ferries/index.tsx:320
+#: src/components/routes/event/Ferries/index.tsx:345
 msgid "Unknown pier"
 msgstr "알 수 없는 선착장"
 
@@ -22397,11 +22545,11 @@ msgstr "업데이트"
 msgid "Update capacity"
 msgstr "정원 업데이트"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:74
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:101
 msgid "Update event name and description"
 msgstr "이벤트 이름 및 설명 업데이트"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:75
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:102
 msgid "Update event name, description and dates"
 msgstr "이벤트 이름, 설명, 날짜를 업데이트하세요"
 
@@ -22680,7 +22828,7 @@ msgstr "실제 이벤트에 사용하나요? Enterprise 라이선스를 받아 �
 msgid "Using your key"
 msgstr "키 사용 방법"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:148
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:179
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:147
 msgid "UTC"
 msgstr "UTC"
@@ -23008,12 +23156,12 @@ msgstr "보기 전용"
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:57
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:72
 #: src/components/common/WaitlistTable/index.tsx:63
-#: src/components/routes/my-tickets/index.tsx:228
+#: src/components/routes/my-tickets/index.tsx:366
 msgid "View Order"
 msgstr "주문 보기"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:158
-#: src/components/routes/product-widget/CollectInformation/index.tsx:593
+#: src/components/forms/StripeCheckoutForm/index.tsx:159
+#: src/components/routes/product-widget/CollectInformation/index.tsx:600
 msgid "View Order Details"
 msgstr "주문 상세 정보 보기"
 
@@ -23121,7 +23269,7 @@ msgstr "무효 처리됨"
 msgid "Waiting"
 msgstr "대기 중"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:580
+#: src/components/routes/product-widget/CollectInformation/index.tsx:587
 msgid "Waiting for payment"
 msgstr "결제 대기 중"
 
@@ -23136,7 +23284,7 @@ msgstr "Stripe의 결제 확인을 기다리는 중…"
 #: src/components/forms/ProductForm/index.tsx:466
 #: src/components/layouts/AuthLayout/AuthShell.tsx:16
 #: src/components/layouts/Event/index.tsx:156
-#: src/components/routes/event/Ferries/index.tsx:342
+#: src/components/routes/event/Ferries/index.tsx:367
 #: src/components/routes/event/Settings/index.tsx:100
 #: src/components/routes/event/Settings/Sections/WaitlistSettings/index.tsx:55
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:73
@@ -23149,7 +23297,7 @@ msgstr "대기자 명단"
 msgid "Waitlist Enabled"
 msgstr "대기자 명단 활성화됨"
 
-#: src/components/routes/event/Ferries/index.tsx:327
+#: src/components/routes/event/Ferries/index.tsx:352
 msgid "Waitlist entries"
 msgstr ""
 
@@ -23161,11 +23309,11 @@ msgstr ""
 msgid "Waitlist entry removed"
 msgstr ""
 
-#: src/components/routes/event/Ferries/index.tsx:326
+#: src/components/routes/event/Ferries/index.tsx:351
 msgid "Waitlist hold"
 msgstr ""
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:615
+#: src/components/routes/product-widget/CollectInformation/index.tsx:622
 msgid "Waitlist offer expired"
 msgstr "대기자 명단 제안이 만료되었습니다"
 
@@ -23206,7 +23354,7 @@ msgstr "카테고리를 삭제할 수 없습니다. 다시 시도해 주세요."
 msgid "We couldn't disconnect this Stripe account. Please try again."
 msgstr "이 Stripe 계정의 연결을 해제하지 못했습니다. 다시 시도해 주세요."
 
-#: src/components/routes/my-tickets/index.tsx:341
+#: src/components/routes/my-tickets/index.tsx:480
 msgid "We couldn't find any orders associated with this email address."
 msgstr "이 이메일 주소와 연결된 주문을 찾을 수 없습니다."
 
@@ -23234,7 +23382,7 @@ msgstr "찾고 있는 주문을 찾을 수 없습니다. 링크가 만료되었�
 msgid "We couldn't find the ticket you're looking for. The link may have expired or the ticket details may have changed."
 msgstr "찾고 있는 티켓을 찾을 수 없습니다. 링크가 만료되었거나 티켓 정보가 변경되었을 수 있습니다."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:618
+#: src/components/routes/product-widget/CollectInformation/index.tsx:625
 msgid "We couldn't find this order. It may have been removed."
 msgstr "이 주문을 찾을 수 없습니다. 삭제되었을 수 있습니다."
 
@@ -23300,8 +23448,8 @@ msgstr "로그인할 수 없습니다"
 msgid "We couldn't sign you in with {providerName}"
 msgstr "{providerName}(으)로 로그인할 수 없습니다"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:630
-#: src/components/routes/product-widget/CollectInformation/index.tsx:642
+#: src/components/routes/product-widget/CollectInformation/index.tsx:637
+#: src/components/routes/product-widget/CollectInformation/index.tsx:649
 msgid "We hit a snag loading this page. Please try again."
 msgstr "이 페이지를 불러오는 중 문제가 발생했습니다. 다시 시도해 주세요."
 
@@ -23363,7 +23511,7 @@ msgstr "{productDisplayName}에 자리가 생기면 이메일로 알려드리겠
 msgid "We'll open a message composer with a pre-filled template after saving. You review and send it — nothing is sent automatically."
 msgstr "저장 후 미리 작성된 템플릿이 담긴 메시지 작성기가 열립니다. 검토 후 직접 보내시면 됩니다. 자동으로 발송되는 것은 없습니다."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:692
+#: src/components/routes/product-widget/CollectInformation/index.tsx:699
 msgid "We'll send your tickets to this email"
 msgstr "이 이메일로 티켓을 보내드립니다"
 
@@ -23876,7 +24024,7 @@ msgstr "요가 수업"
 msgid "You"
 msgstr "나"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1032
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1039
 msgid "You agree for yourself, and you are responsible for sharing these rules with everyone in your group."
 msgstr "본인은 동의하며 그룹의 모든 사람에게 이 규칙을 공유할 책임이 있습니다."
 
@@ -24160,7 +24308,7 @@ msgstr "Stripe로 안전하게 결제합니다. 언제든지 해지할 수 있�
 msgid "You'll set the dates and schedule after the event is created."
 msgstr "이벤트를 만든 후 날짜와 일정을 설정합니다."
 
-#: src/components/routes/my-tickets/index.tsx:109
+#: src/components/routes/my-tickets/index.tsx:247
 msgid "You're #{0} on this waitlist."
 msgstr ""
 
@@ -24212,7 +24360,7 @@ msgstr "초대를 받았습니다"
 msgid "You've been invited to join a team. Open the invitation email we sent you to finish joining. If the link has expired, ask the person who invited you to send a new one."
 msgstr "팀에 초대되었습니다. 보내드린 초대 이메일을 열어 참여를 완료하세요. 링크가 만료되었다면 초대한 사람에게 새 초대를 요청하세요."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:675
+#: src/components/routes/product-widget/CollectInformation/index.tsx:682
 msgid "You've been offered a spot!"
 msgstr "자리가 제안되었습니다!"
 
@@ -24308,7 +24456,7 @@ msgstr "현재 복구 코드는 즉시 사용할 수 없게 됩니다. 확인을
 msgid "Your details"
 msgstr "내 정보"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:689
+#: src/components/routes/product-widget/CollectInformation/index.tsx:696
 msgid "Your Details"
 msgstr "회원님의 정보"
 
@@ -24335,6 +24483,10 @@ msgstr "이벤트에 아직 설명이 없습니다."
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:48
 msgid "Your event is live!"
 msgstr "이벤트가 공개되었습니다!"
+
+#: src/components/routes/my-tickets/index.tsx:68
+msgid "Your ferry booking has been updated."
+msgstr "페리 예약이 업데이트되었습니다."
 
 #: src/ee/licensing/components/LicenceModal/index.tsx:165
 msgid "Your Hi.Events Enterprise licence expired on {expiresAt}. Everything stays on until {graceEndsAt}. Renew before then to avoid interruption."
@@ -24472,7 +24624,7 @@ msgstr "비밀번호"
 msgid "Your password was reset. Sign in with your new password."
 msgstr "비밀번호가 재설정되었습니다. 새 비밀번호로 로그인하세요."
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:125
+#: src/components/forms/StripeCheckoutForm/index.tsx:126
 msgid "Your payment is processing."
 msgstr "결제가 처리 중입니다."
 
@@ -24493,11 +24645,11 @@ msgstr "결제 링크가 만료되었습니다"
 msgid "Your payment link is ready"
 msgstr "결제 링크가 준비되었습니다"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:128
+#: src/components/forms/StripeCheckoutForm/index.tsx:129
 msgid "Your payment was not successful, please try again."
 msgstr "결제가 완료되지 않았습니다. 다시 시도해 주세요."
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:194
+#: src/components/forms/StripeCheckoutForm/index.tsx:195
 msgid "Your payment was unsuccessful. Please try again."
 msgstr "결제가 실패했습니다. 다시 시도해 주세요."
 
@@ -24570,7 +24722,7 @@ msgstr "티켓 대상:"
 msgid "Your ticket is still valid — no action is needed unless the new time doesn't work for you. Please reply to this email if you have any questions."
 msgstr "티켓은 여전히 유효합니다. 변경된 시간이 맞지 않는 경우가 아니라면 별도의 조치가 필요하지 않습니다. 문의 사항이 있으시면 이 이메일에 회신해 주세요."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:591
+#: src/components/routes/product-widget/CollectInformation/index.tsx:598
 msgid "Your tickets have been confirmed."
 msgstr "티켓이 확정되었습니다."
 
@@ -24586,7 +24738,7 @@ msgstr "부가가치세 번호가 검증 대기열에 추가되었습니다"
 msgid "Your VAT number will be validated when you save"
 msgstr "저장하면 부가가치세 번호가 검증됩니다"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:617
+#: src/components/routes/product-widget/CollectInformation/index.tsx:624
 msgid "Your waitlist offer has expired and we were unable to complete your order. Please rejoin the waitlist to be notified when more spots become available."
 msgstr "대기자 명단 제안이 만료되어 주문을 완료할 수 없습니다. 자리가 더 생기면 알림을 받으시려면 대기자 명단에 다시 등록해 주세요."
 
@@ -24599,7 +24751,7 @@ msgstr "your-website.com"
 msgid "YouTube"
 msgstr "YouTube"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:815
+#: src/components/routes/product-widget/CollectInformation/index.tsx:822
 msgid "ZIP / Postal Code"
 msgstr "우편번호"
 
@@ -24609,7 +24761,7 @@ msgstr "우편번호"
 msgid "Zip or Postal Code"
 msgstr "우편번호"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:816
+#: src/components/routes/product-widget/CollectInformation/index.tsx:823
 msgid "ZIP or Postal Code"
 msgstr "우편번호"
 
@@ -24622,19 +24774,3 @@ msgstr "확대"
 #: src/ee/seating/components/SeatMapZoomControls/index.tsx:20
 msgid "Zoom out"
 msgstr "축소"
-
-
-msgid "Refund policy"
-msgstr "환불 정책"
-
-msgid "Shown to customers before they complete their order."
-msgstr "고객이 주문을 완료하기 전에 표시됩니다."
-
-msgid "Require customers to acknowledge the refund policy"
-msgstr "고객의 환불 정책 동의 필수"
-
-msgid "Customers must acknowledge the policy before completing their order."
-msgstr "고객은 주문을 완료하기 전에 정책에 동의해야 합니다."
-
-msgid "I acknowledge the refund policy"
-msgstr "환불 정책에 동의합니다"

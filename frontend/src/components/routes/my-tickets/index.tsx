@@ -1,6 +1,6 @@
 import {t} from "@lingui/macro";
 import {NavLink, useParams} from "react-router";
-import {Badge, Button, Group, Radio, Select, SimpleGrid, Stack, Text, TextInput} from "@mantine/core";
+import {Alert, Badge, Button, Checkbox, Group, Radio, Select, SimpleGrid, Stack, Text, TextInput} from "@mantine/core";
 import {
     IconCalendar,
     IconCalendarEvent,
@@ -13,20 +13,23 @@ import {
 } from "@tabler/icons-react";
 import {useForm} from "@mantine/form";
 import {useState} from "react";
-import {useMutation, useQuery} from "@tanstack/react-query";
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {AxiosError} from "axios";
 
-import {useGetOrdersByLookupToken} from "../../../queries/useGetOrdersByLookupToken.ts";
+import {GET_ORDERS_BY_LOOKUP_TOKEN_QUERY_KEY, useGetOrdersByLookupToken} from "../../../queries/useGetOrdersByLookupToken.ts";
 import {useSendTicketLookupEmail} from "../../../mutations/useSendTicketLookupEmail.ts";
 import {CheckoutSailing, FerryDirection, orderClientPublic} from "../../../api/order.client.ts";
 import {dateToBrowserTz, prettyDate} from "../../../utilites/dates.ts";
 import {resolveEventLocation} from "../../../utilites/effectiveLocation.ts";
 import {formatAddress} from "../../../utilites/addressUtilities.ts";
 import {showError, showSuccess} from "../../../utilites/notifications.tsx";
+import {ticketLookupClient} from "../../../api/ticket-lookup.client.ts";
 
 import {Card} from "../../common/Card";
 import {LoadingMask} from "../../common/LoadingMask";
 import {PoweredByFooter} from "../../common/PoweredByFooter";
 import {EventDateRange} from "../../common/EventDateRange";
+import {Modal, ModalFooter} from "../../common/Modal";
 import {CheckoutContent} from "../../layouts/Checkout/CheckoutContent";
 
 import {Event, LocationType, Order} from "../../../types.ts";
@@ -37,6 +40,141 @@ const OrderStatusBadge = () => (
         {t`Completed`}
     </Badge>
 );
+
+const FerryChangeControls = ({order, event, token}: {order: Order; event: Event; token: string}) => {
+    const [opened, setOpened] = useState(false);
+    const [direction, setDirection] = useState<FerryDirection>('OUTBOUND');
+    const [selected, setSelected] = useState<string[]>([]);
+    const [target, setTarget] = useState<string | null>(null);
+    const [acknowledged, setAcknowledged] = useState(false);
+    const queryClient = useQueryClient();
+    const sailings = useQuery({
+        queryKey: ['ferry-changes', token, order.short_id],
+        queryFn: () => ticketLookupClient.ferryChanges(token, order.short_id),
+        enabled: opened,
+        refetchInterval: opened ? 15000 : false,
+        staleTime: 0,
+    });
+    const change = useMutation({
+        mutationFn: () => ticketLookupClient.changeFerry(token, order.short_id, Number(target), selected),
+        onSuccess: data => {
+            setOpened(false);
+            setSelected([]);
+            setTarget(null);
+            setAcknowledged(false);
+            queryClient.setQueryData(['ferry-changes', token, order.short_id], data);
+            queryClient.invalidateQueries({queryKey: [GET_ORDERS_BY_LOOKUP_TOKEN_QUERY_KEY, token]});
+            queryClient.invalidateQueries({queryKey: ['ferry-changes', token, order.short_id]});
+            showSuccess(t`Your ferry booking has been updated.`);
+        },
+        onError: (error: AxiosError<{message?: string; errors?: Record<string, string[]>}>) => {
+            const data = error.response?.data;
+            showError(Object.values(data?.errors ?? {}).flat()[0] ?? data?.message ?? t`Something went wrong. Please try again.`);
+            sailings.refetch();
+        },
+    });
+
+    if (!order.has_ferry_bookings) return null;
+
+    const attendees = sailings.data?.attendees[direction] ?? [];
+    const selectedAttendees = attendees.filter(attendee => selected.includes(attendee.short_id));
+    const missed = selectedAttendees.some(attendee => attendee.missed_current_sailing);
+    const closesWholeGroup = selected.some(id => sailings.data?.whole_group_waitlist_attendee_ids[direction].includes(id));
+    const options = (sailings.data?.sailings[direction] ?? []).map(sailing => {
+        const remainingSeats = sailing.remaining_seats;
+        const status = sailing.online_status === 'FULL' ? t`Full`
+            : sailing.online_status === 'CLOSED' ? t`Locked or change deadline passed`
+                : selected.length > remainingSeats ? t`Not enough seats for the selected attendees`
+                    : selectedAttendees.some(attendee => !attendee.eligible_sailing_ids.includes(sailing.id))
+                        ? t`Unavailable for the selected attendees`
+                        : t`Available`;
+        return {
+            value: String(sailing.id),
+            label: `${prettyDate(sailing.departs_at, event.timezone, true)} · ${sailing.departure_pier.name}`,
+            description: `${status} · ${t`${remainingSeats} vacant seats`}`,
+            disabled: !selected.length || sailing.online_status !== 'AVAILABLE' || remainingSeats < selected.length ||
+                selectedAttendees.some(attendee => !attendee.eligible_sailing_ids.includes(sailing.id)),
+        };
+    });
+    const targetOption = options.find(option => option.value === target);
+    const close = () => {
+        if (change.isPending) return;
+        setOpened(false);
+        setSelected([]);
+        setTarget(null);
+        setAcknowledged(false);
+    };
+
+    return <>
+        <Button mt="md" variant="default" onClick={() => setOpened(true)}>{t`Change ferry sailing`}</Button>
+        <Modal opened={opened} onClose={close} heading={t`Change ferry sailing`} closeOnEscape={!change.isPending} withCloseButton={!change.isPending}>
+            <Stack>
+                <Select label={t`Direction`} value={direction} disabled={change.isPending} data={[
+                    {value: 'OUTBOUND', label: t`Getting there`},
+                    {value: 'RETURN', label: t`Getting back`},
+                ]} onChange={value => {
+                    if (!value) return;
+                    setDirection(value as FerryDirection);
+                    setSelected([]);
+                    setTarget(null);
+                    setAcknowledged(false);
+                }}/>
+                <Text fw={500}>{t`Select attendees`}</Text>
+                {sailings.isLoading && <Text>{t`Loading ferry sailings...`}</Text>}
+                {!sailings.isLoading && !sailings.isError && !attendees.length &&
+                    <Text c="dimmed">{t`There are no ferry bookings for this direction.`}</Text>}
+                {attendees.map(attendee => {
+                    const checked = selected.includes(attendee.short_id);
+                    const current = prettyDate(attendee.current_sailing.departs_at, event.timezone, true);
+                    const reason = attendee.unavailable_reason === 'MANIFEST_LOCKED'
+                        ? t`The current sailing's manifest is locked.`
+                        : attendee.unavailable_reason === 'NO_AVAILABLE_SAILINGS'
+                            ? t`No eligible sailings are available.`
+                            : null;
+                    return <Checkbox key={attendee.short_id}
+                        label={`${attendee.first_name} ${attendee.last_name}`}
+                        description={`${t`Current sailing`}: ${current} · ${attendee.current_sailing.departure_pier.name}${reason ? ` · ${reason}` : ''}`}
+                        checked={checked}
+                        disabled={change.isPending}
+                        onChange={event => {
+                            const checked = event.currentTarget.checked;
+                            setSelected(current => checked
+                                ? [...current, attendee.short_id]
+                                : current.filter(id => id !== attendee.short_id));
+                            setTarget(null);
+                            setAcknowledged(false);
+                        }}/>;
+                })}
+                {missed && <Alert color="orange">{t`The change deadline for your current sailing has passed or it has departed. You can only move to a later sailing with vacant seats; full sailings cannot be boarded.`}</Alert>}
+                {closesWholeGroup && <>
+                    <Alert color="orange">{t`Moving these guests will close their whole-group waitlist entries for everyone and release any active offers.`}</Alert>
+                    <Checkbox label={t`I understand`} checked={acknowledged} disabled={change.isPending} onChange={event => setAcknowledged(event.currentTarget.checked)}/>
+                </>}
+                {!sailings.isLoading && !sailings.isError && <>
+                    <Text fw={500}>{t`Future sailings`}</Text>
+                    {!selected.length && <Text size="sm" c="dimmed">{t`Select attendees to choose a sailing.`}</Text>}
+                    {!options.length && <Text c="dimmed">{t`No future sailings are available for this direction.`}</Text>}
+                    <Radio.Group value={target ?? ''} onChange={setTarget} aria-label={t`Target sailing`}>
+                        <Stack gap="sm">
+                            {options.map(option => <Radio key={option.value} value={option.value}
+                                label={option.label} description={option.description}
+                                disabled={option.disabled || change.isPending}/>)}
+                        </Stack>
+                    </Radio.Group>
+                </>}
+                {sailings.isError && <Group>
+                    <Text c="red">{t`Could not load ferry sailings. Please try again.`}</Text>
+                    <Button variant="default" onClick={() => sailings.refetch()}>{t`Try again`}</Button>
+                </Group>}
+                <ModalFooter>
+                    <Button variant="default" disabled={change.isPending} onClick={close}>{t`Cancel`}</Button>
+                    <Button loading={change.isPending} disabled={sailings.isError || selectedAttendees.length !== selected.length || selectedAttendees.some(attendee => !attendee.can_change) || !selected.length || !targetOption || targetOption.disabled || (closesWholeGroup && !acknowledged)}
+                        onClick={() => change.mutate()}>{t`Change ferry sailing`}</Button>
+                </ModalFooter>
+            </Stack>
+        </Modal>
+    </>;
+};
 
 const WaitlistOrderControls = ({order, event}: {order: Order; event: Event}) => {
     const [targets, setTargets] = useState<Partial<Record<FerryDirection, number | null>>>({});
@@ -137,7 +275,7 @@ const WaitlistOrderControls = ({order, event}: {order: Order; event: Event}) => 
     </Stack>;
 };
 
-const OrderCard = ({order}: { order: Order }) => {
+const OrderCard = ({order, token}: { order: Order; token: string }) => {
     const event = order.event as Event;
     const occurrenceId = order.attendees?.[0]?.event_occurrence_id
         ?? order.order_items?.[0]?.event_occurrence_id;
@@ -238,6 +376,7 @@ const OrderCard = ({order}: { order: Order }) => {
                     </Button>
                 )}
             </Group>
+            {event && <FerryChangeControls order={order} event={event} token={token}/>}
             {event && <WaitlistOrderControls order={order} event={event}/>}
         </Card>
     );
@@ -359,8 +498,8 @@ export const MyTickets = () => {
                 </div>
 
                 <div className={classes.ordersList}>
-                    {orders.map((order) => (
-                        <OrderCard key={order.short_id} order={order}/>
+                    {token && orders.map((order) => (
+                        <OrderCard key={order.short_id} order={order} token={token}/>
                     ))}
                 </div>
             </div>

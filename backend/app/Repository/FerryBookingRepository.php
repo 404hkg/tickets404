@@ -12,12 +12,12 @@ class FerryBookingRepository
 {
     public function __construct(private readonly FerryWaitlistService $waitlist) {}
 
-    public function notificationRecipients(int $eventId, ?int $bookingId = null, ?int $sailingId = null): Collection
+    public function notificationRecipients(int $eventId, int|array|null $bookingId = null, ?int $sailingId = null): Collection
     {
         return $this->activeBookings($eventId)
             ->join('attendees', 'attendees.id', '=', 'attendee_ferry_bookings.attendee_id')
             ->whereNull('attendees.deleted_at')
-            ->when($bookingId !== null, fn ($query) => $query->where('attendee_ferry_bookings.id', $bookingId))
+            ->when($bookingId !== null, fn ($query) => $query->whereIn('attendee_ferry_bookings.id', (array) $bookingId))
             ->when($sailingId !== null, fn ($query) => $query->where('attendee_ferry_bookings.ferry_sailing_id', $sailingId))
             ->orderBy('attendees.id')
             ->get(['attendees.id', 'attendees.order_id', 'attendees.email', 'attendees.locale', 'orders.email as order_email']);

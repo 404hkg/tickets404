@@ -47,6 +47,20 @@ abstract class EventFerrySailingDomainObjectAbstract extends AbstractDomainObjec
 
     final public const DELETED_AT = 'deleted_at';
 
+    final public const MIN_PASSENGERS = 'min_passengers';
+
+    final public const CONFIRMATION_DEADLINE_AT = 'confirmation_deadline_at';
+
+    final public const CONFIRMATION_STATUS = 'confirmation_status';
+
+    final public const INCLUDE_PROCESSING_FEE_ON_REFUND = 'include_processing_fee_on_refund';
+
+    final public const REFUND_WINDOW_HOURS = 'refund_window_hours';
+
+    final public const CHANGE_CUTOFF_HOURS = 'change_cutoff_hours';
+
+    final public const MANIFEST_LOCKED = 'manifest_locked';
+
     protected int $id;
 
     protected int $event_id;
@@ -81,6 +95,20 @@ abstract class EventFerrySailingDomainObjectAbstract extends AbstractDomainObjec
 
     protected ?string $deleted_at = null;
 
+    protected ?int $min_passengers = null;
+
+    protected ?string $confirmation_deadline_at = null;
+
+    protected string $confirmation_status = 'CONFIRMED';
+
+    protected bool $include_processing_fee_on_refund = true;
+
+    protected ?int $refund_window_hours = null;
+
+    protected ?int $change_cutoff_hours = null;
+
+    protected bool $manifest_locked = false;
+
     public function toArray(): array
     {
         return [
@@ -101,6 +129,13 @@ abstract class EventFerrySailingDomainObjectAbstract extends AbstractDomainObjec
             'created_at' => $this->created_at ?? null,
             'updated_at' => $this->updated_at ?? null,
             'deleted_at' => $this->deleted_at ?? null,
+            'min_passengers' => $this->min_passengers ?? null,
+            'confirmation_deadline_at' => $this->confirmation_deadline_at ?? null,
+            'confirmation_status' => $this->confirmation_status ?? null,
+            'include_processing_fee_on_refund' => $this->include_processing_fee_on_refund ?? null,
+            'refund_window_hours' => $this->refund_window_hours ?? null,
+            'change_cutoff_hours' => $this->change_cutoff_hours ?? null,
+            'manifest_locked' => $this->manifest_locked ?? null,
         ];
     }
 
@@ -306,5 +341,89 @@ abstract class EventFerrySailingDomainObjectAbstract extends AbstractDomainObjec
     public function getDeletedAt(): ?string
     {
         return $this->deleted_at;
+    }
+
+    public function setMinPassengers(?int $min_passengers): self
+    {
+        $this->min_passengers = $min_passengers;
+
+        return $this;
+    }
+
+    public function getMinPassengers(): ?int
+    {
+        return $this->min_passengers;
+    }
+
+    public function setConfirmationDeadlineAt(?string $confirmation_deadline_at): self
+    {
+        $this->confirmation_deadline_at = $confirmation_deadline_at;
+
+        return $this;
+    }
+
+    public function getConfirmationDeadlineAt(): ?string
+    {
+        return $this->confirmation_deadline_at;
+    }
+
+    public function setConfirmationStatus(string $confirmation_status): self
+    {
+        $this->confirmation_status = $confirmation_status;
+
+        return $this;
+    }
+
+    public function getConfirmationStatus(): string
+    {
+        return $this->confirmation_status;
+    }
+
+    public function setIncludeProcessingFeeOnRefund(bool $include_processing_fee_on_refund): self
+    {
+        $this->include_processing_fee_on_refund = $include_processing_fee_on_refund;
+
+        return $this;
+    }
+
+    public function getIncludeProcessingFeeOnRefund(): bool
+    {
+        return $this->include_processing_fee_on_refund;
+    }
+
+    public function setRefundWindowHours(?int $refund_window_hours): self
+    {
+        $this->refund_window_hours = $refund_window_hours;
+
+        return $this;
+    }
+
+    public function getRefundWindowHours(): ?int
+    {
+        return $this->refund_window_hours;
+    }
+
+    public function setChangeCutoffHours(?int $change_cutoff_hours): self
+    {
+        $this->change_cutoff_hours = $change_cutoff_hours;
+
+        return $this;
+    }
+
+    public function getChangeCutoffHours(): ?int
+    {
+        return $this->change_cutoff_hours;
+    }
+
+    public function setManifestLocked(bool $manifest_locked): self
+    {
+        $this->manifest_locked = $manifest_locked;
+
+        return $this;
+    }
+
+    public function getManifestLocked(): bool
+    {
+        return $this->manifest_locked;
     }
 }
