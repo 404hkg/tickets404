@@ -43,7 +43,7 @@ class UpdateTicketDesignTool extends WriteApiTool
             'accent_color' => $schema->string()->description('Hex colour, e.g. #6D28D9.'),
             'footer_text' => $schema->string()->description('Text along the bottom of each ticket, up to 500 characters.'),
             'layout_type' => $schema->string()->enum(self::LAYOUT_TYPES),
-            'date_display_mode' => $schema->string()->enum(array_column(TicketDateDisplayMode::cases(), 'value'))->description('START_DATE_TIME, DATE_RANGE or HIDDEN.'),
+            'date_display_mode' => $schema->string()->enum(array_column(TicketDateDisplayMode::cases(), 'value'))->description('START_DATE_TIME, DATE_ONLY, DATE_RANGE or HIDDEN.'),
             'logo_url' => $schema->string()->description('Logo shown on the ticket.'),
         ];
     }

@@ -5,12 +5,20 @@ import {NumberSelector} from "../../../../../common/NumberSelector";
 import {UseFormReturnType} from "@mantine/form";
 import {t} from "@lingui/macro";
 import {IconClock} from "@tabler/icons-react";
-import {useEffect, useRef, useState} from "react";
+import {useCallback, useEffect, useRef, useState} from "react";
 import {ProductPriceAvailability} from "../../../../../common/ProductPriceAvailability";
 import {formatCurrency, getCurrencySymbol} from "../../../../../../utilites/currency.ts";
 import {FeeBreakdown, FeeBreakdownRow} from "../FeeBreakdown";
 import {getBeforeDiscountDisplayPrice} from "../../priceTotals.ts";
 import {getApplicableFeeNames} from "../../../../../../utilites/productPricing.ts";
+import {SaleEndCountdown} from "../SaleEndCountdown";
+import {
+    getActualSaleEndDeadline,
+    getSaleEnd,
+    isBeforeSaleStart,
+    isSaleStartDateInFuture,
+} from "../saleEndDate";
+import type {SaleEndDateSource} from "../saleEndDate";
 
 const LIMIT_MESSAGE_TIMEOUT_MS = 4000;
 
@@ -51,6 +59,12 @@ export const TieredPricing = ({
                               }: TieredPricingProps) => {
     const [limitMessages, setLimitMessages] = useState<{ [priceIndex: number]: string }>({});
     const limitTimeoutsRef = useRef<{ [priceIndex: number]: ReturnType<typeof setTimeout> }>({});
+    const [hasHydrated, setHasHydrated] = useState(false);
+    const [, setExpiryRevision] = useState(0);
+
+    useEffect(() => {
+        setHasHydrated(true);
+    }, []);
 
     useEffect(() => () => {
         Object.values(limitTimeoutsRef.current).forEach(clearTimeout);
@@ -104,9 +118,47 @@ export const TieredPricing = ({
         return rows;
     };
 
-    const renderQuantityControl = (price: ProductPrice, index: number) => (
+    const isPriceExpired = useCallback((price: ProductPrice) =>
+        !!product.is_after_sale_end_date
+        || !!price.is_after_sale_end_date
+        || (hasHydrated && !!getActualSaleEndDeadline(product, price)?.expired), [hasHydrated, product]);
+
+    useEffect(() => {
+        if (!hasHydrated) {
+            return;
+        }
+
+        const quantities = form.values.products?.[productIndex]?.quantities ?? [];
+        product.prices?.forEach((price, index) => {
+            if (isPriceExpired(price) && Number(quantities[index]?.quantity) > 0) {
+                form.setFieldValue(`products.${productIndex}.quantities.${index}.quantity`, 0);
+            }
+        });
+    }, [form, form.values.products, hasHydrated, isPriceExpired, product.prices, productIndex]);
+
+    const renderQuantityControl = (price: ProductPrice, index: number) => {
+        const expired = isPriceExpired(price);
+        const beforeSaleStart = isBeforeSaleStart(product, price, Date.now(), hasHydrated);
+        const productBeforeSaleStart = product.is_before_sale_start_date
+            || (hasHydrated && isSaleStartDateInFuture(product.sale_start_date));
+        const priceBeforeSaleStart = price.is_before_sale_start_date
+            || (hasHydrated && isSaleStartDateInFuture(price.sale_start_date));
+        const availabilityProduct = expired
+            ? {...product, is_after_sale_end_date: true}
+            : productBeforeSaleStart
+                ? {...product, is_before_sale_start_date: true}
+                : priceBeforeSaleStart
+                    ? {...product, sale_start_date: price.sale_start_date, is_before_sale_start_date: true}
+                : product;
+        const availabilityPrice = expired
+            ? {...price, is_after_sale_end_date: true}
+            : priceBeforeSaleStart
+                ? {...price, is_before_sale_start_date: true}
+                : price;
+
+        return (
         <div className={'hi-product-quantity-selector'}>
-            {(product.is_available && price.is_available) && (
+            {(product.is_available && price.is_available && !expired && !beforeSaleStart) && (
                 <NumberSelector
                     min={product.min_per_order ?? 0}
                     max={getQuantityCap(price)}
@@ -116,17 +168,30 @@ export const TieredPricing = ({
                     onLimitReached={() => flashLimitMessage(price, index)}
                 />
             )}
-            {(!product.is_available || !price.is_available) && (
-                <div className={'hi-product-availability'} data-reason={getAvailabilityReason(product, price)}>
-                    {['upcoming', 'ended'].includes(getAvailabilityReason(product, price)) && (
+            {(!product.is_available || !price.is_available || expired || beforeSaleStart) && (
+                <div className={'hi-product-availability'} data-reason={getAvailabilityReason(availabilityProduct, availabilityPrice)}>
+                    {['upcoming', 'ended'].includes(getAvailabilityReason(availabilityProduct, availabilityPrice)) && (
                         <IconClock size={14} stroke={2}/>
                     )}
-                    <ProductPriceAvailability product={product} price={price} event={event}
+                    <ProductPriceAvailability product={availabilityProduct} price={availabilityPrice} event={event}
                                               eventOccurrenceId={eventOccurrenceId}/>
                 </div>
             )}
         </div>
-    );
+        );
+    };
+
+    const handleSaleEndExpiry = useCallback((source: SaleEndDateSource, index: number) => {
+        setExpiryRevision(revision => revision + 1);
+        if (source === 'product') {
+            product.prices?.forEach((_, priceIndex) => {
+                form.setFieldValue(`products.${productIndex}.quantities.${priceIndex}.quantity`, 0);
+            });
+            return;
+        }
+
+        form.setFieldValue(`products.${productIndex}.quantities.${index}.quantity`, 0);
+    }, [form, product.prices, productIndex]);
 
     const renderRowMessages = (index: number) => (
         <>
@@ -143,13 +208,30 @@ export const TieredPricing = ({
         </>
     );
 
+    const renderSaleEndCountdown = (price: ProductPrice, index: number, mode: 'header' | 'list' = 'list') => {
+        const saleEnd = getSaleEnd(product, price, mode, Date.now(), hasHydrated);
+        const expiry = getActualSaleEndDeadline(product, price, Date.now(), hasHydrated);
+        return saleEnd && expiry
+            ? <SaleEndCountdown
+                key={`${saleEnd.date}-${saleEnd.source}-${expiry.date}-${expiry.source}-${price.id ?? index}-${index}`}
+                saleEndDate={saleEnd.date}
+                expiryDate={expiry.date}
+                expirySource={expiry.source}
+                expired={hasHydrated && (saleEnd.expired || expiry.expired)}
+                timezone={event.timezone}
+                priceIndex={index}
+                onExpiry={handleSaleEndExpiry}
+            />
+            : null;
+    };
+
     if (displayMode === 'header') {
         const price = product.prices?.[0];
         if (!price) {
             return null;
         }
         const feesAndTax = getFeesAndTaxTotal(price);
-        const isPriceAvailable = product.is_available && price.is_available;
+        const isPriceAvailable = product.is_available && price.is_available && !isPriceExpired(price) && !isBeforeSaleStart(product, price, Date.now(), hasHydrated);
         const beforeDiscountPrice = getBeforeDiscountDisplayPrice(price, priceDisplayMode);
 
         return (
@@ -167,6 +249,7 @@ export const TieredPricing = ({
                                 taxAndServiceFeeDisplayType={priceDisplayMode}
                                 feeDisplay={'none'}
                             />
+                            {renderSaleEndCountdown(price, 0, 'header')}
                             {beforeDiscountPrice !== null && (
                                 <div className={'hi-price-strike'}>
                                     <Currency
@@ -204,7 +287,7 @@ export const TieredPricing = ({
         <>
             {product?.prices?.map((price, index) => {
                 const feesAndTax = getFeesAndTaxTotal(price);
-                const isPriceAvailable = product.is_available && price.is_available;
+                const isPriceAvailable = product.is_available && price.is_available && !isPriceExpired(price) && !isBeforeSaleStart(product, price, Date.now(), hasHydrated);
                 const beforeDiscountPrice = getBeforeDiscountDisplayPrice(price, priceDisplayMode);
 
                 return (
@@ -245,6 +328,7 @@ export const TieredPricing = ({
                                             feeDisplay={'none'}
                                         />
                                     )}
+                                    {renderSaleEndCountdown(price, index)}
                                 </div>
                             </div>
                             {renderQuantityControl(price, index)}

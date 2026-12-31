@@ -382,7 +382,11 @@ msgstr "{days, plural, other {# 日}}"
 msgid "{days} days"
 msgstr "{days}日"
 
-#: src/components/common/Countdown/index.tsx:68
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:31
+msgid "{days} days left"
+msgstr "残り日数：{days}日"
+
+#: src/components/common/Countdown/index.tsx:76
 msgid "{days} days, {hours} hours, {minutes} minutes, and {seconds} seconds"
 msgstr "{days}日{hours}時間{minutes}分{seconds}秒"
 
@@ -451,9 +455,13 @@ msgstr "{hours} 時間 {remainder} 分"
 msgid "{hours} hours"
 msgstr "{hours}時間"
 
-#: src/components/common/Countdown/index.tsx:70
+#: src/components/common/Countdown/index.tsx:78
 msgid "{hours} hours, {minutes} minutes, and {seconds} seconds"
 msgstr "{hours}時間{minutes}分{seconds}秒"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:36
+msgid "{hours} hrs left"
+msgstr "残り時間：{hours}時間"
 
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:23
 msgid "{itemCount} items"
@@ -504,7 +512,7 @@ msgstr "1注文あたり{min}～{max}"
 msgid "{minutes} min"
 msgstr "{minutes} 分"
 
-#: src/components/common/Countdown/index.tsx:72
+#: src/components/common/Countdown/index.tsx:80
 msgid "{minutes} minutes and {seconds} seconds"
 msgstr "{minutes}分{seconds}秒"
 
@@ -665,6 +673,10 @@ msgstr "{sold}販売済み · 全日程で残り{left}"
 msgid "{sold} sold · unlimited"
 msgstr "{sold}販売済み · 無制限"
 
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:40
+msgid "{timer} left"
+msgstr "残り{timer}"
+
 #: src/components/modals/DuplicateEventModal/index.tsx:108
 msgid "{title} (Copy)"
 msgstr "{title}（コピー）"
@@ -766,7 +778,7 @@ msgstr "<0>Webhookを使うと、イベント発生時に外部サービスへ�
 msgid "≈ {0} at current rate"
 msgstr "≈ 現在のレートで{0}"
 
-#: src/components/common/Countdown/index.tsx:34
+#: src/components/common/Countdown/index.tsx:42
 msgid "0 minutes and 0 seconds"
 msgstr "0分0秒"
 
@@ -805,6 +817,10 @@ msgstr "開始日の1日後"
 msgid "1 day before event"
 msgstr "イベントの1日前"
 
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:31
+msgid "1 day left"
+msgstr "残り1日"
+
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:28
 msgid "1 hour"
 msgstr "1時間"
@@ -812,6 +828,10 @@ msgstr "1時間"
 #: src/components/modals/SendMessageModal/index.tsx:124
 msgid "1 hour before event"
 msgstr "イベントの1時間前"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:36
+msgid "1 hr left"
+msgstr "残り1時間"
 
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:23
 msgid "1 item"
@@ -1702,7 +1722,7 @@ msgstr "アドオンのみ"
 msgid "Added"
 msgstr "追加済み"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:89
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:103
 msgid "Added at checkout"
 msgstr "チェックアウト時に追加"
 
@@ -2181,7 +2201,7 @@ msgid "Amazing, Event, Keywords..."
 msgstr "素晴らしい、イベント、キーワード..."
 
 #: src/components/common/OrdersTable/index.tsx:287
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:227
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:310
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:69
 msgid "Amount"
 msgstr "金額"
@@ -2756,6 +2776,7 @@ msgstr "到着は出発より前にできません"
 msgid "Arrival pier"
 msgstr "到着桟橋"
 
+#: src/components/common/AttendeeTicket/index.tsx:163
 #: src/components/routes/event/Ferries/index.tsx:170
 msgid "Arrival time"
 msgstr "到着時刻"
@@ -2764,8 +2785,8 @@ msgstr "到着時刻"
 msgid "Arrival times are estimates only and depend on boarding progress and sea conditions."
 msgstr "到着時刻は目安であり、乗船の進み具合や海の状況によって変わります。"
 
-#: src/components/common/AttendeeTicket/index.tsx:140
-#: src/components/common/AttendeeTicket/index.tsx:153
+#: src/components/common/AttendeeTicket/index.tsx:148
+#: src/components/common/AttendeeTicket/index.tsx:161
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
 #: src/components/routes/event/Ferries/index.tsx:171
@@ -3076,7 +3097,7 @@ msgstr "利用可能"
 msgid "Available"
 msgstr "利用可能"
 
-#: src/components/common/AttendeeTicket/index.tsx:191
+#: src/components/common/AttendeeTicket/index.tsx:196
 msgid "Available once payment completes"
 msgstr "支払い完了後に利用可能"
 
@@ -3279,7 +3300,7 @@ msgid "Bar"
 msgstr "バー"
 
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:306
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:95
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:109
 msgid "Base price"
 msgstr "基本価格"
 
@@ -4933,7 +4954,7 @@ msgstr "イベントを説明するキーワードをカンマ区切りで入力
 msgid "Commission"
 msgstr "手数料"
 
-#: src/components/common/AttendeeTicket/index.tsx:172
+#: src/components/common/AttendeeTicket/index.tsx:177
 msgid "Community reminders"
 msgstr "コミュニティへの注意事項"
 
@@ -5438,7 +5459,7 @@ msgstr "コンバージョン"
 msgid "Cookie settings"
 msgstr "Cookie設定"
 
-#: src/components/common/AttendeeTicket/index.tsx:231
+#: src/components/common/AttendeeTicket/index.tsx:236
 #: src/components/common/CopyButton/index.tsx:14
 #: src/components/common/OfflinePaymentDetails/index.tsx:31
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:84
@@ -5582,7 +5603,7 @@ msgstr "キーをコピー"
 msgid "Copy link"
 msgstr "リンクをコピー"
 
-#: src/components/common/AttendeeTicket/index.tsx:231
+#: src/components/common/AttendeeTicket/index.tsx:236
 #: src/components/modals/ShareModal/index.tsx:171
 msgid "Copy Link"
 msgstr "リンクをコピー"
@@ -6450,6 +6471,7 @@ msgid "Dashboard"
 msgstr "ダッシュボード"
 
 #: src/components/common/AdminOrdersTable/index.tsx:94
+#: src/components/common/AttendeeTicket/index.tsx:110
 #: src/components/common/CheckInListTable/index.tsx:107
 #: src/components/common/OrderDetails/index.tsx:44
 #: src/components/common/WaitlistTable/index.tsx:187
@@ -6928,8 +6950,8 @@ msgstr "配信済み"
 msgid "Delivered"
 msgstr "配信済み"
 
-#: src/components/common/AttendeeTicket/index.tsx:138
-#: src/components/common/AttendeeTicket/index.tsx:140
+#: src/components/common/AttendeeTicket/index.tsx:146
+#: src/components/common/AttendeeTicket/index.tsx:148
 #: src/components/routes/event/Ferries/BookingsModal.tsx:73
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/index.tsx:171
@@ -6944,6 +6966,7 @@ msgstr "出発地"
 msgid "Departure pier"
 msgstr "出発桟橋"
 
+#: src/components/common/AttendeeTicket/index.tsx:145
 #: src/components/routes/event/Ferries/index.tsx:169
 msgid "Departure time"
 msgstr "出発時刻"
@@ -7095,7 +7118,7 @@ msgstr "このウィジェットの未保存の変更を破棄しますか？"
 msgid "Discard your unsaved changes?"
 msgstr "保存していない変更を破棄しますか？"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:183
+#: src/components/routes/event/TicketDesigner/index.tsx:184
 msgid "Disclaimers, contact info or a thank-you note, on a single line"
 msgstr "免責事項、連絡先、お礼のメッセージなどを1行で入力"
 
@@ -9268,7 +9291,7 @@ msgstr "手数料を更新しました"
 #: src/components/common/OrdersTable/index.tsx:298
 #: src/components/forms/ProductForm/index.tsx:497
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:54
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:97
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:111
 #: src/components/routes/settings/TaxesAndFees/index.tsx:131
 msgid "Fees"
 msgstr "手数料"
@@ -9551,11 +9574,11 @@ msgstr "フォントファミリー"
 msgid "Food & Drink"
 msgstr "飲食"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:180
+#: src/components/routes/event/TicketDesigner/index.tsx:181
 msgid "Footer"
 msgstr "フッター"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:182
+#: src/components/routes/event/TicketDesigner/index.tsx:183
 msgid "Footer Text"
 msgstr "フッターテキスト"
 
@@ -9616,7 +9639,7 @@ msgstr "FPSプロキシ"
 msgid "FPS proxy type"
 msgstr "FPSプロキシタイプ"
 
-#: src/components/common/AttendeeTicket/index.tsx:166
+#: src/components/common/AttendeeTicket/index.tsx:171
 #: src/components/common/Currency/index.tsx:89
 #: src/components/common/Currency/index.tsx:128
 #: src/components/common/OrderSummary/index.tsx:71
@@ -9624,8 +9647,8 @@ msgstr "FPSプロキシタイプ"
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:160
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:170
 #: src/components/forms/ProductForm/index.tsx:296
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:166
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:243
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:248
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:326
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:37
 #: src/ee/box-office/components/layouts/BoxOffice/ProductTile.tsx:54
 #: src/ee/box-office/utilites/boxOfficeTender.ts:15
@@ -10308,7 +10331,7 @@ msgstr "セクションを非表示"
 msgid "Hide sold out dates and times"
 msgstr "完売した日付と時間を非表示にする"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:174
+#: src/components/routes/event/TicketDesigner/index.tsx:175
 msgid "Hide the date"
 msgstr "日付を非表示にする"
 
@@ -10750,7 +10773,7 @@ msgstr "税金と手数料を価格に含める"
 msgid "Include this reference with your payment so the organizer can match it to your order."
 msgstr "主催者が注文と照合できるよう、お支払いの際にこの参照番号を記載してください。"
 
-#: src/components/common/AttendeeTicket/index.tsx:156
+#: src/components/common/AttendeeTicket/index.tsx:165
 #: src/components/routes/event/Ferries/index.tsx:365
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:190
 #: src/components/routes/settings/Billing/index.tsx:143
@@ -11704,8 +11727,8 @@ msgstr "読み込み中…"
 msgid "Loads content from {service}"
 msgstr "{service} からコンテンツを読み込みます"
 
-#: src/components/common/AttendeeTicket/index.tsx:120
-#: src/components/common/AttendeeTicket/index.tsx:127
+#: src/components/common/AttendeeTicket/index.tsx:122
+#: src/components/common/AttendeeTicket/index.tsx:129
 #: src/components/common/LocationPicker/index.tsx:173
 #: src/components/common/LocationPicker/index.tsx:221
 #: src/components/common/LocationPicker/index.tsx:294
@@ -11996,7 +12019,7 @@ msgstr "最大メッセージ数 / 24時間"
 msgid "Max Recipients / Message"
 msgstr "メッセージあたりの最大受信者数"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:76
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:90
 msgid "Maximum {cap} per order"
 msgstr "1注文あたり最大{cap}"
 
@@ -13884,7 +13907,7 @@ msgstr "オンライン＆対面"
 msgid "Online & in-person — see schedule"
 msgstr "オンライン＆対面 — スケジュールを参照"
 
-#: src/components/common/AttendeeTicket/index.tsx:127
+#: src/components/common/AttendeeTicket/index.tsx:129
 #: src/components/modals/ManageOccurrenceModal/index.tsx:151
 #: src/components/widget/WidgetSections/index.tsx:59
 msgid "Online event"
@@ -13903,7 +13926,7 @@ msgstr "オンラインイベントの詳細"
 msgid "Online ticket sales for events with reserved seating keep working."
 msgstr "指定席のあるイベントのオンラインチケット販売は、引き続き利用できます。"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:76
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:90
 msgid "Only {cap} available"
 msgstr "残り{cap}のみ"
 
@@ -13975,6 +13998,10 @@ msgstr "これらのステータスの注文にのみ送信"
 #: src/components/routes/event/TicketDesigner/index.tsx:172
 msgid "Only show start date and time"
 msgstr "開始日時のみ表示"
+
+#: src/components/routes/event/TicketDesigner/index.tsx:173
+msgid "Only show the date"
+msgstr "日付のみ表示"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:486
 msgid "Only shown as an add-on to the products it's attached to"
@@ -14559,9 +14586,9 @@ msgstr "その他のリスト（チケットは含まれません）"
 msgid "Other OIDC provider"
 msgstr "その他のOIDCプロバイダー"
 
-#: src/components/common/AttendeeTicket/index.tsx:155
-msgid "Outbound"
-msgstr "往路"
+#: src/components/common/AttendeeTicket/index.tsx:143
+msgid "Outbound ferry"
+msgstr "往路フェリー"
 
 #: src/components/routes/admin/DeletionRequests/index.tsx:121
 msgid "Outcome"
@@ -14859,7 +14886,7 @@ msgstr "この注文を支払う"
 msgid "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
 msgstr "以下の手順に従って支払ってください。{registrantName}さんには注文の詳細がメールで送信されており、支払いが届き次第、主催者が注文を確定します。"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:226
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:309
 msgid "Pay what you want"
 msgstr "任意の金額で支払い"
 
@@ -15676,7 +15703,7 @@ msgstr "前月"
 msgid "Previous photo"
 msgstr "前の写真"
 
-#: src/components/common/AttendeeTicket/index.tsx:165
+#: src/components/common/AttendeeTicket/index.tsx:170
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
@@ -15755,7 +15782,7 @@ msgstr "チケットを印刷"
 msgid "Print Tickets"
 msgstr "チケットを印刷"
 
-#: src/components/common/AttendeeTicket/index.tsx:220
+#: src/components/common/AttendeeTicket/index.tsx:225
 msgid "Print to PDF"
 msgstr "PDFに印刷"
 
@@ -17059,9 +17086,9 @@ msgstr "すべて再試行"
 msgid "Retry Job"
 msgstr "ジョブを再試行"
 
-#: src/components/common/AttendeeTicket/index.tsx:155
-msgid "Return"
-msgstr "復路"
+#: src/components/common/AttendeeTicket/index.tsx:143
+msgid "Return ferry"
+msgstr "復路フェリー"
 
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:62
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:80
@@ -17344,6 +17371,10 @@ msgstr "販売は一時停止中です"
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:122
 msgid "Sales by licence year"
 msgstr "ライセンス年度別の売上"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:123
+msgid "Sales end"
+msgstr "販売終了"
 
 #: src/components/common/ProductPriceAvailability/index.tsx:25
 #: src/components/common/ProductPriceAvailability/index.tsx:64
@@ -17890,7 +17921,7 @@ msgstr "検索中..."
 msgid "Seasonal"
 msgstr "季節限定"
 
-#: src/components/common/AttendeeTicket/index.tsx:133
+#: src/components/common/AttendeeTicket/index.tsx:135
 #: src/components/modals/ManageAttendeeModal/index.tsx:170
 #: src/ee/seating/components/ManualSeatField/index.tsx:42
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:339
@@ -18786,7 +18817,7 @@ msgstr "ログインしていないスタッフに参加者メモを表示する
 msgid "Show available product quantity"
 msgstr "購入可能な商品数量を表示する"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:173
+#: src/components/routes/event/TicketDesigner/index.tsx:174
 msgid "Show entire date range"
 msgstr "日付範囲全体を表示"
 
@@ -20292,7 +20323,7 @@ msgstr "選択した{0}件のセッションにわたる参加者を対象にし
 #: src/components/common/OrdersTable/index.tsx:297
 #: src/components/forms/TaxAndFeeForm/index.tsx:21
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:89
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:100
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:114
 msgid "Tax"
 msgstr "税金"
 
@@ -20353,7 +20384,7 @@ msgstr "税金と手数料"
 msgid "Taxes and Fees"
 msgstr "税金と手数料"
 
-#: src/components/common/AttendeeTicket/index.tsx:151
+#: src/components/common/AttendeeTicket/index.tsx:159
 #: src/components/routes/event/Ferries/index.tsx:316
 #: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
@@ -20460,7 +20491,7 @@ msgstr "テストサインイン"
 msgid "Text"
 msgstr "テキスト"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:184
+#: src/components/routes/event/TicketDesigner/index.tsx:185
 msgid "Thank you for attending!"
 msgstr "ご参加ありがとうございました！"
 
@@ -21364,8 +21395,8 @@ msgstr "この支払いリンクは有効期限が切れています"
 msgid "This preview shows how your email will look with sample data. Actual emails will use real values."
 msgstr "このプレビューは、サンプルデータを使ったメールの見た目を示しています。実際のメールには、実際の値が使用されます。"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:195
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:265
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:278
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:349
 msgid "This price uses the lower available total. It may change if you switch between card and offline payment."
 msgstr "この価格には利用可能な最も低い合計金額が適用されています。カード決済とオフライン決済を切り替えると変更される場合があります。"
 
@@ -21434,7 +21465,7 @@ msgstr "このサインイン方法は利用できません"
 msgid "This space is reserved for wheelchair users and guests with access needs."
 msgstr "このスペースは、車椅子利用者や配慮が必要なゲストのために確保されています。"
 
-#: src/components/common/AttendeeTicket/index.tsx:191
+#: src/components/common/AttendeeTicket/index.tsx:196
 msgid "This ticket is no longer valid"
 msgstr "このチケットは無効になりました"
 
@@ -21501,7 +21532,7 @@ msgstr "サインイン時に\"このデバイスを信頼する\"にチェッ�
 msgid "ticket"
 msgstr "チケット"
 
-#: src/components/common/AttendeeTicket/index.tsx:130
+#: src/components/common/AttendeeTicket/index.tsx:132
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:442
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:580
 #: src/components/forms/ProductForm/index.tsx:227
@@ -21546,7 +21577,7 @@ msgstr "チケット保有者"
 msgid "Ticket Holders"
 msgstr "チケット保有者"
 
-#: src/components/common/AttendeeTicket/index.tsx:205
+#: src/components/common/AttendeeTicket/index.tsx:210
 msgid "Ticket ID"
 msgstr "チケットID"
 
@@ -21871,7 +21902,7 @@ msgstr "合計"
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:99
 #: src/components/modals/ManageOrderModal/index.tsx:149
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:359
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:102
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:116
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:114
 msgid "Total"
 msgstr "合計"

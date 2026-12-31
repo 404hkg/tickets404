@@ -382,7 +382,11 @@ msgstr "{days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}"
 msgid "{days} days"
 msgstr "{days} dni"
 
-#: src/components/common/Countdown/index.tsx:68
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:31
+msgid "{days} days left"
+msgstr "Pozostała liczba dni: {days}"
+
+#: src/components/common/Countdown/index.tsx:76
 msgid "{days} days, {hours} hours, {minutes} minutes, and {seconds} seconds"
 msgstr "{days} dni, {hours} godzin, {minutes} minut i {seconds} sekund"
 
@@ -451,9 +455,13 @@ msgstr "{hours} godz. {remainder} min"
 msgid "{hours} hours"
 msgstr "{hours} godz."
 
-#: src/components/common/Countdown/index.tsx:70
+#: src/components/common/Countdown/index.tsx:78
 msgid "{hours} hours, {minutes} minutes, and {seconds} seconds"
 msgstr "{hours} godzin, {minutes} minut i {seconds} sekund"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:36
+msgid "{hours} hrs left"
+msgstr "Pozostała liczba godzin: {hours}"
 
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:23
 msgid "{itemCount} items"
@@ -504,7 +512,7 @@ msgstr "{min}–{max} na zamówienie"
 msgid "{minutes} min"
 msgstr "{minutes} min"
 
-#: src/components/common/Countdown/index.tsx:72
+#: src/components/common/Countdown/index.tsx:80
 msgid "{minutes} minutes and {seconds} seconds"
 msgstr "{minutes} minut i {seconds} sekund"
 
@@ -665,6 +673,10 @@ msgstr "{sold} sprzedano · {left} pozostało na wszystkie daty"
 msgid "{sold} sold · unlimited"
 msgstr "{sold} sprzedano · bez limitu"
 
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:40
+msgid "{timer} left"
+msgstr "Pozostało {timer}"
+
 #: src/components/modals/DuplicateEventModal/index.tsx:108
 msgid "{title} (Copy)"
 msgstr "{title} (Kopia)"
@@ -766,7 +778,7 @@ msgstr "<0>Webhooki natychmiastowo powiadamiają zewnętrzne usługi o wystąpie
 msgid "≈ {0} at current rate"
 msgstr "≈ {0} po aktualnym kursie"
 
-#: src/components/common/Countdown/index.tsx:34
+#: src/components/common/Countdown/index.tsx:42
 msgid "0 minutes and 0 seconds"
 msgstr "0 minut i 0 sekund"
 
@@ -805,6 +817,10 @@ msgstr "1 dzień po dacie rozpoczęcia"
 msgid "1 day before event"
 msgstr "1 dzień przed wydarzeniem"
 
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:31
+msgid "1 day left"
+msgstr "Pozostał 1 dzień"
+
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:28
 msgid "1 hour"
 msgstr "1 godzina"
@@ -812,6 +828,10 @@ msgstr "1 godzina"
 #: src/components/modals/SendMessageModal/index.tsx:124
 msgid "1 hour before event"
 msgstr "1 godzinę przed wydarzeniem"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:36
+msgid "1 hr left"
+msgstr "Pozostała 1 godz."
 
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:23
 msgid "1 item"
@@ -1702,7 +1722,7 @@ msgstr "Tylko dodatki"
 msgid "Added"
 msgstr "Dodano"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:89
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:103
 msgid "Added at checkout"
 msgstr "Doliczane przy płatności"
 
@@ -2181,7 +2201,7 @@ msgid "Amazing, Event, Keywords..."
 msgstr "Niesamowite, Wydarzenie, Słowa kluczowe..."
 
 #: src/components/common/OrdersTable/index.tsx:287
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:227
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:310
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:69
 msgid "Amount"
 msgstr "Kwota"
@@ -2756,6 +2776,7 @@ msgstr "Przybycie nie może nastąpić przed wypłynięciem"
 msgid "Arrival pier"
 msgstr "Przystań docelowa"
 
+#: src/components/common/AttendeeTicket/index.tsx:163
 #: src/components/routes/event/Ferries/index.tsx:170
 msgid "Arrival time"
 msgstr "Godzina przybycia"
@@ -2764,8 +2785,8 @@ msgstr "Godzina przybycia"
 msgid "Arrival times are estimates only and depend on boarding progress and sea conditions."
 msgstr "Godziny przybycia są jedynie szacunkowe i zależą od postępu wsiadania oraz warunków na morzu."
 
-#: src/components/common/AttendeeTicket/index.tsx:140
-#: src/components/common/AttendeeTicket/index.tsx:153
+#: src/components/common/AttendeeTicket/index.tsx:148
+#: src/components/common/AttendeeTicket/index.tsx:161
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
 #: src/components/routes/event/Ferries/index.tsx:171
@@ -3076,7 +3097,7 @@ msgstr "dostępne"
 msgid "Available"
 msgstr "Dostępne"
 
-#: src/components/common/AttendeeTicket/index.tsx:191
+#: src/components/common/AttendeeTicket/index.tsx:196
 msgid "Available once payment completes"
 msgstr "Dostępne po zakończeniu płatności"
 
@@ -3279,7 +3300,7 @@ msgid "Bar"
 msgstr "Bar"
 
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:306
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:95
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:109
 msgid "Base price"
 msgstr "Cena podstawowa"
 
@@ -4933,7 +4954,7 @@ msgstr "Słowa kluczowe oddzielone przecinkami. Będą używane przez wyszukiwar
 msgid "Commission"
 msgstr "Prowizja"
 
-#: src/components/common/AttendeeTicket/index.tsx:172
+#: src/components/common/AttendeeTicket/index.tsx:177
 msgid "Community reminders"
 msgstr "Przypomnienia dla społeczności"
 
@@ -5438,7 +5459,7 @@ msgstr "Konwersja"
 msgid "Cookie settings"
 msgstr "Ustawienia plików cookie"
 
-#: src/components/common/AttendeeTicket/index.tsx:231
+#: src/components/common/AttendeeTicket/index.tsx:236
 #: src/components/common/CopyButton/index.tsx:14
 #: src/components/common/OfflinePaymentDetails/index.tsx:31
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:84
@@ -5582,7 +5603,7 @@ msgstr "Kopiuj klucz"
 msgid "Copy link"
 msgstr "Kopiuj link"
 
-#: src/components/common/AttendeeTicket/index.tsx:231
+#: src/components/common/AttendeeTicket/index.tsx:236
 #: src/components/modals/ShareModal/index.tsx:171
 msgid "Copy Link"
 msgstr "Kopiuj link"
@@ -6450,6 +6471,7 @@ msgid "Dashboard"
 msgstr "Panel"
 
 #: src/components/common/AdminOrdersTable/index.tsx:94
+#: src/components/common/AttendeeTicket/index.tsx:110
 #: src/components/common/CheckInListTable/index.tsx:107
 #: src/components/common/OrderDetails/index.tsx:44
 #: src/components/common/WaitlistTable/index.tsx:187
@@ -6928,8 +6950,8 @@ msgstr "dostarczone"
 msgid "Delivered"
 msgstr "Dostarczone"
 
-#: src/components/common/AttendeeTicket/index.tsx:138
-#: src/components/common/AttendeeTicket/index.tsx:140
+#: src/components/common/AttendeeTicket/index.tsx:146
+#: src/components/common/AttendeeTicket/index.tsx:148
 #: src/components/routes/event/Ferries/BookingsModal.tsx:73
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/index.tsx:171
@@ -6944,6 +6966,7 @@ msgstr "Wypłynięcie z"
 msgid "Departure pier"
 msgstr "Pomost wypłynięcia"
 
+#: src/components/common/AttendeeTicket/index.tsx:145
 #: src/components/routes/event/Ferries/index.tsx:169
 msgid "Departure time"
 msgstr "Godzina wypłynięcia"
@@ -7095,7 +7118,7 @@ msgstr "Odrzucić niezapisane zmiany w tym widżecie?"
 msgid "Discard your unsaved changes?"
 msgstr "Odrzucić niezapisane zmiany?"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:183
+#: src/components/routes/event/TicketDesigner/index.tsx:184
 msgid "Disclaimers, contact info or a thank-you note, on a single line"
 msgstr "Zastrzeżenia, dane kontaktowe lub podziękowanie, w jednej linii"
 
@@ -9268,7 +9291,7 @@ msgstr "Opłata zaktualizowana"
 #: src/components/common/OrdersTable/index.tsx:298
 #: src/components/forms/ProductForm/index.tsx:497
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:54
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:97
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:111
 #: src/components/routes/settings/TaxesAndFees/index.tsx:131
 msgid "Fees"
 msgstr "Opłaty"
@@ -9551,11 +9574,11 @@ msgstr "Rodzina czcionek"
 msgid "Food & Drink"
 msgstr "Jedzenie i napoje"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:180
+#: src/components/routes/event/TicketDesigner/index.tsx:181
 msgid "Footer"
 msgstr "Stopka"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:182
+#: src/components/routes/event/TicketDesigner/index.tsx:183
 msgid "Footer Text"
 msgstr "Tekst stopki"
 
@@ -9616,7 +9639,7 @@ msgstr "Proxy FPS"
 msgid "FPS proxy type"
 msgstr "Typ proxy FPS"
 
-#: src/components/common/AttendeeTicket/index.tsx:166
+#: src/components/common/AttendeeTicket/index.tsx:171
 #: src/components/common/Currency/index.tsx:89
 #: src/components/common/Currency/index.tsx:128
 #: src/components/common/OrderSummary/index.tsx:71
@@ -9624,8 +9647,8 @@ msgstr "Typ proxy FPS"
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:160
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:170
 #: src/components/forms/ProductForm/index.tsx:296
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:166
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:243
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:248
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:326
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:37
 #: src/ee/box-office/components/layouts/BoxOffice/ProductTile.tsx:54
 #: src/ee/box-office/utilites/boxOfficeTender.ts:15
@@ -10308,7 +10331,7 @@ msgstr "Ukryj sekcję"
 msgid "Hide sold out dates and times"
 msgstr "Ukryj wyprzedane daty i godziny"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:174
+#: src/components/routes/event/TicketDesigner/index.tsx:175
 msgid "Hide the date"
 msgstr "Ukryj datę"
 
@@ -10750,7 +10773,7 @@ msgstr "Uwzględnij podatek i opłaty w cenie"
 msgid "Include this reference with your payment so the organizer can match it to your order."
 msgstr "Podaj ten tytuł w swojej płatności, aby organizator mógł przypisać ją do Twojego zamówienia."
 
-#: src/components/common/AttendeeTicket/index.tsx:156
+#: src/components/common/AttendeeTicket/index.tsx:165
 #: src/components/routes/event/Ferries/index.tsx:365
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:190
 #: src/components/routes/settings/Billing/index.tsx:143
@@ -11704,8 +11727,8 @@ msgstr "Ładowanie…"
 msgid "Loads content from {service}"
 msgstr "Ładuje treści z {service}"
 
-#: src/components/common/AttendeeTicket/index.tsx:120
-#: src/components/common/AttendeeTicket/index.tsx:127
+#: src/components/common/AttendeeTicket/index.tsx:122
+#: src/components/common/AttendeeTicket/index.tsx:129
 #: src/components/common/LocationPicker/index.tsx:173
 #: src/components/common/LocationPicker/index.tsx:221
 #: src/components/common/LocationPicker/index.tsx:294
@@ -11996,7 +12019,7 @@ msgstr "Maks wiadomości / 24h"
 msgid "Max Recipients / Message"
 msgstr "Maks odbiorców / wiadomość"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:76
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:90
 msgid "Maximum {cap} per order"
 msgstr "Maksymalnie {cap} na zamówienie"
 
@@ -13884,7 +13907,7 @@ msgstr "Online i stacjonarnie"
 msgid "Online & in-person — see schedule"
 msgstr "Online i stacjonarnie — zobacz harmonogram"
 
-#: src/components/common/AttendeeTicket/index.tsx:127
+#: src/components/common/AttendeeTicket/index.tsx:129
 #: src/components/modals/ManageOccurrenceModal/index.tsx:151
 #: src/components/widget/WidgetSections/index.tsx:59
 msgid "Online event"
@@ -13903,7 +13926,7 @@ msgstr "Szczegóły wydarzenia online"
 msgid "Online ticket sales for events with reserved seating keep working."
 msgstr "Sprzedaż biletów online na wydarzenia z miejscami rezerwowanymi nadal działa."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:76
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:90
 msgid "Only {cap} available"
 msgstr "Dostępne tylko {cap}"
 
@@ -13975,6 +13998,10 @@ msgstr "Wysyłaj tylko do zamówień z tymi statusami"
 #: src/components/routes/event/TicketDesigner/index.tsx:172
 msgid "Only show start date and time"
 msgstr "Pokaż tylko datę i godzinę rozpoczęcia"
+
+#: src/components/routes/event/TicketDesigner/index.tsx:173
+msgid "Only show the date"
+msgstr "Pokaż tylko datę"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:486
 msgid "Only shown as an add-on to the products it's attached to"
@@ -14559,9 +14586,9 @@ msgstr "Inne listy (bilet nie włączony)"
 msgid "Other OIDC provider"
 msgstr "Inny dostawca OIDC"
 
-#: src/components/common/AttendeeTicket/index.tsx:155
-msgid "Outbound"
-msgstr "W stronę wydarzenia"
+#: src/components/common/AttendeeTicket/index.tsx:143
+msgid "Outbound ferry"
+msgstr "Prom w tamtą stronę"
 
 #: src/components/routes/admin/DeletionRequests/index.tsx:121
 msgid "Outcome"
@@ -14859,7 +14886,7 @@ msgstr "Opłać to zamówienie"
 msgid "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
 msgstr "Zapłać zgodnie z poniższymi instrukcjami. {registrantName} otrzymał(a) szczegóły zamówienia e-mailem, a organizator potwierdzi zamówienie po otrzymaniu Twojej płatności."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:226
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:309
 msgid "Pay what you want"
 msgstr "Zapłać, ile chcesz"
 
@@ -15676,7 +15703,7 @@ msgstr "Poprzedni miesiąc"
 msgid "Previous photo"
 msgstr "Poprzednie zdjęcie"
 
-#: src/components/common/AttendeeTicket/index.tsx:165
+#: src/components/common/AttendeeTicket/index.tsx:170
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
@@ -15755,7 +15782,7 @@ msgstr "Drukuj bilet"
 msgid "Print Tickets"
 msgstr "Drukuj bilety"
 
-#: src/components/common/AttendeeTicket/index.tsx:220
+#: src/components/common/AttendeeTicket/index.tsx:225
 msgid "Print to PDF"
 msgstr "Drukuj do PDF"
 
@@ -17059,9 +17086,9 @@ msgstr "Spróbuj ponownie wszystkie"
 msgid "Retry Job"
 msgstr "Spróbuj ponownie zadanie"
 
-#: src/components/common/AttendeeTicket/index.tsx:155
-msgid "Return"
-msgstr "Powrót"
+#: src/components/common/AttendeeTicket/index.tsx:143
+msgid "Return ferry"
+msgstr "Prom powrotny"
 
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:62
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:80
@@ -17344,6 +17371,10 @@ msgstr "Sprzedaż jest wstrzymana"
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:122
 msgid "Sales by licence year"
 msgstr "Sprzedaż według roku licencyjnego"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:123
+msgid "Sales end"
+msgstr "Sprzedaż kończy się"
 
 #: src/components/common/ProductPriceAvailability/index.tsx:25
 #: src/components/common/ProductPriceAvailability/index.tsx:64
@@ -17890,7 +17921,7 @@ msgstr "Wyszukiwanie..."
 msgid "Seasonal"
 msgstr "Sezonowe"
 
-#: src/components/common/AttendeeTicket/index.tsx:133
+#: src/components/common/AttendeeTicket/index.tsx:135
 #: src/components/modals/ManageAttendeeModal/index.tsx:170
 #: src/ee/seating/components/ManualSeatField/index.tsx:42
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:339
@@ -18786,7 +18817,7 @@ msgstr "Pokazuj notatki o uczestnikach niezalogowanej obsłudze"
 msgid "Show available product quantity"
 msgstr "Pokaż dostępną ilość produktu"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:173
+#: src/components/routes/event/TicketDesigner/index.tsx:174
 msgid "Show entire date range"
 msgstr "Pokaż cały zakres dat"
 
@@ -20292,7 +20323,7 @@ msgstr "Odbiorcami będą uczestnicy z {0} wybranych sesji."
 #: src/components/common/OrdersTable/index.tsx:297
 #: src/components/forms/TaxAndFeeForm/index.tsx:21
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:89
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:100
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:114
 msgid "Tax"
 msgstr "Podatek"
 
@@ -20353,7 +20384,7 @@ msgstr "Podatki i opłaty"
 msgid "Taxes and Fees"
 msgstr "Podatki i opłaty"
 
-#: src/components/common/AttendeeTicket/index.tsx:151
+#: src/components/common/AttendeeTicket/index.tsx:159
 #: src/components/routes/event/Ferries/index.tsx:316
 #: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
@@ -20460,7 +20491,7 @@ msgstr "Testowe logowanie"
 msgid "Text"
 msgstr "Tekst"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:184
+#: src/components/routes/event/TicketDesigner/index.tsx:185
 msgid "Thank you for attending!"
 msgstr "Dziękujemy za udział!"
 
@@ -21364,8 +21395,8 @@ msgstr "Ten link do płatności wygasł"
 msgid "This preview shows how your email will look with sample data. Actual emails will use real values."
 msgstr "Ten podgląd pokazuje, jak Twój e-mail będzie wyglądać z przykładowymi danymi. Rzeczywiste e-maile będą używać rzeczywistych wartości."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:195
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:265
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:278
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:349
 msgid "This price uses the lower available total. It may change if you switch between card and offline payment."
 msgstr "Ta cena uwzględnia najniższą dostępną kwotę. Może się zmienić po przełączeniu między płatnością kartą a płatnością offline."
 
@@ -21434,7 +21465,7 @@ msgstr "Ta opcja logowania jest niedostępna"
 msgid "This space is reserved for wheelchair users and guests with access needs."
 msgstr "To miejsce jest zarezerwowane dla osób na wózkach inwalidzkich i gości z potrzebami związanymi z dostępnością."
 
-#: src/components/common/AttendeeTicket/index.tsx:191
+#: src/components/common/AttendeeTicket/index.tsx:196
 msgid "This ticket is no longer valid"
 msgstr "Ten bilet nie jest już ważny"
 
@@ -21501,7 +21532,7 @@ msgstr "Zaznacz \"Ufaj temu urządzeniu\" podczas logowania, aby pominąć kod w
 msgid "ticket"
 msgstr "bilet"
 
-#: src/components/common/AttendeeTicket/index.tsx:130
+#: src/components/common/AttendeeTicket/index.tsx:132
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:442
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:580
 #: src/components/forms/ProductForm/index.tsx:227
@@ -21546,7 +21577,7 @@ msgstr "Posiadacze biletów"
 msgid "Ticket Holders"
 msgstr "Posiadacze biletów"
 
-#: src/components/common/AttendeeTicket/index.tsx:205
+#: src/components/common/AttendeeTicket/index.tsx:210
 msgid "Ticket ID"
 msgstr "ID biletu"
 
@@ -21871,7 +21902,7 @@ msgstr "łącznie"
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:99
 #: src/components/modals/ManageOrderModal/index.tsx:149
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:359
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:102
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:116
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:114
 msgid "Total"
 msgstr "Razem"

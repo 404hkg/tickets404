@@ -382,7 +382,11 @@ msgstr "{days, plural, other {#일}}"
 msgid "{days} days"
 msgstr "{days}일"
 
-#: src/components/common/Countdown/index.tsx:68
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:31
+msgid "{days} days left"
+msgstr "남은 일수: {days}일"
+
+#: src/components/common/Countdown/index.tsx:76
 msgid "{days} days, {hours} hours, {minutes} minutes, and {seconds} seconds"
 msgstr "{days}일 {hours}시간 {minutes}분 {seconds}초"
 
@@ -451,9 +455,13 @@ msgstr "{hours}시간 {remainder}분"
 msgid "{hours} hours"
 msgstr "{hours}시간"
 
-#: src/components/common/Countdown/index.tsx:70
+#: src/components/common/Countdown/index.tsx:78
 msgid "{hours} hours, {minutes} minutes, and {seconds} seconds"
 msgstr "{hours}시간 {minutes}분 {seconds}초"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:36
+msgid "{hours} hrs left"
+msgstr "남은 시간: {hours}시간"
 
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:23
 msgid "{itemCount} items"
@@ -504,7 +512,7 @@ msgstr "주문당 {min}–{max}개"
 msgid "{minutes} min"
 msgstr "{minutes}분"
 
-#: src/components/common/Countdown/index.tsx:72
+#: src/components/common/Countdown/index.tsx:80
 msgid "{minutes} minutes and {seconds} seconds"
 msgstr "{minutes}분 {seconds}초"
 
@@ -665,6 +673,10 @@ msgstr "{sold} 판매됨 · 전체 날짜에 {left} 남음"
 msgid "{sold} sold · unlimited"
 msgstr "{sold} 판매됨 · 무제한"
 
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:40
+msgid "{timer} left"
+msgstr "{timer} 남음"
+
 #: src/components/modals/DuplicateEventModal/index.tsx:108
 msgid "{title} (Copy)"
 msgstr "{title} (사본)"
@@ -766,7 +778,7 @@ msgstr "<0>웹훅은 이벤트가 발생하면 즉시 외부 서비스에 알려
 msgid "≈ {0} at current rate"
 msgstr "현재 환율 기준 약 {0}"
 
-#: src/components/common/Countdown/index.tsx:34
+#: src/components/common/Countdown/index.tsx:42
 msgid "0 minutes and 0 seconds"
 msgstr "0분 0초"
 
@@ -805,6 +817,10 @@ msgstr "시작일 1일 후"
 msgid "1 day before event"
 msgstr "이벤트 1일 전"
 
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:31
+msgid "1 day left"
+msgstr "1일 남음"
+
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:28
 msgid "1 hour"
 msgstr "1시간"
@@ -812,6 +828,10 @@ msgstr "1시간"
 #: src/components/modals/SendMessageModal/index.tsx:124
 msgid "1 hour before event"
 msgstr "이벤트 1시간 전"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:36
+msgid "1 hr left"
+msgstr "1시간 남음"
 
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:23
 msgid "1 item"
@@ -1702,7 +1722,7 @@ msgstr "추가 기능만"
 msgid "Added"
 msgstr "추가됨"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:89
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:103
 msgid "Added at checkout"
 msgstr "결제 시 추가됨"
 
@@ -2181,7 +2201,7 @@ msgid "Amazing, Event, Keywords..."
 msgstr "멋진, 이벤트, 키워드..."
 
 #: src/components/common/OrdersTable/index.tsx:287
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:227
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:310
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:69
 msgid "Amount"
 msgstr "금액"
@@ -2756,6 +2776,7 @@ msgstr "도착은 출발보다 빠를 수 없습니다"
 msgid "Arrival pier"
 msgstr "도착 선착장"
 
+#: src/components/common/AttendeeTicket/index.tsx:163
 #: src/components/routes/event/Ferries/index.tsx:170
 msgid "Arrival time"
 msgstr "도착 시간"
@@ -2764,8 +2785,8 @@ msgstr "도착 시간"
 msgid "Arrival times are estimates only and depend on boarding progress and sea conditions."
 msgstr "도착 시간은 예상 시간일 뿐이며 승선 진행 상황과 해상 상태에 따라 달라집니다."
 
-#: src/components/common/AttendeeTicket/index.tsx:140
-#: src/components/common/AttendeeTicket/index.tsx:153
+#: src/components/common/AttendeeTicket/index.tsx:148
+#: src/components/common/AttendeeTicket/index.tsx:161
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
 #: src/components/routes/event/Ferries/index.tsx:171
@@ -3076,7 +3097,7 @@ msgstr "이용 가능"
 msgid "Available"
 msgstr "이용 가능"
 
-#: src/components/common/AttendeeTicket/index.tsx:191
+#: src/components/common/AttendeeTicket/index.tsx:196
 msgid "Available once payment completes"
 msgstr "결제 완료 후 이용 가능"
 
@@ -3279,7 +3300,7 @@ msgid "Bar"
 msgstr "바"
 
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:306
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:95
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:109
 msgid "Base price"
 msgstr "기본 가격"
 
@@ -4933,7 +4954,7 @@ msgstr "이벤트를 설명하는 쉼표로 구분된 키워드입니다. 검색
 msgid "Commission"
 msgstr "수수료"
 
-#: src/components/common/AttendeeTicket/index.tsx:172
+#: src/components/common/AttendeeTicket/index.tsx:177
 msgid "Community reminders"
 msgstr "커뮤니티 안내"
 
@@ -5438,7 +5459,7 @@ msgstr "전환율"
 msgid "Cookie settings"
 msgstr "쿠키 설정"
 
-#: src/components/common/AttendeeTicket/index.tsx:231
+#: src/components/common/AttendeeTicket/index.tsx:236
 #: src/components/common/CopyButton/index.tsx:14
 #: src/components/common/OfflinePaymentDetails/index.tsx:31
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:84
@@ -5582,7 +5603,7 @@ msgstr "키 복사"
 msgid "Copy link"
 msgstr "링크 복사"
 
-#: src/components/common/AttendeeTicket/index.tsx:231
+#: src/components/common/AttendeeTicket/index.tsx:236
 #: src/components/modals/ShareModal/index.tsx:171
 msgid "Copy Link"
 msgstr "링크 복사"
@@ -6450,6 +6471,7 @@ msgid "Dashboard"
 msgstr "대시보드"
 
 #: src/components/common/AdminOrdersTable/index.tsx:94
+#: src/components/common/AttendeeTicket/index.tsx:110
 #: src/components/common/CheckInListTable/index.tsx:107
 #: src/components/common/OrderDetails/index.tsx:44
 #: src/components/common/WaitlistTable/index.tsx:187
@@ -6928,8 +6950,8 @@ msgstr "전달됨"
 msgid "Delivered"
 msgstr "전달됨"
 
-#: src/components/common/AttendeeTicket/index.tsx:138
-#: src/components/common/AttendeeTicket/index.tsx:140
+#: src/components/common/AttendeeTicket/index.tsx:146
+#: src/components/common/AttendeeTicket/index.tsx:148
 #: src/components/routes/event/Ferries/BookingsModal.tsx:73
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/index.tsx:171
@@ -6944,6 +6966,7 @@ msgstr "출발지"
 msgid "Departure pier"
 msgstr "출발 선착장"
 
+#: src/components/common/AttendeeTicket/index.tsx:145
 #: src/components/routes/event/Ferries/index.tsx:169
 msgid "Departure time"
 msgstr "출발 시간"
@@ -7095,7 +7118,7 @@ msgstr "이 위젯의 저장되지 않은 변경 사항을 취소할까요?"
 msgid "Discard your unsaved changes?"
 msgstr "저장하지 않은 변경 사항을 취소하시겠습니까?"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:183
+#: src/components/routes/event/TicketDesigner/index.tsx:184
 msgid "Disclaimers, contact info or a thank-you note, on a single line"
 msgstr "면책 조항, 연락처 또는 감사 메시지를 한 줄로 입력하세요"
 
@@ -9268,7 +9291,7 @@ msgstr "수수료가 업데이트되었습니다"
 #: src/components/common/OrdersTable/index.tsx:298
 #: src/components/forms/ProductForm/index.tsx:497
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:54
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:97
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:111
 #: src/components/routes/settings/TaxesAndFees/index.tsx:131
 msgid "Fees"
 msgstr "수수료"
@@ -9551,11 +9574,11 @@ msgstr "글꼴 종류"
 msgid "Food & Drink"
 msgstr "음식 & 음료"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:180
+#: src/components/routes/event/TicketDesigner/index.tsx:181
 msgid "Footer"
 msgstr "바닥글"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:182
+#: src/components/routes/event/TicketDesigner/index.tsx:183
 msgid "Footer Text"
 msgstr "푸터 텍스트"
 
@@ -9616,7 +9639,7 @@ msgstr "FPS 프록시"
 msgid "FPS proxy type"
 msgstr "FPS 프록시 유형"
 
-#: src/components/common/AttendeeTicket/index.tsx:166
+#: src/components/common/AttendeeTicket/index.tsx:171
 #: src/components/common/Currency/index.tsx:89
 #: src/components/common/Currency/index.tsx:128
 #: src/components/common/OrderSummary/index.tsx:71
@@ -9624,8 +9647,8 @@ msgstr "FPS 프록시 유형"
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:160
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:170
 #: src/components/forms/ProductForm/index.tsx:296
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:166
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:243
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:248
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:326
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:37
 #: src/ee/box-office/components/layouts/BoxOffice/ProductTile.tsx:54
 #: src/ee/box-office/utilites/boxOfficeTender.ts:15
@@ -10308,7 +10331,7 @@ msgstr "섹션 숨기기"
 msgid "Hide sold out dates and times"
 msgstr "매진된 날짜 및 시간 숨기기"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:174
+#: src/components/routes/event/TicketDesigner/index.tsx:175
 msgid "Hide the date"
 msgstr "날짜 숨기기"
 
@@ -10750,7 +10773,7 @@ msgstr "가격에 세금과 수수료 포함"
 msgid "Include this reference with your payment so the organizer can match it to your order."
 msgstr "주최자가 주문과 대조할 수 있도록 결제 시 이 참조 번호를 포함하세요."
 
-#: src/components/common/AttendeeTicket/index.tsx:156
+#: src/components/common/AttendeeTicket/index.tsx:165
 #: src/components/routes/event/Ferries/index.tsx:365
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:190
 #: src/components/routes/settings/Billing/index.tsx:143
@@ -11704,8 +11727,8 @@ msgstr "불러오는 중…"
 msgid "Loads content from {service}"
 msgstr "{service}에서 콘텐츠를 불러옵니다"
 
-#: src/components/common/AttendeeTicket/index.tsx:120
-#: src/components/common/AttendeeTicket/index.tsx:127
+#: src/components/common/AttendeeTicket/index.tsx:122
+#: src/components/common/AttendeeTicket/index.tsx:129
 #: src/components/common/LocationPicker/index.tsx:173
 #: src/components/common/LocationPicker/index.tsx:221
 #: src/components/common/LocationPicker/index.tsx:294
@@ -11996,7 +12019,7 @@ msgstr "최대 메시지 수 / 24시간"
 msgid "Max Recipients / Message"
 msgstr "최대 수신자 수 / 메시지"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:76
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:90
 msgid "Maximum {cap} per order"
 msgstr "주문당 최대 {cap}개"
 
@@ -13884,7 +13907,7 @@ msgstr "온라인 및 오프라인"
 msgid "Online & in-person — see schedule"
 msgstr "온라인 및 오프라인 — 일정 참조"
 
-#: src/components/common/AttendeeTicket/index.tsx:127
+#: src/components/common/AttendeeTicket/index.tsx:129
 #: src/components/modals/ManageOccurrenceModal/index.tsx:151
 #: src/components/widget/WidgetSections/index.tsx:59
 msgid "Online event"
@@ -13903,7 +13926,7 @@ msgstr "온라인 이벤트 정보"
 msgid "Online ticket sales for events with reserved seating keep working."
 msgstr "지정 좌석 이벤트의 온라인 티켓 판매는 계속 작동합니다."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:76
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:90
 msgid "Only {cap} available"
 msgstr "{cap}개만 남음"
 
@@ -13975,6 +13998,10 @@ msgstr "다음 상태의 주문에만 발송"
 #: src/components/routes/event/TicketDesigner/index.tsx:172
 msgid "Only show start date and time"
 msgstr "시작 날짜와 시간만 표시"
+
+#: src/components/routes/event/TicketDesigner/index.tsx:173
+msgid "Only show the date"
+msgstr "날짜만 표시"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:486
 msgid "Only shown as an add-on to the products it's attached to"
@@ -14559,9 +14586,9 @@ msgstr "기타 목록 (티켓 미포함)"
 msgid "Other OIDC provider"
 msgstr "기타 OIDC 공급자"
 
-#: src/components/common/AttendeeTicket/index.tsx:155
-msgid "Outbound"
-msgstr "출항편"
+#: src/components/common/AttendeeTicket/index.tsx:143
+msgid "Outbound ferry"
+msgstr "가는 편 페리"
 
 #: src/components/routes/admin/DeletionRequests/index.tsx:121
 msgid "Outcome"
@@ -14859,7 +14886,7 @@ msgstr "이 주문 결제하기"
 msgid "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
 msgstr "아래 안내에 따라 결제해 주세요. {registrantName}님에게 주문 세부 정보가 이메일로 전송되었으며, 결제가 확인되면 주최자가 주문을 확정합니다."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:226
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:309
 msgid "Pay what you want"
 msgstr "원하는 금액 지불"
 
@@ -15676,7 +15703,7 @@ msgstr "이전 달"
 msgid "Previous photo"
 msgstr "이전 사진"
 
-#: src/components/common/AttendeeTicket/index.tsx:165
+#: src/components/common/AttendeeTicket/index.tsx:170
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
@@ -15755,7 +15782,7 @@ msgstr "티켓 인쇄"
 msgid "Print Tickets"
 msgstr "티켓 인쇄"
 
-#: src/components/common/AttendeeTicket/index.tsx:220
+#: src/components/common/AttendeeTicket/index.tsx:225
 msgid "Print to PDF"
 msgstr "PDF로 인쇄"
 
@@ -17059,9 +17086,9 @@ msgstr "모두 재시도"
 msgid "Retry Job"
 msgstr "작업 재시도"
 
-#: src/components/common/AttendeeTicket/index.tsx:155
-msgid "Return"
-msgstr "귀환편"
+#: src/components/common/AttendeeTicket/index.tsx:143
+msgid "Return ferry"
+msgstr "돌아오는 편 페리"
 
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:62
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:80
@@ -17344,6 +17371,10 @@ msgstr "판매가 일시중지되었습니다"
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:122
 msgid "Sales by licence year"
 msgstr "라이선스 연도별 매출"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:123
+msgid "Sales end"
+msgstr "판매 종료"
 
 #: src/components/common/ProductPriceAvailability/index.tsx:25
 #: src/components/common/ProductPriceAvailability/index.tsx:64
@@ -17890,7 +17921,7 @@ msgstr "검색 중..."
 msgid "Seasonal"
 msgstr "시즌"
 
-#: src/components/common/AttendeeTicket/index.tsx:133
+#: src/components/common/AttendeeTicket/index.tsx:135
 #: src/components/modals/ManageAttendeeModal/index.tsx:170
 #: src/ee/seating/components/ManualSeatField/index.tsx:42
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:339
@@ -18786,7 +18817,7 @@ msgstr "로그인하지 않은 스태프에게 참가자 메모 표시"
 msgid "Show available product quantity"
 msgstr "이용 가능한 상품 수량 표시"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:173
+#: src/components/routes/event/TicketDesigner/index.tsx:174
 msgid "Show entire date range"
 msgstr "전체 날짜 범위 표시"
 
@@ -20292,7 +20323,7 @@ msgstr "선택한 {0}개 세션의 참가자를 대상으로 합니다."
 #: src/components/common/OrdersTable/index.tsx:297
 #: src/components/forms/TaxAndFeeForm/index.tsx:21
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:89
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:100
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:114
 msgid "Tax"
 msgstr "세금"
 
@@ -20353,7 +20384,7 @@ msgstr "세금 및 수수료"
 msgid "Taxes and Fees"
 msgstr "세금 및 수수료"
 
-#: src/components/common/AttendeeTicket/index.tsx:151
+#: src/components/common/AttendeeTicket/index.tsx:159
 #: src/components/routes/event/Ferries/index.tsx:316
 #: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
@@ -20460,7 +20491,7 @@ msgstr "테스트 로그인"
 msgid "Text"
 msgstr "텍스트"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:184
+#: src/components/routes/event/TicketDesigner/index.tsx:185
 msgid "Thank you for attending!"
 msgstr "참석해 주셔서 감사합니다!"
 
@@ -21364,8 +21395,8 @@ msgstr "이 결제 링크는 만료되었습니다"
 msgid "This preview shows how your email will look with sample data. Actual emails will use real values."
 msgstr "이 미리보기는 샘플 데이터로 이메일이 어떻게 보이는지 보여줍니다. 실제 이메일에는 실제 값이 사용됩니다."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:195
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:265
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:278
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:349
 msgid "This price uses the lower available total. It may change if you switch between card and offline payment."
 msgstr "이 가격에는 사용 가능한 가장 낮은 총액이 적용됩니다. 카드 결제와 오프라인 결제 사이를 전환하면 변경될 수 있습니다."
 
@@ -21434,7 +21465,7 @@ msgstr "이 로그인 방법은 사용할 수 없습니다"
 msgid "This space is reserved for wheelchair users and guests with access needs."
 msgstr "이 공간은 휠체어 이용자와 접근성이 필요한 손님을 위해 마련되었습니다."
 
-#: src/components/common/AttendeeTicket/index.tsx:191
+#: src/components/common/AttendeeTicket/index.tsx:196
 msgid "This ticket is no longer valid"
 msgstr "이 티켓은 더 이상 유효하지 않습니다"
 
@@ -21501,7 +21532,7 @@ msgstr "로그인할 때 \"이 기기를 신뢰\"를 선택하면 해당 브라�
 msgid "ticket"
 msgstr "티켓"
 
-#: src/components/common/AttendeeTicket/index.tsx:130
+#: src/components/common/AttendeeTicket/index.tsx:132
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:442
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:580
 #: src/components/forms/ProductForm/index.tsx:227
@@ -21546,7 +21577,7 @@ msgstr "티켓 소지자"
 msgid "Ticket Holders"
 msgstr "티켓 소지자"
 
-#: src/components/common/AttendeeTicket/index.tsx:205
+#: src/components/common/AttendeeTicket/index.tsx:210
 msgid "Ticket ID"
 msgstr "티켓 ID"
 
@@ -21871,7 +21902,7 @@ msgstr "합계"
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:99
 #: src/components/modals/ManageOrderModal/index.tsx:149
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:359
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:102
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:116
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:114
 msgid "Total"
 msgstr "합계"

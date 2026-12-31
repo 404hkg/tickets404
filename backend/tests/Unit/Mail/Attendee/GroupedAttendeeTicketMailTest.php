@@ -229,6 +229,49 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertStringNotContainsString('Community reminders', $html);
     }
 
+    public function test_ticket_mail_prioritizes_outbound_even_if_bookings_are_reversed(): void
+    {
+        $pier = ['name' => 'Central Pier', 'symbol' => 'circle', 'colour' => '#123456', 'is_tbc' => true];
+        $mail = new AttendeeTicketMail(
+            order: $this->order,
+            attendee: $this->attendee(101, 'a_first', $this->firstDate),
+            event: $this->event,
+            eventSettings: $this->settings,
+            organizer: $this->organizer,
+            ferryBookings: [
+                ['direction' => 'RETURN', 'departure_pier' => $pier, 'departs_at' => '2026-11-06T12:00:00+00:00', 'arrives_at' => null, 'arrival_label' => 'Island', 'boat_name' => null],
+                ['direction' => 'OUTBOUND', 'departure_pier' => $pier, 'departs_at' => '2026-11-05T10:00:00+00:00', 'arrives_at' => '2026-11-05T11:00:00+00:00', 'arrival_label' => 'Island', 'boat_name' => 'Sea Star'],
+            ],
+        );
+
+        $html = $mail->render();
+        $this->assertLessThan(strpos($html, 'Return ferry'), strpos($html, 'Outbound ferry'));
+        $this->assertStringContainsString('Nov 5, 10:00 AM', $html);
+        $this->assertStringContainsString('Nov 6, 12:00 PM', $html);
+        $this->assertStringContainsString('Arrival time: 11:00 AM', $html);
+        $this->assertStringContainsString('Departing from: Central Pier', $html);
+        $this->assertStringContainsString('Arriving at: Central Pier', $html);
+        $this->assertStringContainsString('font-size: 18px;', $html);
+        $this->assertStringContainsString('font-size: 13px;', $html);
+        $this->assertSame(1, substr_count($html, 'Arrival times are estimates only and depend on boarding progress and sea conditions.'));
+    }
+
+    public function test_date_only_mail_uses_event_timezone_without_time(): void
+    {
+        $this->event->setTimezone('America/Los_Angeles');
+        $this->settings->setTicketDesignSettings(['date_display_mode' => 'DATE_ONLY']);
+        $date = (new EventOccurrenceDomainObject)
+            ->setId(3)
+            ->setStartDate('2026-11-05 02:00:00')
+            ->setEndDate('2026-11-05 04:00:00');
+        $html = $this->mail(collect([$this->attendee(101, 'a_first', $date)]))->render();
+
+        $this->assertStringContainsString('Date:</strong> Wed, Nov 4, 2026', $html);
+        $this->assertStringNotContainsString('Date &amp; Time:', $html);
+        $this->assertStringNotContainsString('6:00 PM', $html);
+        $this->assertStringNotContainsString('8:00 PM', $html);
+    }
+
     public function test_grouped_mail_assigns_ferry_bookings_to_each_ticket(): void
     {
         $first = $this->attendee(101, 'a_first', $this->firstDate);

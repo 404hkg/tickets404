@@ -382,7 +382,11 @@ msgstr "{days, plural, other {# ngày}}"
 msgid "{days} days"
 msgstr "{days} ngày"
 
-#: src/components/common/Countdown/index.tsx:68
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:31
+msgid "{days} days left"
+msgstr "Số ngày còn lại: {days}"
+
+#: src/components/common/Countdown/index.tsx:76
 msgid "{days} days, {hours} hours, {minutes} minutes, and {seconds} seconds"
 msgstr "{days} ngày, {hours} giờ, {minutes} phút và {seconds} giây"
 
@@ -451,9 +455,13 @@ msgstr "{hours} giờ {remainder} phút"
 msgid "{hours} hours"
 msgstr "{hours} giờ"
 
-#: src/components/common/Countdown/index.tsx:70
+#: src/components/common/Countdown/index.tsx:78
 msgid "{hours} hours, {minutes} minutes, and {seconds} seconds"
 msgstr "{hours} giờ, {minutes} phút và {seconds} giây"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:36
+msgid "{hours} hrs left"
+msgstr "Số giờ còn lại: {hours}"
 
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:23
 msgid "{itemCount} items"
@@ -504,7 +512,7 @@ msgstr "{min}–{max} mỗi đơn"
 msgid "{minutes} min"
 msgstr "{minutes} phút"
 
-#: src/components/common/Countdown/index.tsx:72
+#: src/components/common/Countdown/index.tsx:80
 msgid "{minutes} minutes and {seconds} seconds"
 msgstr "{minutes} phút và {seconds} giây"
 
@@ -665,6 +673,10 @@ msgstr "{sold} đã bán · còn {left} cho tất cả các ngày"
 msgid "{sold} sold · unlimited"
 msgstr "{sold} đã bán · không giới hạn"
 
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:40
+msgid "{timer} left"
+msgstr "Còn {timer}"
+
 #: src/components/modals/DuplicateEventModal/index.tsx:108
 msgid "{title} (Copy)"
 msgstr "{title} (Bản sao)"
@@ -766,7 +778,7 @@ msgstr "<0>Webhooks thông báo ngay lập tức cho các dịch vụ bên ngoà
 msgid "≈ {0} at current rate"
 msgstr "≈ {0} theo tỷ giá hiện tại"
 
-#: src/components/common/Countdown/index.tsx:34
+#: src/components/common/Countdown/index.tsx:42
 msgid "0 minutes and 0 seconds"
 msgstr "0 phút và 0 giây"
 
@@ -805,6 +817,10 @@ msgstr "1 ngày sau ngày bắt đầu"
 msgid "1 day before event"
 msgstr "1 ngày trước sự kiện"
 
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:31
+msgid "1 day left"
+msgstr "Còn 1 ngày"
+
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:28
 msgid "1 hour"
 msgstr "1 giờ"
@@ -812,6 +828,10 @@ msgstr "1 giờ"
 #: src/components/modals/SendMessageModal/index.tsx:124
 msgid "1 hour before event"
 msgstr "1 giờ trước sự kiện"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:36
+msgid "1 hr left"
+msgstr "Còn 1 giờ"
 
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:23
 msgid "1 item"
@@ -1702,7 +1722,7 @@ msgstr "Chỉ tiện ích bổ sung"
 msgid "Added"
 msgstr "Đã thêm"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:89
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:103
 msgid "Added at checkout"
 msgstr "Được thêm khi thanh toán"
 
@@ -2181,7 +2201,7 @@ msgid "Amazing, Event, Keywords..."
 msgstr "Tuyệt vời, sự kiện, từ khóa ..."
 
 #: src/components/common/OrdersTable/index.tsx:287
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:227
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:310
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:69
 msgid "Amount"
 msgstr "Số tiền"
@@ -2756,6 +2776,7 @@ msgstr "Thời gian đến không được trước thời gian khởi hành"
 msgid "Arrival pier"
 msgstr "Bến đến"
 
+#: src/components/common/AttendeeTicket/index.tsx:163
 #: src/components/routes/event/Ferries/index.tsx:170
 msgid "Arrival time"
 msgstr "Giờ đến"
@@ -2764,8 +2785,8 @@ msgstr "Giờ đến"
 msgid "Arrival times are estimates only and depend on boarding progress and sea conditions."
 msgstr "Giờ đến chỉ là ước tính và phụ thuộc vào tiến độ lên tàu và điều kiện biển."
 
-#: src/components/common/AttendeeTicket/index.tsx:140
-#: src/components/common/AttendeeTicket/index.tsx:153
+#: src/components/common/AttendeeTicket/index.tsx:148
+#: src/components/common/AttendeeTicket/index.tsx:161
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
 #: src/components/routes/event/Ferries/index.tsx:171
@@ -3076,7 +3097,7 @@ msgstr "còn trống"
 msgid "Available"
 msgstr "Còn chỗ"
 
-#: src/components/common/AttendeeTicket/index.tsx:191
+#: src/components/common/AttendeeTicket/index.tsx:196
 msgid "Available once payment completes"
 msgstr "Có sẵn sau khi hoàn tất thanh toán"
 
@@ -3279,7 +3300,7 @@ msgid "Bar"
 msgstr "Quầy bar"
 
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:306
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:95
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:109
 msgid "Base price"
 msgstr "Giá gốc"
 
@@ -4933,7 +4954,7 @@ msgstr "Các từ khóa mô tả sự kiện, được phân tách bằng dấu 
 msgid "Commission"
 msgstr "Hoa hồng"
 
-#: src/components/common/AttendeeTicket/index.tsx:172
+#: src/components/common/AttendeeTicket/index.tsx:177
 msgid "Community reminders"
 msgstr "Lời nhắc cộng đồng"
 
@@ -5438,7 +5459,7 @@ msgstr "Tỷ lệ chuyển đổi"
 msgid "Cookie settings"
 msgstr "Cài đặt cookie"
 
-#: src/components/common/AttendeeTicket/index.tsx:231
+#: src/components/common/AttendeeTicket/index.tsx:236
 #: src/components/common/CopyButton/index.tsx:14
 #: src/components/common/OfflinePaymentDetails/index.tsx:31
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:84
@@ -5582,7 +5603,7 @@ msgstr "Sao chép khóa"
 msgid "Copy link"
 msgstr "Sao chép liên kết"
 
-#: src/components/common/AttendeeTicket/index.tsx:231
+#: src/components/common/AttendeeTicket/index.tsx:236
 #: src/components/modals/ShareModal/index.tsx:171
 msgid "Copy Link"
 msgstr "Sao chép Link"
@@ -6450,6 +6471,7 @@ msgid "Dashboard"
 msgstr "Dashboard"
 
 #: src/components/common/AdminOrdersTable/index.tsx:94
+#: src/components/common/AttendeeTicket/index.tsx:110
 #: src/components/common/CheckInListTable/index.tsx:107
 #: src/components/common/OrderDetails/index.tsx:44
 #: src/components/common/WaitlistTable/index.tsx:187
@@ -6928,8 +6950,8 @@ msgstr "đã gửi tới"
 msgid "Delivered"
 msgstr "Đã gửi tới"
 
-#: src/components/common/AttendeeTicket/index.tsx:138
-#: src/components/common/AttendeeTicket/index.tsx:140
+#: src/components/common/AttendeeTicket/index.tsx:146
+#: src/components/common/AttendeeTicket/index.tsx:148
 #: src/components/routes/event/Ferries/BookingsModal.tsx:73
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/index.tsx:171
@@ -6944,6 +6966,7 @@ msgstr "Khởi hành từ"
 msgid "Departure pier"
 msgstr "Bến khởi hành"
 
+#: src/components/common/AttendeeTicket/index.tsx:145
 #: src/components/routes/event/Ferries/index.tsx:169
 msgid "Departure time"
 msgstr "Giờ khởi hành"
@@ -7095,7 +7118,7 @@ msgstr "Hủy các thay đổi chưa lưu của widget này?"
 msgid "Discard your unsaved changes?"
 msgstr "Bỏ các thay đổi chưa lưu?"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:183
+#: src/components/routes/event/TicketDesigner/index.tsx:184
 msgid "Disclaimers, contact info or a thank-you note, on a single line"
 msgstr "Tuyên bố miễn trừ, thông tin liên hệ hoặc lời cảm ơn, trên một dòng"
 
@@ -9268,7 +9291,7 @@ msgstr "Đã cập nhật phí"
 #: src/components/common/OrdersTable/index.tsx:298
 #: src/components/forms/ProductForm/index.tsx:497
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:54
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:97
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:111
 #: src/components/routes/settings/TaxesAndFees/index.tsx:131
 msgid "Fees"
 msgstr "Các khoản phí"
@@ -9551,11 +9574,11 @@ msgstr "Họ phông chữ"
 msgid "Food & Drink"
 msgstr "Ẩm thực"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:180
+#: src/components/routes/event/TicketDesigner/index.tsx:181
 msgid "Footer"
 msgstr "Chân trang"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:182
+#: src/components/routes/event/TicketDesigner/index.tsx:183
 msgid "Footer Text"
 msgstr "Văn bản chân trang"
 
@@ -9616,7 +9639,7 @@ msgstr "Proxy FPS"
 msgid "FPS proxy type"
 msgstr "Loại proxy FPS"
 
-#: src/components/common/AttendeeTicket/index.tsx:166
+#: src/components/common/AttendeeTicket/index.tsx:171
 #: src/components/common/Currency/index.tsx:89
 #: src/components/common/Currency/index.tsx:128
 #: src/components/common/OrderSummary/index.tsx:71
@@ -9624,8 +9647,8 @@ msgstr "Loại proxy FPS"
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:160
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:170
 #: src/components/forms/ProductForm/index.tsx:296
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:166
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:243
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:248
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:326
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:37
 #: src/ee/box-office/components/layouts/BoxOffice/ProductTile.tsx:54
 #: src/ee/box-office/utilites/boxOfficeTender.ts:15
@@ -10308,7 +10331,7 @@ msgstr "Ẩn mục"
 msgid "Hide sold out dates and times"
 msgstr "Ẩn các ngày và giờ đã hết vé"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:174
+#: src/components/routes/event/TicketDesigner/index.tsx:175
 msgid "Hide the date"
 msgstr "Ẩn ngày"
 
@@ -10750,7 +10773,7 @@ msgstr "Bao gồm thuế và phí trong giá"
 msgid "Include this reference with your payment so the organizer can match it to your order."
 msgstr "Ghi mã này trong nội dung thanh toán để ban tổ chức có thể đối chiếu với đơn hàng của bạn."
 
-#: src/components/common/AttendeeTicket/index.tsx:156
+#: src/components/common/AttendeeTicket/index.tsx:165
 #: src/components/routes/event/Ferries/index.tsx:365
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:190
 #: src/components/routes/settings/Billing/index.tsx:143
@@ -11704,8 +11727,8 @@ msgstr "Đang tải…"
 msgid "Loads content from {service}"
 msgstr "Tải nội dung từ {service}"
 
-#: src/components/common/AttendeeTicket/index.tsx:120
-#: src/components/common/AttendeeTicket/index.tsx:127
+#: src/components/common/AttendeeTicket/index.tsx:122
+#: src/components/common/AttendeeTicket/index.tsx:129
 #: src/components/common/LocationPicker/index.tsx:173
 #: src/components/common/LocationPicker/index.tsx:221
 #: src/components/common/LocationPicker/index.tsx:294
@@ -11996,7 +12019,7 @@ msgstr "Tin nhắn tối đa / 24h"
 msgid "Max Recipients / Message"
 msgstr "Người nhận tối đa / tin nhắn"
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:76
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:90
 msgid "Maximum {cap} per order"
 msgstr "Tối đa {cap} mỗi đơn hàng"
 
@@ -13884,7 +13907,7 @@ msgstr "Trực tuyến và trực tiếp"
 msgid "Online & in-person — see schedule"
 msgstr "Trực tuyến và trực tiếp — xem lịch"
 
-#: src/components/common/AttendeeTicket/index.tsx:127
+#: src/components/common/AttendeeTicket/index.tsx:129
 #: src/components/modals/ManageOccurrenceModal/index.tsx:151
 #: src/components/widget/WidgetSections/index.tsx:59
 msgid "Online event"
@@ -13903,7 +13926,7 @@ msgstr "Chi tiết sự kiện trực tuyến"
 msgid "Online ticket sales for events with reserved seating keep working."
 msgstr "Việc bán vé trực tuyến cho các sự kiện có chỗ ngồi đặt trước vẫn tiếp tục hoạt động."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:76
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:90
 msgid "Only {cap} available"
 msgstr "Chỉ còn {cap}"
 
@@ -13975,6 +13998,10 @@ msgstr "Chỉ gửi đến các đơn hàng có trạng thái này"
 #: src/components/routes/event/TicketDesigner/index.tsx:172
 msgid "Only show start date and time"
 msgstr "Chỉ hiển thị ngày và giờ bắt đầu"
+
+#: src/components/routes/event/TicketDesigner/index.tsx:173
+msgid "Only show the date"
+msgstr "Chỉ hiển thị ngày"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:486
 msgid "Only shown as an add-on to the products it's attached to"
@@ -14559,9 +14586,9 @@ msgstr "Danh Sách Khác (Vé Không Bao Gồm)"
 msgid "Other OIDC provider"
 msgstr "Nhà cung cấp OIDC khác"
 
-#: src/components/common/AttendeeTicket/index.tsx:155
-msgid "Outbound"
-msgstr "Chiều đi"
+#: src/components/common/AttendeeTicket/index.tsx:143
+msgid "Outbound ferry"
+msgstr "Phà lượt đi"
 
 #: src/components/routes/admin/DeletionRequests/index.tsx:121
 msgid "Outcome"
@@ -14859,7 +14886,7 @@ msgstr "Thanh toán đơn hàng này"
 msgid "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
 msgstr "Hãy thanh toán theo hướng dẫn bên dưới. {registrantName} đã nhận chi tiết đơn hàng qua email và ban tổ chức sẽ xác nhận đơn hàng khi nhận được thanh toán của bạn."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:226
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:309
 msgid "Pay what you want"
 msgstr "Trả tùy tâm"
 
@@ -15676,7 +15703,7 @@ msgstr "Tháng trước"
 msgid "Previous photo"
 msgstr "Ảnh trước"
 
-#: src/components/common/AttendeeTicket/index.tsx:165
+#: src/components/common/AttendeeTicket/index.tsx:170
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
@@ -15755,7 +15782,7 @@ msgstr "In vé"
 msgid "Print Tickets"
 msgstr "In vé"
 
-#: src/components/common/AttendeeTicket/index.tsx:220
+#: src/components/common/AttendeeTicket/index.tsx:225
 msgid "Print to PDF"
 msgstr "In ra PDF"
 
@@ -17059,9 +17086,9 @@ msgstr "Thử lại tất cả"
 msgid "Retry Job"
 msgstr "Thử lại công việc"
 
-#: src/components/common/AttendeeTicket/index.tsx:155
-msgid "Return"
-msgstr "Chiều về"
+#: src/components/common/AttendeeTicket/index.tsx:143
+msgid "Return ferry"
+msgstr "Phà lượt về"
 
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:62
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:80
@@ -17344,6 +17371,10 @@ msgstr "Bán hàng đang tạm dừng"
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:122
 msgid "Sales by licence year"
 msgstr "Doanh thu theo năm giấy phép"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/SaleEndCountdown.tsx:123
+msgid "Sales end"
+msgstr "Kết thúc bán"
 
 #: src/components/common/ProductPriceAvailability/index.tsx:25
 #: src/components/common/ProductPriceAvailability/index.tsx:64
@@ -17890,7 +17921,7 @@ msgstr "Đang tìm kiếm..."
 msgid "Seasonal"
 msgstr "Theo mùa"
 
-#: src/components/common/AttendeeTicket/index.tsx:133
+#: src/components/common/AttendeeTicket/index.tsx:135
 #: src/components/modals/ManageAttendeeModal/index.tsx:170
 #: src/ee/seating/components/ManualSeatField/index.tsx:42
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:339
@@ -18786,7 +18817,7 @@ msgstr "Hiển thị ghi chú về người tham dự cho nhân viên chưa đă
 msgid "Show available product quantity"
 msgstr "Hiển thị số lượng sản phẩm có sẵn"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:173
+#: src/components/routes/event/TicketDesigner/index.tsx:174
 msgid "Show entire date range"
 msgstr "Hiển thị toàn bộ khoảng thời gian"
 
@@ -20292,7 +20323,7 @@ msgstr "Nhắm tới người tham dự thuộc {0} buổi đã chọn."
 #: src/components/common/OrdersTable/index.tsx:297
 #: src/components/forms/TaxAndFeeForm/index.tsx:21
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:89
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:100
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:114
 msgid "Tax"
 msgstr "Thuế"
 
@@ -20353,7 +20384,7 @@ msgstr "Thuế và phí"
 msgid "Taxes and Fees"
 msgstr "Thuế và phí"
 
-#: src/components/common/AttendeeTicket/index.tsx:151
+#: src/components/common/AttendeeTicket/index.tsx:159
 #: src/components/routes/event/Ferries/index.tsx:316
 #: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
@@ -20460,7 +20491,7 @@ msgstr "Thử đăng nhập"
 msgid "Text"
 msgstr "Văn bản"
 
-#: src/components/routes/event/TicketDesigner/index.tsx:184
+#: src/components/routes/event/TicketDesigner/index.tsx:185
 msgid "Thank you for attending!"
 msgstr "Cảm ơn bạn đã tham dự!"
 
@@ -21364,8 +21395,8 @@ msgstr "Liên kết thanh toán này đã hết hạn"
 msgid "This preview shows how your email will look with sample data. Actual emails will use real values."
 msgstr "Xem trước này cho thấy email của bạn sẽ trông như thế nào với dữ liệu mẫu. Email thực tế sẽ sử dụng giá trị thực."
 
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:195
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:265
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:278
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:349
 msgid "This price uses the lower available total. It may change if you switch between card and offline payment."
 msgstr "Giá này sử dụng tổng tiền thấp nhất hiện có. Giá có thể thay đổi nếu bạn chuyển giữa thanh toán bằng thẻ và thanh toán ngoại tuyến."
 
@@ -21434,7 +21465,7 @@ msgstr "Tùy chọn đăng nhập này không khả dụng"
 msgid "This space is reserved for wheelchair users and guests with access needs."
 msgstr "Vị trí này được dành riêng cho người dùng xe lăn và khách có nhu cầu tiếp cận đặc biệt."
 
-#: src/components/common/AttendeeTicket/index.tsx:191
+#: src/components/common/AttendeeTicket/index.tsx:196
 msgid "This ticket is no longer valid"
 msgstr "Vé này không còn hiệu lực"
 
@@ -21501,7 +21532,7 @@ msgstr "Chọn \"Tin cậy thiết bị này\" khi đăng nhập để bỏ qua 
 msgid "ticket"
 msgstr "vé"
 
-#: src/components/common/AttendeeTicket/index.tsx:130
+#: src/components/common/AttendeeTicket/index.tsx:132
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:442
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:580
 #: src/components/forms/ProductForm/index.tsx:227
@@ -21546,7 +21577,7 @@ msgstr "Người sở hữu vé"
 msgid "Ticket Holders"
 msgstr "Người giữ vé"
 
-#: src/components/common/AttendeeTicket/index.tsx:205
+#: src/components/common/AttendeeTicket/index.tsx:210
 msgid "Ticket ID"
 msgstr "ID vé"
 
@@ -21871,7 +21902,7 @@ msgstr "tổng"
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:99
 #: src/components/modals/ManageOrderModal/index.tsx:149
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:359
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:102
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:116
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:114
 msgid "Total"
 msgstr "Tổng"
