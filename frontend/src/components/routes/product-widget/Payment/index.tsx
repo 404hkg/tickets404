@@ -169,7 +169,7 @@ const Payment = () => {
                                     onClick={() => handlePaymentMethodChange('STRIPE')}
                                 >
                                     <IconWallet size={18}/>
-                                    <span>{t`Pay now`}</span>
+                                    <span>{t`Credit card`}</span>
                                 </button>
                                 <button
                                     type="button"
@@ -178,11 +178,11 @@ const Payment = () => {
                                     onClick={() => handlePaymentMethodChange('OFFLINE')}
                                 >
                                     <IconBuildingBank size={18}/>
-                                    <span>{t`Pay later`}</span>
+                                    <span>{t`PayMe / FPS / Bank transfer`}</span>
                                 </button>
                             </div>
                         </div>
-                        <Text size="sm" c="dimmed">{t`The order starts with the lower available total. Your total may change if you switch between card and offline payment.`}</Text>
+                        <Text size="sm" c="dimmed">{t`The order starts with the lower available total. Your total may change if you switch between Credit card and PayMe / FPS / Bank transfer.`}</Text>
                     </>
                 )}
 
@@ -196,6 +196,7 @@ const Payment = () => {
                         holdHours={checkoutEvent?.settings?.offline_payment_hold_hours ?? 24}
                         paymentDueAt={order?.payment_due_at}
                         timezone={checkoutEvent?.timezone ?? "UTC"}
+                        settings={checkoutEvent?.settings}
                     />
                 )}
 

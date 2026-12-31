@@ -114,7 +114,7 @@ msgstr "{0}-standaard"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "{0} afgeleverd · {1} geopend · {2} geklikt · {3} gebounced"
 
-#: src/components/routes/product-widget/Payment/index.tsx:219
+#: src/components/routes/product-widget/Payment/index.tsx:220
 msgid "{0} due after you place your order"
 msgstr "{0} te betalen nadat je je bestelling hebt geplaatst"
 
@@ -3632,7 +3632,7 @@ msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Pol
 msgstr "Door verder te gaan ga je akkoord met de <0>Servicevoorwaarden</0> en het <1>Privacybeleid</1>."
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:1083
-#: src/components/routes/product-widget/Payment/index.tsx:225
+#: src/components/routes/product-widget/Payment/index.tsx:226
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "Door verder te gaan, gaat u akkoord met de <0>{0} Servicevoorwaarden</0>"
 
@@ -4940,7 +4940,7 @@ msgid "Complete Order"
 msgstr "Volledige bestelling"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:583
-#: src/components/routes/product-widget/Payment/index.tsx:215
+#: src/components/routes/product-widget/Payment/index.tsx:216
 msgid "Complete Payment"
 msgstr "Volledige betaling"
 
@@ -6167,6 +6167,10 @@ msgstr "Je evenement wordt aangemaakt, even geduld"
 #: src/components/forms/OrganizerForm/index.tsx:142
 msgid "Creating your organizer profile, please wait"
 msgstr "Je organisatorprofiel wordt aangemaakt, even geduld"
+
+#: src/components/routes/product-widget/Payment/index.tsx:172
+msgid "Credit card"
+msgstr "Creditcard"
 
 #: src/components/routes/admin/Attribution/index.tsx:170
 msgid "CTA"
@@ -9533,6 +9537,7 @@ msgstr "FPS-ID"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:277
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:528
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:39
 msgid "FPS proxy"
 msgstr "FPS-proxy"
 
@@ -10376,9 +10381,9 @@ msgstr "Hoe vaak kan deze code worden gebruikt?"
 msgid "How many?"
 msgstr "Hoeveel?"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:18
-msgid "How paying later works"
-msgstr "Zo werkt later betalen"
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+msgid "How PayMe / FPS / Bank transfer works"
+msgstr "Zo werkt PayMe / FPS / Bankoverschrijving"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:463
 msgid "How to pay"
@@ -13956,6 +13961,7 @@ msgid "Open occurrence"
 msgstr "Datum openen"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:550
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:49
 msgid "Open PayMe"
 msgstr "PayMe openen"
 
@@ -14716,7 +14722,7 @@ msgstr "patrick@acme.com"
 msgid "Paused"
 msgstr "Gepauzeerd"
 
-#: src/components/routes/product-widget/Payment/index.tsx:213
+#: src/components/routes/product-widget/Payment/index.tsx:214
 msgid "Pay"
 msgstr "Betalen"
 
@@ -14732,14 +14738,6 @@ msgstr "Betalen vóór {0}"
 msgid "Pay for this order"
 msgstr "Deze bestelling betalen"
 
-#: src/components/routes/product-widget/Payment/index.tsx:181
-msgid "Pay later"
-msgstr "Later betalen"
-
-#: src/components/routes/product-widget/Payment/index.tsx:172
-msgid "Pay now"
-msgstr "Nu betalen"
-
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:235
 msgid "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
 msgstr "Betaal volgens de onderstaande instructies. {registrantName} heeft de bestelgegevens per e-mail ontvangen en de organisator bevestigt de bestelling zodra je betaling binnen is."
@@ -14753,6 +14751,7 @@ msgid "Pay with FPS"
 msgstr "Betalen met FPS"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:543
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:43
 msgid "Pay with PayMe"
 msgstr "Betalen met PayMe"
 
@@ -14769,6 +14768,10 @@ msgstr "Payload"
 msgid "PayMe"
 msgstr "PayMe"
 
+#: src/components/routes/product-widget/Payment/index.tsx:181
+msgid "PayMe / FPS / Bank transfer"
+msgstr "PayMe / FPS / Bankoverschrijving"
+
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:314
 msgid "PayMe display name"
 msgstr "PayMe-weergavenaam"
@@ -14782,6 +14785,7 @@ msgid "PayMe PayLink URL"
 msgstr "PayMe PayLink-URL"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:545
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:45
 msgid "PayMe QR code"
 msgstr "PayMe QR-code"
 
@@ -14836,7 +14840,7 @@ msgstr "Betaling mislukt"
 msgid "Payment hold duration"
 msgstr "Duur betalingsreservering"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:31
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
 msgid "Payment is due within {holdHours} hours after placing your order. The ticket sale deadline may be earlier."
 msgstr "De betaling moet binnen {holdHours} uur na het plaatsen van je bestelling zijn voldaan. De deadline voor de ticketverkoop kan eerder zijn."
 
@@ -15239,7 +15243,7 @@ msgstr "Zet de widget vast op één datum of laat bezoekers kiezen."
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:210
+#: src/components/routes/product-widget/Payment/index.tsx:211
 msgid "Place order"
 msgstr "Bestelling plaatsen"
 
@@ -15247,7 +15251,7 @@ msgstr "Bestelling plaatsen"
 msgid "Place tables"
 msgstr "Tafels plaatsen"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:20
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:25
 msgid "Place your order. Your places are held and your tickets are issued, marked as unpaid."
 msgstr "Plaats je bestelling. Je plaatsen worden vastgehouden en je tickets uitgegeven, gemarkeerd als onbetaald."
 
@@ -15323,7 +15327,7 @@ msgid "Please check your ticket for the updated time. Your tickets are still val
 msgstr "Controleer je ticket voor het nieuwe tijdstip. Je tickets blijven geldig — je hoeft niets te doen, tenzij de nieuwe tijden je niet uitkomen. Beantwoord deze e-mail als je vragen hebt."
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:480
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:30
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:35
 msgid "Please complete payment by {0}. Your tickets and ferry seats will be released automatically if payment is not received in time."
 msgstr "Voltooi de betaling vóór {0}. Je tickets en veerbootplaatsen worden automatisch vrijgegeven als de betaling niet op tijd is ontvangen."
 
@@ -20508,8 +20512,8 @@ msgid "The new event keeps this event's repeat schedule. You can change its date
 msgstr "Het nieuwe evenement behoudt het herhaalschema van dit evenement. Je kunt de data na het dupliceren wijzigen."
 
 #: src/components/routes/product-widget/Payment/index.tsx:185
-msgid "The order starts with the lower available total. Your total may change if you switch between card and offline payment."
-msgstr "De bestelling begint met het laagste beschikbare totaal. Het totaal kan veranderen als u wisselt tussen betalen met kaart en offline betalen."
+msgid "The order starts with the lower available total. Your total may change if you switch between Credit card and PayMe / FPS / Bank transfer."
+msgstr "De bestelling begint met het laagste beschikbare totaalbedrag. Het totaalbedrag kan veranderen als je wisselt tussen creditcard en PayMe / FPS / bankoverschrijving."
 
 #: src/components/layouts/Checkout/index.tsx:499
 msgid "The order was not paid in time, so the places are no longer held. Let {0} know so they can register again."
@@ -20527,7 +20531,7 @@ msgstr "De bestelling is niet op tijd betaald, dus je plaatsen zijn vrijgegeven.
 msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
 msgstr "De bestelling wordt gemarkeerd als terugbetaald. U moet de betaling zelf aan de klant terugbetalen."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:31
 msgid "The organizer confirms your order once your payment arrives."
 msgstr "De organisator bevestigt je bestelling zodra je betaling binnen is."
 
@@ -24141,11 +24145,11 @@ msgstr "Je hebt minstens één product nodig om te beginnen. Gratis, betaald of 
 msgid "You'll pay securely with Stripe. Cancel anytime."
 msgstr "Je betaalt veilig via Stripe. Altijd opzegbaar."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:24
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
 msgid "You'll see how to pay and the amount due on the next screen, and we'll email them to you."
 msgstr "Op het volgende scherm zie je hoe je betaalt en het te betalen bedrag, en we mailen het je ook."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:28
 msgid "You'll see how to pay and the amount due on the next screen."
 msgstr "Op het volgende scherm zie je hoe je betaalt en het te betalen bedrag."
 

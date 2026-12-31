@@ -113,7 +113,7 @@ msgstr "{0} 默认"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "已送达 {0} · 已打开 {1} · 已点击 {2} · 已退回 {3}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:219
+#: src/components/routes/product-widget/Payment/index.tsx:220
 msgid "{0} due after you place your order"
 msgstr "下单后需支付 {0}"
 
@@ -3631,7 +3631,7 @@ msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Pol
 msgstr "继续即表示您同意<0>服务条款</0>和<1>隐私政策</1>。"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:1083
-#: src/components/routes/product-widget/Payment/index.tsx:225
+#: src/components/routes/product-widget/Payment/index.tsx:226
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "继续操作即表示您同意<0>{0}服务条款</0>"
 
@@ -4939,7 +4939,7 @@ msgid "Complete Order"
 msgstr "完整订单"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:583
-#: src/components/routes/product-widget/Payment/index.tsx:215
+#: src/components/routes/product-widget/Payment/index.tsx:216
 msgid "Complete Payment"
 msgstr "完成付款"
 
@@ -6166,6 +6166,10 @@ msgstr "正在创建您的活动，请稍候"
 #: src/components/forms/OrganizerForm/index.tsx:142
 msgid "Creating your organizer profile, please wait"
 msgstr "正在创建您的主办方资料，请稍候"
+
+#: src/components/routes/product-widget/Payment/index.tsx:172
+msgid "Credit card"
+msgstr "信用卡"
 
 #: src/components/routes/admin/Attribution/index.tsx:170
 msgid "CTA"
@@ -9532,6 +9536,7 @@ msgstr "FPS ID"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:277
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:528
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:39
 msgid "FPS proxy"
 msgstr "FPS 代理"
 
@@ -10375,9 +10380,9 @@ msgstr "这个代码可以使用多少次？"
 msgid "How many?"
 msgstr "需要多少个?"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:18
-msgid "How paying later works"
-msgstr "稍后付款如何进行"
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+msgid "How PayMe / FPS / Bank transfer works"
+msgstr "PayMe / FPS / 银行转账如何运作"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:463
 msgid "How to pay"
@@ -13955,6 +13960,7 @@ msgid "Open occurrence"
 msgstr "打开场次"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:550
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:49
 msgid "Open PayMe"
 msgstr "打开 PayMe"
 
@@ -14715,7 +14721,7 @@ msgstr "patrick@acme.com"
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/components/routes/product-widget/Payment/index.tsx:213
+#: src/components/routes/product-widget/Payment/index.tsx:214
 msgid "Pay"
 msgstr "付款"
 
@@ -14731,14 +14737,6 @@ msgstr "请于 {0} 前付款"
 msgid "Pay for this order"
 msgstr "为此订单付款"
 
-#: src/components/routes/product-widget/Payment/index.tsx:181
-msgid "Pay later"
-msgstr "稍后付款"
-
-#: src/components/routes/product-widget/Payment/index.tsx:172
-msgid "Pay now"
-msgstr "立即付款"
-
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:235
 msgid "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
 msgstr "请按照以下说明付款。{registrantName} 已通过邮件收到订单详情，主办方将在收到您的付款后确认订单。"
@@ -14752,6 +14750,7 @@ msgid "Pay with FPS"
 msgstr "使用 FPS 付款"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:543
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:43
 msgid "Pay with PayMe"
 msgstr "使用 PayMe 付款"
 
@@ -14768,6 +14767,10 @@ msgstr "负载数据"
 msgid "PayMe"
 msgstr "PayMe"
 
+#: src/components/routes/product-widget/Payment/index.tsx:181
+msgid "PayMe / FPS / Bank transfer"
+msgstr "PayMe / FPS / 银行转账"
+
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:314
 msgid "PayMe display name"
 msgstr "PayMe 显示名称"
@@ -14781,6 +14784,7 @@ msgid "PayMe PayLink URL"
 msgstr "PayMe PayLink URL"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:545
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:45
 msgid "PayMe QR code"
 msgstr "PayMe 二维码"
 
@@ -14835,7 +14839,7 @@ msgstr "付款失败"
 msgid "Payment hold duration"
 msgstr "付款保留时长"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:31
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
 msgid "Payment is due within {holdHours} hours after placing your order. The ticket sale deadline may be earlier."
 msgstr "请在下单后 {holdHours} 小时内完成付款。票务销售截止时间可能更早。"
 
@@ -15238,7 +15242,7 @@ msgstr "将小部件固定到某一日期，或让访客自行选择。"
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:210
+#: src/components/routes/product-widget/Payment/index.tsx:211
 msgid "Place order"
 msgstr "提交订单"
 
@@ -15246,7 +15250,7 @@ msgstr "提交订单"
 msgid "Place tables"
 msgstr "放置桌子"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:20
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:25
 msgid "Place your order. Your places are held and your tickets are issued, marked as unpaid."
 msgstr "提交订单。您的名额将被保留,门票会以未付款状态发出。"
 
@@ -15322,7 +15326,7 @@ msgid "Please check your ticket for the updated time. Your tickets are still val
 msgstr "请查看门票上的最新时间。你的门票依然有效 — 除非新时间不合适，否则无需任何操作。如有疑问，请直接回复本邮件。"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:480
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:30
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:35
 msgid "Please complete payment by {0}. Your tickets and ferry seats will be released automatically if payment is not received in time."
 msgstr "请在 {0} 前完成付款。如果未能及时收到付款，您的门票和渡轮座位将自动释放。"
 
@@ -20507,8 +20511,8 @@ msgid "The new event keeps this event's repeat schedule. You can change its date
 msgstr "新活动将沿用此活动的重复日程。复制后可以修改日期。"
 
 #: src/components/routes/product-widget/Payment/index.tsx:185
-msgid "The order starts with the lower available total. Your total may change if you switch between card and offline payment."
-msgstr "订单初始金额为可用方式中的较低金额。切换银行卡支付和线下支付后，总金额可能会变化。"
+msgid "The order starts with the lower available total. Your total may change if you switch between Credit card and PayMe / FPS / Bank transfer."
+msgstr "订单初始采用可用的较低总额。切换信用卡与 PayMe / FPS / 银行转账时，总额可能会改变。"
 
 #: src/components/layouts/Checkout/index.tsx:499
 msgid "The order was not paid in time, so the places are no longer held. Let {0} know so they can register again."
@@ -20526,7 +20530,7 @@ msgstr "订单未按时付款，您的名额已被释放。请返回活动页面
 msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
 msgstr "订单将被标记为已退款。您需要自行将款项退还给客户。"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:31
 msgid "The organizer confirms your order once your payment arrives."
 msgstr "主办方收到您的付款后会确认订单。"
 
@@ -24140,11 +24144,11 @@ msgstr "您需要至少一个产品才能开始。免费、付费或让用户决
 msgid "You'll pay securely with Stripe. Cancel anytime."
 msgstr "通过 Stripe 安全付款。可随时取消。"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:24
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
 msgid "You'll see how to pay and the amount due on the next screen, and we'll email them to you."
 msgstr "下一屏会显示付款方式和应付金额,我们也会通过邮件发送给您。"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:28
 msgid "You'll see how to pay and the amount due on the next screen."
 msgstr "下一屏会显示付款方式和应付金额。"
 
