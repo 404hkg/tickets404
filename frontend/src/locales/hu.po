@@ -60,11 +60,11 @@ msgstr "{0} {1} már bejelentkezett"
 msgid "{0} {1} is already checked in · {seatLabel}"
 msgstr "{0} {1} már bejelentkezett · {seatLabel}"
 
-#: src/components/routes/event/Ferries/index.tsx:330
+#: src/components/routes/event/Ferries/index.tsx:355
 msgid "{0} / {1} paid"
 msgstr "{0} / {1} fizetett"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:183
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:185
 msgid "{0} / {1} passengers needed"
 msgstr "{0} / {1} utas szükséges"
 
@@ -113,7 +113,7 @@ msgstr "{0} alapértelmezett"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "{0} kézbesítve · {1} megnyitva · {2} kattintva · {3} visszapattant"
 
-#: src/components/routes/product-widget/Payment/index.tsx:219
+#: src/components/routes/product-widget/Payment/index.tsx:237
 msgid "{0} due after you place your order"
 msgstr "{0} fizetendő a rendelés leadása után"
 
@@ -162,7 +162,7 @@ msgstr "{0} logó"
 msgid "{0} must now sign in with {providerName}"
 msgstr "{0} mostantól a következővel köteles bejelentkezni: {providerName}"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1009
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1016
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -251,7 +251,7 @@ msgstr "{0} hely áthelyezve másik árkategóriába"
 msgid "{0} seats released for sale"
 msgstr "{0} szék felszabadítva értékesítésre"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:187
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:189
 msgid "{0} seats remaining"
 msgstr "{0} hely maradt"
 
@@ -283,7 +283,7 @@ msgstr "{0} eladva"
 msgid "{0} standing"
 msgstr "{0} állóhely"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:864
+#: src/components/routes/product-widget/CollectInformation/index.tsx:871
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:93
 msgid "{0} tickets"
 msgstr "{0} jegy"
@@ -604,6 +604,10 @@ msgstr "{radius}px"
 msgid "{remaining} left"
 msgstr "{remaining} maradt"
 
+#: src/components/routes/my-tickets/index.tsx:94
+msgid "{remainingSeats} vacant seats"
+msgstr "{remainingSeats} üres hely"
+
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:555
 msgid "{repeatSlots} already scheduled"
 msgstr "{repeatSlots} már be van ütemezve"
@@ -838,7 +842,7 @@ msgstr "1 kiválasztandó szék"
 msgid "1 slot"
 msgstr "1 idősáv"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:863
+#: src/components/routes/product-widget/CollectInformation/index.tsx:870
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:92
 msgid "1 ticket"
 msgstr "1 jegy"
@@ -1499,7 +1503,7 @@ msgstr "Helyszín hozzáadása"
 msgid "Add multiple times if you run several sessions per day."
 msgstr "Adjon meg több időpontot, ha naponta több alkalmat tart."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:737
+#: src/components/routes/product-widget/CollectInformation/index.tsx:744
 msgid "Add names for each guest"
 msgstr "Minden vendég nevének megadása"
 
@@ -1530,7 +1534,7 @@ msgid "Add photos"
 msgstr "Fotók hozzáadása"
 
 #: src/components/routes/event/Ferries/index.tsx:48
-#: src/components/routes/event/Ferries/index.tsx:284
+#: src/components/routes/event/Ferries/index.tsx:309
 msgid "Add Pier"
 msgstr "Móló hozzáadása"
 
@@ -1558,8 +1562,8 @@ msgstr "Olvasó hozzáadása"
 msgid "Add rule"
 msgstr "Szabály hozzáadása"
 
-#: src/components/routes/event/Ferries/index.tsx:130
-#: src/components/routes/event/Ferries/index.tsx:309
+#: src/components/routes/event/Ferries/index.tsx:133
+#: src/components/routes/event/Ferries/index.tsx:334
 msgid "Add Sailing"
 msgstr "Járat hozzáadása"
 
@@ -1729,8 +1733,8 @@ msgstr "Cím 1. sor"
 
 #: src/components/common/LocationPicker/index.tsx:237
 #: src/components/modals/LocationEditModal/index.tsx:144
-#: src/components/routes/product-widget/CollectInformation/index.tsx:787
-#: src/components/routes/product-widget/CollectInformation/index.tsx:788
+#: src/components/routes/product-widget/CollectInformation/index.tsx:794
+#: src/components/routes/product-widget/CollectInformation/index.tsx:795
 msgid "Address Line 1"
 msgstr "Cím 1. sor"
 
@@ -1740,8 +1744,8 @@ msgstr "Cím 2. sor"
 
 #: src/components/common/LocationPicker/index.tsx:242
 #: src/components/modals/LocationEditModal/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:792
-#: src/components/routes/product-widget/CollectInformation/index.tsx:793
+#: src/components/routes/product-widget/CollectInformation/index.tsx:799
+#: src/components/routes/product-widget/CollectInformation/index.tsx:800
 msgid "Address Line 2"
 msgstr "Cím 2. sor"
 
@@ -2242,7 +2246,7 @@ msgstr "Opcionális üzenet a kiemelt termék megjelenítéséhez, pl. \"Gyorsan
 msgid "An organizer gives access to all of its events, including new ones."
 msgstr "Egy szervező hozzáférést ad az összes eseményéhez, az újakhoz is."
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:97
+#: src/components/forms/StripeCheckoutForm/index.tsx:98
 msgid "An unexpected error occurred."
 msgstr "Váratlan hiba történt."
 
@@ -2744,27 +2748,31 @@ msgstr "Terület beállításai"
 msgid "Areas"
 msgstr "Területek"
 
-#: src/components/routes/event/Ferries/index.tsx:110
+#: src/components/routes/event/Ferries/index.tsx:112
 msgid "Arrival must not be before departure"
 msgstr "Az érkezés nem lehet az indulás előtt"
 
-#: src/components/routes/event/Ferries/index.tsx:164
+#: src/components/routes/event/Ferries/index.tsx:168
 msgid "Arrival pier"
 msgstr "Érkezési móló"
 
-#: src/components/routes/event/Ferries/index.tsx:166
+#: src/components/routes/event/Ferries/index.tsx:170
 msgid "Arrival time"
 msgstr "Érkezési idő"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:139
+msgid "Arrival times are estimates only and depend on boarding progress and sea conditions."
+msgstr "Az érkezési időpontok csak becslések, és a beszállás előrehaladásától, valamint a tengeri viszonyoktól függenek."
 
 #: src/components/common/AttendeeTicket/index.tsx:140
 #: src/components/common/AttendeeTicket/index.tsx:153
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
-#: src/components/routes/event/Ferries/index.tsx:167
-#: src/components/routes/event/Ferries/index.tsx:321
-#: src/components/routes/event/Ferries/index.tsx:322
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:171
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
+#: src/components/routes/event/Ferries/index.tsx:171
+#: src/components/routes/event/Ferries/index.tsx:346
+#: src/components/routes/event/Ferries/index.tsx:347
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:173
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:177
 msgid "Arriving at"
 msgstr "Érkezés ide"
 
@@ -2887,7 +2895,7 @@ msgstr "résztvevő"
 
 #: src/components/common/AttendeeTicket/index.tsx:101
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:98
-#: src/components/routes/product-widget/CollectInformation/index.tsx:894
+#: src/components/routes/product-widget/CollectInformation/index.tsx:901
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:365
 msgid "Attendee"
 msgstr "Résztvevő"
@@ -3063,7 +3071,8 @@ msgid "available"
 msgstr "elérhető"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:169
-#: src/components/routes/event/Ferries/index.tsx:333
+#: src/components/routes/event/Ferries/index.tsx:358
+#: src/components/routes/my-tickets/index.tsx:90
 msgid "Available"
 msgstr "Elérhető"
 
@@ -3149,11 +3158,11 @@ msgstr "Vissza"
 msgid "Back to Accounts"
 msgstr "Vissza a fiókokhoz"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:170
-#: src/components/routes/product-widget/CollectInformation/index.tsx:573
-#: src/components/routes/product-widget/CollectInformation/index.tsx:603
-#: src/components/routes/product-widget/CollectInformation/index.tsx:632
-#: src/components/routes/product-widget/CollectInformation/index.tsx:644
+#: src/components/forms/StripeCheckoutForm/index.tsx:171
+#: src/components/routes/product-widget/CollectInformation/index.tsx:580
+#: src/components/routes/product-widget/CollectInformation/index.tsx:610
+#: src/components/routes/product-widget/CollectInformation/index.tsx:639
+#: src/components/routes/product-widget/CollectInformation/index.tsx:651
 msgid "Back to Event"
 msgstr "Vissza az eseményhez"
 
@@ -3328,7 +3337,7 @@ msgstr "Besorolás"
 msgid "Billing"
 msgstr "Besorolás"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:781
+#: src/components/routes/product-widget/CollectInformation/index.tsx:788
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:338
 msgid "Billing Address"
 msgstr "Számlázási cím"
@@ -3365,7 +3374,7 @@ msgstr "Bluesky"
 msgid "Blurred cover"
 msgstr "Elmosott borítókép"
 
-#: src/components/routes/event/Ferries/index.tsx:168
+#: src/components/routes/event/Ferries/index.tsx:172
 msgid "Boat name"
 msgstr "Hajó neve"
 
@@ -3379,13 +3388,13 @@ msgstr "Törzs"
 msgid "Body is required"
 msgstr "A törzs kötelező"
 
-#: src/components/routes/event/Ferries/index.tsx:177
-#: src/components/routes/event/Ferries/index.tsx:333
+#: src/components/routes/event/Ferries/index.tsx:183
+#: src/components/routes/event/Ferries/index.tsx:358
 msgid "Bookable capacity"
 msgstr "Foglalható kapacitás"
 
-#: src/components/routes/event/Ferries/index.tsx:177
-#: src/components/routes/event/Ferries/index.tsx:327
+#: src/components/routes/event/Ferries/index.tsx:183
+#: src/components/routes/event/Ferries/index.tsx:352
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:81
 #: src/components/routes/event/OccurrencesTab/index.tsx:394
 msgid "Booked"
@@ -3601,6 +3610,18 @@ msgstr "A vásárlók fizetési linket küldhetnek annak, aki fizet, például a
 msgid "Buyers can't continue until they answer."
 msgstr "A vásárlók nem léphetnek tovább, amíg nem válaszolnak."
 
+#: src/components/routes/event/Ferries/index.tsx:293
+msgid "Buyers cannot move onto a sailing within this many hours of departure, unless overridden."
+msgstr "A vásárlók indulás előtt ennyi órán belül nem válthatnak járatra, kivéve, ha egyedi beállítás van érvényben."
+
+#: src/components/routes/event/Ferries/index.tsx:175
+msgid "Buyers cannot move onto this sailing within this many hours of departure. Leave blank to use the event default."
+msgstr "A vásárlók indulás előtt ennyi órán belül nem válthatnak erre a járatra. Hagyja üresen az esemény alapértelmezett értékéhez."
+
+#: src/components/routes/event/Ferries/index.tsx:176
+msgid "Buyers cannot move onto this sailing. They can only move off it to a later sailing once its change cutoff has passed."
+msgstr "A vásárlók nem válthatnak erre a járatra. A módosítási határidő lejárta után csak későbbi járatra válthatnak róla."
+
 #: src/ee/seating/components/routes/event/Seating/BandProductsCard.tsx:87
 msgid "Buyers choosing a seat in a band can buy any ticket linked to it. Linked tickets are sold by seat, so their own quantity is ignored."
 msgstr "Aki egy kategóriában választ helyet, bármelyik hozzá kapcsolt jegyet megveheti. A kapcsolt jegyek helyenként kelnek el, így a saját darabszámuk nem számít."
@@ -3630,8 +3651,8 @@ msgstr "A folytatással elfogadja <0>Szolgáltatási feltételeinket</0> és <1>
 msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgstr "A folytatással elfogadja a <0>Szolgáltatási feltételeket</0> és az <1>Adatvédelmi irányelveket</1>."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1083
-#: src/components/routes/product-widget/Payment/index.tsx:225
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1101
+#: src/components/routes/product-widget/Payment/index.tsx:243
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "A folytatással elfogadja a(z) <0>{0} Szolgáltatási feltételeket</0>"
 
@@ -3761,8 +3782,8 @@ msgstr "Nem tudja használni a hitelesítő alkalmazást vagy a helyreállítás
 #: src/components/routes/event/CommunityRules/index.tsx:132
 #: src/components/routes/event/Ferries/BookingsModal.tsx:147
 #: src/components/routes/event/Ferries/index.tsx:71
-#: src/components/routes/event/Ferries/index.tsx:185
-#: src/components/routes/event/Ferries/index.tsx:226
+#: src/components/routes/event/Ferries/index.tsx:191
+#: src/components/routes/event/Ferries/index.tsx:232
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:380
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:221
@@ -3776,6 +3797,7 @@ msgstr "Nem tudja használni a hitelesítő alkalmazást vagy a helyreállítás
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:67
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1173
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:64
+#: src/components/routes/my-tickets/index.tsx:170
 #: src/components/routes/oauth/Connect/index.tsx:166
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:69
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:85
@@ -3855,7 +3877,7 @@ msgstr "Megrendelés törlése"
 msgid "Cancel Order {0}"
 msgstr "Megrendelés törlése {0}"
 
-#: src/components/routes/event/Ferries/index.tsx:351
+#: src/components/routes/event/Ferries/index.tsx:376
 msgid "Cancel sailing now"
 msgstr "Indulás lemondása most"
 
@@ -3868,7 +3890,7 @@ msgstr "Kiválasztott jegyek visszavonása"
 msgid "Cancel the account deletion to make changes."
 msgstr "A módosításokhoz vonja vissza a fiók törlését."
 
-#: src/components/routes/event/Ferries/index.tsx:349
+#: src/components/routes/event/Ferries/index.tsx:374
 msgid "Cancel this provisional sailing now?"
 msgstr "Lemondja most ezt az ideiglenes indulást?"
 
@@ -3919,8 +3941,8 @@ msgstr "{0} időpont lemondása folyamatban. Ez eltarthat egy ideig."
 #: src/components/common/CapacityHelp/index.tsx:63
 #: src/components/common/CapacityHelp/index.tsx:118
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:42
-#: src/components/routes/event/Ferries/index.tsx:169
-#: src/components/routes/event/Ferries/index.tsx:327
+#: src/components/routes/event/Ferries/index.tsx:173
+#: src/components/routes/event/Ferries/index.tsx:352
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:63
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:512
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1122
@@ -3953,7 +3975,7 @@ msgstr "Kapacitás kezelése"
 msgid "Capacity must be 0 or greater"
 msgstr "A kapacitásnak legalább 0-nak kell lennie"
 
-#: src/components/routes/event/Ferries/index.tsx:111
+#: src/components/routes/event/Ferries/index.tsx:113
 msgid "Capacity must be between 1 and 500"
 msgstr "A kapacitásnak 1 és 500 között kell lennie"
 
@@ -4037,7 +4059,7 @@ msgstr "Kategóriák sikeresen átrendezve."
 #: src/components/common/WidgetEditor/ContentFields.tsx:178
 #: src/components/modals/CreateEventModal/index.tsx:449
 #: src/components/routes/event/products.tsx:146
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:88
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:115
 msgid "Category"
 msgstr "Kategória"
 
@@ -4055,7 +4077,7 @@ msgstr "Székek"
 
 #: src/components/common/LocationPicker/index.tsx:201
 #: src/components/modals/ManageOrderModal/index.tsx:210
-#: src/components/routes/product-widget/Payment/index.tsx:59
+#: src/components/routes/product-widget/Payment/index.tsx:65
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:268
 #: src/ee/seating/components/AttendeeSeatField/index.tsx:64
 msgid "Change"
@@ -4064,6 +4086,18 @@ msgstr "Módosítás"
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:189
 msgid "change {0}"
 msgstr "visszajáró {0}"
+
+#: src/components/routes/event/Ferries/index.tsx:118
+msgid "Change cutoff must be between 0 and 720 hours"
+msgstr "A módosítási határidőnek 0 és 720 óra között kell lennie"
+
+#: src/components/routes/event/Ferries/index.tsx:175
+msgid "Change cutoff override in hours"
+msgstr "Egyedi módosítási határidő órában"
+
+#: src/components/routes/event/Ferries/index.tsx:300
+msgid "Change cutoff saved"
+msgstr "Módosítási határidő mentve"
 
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:167
 #: src/ee/box-office/components/layouts/BoxOffice/OccurrenceSwitchSheet.tsx:39
@@ -4081,6 +4115,12 @@ msgstr "Időtartam módosítása"
 #: src/components/routes/settings/Profile/index.tsx:288
 msgid "Change email"
 msgstr "E-mail-cím módosítása"
+
+#: src/components/routes/my-tickets/index.tsx:109
+#: src/components/routes/my-tickets/index.tsx:110
+#: src/components/routes/my-tickets/index.tsx:172
+msgid "Change ferry sailing"
+msgstr "Kompjárat módosítása"
 
 #: src/components/routes/settings/Security/ChangePasswordModal.tsx:36
 #: src/components/routes/settings/Security/ChangePasswordModal.tsx:61
@@ -4241,7 +4281,7 @@ msgid "Check your event page"
 msgstr "Ellenőrizze az eseményoldalt"
 
 #: src/components/routes/auth/Login/index.tsx:231
-#: src/components/routes/my-tickets/index.tsx:293
+#: src/components/routes/my-tickets/index.tsx:432
 msgid "Check your inbox! If tickets are associated with this email, you'll receive a link to view them."
 msgstr "Nézze meg a postafiókját! Ha ehhez az e-mail címhez jegyek tartoznak, kap egy linket a megtekintésükhöz."
 
@@ -4640,8 +4680,8 @@ msgstr "Körerkély"
 #: src/components/common/CheckoutQuestion/index.tsx:205
 #: src/components/common/LocationPicker/index.tsx:249
 #: src/components/modals/LocationEditModal/index.tsx:148
-#: src/components/routes/product-widget/CollectInformation/index.tsx:801
-#: src/components/routes/product-widget/CollectInformation/index.tsx:802
+#: src/components/routes/product-widget/CollectInformation/index.tsx:808
+#: src/components/routes/product-widget/CollectInformation/index.tsx:809
 msgid "City"
 msgstr "Város"
 
@@ -4942,12 +4982,12 @@ msgstr "Cég"
 msgid "complete"
 msgstr "kész"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1061
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1079
 msgid "Complete Order"
 msgstr "Megrendelés befejezése"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:583
-#: src/components/routes/product-widget/Payment/index.tsx:215
+#: src/components/routes/product-widget/CollectInformation/index.tsx:590
+#: src/components/routes/product-widget/Payment/index.tsx:233
 msgid "Complete Payment"
 msgstr "Fizetés befejezése"
 
@@ -4961,11 +5001,11 @@ msgstr "Eladás befejezése"
 msgid "Complete Stripe setup"
 msgstr "Stripe-beállítás befejezése"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:678
+#: src/components/routes/product-widget/CollectInformation/index.tsx:685
 msgid "Complete your order to secure your tickets. This offer is time-limited, so don't wait too long."
 msgstr "Fejezd be a rendelésed a jegyek biztosításához. Ez az ajánlat időkorlátozott, ne várj túl sokáig."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:581
+#: src/components/routes/product-widget/CollectInformation/index.tsx:588
 msgid "Complete your payment to secure your tickets."
 msgstr "Fejezze be a fizetést a jegyek biztosításához."
 
@@ -4975,7 +5015,7 @@ msgstr "Fejezze be a fizetést a jegyek biztosításához."
 #: src/components/routes/admin/DeletionRequests/index.tsx:86
 #: src/components/routes/event/Ferries/BookingsModal.tsx:19
 #: src/components/routes/event/orders.tsx:31
-#: src/components/routes/my-tickets/index.tsx:37
+#: src/components/routes/my-tickets/index.tsx:40
 msgid "Completed"
 msgstr "Befejezett"
 
@@ -5060,7 +5100,7 @@ msgstr "Konfigurált kedvezmény"
 msgid "Confirm"
 msgstr "Megerősítés"
 
-#: src/components/routes/event/Ferries/index.tsx:348
+#: src/components/routes/event/Ferries/index.tsx:373
 msgid "Confirm anyway"
 msgstr "Megerősítés mindenképpen"
 
@@ -5068,11 +5108,11 @@ msgstr "Megerősítés mindenképpen"
 msgid "Confirm comp"
 msgstr "Ingyenes megerősítése"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:726
-#: src/components/routes/product-widget/CollectInformation/index.tsx:727
-#: src/components/routes/product-widget/CollectInformation/index.tsx:727
-#: src/components/routes/product-widget/CollectInformation/index.tsx:942
-#: src/components/routes/product-widget/CollectInformation/index.tsx:943
+#: src/components/routes/product-widget/CollectInformation/index.tsx:733
+#: src/components/routes/product-widget/CollectInformation/index.tsx:734
+#: src/components/routes/product-widget/CollectInformation/index.tsx:734
+#: src/components/routes/product-widget/CollectInformation/index.tsx:949
+#: src/components/routes/product-widget/CollectInformation/index.tsx:950
 msgid "Confirm Email Address"
 msgstr "E-mail cím megerősítése"
 
@@ -5110,7 +5150,7 @@ msgstr "Jelszó megerősítése"
 msgid "Confirm Spam"
 msgstr "Spam megerősítése"
 
-#: src/components/routes/event/Ferries/index.tsx:346
+#: src/components/routes/event/Ferries/index.tsx:371
 msgid "Confirm this sailing even if it is below the minimum?"
 msgstr "Megerősíti ezt az indulást akkor is, ha nem éri el a minimumot?"
 
@@ -5152,7 +5192,7 @@ msgstr "Megerősítés elküldve a következő címre:"
 msgid "Confirmed"
 msgstr "Megerősítve"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:194
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:196
 msgid "Confirmed backup sailing"
 msgstr "Megerősített tartalék indulás"
 
@@ -5334,7 +5374,7 @@ msgstr "Tovább a fizetéshez"
 msgid "Continue to Checkout"
 msgstr "Folytatás"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1060
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1078
 msgid "Continue to community rules"
 msgstr "Folytatás a közösségi szabályokhoz"
 
@@ -5356,7 +5396,7 @@ msgstr "Folytatás a következő lépésre"
 msgid "Continue to payment"
 msgstr "Tovább a fizetéshez"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1061
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1079
 msgid "Continue to Payment"
 msgstr "Tovább a fizetéshez"
 
@@ -5418,7 +5458,7 @@ msgstr "Cookie-beállítások"
 msgid "Copied"
 msgstr "Másolva"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:904
+#: src/components/routes/product-widget/CollectInformation/index.tsx:911
 msgid "Copied from above"
 msgstr "Másolva a fentiekből"
 
@@ -5447,7 +5487,7 @@ msgstr "Lépésről lépésre szóló útmutatót másol, amelyet beilleszthet a
 #: src/components/modals/ManageOrderModal/index.tsx:283
 #: src/components/modals/ShareModal/index.tsx:255
 #: src/components/routes/event/CommunityRules/index.tsx:133
-#: src/components/routes/event/Ferries/index.tsx:227
+#: src/components/routes/event/Ferries/index.tsx:233
 #: src/components/routes/settings/ApiKeys/CodeSnippet.tsx:20
 #: src/ee/box-office/components/modals/BoxOfficePinModal/index.tsx:51
 msgid "Copy"
@@ -5505,7 +5545,7 @@ msgstr "Parancs másolása"
 msgid "Copy customer link"
 msgstr "Ügyféllink másolása"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:768
+#: src/components/routes/product-widget/CollectInformation/index.tsx:775
 msgid "Copy details to first attendee"
 msgstr "Adatok másolása az első résztvevőhöz"
 
@@ -5514,7 +5554,7 @@ msgstr "Adatok másolása az első résztvevőhöz"
 msgid "Copy Email"
 msgstr "E-mail másolása"
 
-#: src/components/routes/event/Ferries/index.tsx:203
+#: src/components/routes/event/Ferries/index.tsx:209
 msgid "Copy Ferry Schedule"
 msgstr "Kompmenetrend másolása"
 
@@ -5528,7 +5568,7 @@ msgstr "FPS-adatok másolása"
 
 #: src/components/routes/event/CommunityRules/index.tsx:108
 #: src/components/routes/event/CommunityRules/index.tsx:182
-#: src/components/routes/event/Ferries/index.tsx:283
+#: src/components/routes/event/Ferries/index.tsx:308
 msgid "Copy from event"
 msgstr "Másolás eseményből"
 
@@ -5637,19 +5677,19 @@ msgstr "Sarkok lekerekítése"
 msgid "Could not add to the lineup. Please try again."
 msgstr "Nem sikerült hozzáadni a line-uphoz. Kérjük, próbálja újra."
 
-#: src/components/routes/event/Ferries/index.tsx:350
+#: src/components/routes/event/Ferries/index.tsx:375
 msgid "Could not cancel the sailing."
 msgstr "Nem sikerült lemondani az indulást."
 
-#: src/components/routes/product-widget/Payment/index.tsx:124
+#: src/components/routes/product-widget/Payment/index.tsx:132
 msgid "Could not change payment method. Please try again."
 msgstr "Nem sikerült módosítani a fizetési módot. Próbálja újra."
 
-#: src/components/routes/event/Ferries/index.tsx:347
+#: src/components/routes/event/Ferries/index.tsx:372
 msgid "Could not confirm the sailing."
 msgstr "Nem sikerült megerősíteni az indulást."
 
-#: src/components/routes/event/Ferries/index.tsx:212
+#: src/components/routes/event/Ferries/index.tsx:218
 msgid "Could not copy the ferry schedule. Please try again."
 msgstr "A kompmenetrend másolása nem sikerült. Próbálja újra."
 
@@ -5665,11 +5705,11 @@ msgstr "Nem sikerült törölni: {spaceName}"
 msgid "Could not delete location"
 msgstr "A helyszín törlése nem sikerült"
 
-#: src/components/routes/event/Ferries/index.tsx:297
+#: src/components/routes/event/Ferries/index.tsx:322
 msgid "Could not delete the pier. Piers in use cannot be deleted."
 msgstr "A móló törlése nem sikerült. A használatban lévő mólók nem törölhetők."
 
-#: src/components/routes/event/Ferries/index.tsx:356
+#: src/components/routes/event/Ferries/index.tsx:381
 msgid "Could not delete the sailing."
 msgstr "A járat törlése nem sikerült."
 
@@ -5681,7 +5721,7 @@ msgstr "A sablont nem sikerült letölteni. Próbálja újra."
 msgid "Could not export the run sheet. Please try again."
 msgstr "A menetrendet nem sikerült exportálni. Próbálja újra."
 
-#: src/components/routes/my-tickets/index.tsx:131
+#: src/components/routes/my-tickets/index.tsx:269
 msgid "Could not join this ferry waitlist. Please try again."
 msgstr ""
 
@@ -5690,13 +5730,17 @@ msgid "Could not load community rules. Please try again."
 msgstr "A közösségi szabályok nem tölthetők be. Próbálja újra."
 
 #: src/components/routes/event/CommunityRules/index.tsx:121
-#: src/components/routes/event/Ferries/index.tsx:216
+#: src/components/routes/event/Ferries/index.tsx:222
 msgid "Could not load events. Please try again."
 msgstr "Az események betöltése nem sikerült. Próbálja újra."
 
-#: src/components/routes/event/Ferries/index.tsx:265
+#: src/components/routes/event/Ferries/index.tsx:277
 msgid "Could not load ferry information. Please try again."
 msgstr "A komp információinak betöltése nem sikerült. Próbálja újra."
+
+#: src/components/routes/my-tickets/index.tsx:166
+msgid "Could not load ferry sailings. Please try again."
+msgstr "A kompjáratokat nem sikerült betölteni. Próbálja újra."
 
 #: src/components/modals/ManageOrderModal/index.tsx:142
 msgid "Could not load payment proof"
@@ -5742,7 +5786,7 @@ msgstr "Nem sikerült eltávolítani az idősávot"
 msgid "Could not remove the waitlist entry."
 msgstr ""
 
-#: src/components/routes/event/Ferries/index.tsx:257
+#: src/components/routes/event/Ferries/index.tsx:269
 msgid "Could not reorder piers. Please try again."
 msgstr "A mólók átrendezése nem sikerült. Próbálja újra."
 
@@ -5755,6 +5799,10 @@ msgstr "Nem sikerült lekérni a cím adatait"
 msgid "Could not save date"
 msgstr "Az időpontot nem sikerült menteni"
 
+#: src/components/routes/event/Ferries/index.tsx:301
+msgid "Could not save the change cutoff."
+msgstr "A módosítási határidőt nem sikerült menteni."
+
 #: src/components/routes/event/Lineup/PeopleRail.tsx:64
 msgid "Could not save the new order. Please try again."
 msgstr "Nem sikerült menteni az új sorrendet. Próbálja újra."
@@ -5763,7 +5811,7 @@ msgstr "Nem sikerült menteni az új sorrendet. Próbálja újra."
 msgid "Could not save the photo order. Please try again."
 msgstr "Nem sikerült menteni a fotók sorrendjét. Kérjük, próbálja újra."
 
-#: src/components/routes/event/Ferries/index.tsx:276
+#: src/components/routes/event/Ferries/index.tsx:288
 msgid "Could not save the refund window."
 msgstr "Nem sikerült menteni a visszatérítési kérelmi időablakot."
 
@@ -5832,7 +5880,7 @@ msgstr "Az ellenőrző e-mailt nem sikerült elküldeni. Próbálja újra."
 #: src/components/common/CheckoutQuestion/index.tsx:217
 #: src/components/common/LocationPicker/index.tsx:268
 #: src/components/modals/LocationEditModal/index.tsx:157
-#: src/components/routes/product-widget/CollectInformation/index.tsx:821
+#: src/components/routes/product-widget/CollectInformation/index.tsx:828
 msgid "Country"
 msgstr "Ország"
 
@@ -6175,7 +6223,7 @@ msgstr "Esemény létrehozása, kérjük, várjon."
 msgid "Creating your organizer profile, please wait"
 msgstr "Szervezői profil létrehozása, kérjük, várjon."
 
-#: src/components/routes/product-widget/Payment/index.tsx:172
+#: src/components/routes/product-widget/Payment/index.tsx:180
 msgid "Credit card"
 msgstr "Hitelkártya"
 
@@ -6194,7 +6242,7 @@ msgstr "CTA címke kötelező"
 #: src/components/modals/CreateOrganizerModal/index.tsx:50
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:186
 #: src/components/routes/admin/Dashboard/index.tsx:205
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:138
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:169
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:51
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:99
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:33
@@ -6207,6 +6255,10 @@ msgstr "Pénznem"
 #: src/components/routes/settings/Security/ChangePasswordModal.tsx:40
 msgid "Current password"
 msgstr "Jelenlegi jelszó"
+
+#: src/components/routes/my-tickets/index.tsx:136
+msgid "Current sailing"
+msgstr "Jelenlegi járat"
 
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:88
 msgid "Current year"
@@ -6287,6 +6339,10 @@ msgstr "A vásárló e-mailt kap a visszatérítés megerősítéséről"
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:108
 msgid "Customers"
 msgstr "Vásárlók"
+
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:89
+msgid "Customers must acknowledge the policy before completing their order."
+msgstr "A vásárlóknak a rendelés véglegesítése előtt el kell fogadniuk a szabályzatot."
 
 #: src/components/common/WidgetEditor/index.tsx:281
 msgid "Customise"
@@ -6492,7 +6548,7 @@ msgstr "Időpontok"
 msgid "Dates & lineup"
 msgstr "Időpontok és fellépők"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:106
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:137
 msgid "Dates are managed per occurrence"
 msgstr "Az időpontokat külön-külön kezeljük"
 
@@ -6542,11 +6598,11 @@ msgstr "Letiltod {0} hozzáférését? Addig nem tud bejelentkezni, amíg újra 
 msgid "December"
 msgstr "December"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:184
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:186
 msgid "Decision by {0}"
 msgstr "Döntés határideje: {0}"
 
-#: src/components/routes/event/Ferries/index.tsx:173
+#: src/components/routes/event/Ferries/index.tsx:179
 msgid "Decision deadline"
 msgstr "Döntési határidő"
 
@@ -6582,6 +6638,10 @@ msgstr "Alapértelmezett résztvevői információgyűjtés"
 msgid "Default capacity per date"
 msgstr "Alapértelmezett kapacitás időpontonként"
 
+#: src/components/routes/event/Ferries/index.tsx:293
+msgid "Default change cutoff in hours"
+msgstr "Alapértelmezett módosítási határidő órában"
+
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:136
 msgid "Default check-in list"
 msgstr "Alapértelmezett bejelentkeztetési lista"
@@ -6590,7 +6650,7 @@ msgstr "Alapértelmezett bejelentkeztetési lista"
 msgid "Default Fee Handling"
 msgstr "Alapértelmezett díjkezelés"
 
-#: src/components/routes/event/Ferries/index.tsx:268
+#: src/components/routes/event/Ferries/index.tsx:280
 msgid "Default refund request window in hours"
 msgstr "Alapértelmezett visszatérítési kérelmi időablak órákban"
 
@@ -6757,7 +6817,7 @@ msgstr "Szervező törlése"
 msgid "Delete Permanently"
 msgstr "Végleges törlés"
 
-#: src/components/routes/event/Ferries/index.tsx:296
+#: src/components/routes/event/Ferries/index.tsx:321
 msgid "Delete pier"
 msgstr "Móló törlése"
 
@@ -6773,7 +6833,7 @@ msgstr "Profil törlése mindenhonnan"
 msgid "Delete rule"
 msgstr "Szabály törlése"
 
-#: src/components/routes/event/Ferries/index.tsx:355
+#: src/components/routes/event/Ferries/index.tsx:380
 msgid "Delete sailing"
 msgstr "Járat törlése"
 
@@ -6801,7 +6861,7 @@ msgstr "Törli ezt az eseményt, és azonnal törli a(z) {accountLabel} fiókot 
 msgid "Delete this event? It will be marked as spam and removed."
 msgstr "Törli ezt az eseményt? Spamként lesz megjelölve és eltávolításra kerül."
 
-#: src/components/routes/event/Ferries/index.tsx:296
+#: src/components/routes/event/Ferries/index.tsx:321
 msgid "Delete this pier?"
 msgstr "Törli ezt a mólót?"
 
@@ -6821,7 +6881,7 @@ msgstr "Törli ezt a kérdést? Ez nem vonható vissza."
 msgid "Delete this rule?"
 msgstr "Törli ezt a szabályt?"
 
-#: src/components/routes/event/Ferries/index.tsx:355
+#: src/components/routes/event/Ferries/index.tsx:380
 msgid "Delete this sailing?"
 msgstr "Törli ezt a járatot?"
 
@@ -6872,19 +6932,19 @@ msgstr "Kézbesítve"
 #: src/components/common/AttendeeTicket/index.tsx:140
 #: src/components/routes/event/Ferries/BookingsModal.tsx:73
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
-#: src/components/routes/event/Ferries/index.tsx:167
-#: src/components/routes/event/Ferries/index.tsx:320
-#: src/components/routes/event/Ferries/index.tsx:321
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:169
+#: src/components/routes/event/Ferries/index.tsx:171
+#: src/components/routes/event/Ferries/index.tsx:345
+#: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:171
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:173
 msgid "Departing from"
 msgstr "Indulás innen"
 
-#: src/components/routes/event/Ferries/index.tsx:164
+#: src/components/routes/event/Ferries/index.tsx:168
 msgid "Departure pier"
 msgstr "Indulási móló"
 
-#: src/components/routes/event/Ferries/index.tsx:165
+#: src/components/routes/event/Ferries/index.tsx:169
 msgid "Departure time"
 msgstr "Indulási idő"
 
@@ -6901,10 +6961,10 @@ msgstr "Mélység"
 #: src/components/modals/CreateEventModal/index.tsx:351
 #: src/components/modals/DuplicateEventModal/index.tsx:252
 #: src/components/routes/admin/SpamEvents/index.tsx:317
-#: src/components/routes/event/Ferries/index.tsx:179
+#: src/components/routes/event/Ferries/index.tsx:185
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:206
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:99
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:126
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:107
 msgid "Description"
 msgstr "Leírás"
@@ -6939,7 +6999,7 @@ msgstr "Asztali"
 #: src/components/modals/ManageOrderModal/index.tsx:369
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:103
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:417
-#: src/components/routes/product-widget/CollectInformation/index.tsx:662
+#: src/components/routes/product-widget/CollectInformation/index.tsx:669
 #: src/components/routes/product-widget/SelectProducts/index.tsx:578
 msgid "Details"
 msgstr "Részletek"
@@ -6990,7 +7050,8 @@ msgstr "Eltérő helyszín"
 msgid "Different phrase per rule"
 msgstr "Másik kifejezés minden szabályhoz"
 
-#: src/components/routes/event/Ferries/index.tsx:161
+#: src/components/routes/event/Ferries/index.tsx:165
+#: src/components/routes/my-tickets/index.tsx:112
 msgid "Direction"
 msgstr "Irány"
 
@@ -7345,7 +7406,7 @@ msgstr "Termék másolása"
 msgid "Duplicate Question"
 msgstr "Kérdés másolása"
 
-#: src/components/routes/event/Ferries/index.tsx:354
+#: src/components/routes/event/Ferries/index.tsx:379
 msgid "Duplicate sailing"
 msgstr "Hajójárat másolása"
 
@@ -7612,7 +7673,7 @@ msgstr "Tag szerkesztése"
 msgid "Edit Order Details"
 msgstr "Rendelés részleteinek szerkesztése"
 
-#: src/components/routes/event/Ferries/index.tsx:295
+#: src/components/routes/event/Ferries/index.tsx:320
 msgid "Edit pier"
 msgstr "Móló szerkesztése"
 
@@ -7642,11 +7703,11 @@ msgstr "Kérdés szerkesztése"
 msgid "Edit rule"
 msgstr "Szabály szerkesztése"
 
-#: src/components/routes/event/Ferries/index.tsx:353
+#: src/components/routes/event/Ferries/index.tsx:378
 msgid "Edit sailing"
 msgstr "Járat szerkesztése"
 
-#: src/components/routes/event/Ferries/index.tsx:130
+#: src/components/routes/event/Ferries/index.tsx:133
 msgid "Edit Sailing"
 msgstr "Járat szerkesztése"
 
@@ -7762,11 +7823,11 @@ msgstr "E-mail és sablonok"
 msgid "Email address"
 msgstr "E-mail cím"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:717
-#: src/components/routes/product-widget/CollectInformation/index.tsx:718
-#: src/components/routes/product-widget/CollectInformation/index.tsx:718
-#: src/components/routes/product-widget/CollectInformation/index.tsx:932
-#: src/components/routes/product-widget/CollectInformation/index.tsx:933
+#: src/components/routes/product-widget/CollectInformation/index.tsx:724
+#: src/components/routes/product-widget/CollectInformation/index.tsx:725
+#: src/components/routes/product-widget/CollectInformation/index.tsx:725
+#: src/components/routes/product-widget/CollectInformation/index.tsx:939
+#: src/components/routes/product-widget/CollectInformation/index.tsx:940
 msgid "Email Address"
 msgstr "E-mail cím"
 
@@ -7775,8 +7836,8 @@ msgstr "E-mail cím"
 msgid "Email address copied to clipboard"
 msgstr "E-mail cím vágólapra másolva"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:149
-#: src/components/routes/product-widget/CollectInformation/index.tsx:157
+#: src/components/routes/product-widget/CollectInformation/index.tsx:151
+#: src/components/routes/product-widget/CollectInformation/index.tsx:159
 msgid "Email addresses do not match"
 msgstr "Az e-mail címek nem egyeznek"
 
@@ -7967,7 +8028,7 @@ msgstr "A vége éjfél utánra is eshet. Több személyt pontosvesszővel vála
 #: src/components/common/AdminEventsTable/index.tsx:109
 #: src/components/modals/DuplicateEventModal/index.tsx:243
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:453
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:128
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:159
 msgid "End Date"
 msgstr "Befejezés dátuma"
 
@@ -8032,11 +8093,11 @@ msgstr "Angol"
 msgid "Enter a capacity value or choose unlimited."
 msgstr "Adjon meg kapacitást, vagy válassza a korlátlan lehetőséget."
 
-#: src/components/routes/event/Ferries/index.tsx:114
+#: src/components/routes/event/Ferries/index.tsx:116
 msgid "Enter a confirmation deadline"
 msgstr "Adja meg a megerősítési határidőt"
 
-#: src/components/routes/event/Ferries/index.tsx:109
+#: src/components/routes/event/Ferries/index.tsx:111
 msgid "Enter a departure time"
 msgstr "Adja meg az indulási időt"
 
@@ -8076,7 +8137,7 @@ msgstr "Adja meg, mennyivel tolja el az időpontokat."
 msgid "Enter a valid hex colour"
 msgstr "Adjon meg érvényes hexadecimális színt"
 
-#: src/components/routes/event/Ferries/index.tsx:116
+#: src/components/routes/event/Ferries/index.tsx:119
 msgid "Enter a valid price"
 msgstr "Adjon meg érvényes árat"
 
@@ -8084,7 +8145,7 @@ msgstr "Adjon meg érvényes árat"
 msgid "Enter a valid refund amount"
 msgstr "Adjon meg érvényes visszatérítési összeget"
 
-#: src/components/routes/event/Ferries/index.tsx:117
+#: src/components/routes/event/Ferries/index.tsx:120
 msgid "Enter a valid sort order"
 msgstr "Adjon meg érvényes rendezési sorrendet"
 
@@ -8185,7 +8246,7 @@ msgstr "Adjon meg egyedi partnerkódot"
 
 #: src/components/common/ContactOrganizerModal/index.tsx:83
 #: src/components/routes/auth/Login/index.tsx:248
-#: src/components/routes/my-tickets/index.tsx:311
+#: src/components/routes/my-tickets/index.tsx:450
 msgid "Enter your email"
 msgstr "Adja meg e-mail címét"
 
@@ -8279,7 +8340,7 @@ msgstr "Alapvető"
 msgid "Estimated total"
 msgstr "Becsült végösszeg"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:139
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:170
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:138
 msgid "EUR"
 msgstr "EUR"
@@ -8351,7 +8412,7 @@ msgid "Event dashboard"
 msgstr "Esemény vezérlőpult"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:165
-#: src/components/routes/my-tickets/index.tsx:180
+#: src/components/routes/my-tickets/index.tsx:318
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:29
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:368
 msgid "Event Date"
@@ -8379,7 +8440,7 @@ msgid "Event deleted successfully"
 msgstr "Az esemény sikeresen törölve"
 
 #: src/components/routes/event/Settings/index.tsx:52
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:72
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:99
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:793
 msgid "Event Details"
 msgstr "Esemény részletei"
@@ -9217,25 +9278,25 @@ msgid "Fees Bypassed"
 msgstr "Díjak megkerülve"
 
 #: src/components/layouts/Event/index.tsx:163
-#: src/components/routes/event/Ferries/index.tsx:264
+#: src/components/routes/event/Ferries/index.tsx:276
 msgid "Ferries"
 msgstr "Kompok"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:88
-#: src/components/routes/event/Ferries/index.tsx:342
+#: src/components/routes/event/Ferries/index.tsx:367
 msgid "Ferry bookings"
 msgstr "Komp foglalások"
 
-#: src/components/routes/event/Ferries/index.tsx:209
+#: src/components/routes/event/Ferries/index.tsx:215
 msgid "Ferry schedule copied"
 msgstr "Kompmenetrend másolva"
 
 #: src/components/common/InlineOrderSummary/index.tsx:140
 #: src/components/common/OrderSummary/index.tsx:58
-#: src/components/forms/StripeCheckoutForm/index.tsx:199
+#: src/components/forms/StripeCheckoutForm/index.tsx:200
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:137
-#: src/components/routes/product-widget/Payment/index.tsx:59
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:79
+#: src/components/routes/product-widget/Payment/index.tsx:65
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:80
 msgid "Ferry selections"
 msgstr "Komp kiválasztása"
 
@@ -9261,7 +9322,7 @@ msgstr "Kevesebb hely"
 msgid "File is too large. Maximum size is 5MB."
 msgstr "A fájl túl nagy. Maximális méret: 5MB."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:760
+#: src/components/routes/product-widget/CollectInformation/index.tsx:767
 msgid "Fill in your details above first"
 msgstr "Először töltse ki az adatait fentebb"
 
@@ -9367,9 +9428,9 @@ msgstr "Első számla száma"
 #: src/components/modals/ManageAttendeeModal/index.tsx:226
 #: src/components/modals/ManageOrderModal/index.tsx:330
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:34
-#: src/components/routes/product-widget/CollectInformation/index.tsx:700
-#: src/components/routes/product-widget/CollectInformation/index.tsx:700
-#: src/components/routes/product-widget/CollectInformation/index.tsx:915
+#: src/components/routes/product-widget/CollectInformation/index.tsx:707
+#: src/components/routes/product-widget/CollectInformation/index.tsx:707
+#: src/components/routes/product-widget/CollectInformation/index.tsx:922
 #: src/components/routes/settings/Profile/index.tsx:199
 #: src/components/routes/settings/Profile/index.tsx:200
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:182
@@ -9382,8 +9443,8 @@ msgstr "Keresztnév"
 #: src/components/modals/JoinWaitlistModal/index.tsx:180
 #: src/components/routes/auth/AcceptInvitation/index.tsx:226
 #: src/components/routes/auth/Register/index.tsx:139
-#: src/components/routes/product-widget/CollectInformation/index.tsx:699
-#: src/components/routes/product-widget/CollectInformation/index.tsx:914
+#: src/components/routes/product-widget/CollectInformation/index.tsx:706
+#: src/components/routes/product-widget/CollectInformation/index.tsx:921
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:55
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:55
 msgid "First Name"
@@ -9652,7 +9713,8 @@ msgstr "Első küzdőtér"
 msgid "Front right"
 msgstr "Elöl jobbra"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:187
+#: src/components/routes/my-tickets/index.tsx:85
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:189
 msgid "Full"
 msgstr "Tele"
 
@@ -9668,7 +9730,7 @@ msgstr "Teljes adattulajdon"
 msgid "Full event"
 msgstr "Teljes esemény"
 
-#: src/components/routes/my-tickets/index.tsx:66
+#: src/components/routes/my-tickets/index.tsx:204
 msgid "Full ferry sailings"
 msgstr ""
 
@@ -9683,6 +9745,10 @@ msgstr "jövőbeli"
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:354
 msgid "Future dates only"
 msgstr "Csak jövőbeli időpontok"
+
+#: src/components/routes/my-tickets/index.tsx:154
+msgid "Future sailings"
+msgstr "Jövőbeli járatok"
 
 #: src/components/layouts/SettingsLayout/index.tsx:65
 #: src/components/routes/settings/Account/index.tsx:70
@@ -9780,17 +9846,19 @@ msgstr "Jegyek vásárlása"
 msgid "Get your event ready"
 msgstr "Készítse elő eseményét"
 
-#: src/components/routes/event/Ferries/index.tsx:162
-#: src/components/routes/event/Ferries/index.tsx:308
-#: src/components/routes/my-tickets/index.tsx:89
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
+#: src/components/routes/event/Ferries/index.tsx:166
+#: src/components/routes/event/Ferries/index.tsx:333
+#: src/components/routes/my-tickets/index.tsx:114
+#: src/components/routes/my-tickets/index.tsx:227
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:148
 msgid "Getting back"
 msgstr "Visszaút"
 
-#: src/components/routes/event/Ferries/index.tsx:162
-#: src/components/routes/event/Ferries/index.tsx:308
-#: src/components/routes/my-tickets/index.tsx:89
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
+#: src/components/routes/event/Ferries/index.tsx:166
+#: src/components/routes/event/Ferries/index.tsx:333
+#: src/components/routes/my-tickets/index.tsx:113
+#: src/components/routes/my-tickets/index.tsx:227
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:148
 msgid "Getting there"
 msgstr "Odaút"
 
@@ -9849,7 +9917,7 @@ msgstr "Vissza a profilhoz"
 msgid "Go back to the app you were connecting and start again."
 msgstr "Térjen vissza a csatlakoztatni kívánt alkalmazáshoz, és kezdje újra."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:620
+#: src/components/routes/product-widget/CollectInformation/index.tsx:627
 msgid "Go to Event Page"
 msgstr "Esemény oldalra"
 
@@ -9964,7 +10032,7 @@ msgstr "Csoportok"
 msgid "Guest"
 msgstr "Vendég"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:144
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
 msgid "Guest {0}"
 msgstr "Vendég {0}"
 
@@ -10051,7 +10119,7 @@ msgstr "hello@awesome-events.com"
 msgid "Help us improve by telling us why you're leaving"
 msgstr "Segítsen nekünk fejlődni azzal, hogy elmondja, miért távozik"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:738
+#: src/components/routes/product-widget/CollectInformation/index.tsx:745
 msgid "Helpful if your group is taking different ferries."
 msgstr "Hasznos, ha a csoport tagjai különböző kompokkal utaznak."
 
@@ -10059,7 +10127,7 @@ msgstr "Hasznos, ha a csoport tagjai különböző kompokkal utaznak."
 msgid "Helps us understand how the site is used."
 msgstr "Segít megérteni, hogyan használják az oldalt."
 
-#: src/components/routes/my-tickets/index.tsx:357
+#: src/components/routes/my-tickets/index.tsx:496
 msgid "Here are all the tickets associated with your email address."
 msgstr "Itt vannak az e-mail címéhez tartozó összes jegyek."
 
@@ -10104,8 +10172,8 @@ msgstr "Hi.Events platform díjak és ÁFA bontás tranzakciónként"
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:108
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:77
-#: src/components/routes/event/Ferries/index.tsx:182
-#: src/components/routes/event/Ferries/index.tsx:340
+#: src/components/routes/event/Ferries/index.tsx:188
+#: src/components/routes/event/Ferries/index.tsx:365
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:47
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:662
 #: src/components/routes/event/Lineup/LineupPreview.tsx:107
@@ -10435,7 +10503,11 @@ msgstr "Magyar"
 msgid "I acknowledge my responsibilities as a data controller"
 msgstr "Elismerem az adatkezelői felelősségeimet"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1014
+#: src/components/common/RefundPolicy/index.tsx:19
+msgid "I acknowledge the refund policy"
+msgstr "Elfogadom a visszatérítési szabályzatot"
+
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1021
 msgid "I agree"
 msgstr "Elfogadom"
 
@@ -10459,7 +10531,11 @@ msgstr "Megerősítem, hogy ez egy tranzakciós üzenet az eseményhez kapcsoló
 msgid "I have saved my recovery codes somewhere safe"
 msgstr "A helyreállítási kódjaimat biztonságos helyre mentettem"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1035
+#: src/components/routes/my-tickets/index.tsx:151
+msgid "I understand"
+msgstr "Megértettem"
+
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1042
 msgid "I will"
 msgstr "Megteszem"
 
@@ -10491,7 +10567,7 @@ msgstr "Ha be van jelölve, ez a kategória rejtve marad a nyilvánosság elől.
 msgid "If enabled, the organizer will receive an email notification when a new order is placed"
 msgstr "Ha engedélyezve van, a szervező e-mail értesítést kap, amikor új megrendelés érkezik."
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:232
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:234
 msgid "If fewer seats open than your group needs, single-seat offers may go to later waitlist entries."
 msgstr ""
 
@@ -10662,7 +10738,7 @@ msgstr "Adja meg az online esemény csatlakozási adatait. Ezek az adatok megjel
 msgid "Include processing fee in refund"
 msgstr "A feldolgozási díj szerepeljen a visszatérítésben"
 
-#: src/components/routes/event/Ferries/index.tsx:174
+#: src/components/routes/event/Ferries/index.tsx:180
 msgid "Include processing fee in refunds if this sailing is cancelled"
 msgstr "A feldolgozási díj visszatérítése is, ha ezt az indulást lemondják"
 
@@ -10675,8 +10751,8 @@ msgid "Include this reference with your payment so the organizer can match it to
 msgstr "Adja meg ezt a közleményt a fizetéskor, hogy a szervező a rendeléséhez tudja párosítani."
 
 #: src/components/common/AttendeeTicket/index.tsx:156
-#: src/components/routes/event/Ferries/index.tsx:340
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:188
+#: src/components/routes/event/Ferries/index.tsx:365
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:190
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
 msgid "Included"
@@ -10900,7 +10976,7 @@ msgstr "Az utasításai felett jelenik meg, így minden befizetést a rendelés�
 msgid "Italian"
 msgstr "Olasz"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:894
+#: src/components/routes/product-widget/CollectInformation/index.tsx:901
 msgid "Item"
 msgstr "Tétel"
 
@@ -10965,11 +11041,11 @@ msgstr "Csatlakozás: {0}"
 msgid "Join from anywhere"
 msgstr "Csatlakozzon bárhonnan"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:203
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:205
 msgid "Join the waitlist for {sailingDate}"
 msgstr ""
 
-#: src/components/routes/my-tickets/index.tsx:134
+#: src/components/routes/my-tickets/index.tsx:272
 msgid "Join waitlist"
 msgstr ""
 
@@ -10986,7 +11062,7 @@ msgstr "Csatlakozás a várólistához: {productDisplayName}"
 msgid "Joined"
 msgstr "Csatlakozott"
 
-#: src/components/routes/my-tickets/index.tsx:129
+#: src/components/routes/my-tickets/index.tsx:267
 msgid "Joined the ferry waitlist"
 msgstr ""
 
@@ -11037,7 +11113,7 @@ msgstr "Szerkesztés folytatása"
 msgid "Keep it short — banners show a single line. {0}/200"
 msgstr "Fogalmazzon röviden — a szalagok egyetlen sort jelenítenek meg. {0}/200"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:835
+#: src/components/routes/product-widget/CollectInformation/index.tsx:842
 msgid "Keep me updated on news and events from {0}"
 msgstr "Tartsanak naprakészen a {0} híreivel és eseményeivel"
 
@@ -11201,11 +11277,11 @@ msgstr "Vezetéknév"
 #: src/components/modals/JoinWaitlistModal/index.tsx:185
 #: src/components/routes/auth/AcceptInvitation/index.tsx:232
 #: src/components/routes/auth/Register/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:706
-#: src/components/routes/product-widget/CollectInformation/index.tsx:707
-#: src/components/routes/product-widget/CollectInformation/index.tsx:707
-#: src/components/routes/product-widget/CollectInformation/index.tsx:921
-#: src/components/routes/product-widget/CollectInformation/index.tsx:922
+#: src/components/routes/product-widget/CollectInformation/index.tsx:713
+#: src/components/routes/product-widget/CollectInformation/index.tsx:714
+#: src/components/routes/product-widget/CollectInformation/index.tsx:714
+#: src/components/routes/product-widget/CollectInformation/index.tsx:928
+#: src/components/routes/product-widget/CollectInformation/index.tsx:929
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:62
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:62
 msgid "Last Name"
@@ -11275,7 +11351,7 @@ msgstr "Hagyja üresen az alapértelmezett „Számla” szó használatához"
 msgid "Leave both empty to show everything that's on sale."
 msgstr "Hagyja mindkettőt üresen, hogy minden eladó tétel megjelenjen."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1075
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1093
 msgid "Leave checkout"
 msgstr "Kilépés a fizetésből"
 
@@ -11307,11 +11383,11 @@ msgstr "Hagyja bekapcsolva, hogy az esemény minden jegyére vonatkozzon. Kapcso
 msgid "Leave on to sell every ticket and product on the event. Turn off to pick specific ones."
 msgstr "Hagyd bekapcsolva az esemény összes jegyének és termékének eladásához. Kapcsold ki, hogy konkrétakat válassz."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:748
+#: src/components/routes/product-widget/CollectInformation/index.tsx:755
 msgid "Leave unchecked to send all tickets to your email above."
 msgstr "Hagyja bejelöletlenül, ha az összes jegyet a fent megadott e-mail-címére szeretné küldeni."
 
-#: src/components/routes/my-tickets/index.tsx:111
+#: src/components/routes/my-tickets/index.tsx:249
 msgid "Leave waitlist"
 msgstr ""
 
@@ -11484,7 +11560,7 @@ msgstr "Link {linkNumber}"
 msgid "Link copied"
 msgstr "Link másolva"
 
-#: src/components/routes/my-tickets/index.tsx:279
+#: src/components/routes/my-tickets/index.tsx:418
 msgid "Link Expired or Invalid"
 msgstr "A link lejárt vagy érvénytelen"
 
@@ -11580,6 +11656,10 @@ msgstr "Legújabb verzió betöltése"
 msgid "Loaded dates"
 msgstr "Betöltött időpontok"
 
+#: src/components/routes/my-tickets/index.tsx:123
+msgid "Loading ferry sailings..."
+msgstr "Kompjáratok betöltése..."
+
 #: src/components/routes/event/TicketDesigner/TicketPreview.tsx:35
 msgid "Loading preview..."
 msgstr "Előnézet betöltése..."
@@ -11607,9 +11687,9 @@ msgstr "Webhookok betöltése"
 #: src/components/routes/event/CommunityRules/index.tsx:125
 #: src/components/routes/event/CommunityRules/index.tsx:176
 #: src/components/routes/event/Ferries/BookingsModal.tsx:104
-#: src/components/routes/event/Ferries/index.tsx:218
-#: src/components/routes/event/Ferries/index.tsx:287
-#: src/components/routes/event/Ferries/index.tsx:311
+#: src/components/routes/event/Ferries/index.tsx:224
+#: src/components/routes/event/Ferries/index.tsx:312
+#: src/components/routes/event/Ferries/index.tsx:336
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:29
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:89
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:94
@@ -11634,7 +11714,7 @@ msgstr "Tartalmat tölt be innen: {service}"
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:474
 #: src/components/routes/event/Settings/index.tsx:64
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:150
-#: src/components/routes/my-tickets/index.tsx:191
+#: src/components/routes/my-tickets/index.tsx:329
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:381
 #: src/components/widget/WidgetSections/index.tsx:109
 #: src/utilites/homepageSections.ts:27
@@ -11665,6 +11745,14 @@ msgstr "helyszín"
 #: src/components/routes/organizer/Locations/index.tsx:31
 msgid "Locations"
 msgstr "Helyszínek"
+
+#: src/components/routes/event/Ferries/index.tsx:176
+msgid "Lock manifest for buyer changes"
+msgstr "Utaslista zárolása a vásárlói módosításokhoz"
+
+#: src/components/routes/my-tickets/index.tsx:86
+msgid "Locked or change deadline passed"
+msgstr "Zárolva vagy a módosítási határidő lejárt"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:134
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:172
@@ -11814,7 +11902,7 @@ msgid "Manage people, stages and times on the"
 msgstr "Személyek, színpadok és időpontok kezelése a következő helyen:"
 
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:107
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:115
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:146
 msgid "Manage schedule"
 msgstr "Ütemterv kezelése"
 
@@ -11837,6 +11925,10 @@ msgstr "Jegyek kezelése"
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:72
 msgid "Manage your event's waitlist, view stats, and offer tickets to attendees."
 msgstr "Kezelje eseménye várólistáját, tekintse meg a statisztikákat és ajánljon jegyeket a résztvevőknek."
+
+#: src/components/routes/event/Ferries/index.tsx:365
+msgid "Manifest locked"
+msgstr "Utaslista zárolva"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:108
 msgid "Manual offer"
@@ -12055,11 +12147,11 @@ msgstr "Félemeleti állóhely"
 msgid "Min {min} per order"
 msgstr "Min. {min} megrendelésenként"
 
-#: src/components/routes/event/Ferries/index.tsx:171
+#: src/components/routes/event/Ferries/index.tsx:177
 msgid "Minimum paid passengers"
 msgstr "Fizető utasok minimális száma"
 
-#: src/components/routes/event/Ferries/index.tsx:113
+#: src/components/routes/event/Ferries/index.tsx:115
 msgid "Minimum passengers must be between 1 and capacity"
 msgstr "Az utasok minimális számának 1 és a kapacitás között kell lennie"
 
@@ -12255,11 +12347,11 @@ msgstr "Mozgatás balra"
 msgid "Move photo {position} of {total}"
 msgstr "Fotó áthelyezése ({position} / {total})"
 
-#: src/components/routes/event/Ferries/index.tsx:294
+#: src/components/routes/event/Ferries/index.tsx:319
 msgid "Move pier down"
 msgstr "Móló mozgatása lefelé"
 
-#: src/components/routes/event/Ferries/index.tsx:293
+#: src/components/routes/event/Ferries/index.tsx:318
 msgid "Move pier up"
 msgstr "Móló mozgatása felfelé"
 
@@ -12273,6 +12365,10 @@ msgstr "Áthelyezés területre"
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:140
 msgid "Move up"
 msgstr "Mozgatás fel"
+
+#: src/components/routes/my-tickets/index.tsx:150
+msgid "Moving these guests will close their whole-group waitlist entries for everyone and release any active offers."
+msgstr "A vendégek áthelyezése lezárja a teljes csoportra vonatkozó várólistás jelentkezéseket, és felszabadítja az aktív ajánlatokat."
 
 #: src/components/forms/QuestionForm/questionTypes.ts:28
 msgid "Multi-select dropdown"
@@ -12316,7 +12412,7 @@ msgstr "Saját kulcsaim"
 msgid "My Profile"
 msgstr "Profilom"
 
-#: src/components/routes/my-tickets/index.tsx:355
+#: src/components/routes/my-tickets/index.tsx:494
 msgid "My Tickets"
 msgstr "Jegyeim"
 
@@ -12336,7 +12432,7 @@ msgstr "Jegyeim"
 #: src/components/routes/event/Ferries/index.tsx:61
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:279
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:71
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:81
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:108
 #: src/components/routes/organizer/People/index.tsx:119
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:279
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:226
@@ -12517,8 +12613,8 @@ msgid "New widget"
 msgstr "Új widget"
 
 #: src/components/routes/event/CommunityRules/index.tsx:129
-#: src/components/routes/event/Ferries/index.tsx:222
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1030
+#: src/components/routes/event/Ferries/index.tsx:228
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1037
 #: src/ee/seating/components/SeatPicker/index.tsx:124
 msgid "Next"
 msgstr "Tovább"
@@ -12551,16 +12647,16 @@ msgstr "Ezután jegyeket adsz hozzá, és beállítod az eseményoldalt."
 msgid "Next: {nextFormatted}"
 msgstr "Következő: {nextFormatted}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:144
+#: src/components/routes/product-widget/Payment/index.tsx:152
 msgid "Next: how to pay"
 msgstr "Következő: így fizethet"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:664
+#: src/components/routes/product-widget/CollectInformation/index.tsx:671
 msgid "Next: payment"
 msgstr "Következik: fizetés"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:665
-#: src/components/routes/product-widget/Payment/index.tsx:144
+#: src/components/routes/product-widget/CollectInformation/index.tsx:672
+#: src/components/routes/product-widget/Payment/index.tsx:152
 msgid "Next: review your order"
 msgstr "Következik: megrendelés ellenőrzése"
 
@@ -12777,6 +12873,10 @@ msgstr "Nem található törlési kérelem"
 msgid "No Discount"
 msgstr "Nincs kedvezmény"
 
+#: src/components/routes/my-tickets/index.tsx:132
+msgid "No eligible sailings are available."
+msgstr "Nincs megfelelő járat."
+
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:105
 msgid "No email"
 msgstr "Nincs e-mail"
@@ -12853,6 +12953,10 @@ msgstr "Nincs pénzügyi adat"
 #: src/components/routes/admin/SpamEvents/index.tsx:157
 msgid "No flagged events awaiting review"
 msgstr "Nincs felülvizsgálatra váró megjelölt esemény"
+
+#: src/components/routes/my-tickets/index.tsx:156
+msgid "No future sailings are available for this direction."
+msgstr "Ebben az irányban nincs jövőbeli járat."
 
 #: src/components/common/BrandingUpsell/IncludedFeatures.tsx:9
 msgid "No Hi.Events branding on your event pages, organizer pages, checkout or embedded widgets"
@@ -12984,7 +13088,7 @@ msgstr "Nincsenek fizetett rendelések"
 msgid "No past events"
 msgstr "Nincsenek múltbeli események"
 
-#: src/components/routes/product-widget/Payment/index.tsx:132
+#: src/components/routes/product-widget/Payment/index.tsx:140
 msgid "No payment methods are currently available. Please contact the event organizer for assistance."
 msgstr "Jelenleg nem állnak rendelkezésre fizetési módok. Kérjük, vegye fel a kapcsolatot az eseményszervezővel segítségért."
 
@@ -13002,7 +13106,7 @@ msgstr "Nem kerül rögzítésre fizetés. A jegyek ingyenesen kerülnek kiáll�
 msgid "No photo"
 msgstr "Nincs fotó"
 
-#: src/components/routes/event/Ferries/index.tsx:288
+#: src/components/routes/event/Ferries/index.tsx:313
 msgid "No piers yet."
 msgstr "Még nincsenek mólók."
 
@@ -13093,7 +13197,7 @@ msgstr "Nincs találat"
 msgid "No rules yet."
 msgstr "Még nincsenek szabályok."
 
-#: src/components/routes/event/Ferries/index.tsx:312
+#: src/components/routes/event/Ferries/index.tsx:337
 msgid "No sailings yet."
 msgstr "Még nincsenek járatok."
 
@@ -13145,7 +13249,7 @@ msgstr "Nincsenek javaslatok"
 msgid "No taxes or fees yet"
 msgstr "Még nincsenek adók vagy díjak"
 
-#: src/components/routes/my-tickets/index.tsx:339
+#: src/components/routes/my-tickets/index.tsx:478
 msgid "No Tickets Found"
 msgstr "Nem találhatók jegyek"
 
@@ -13310,6 +13414,10 @@ msgstr "Nem jogosult"
 msgid "Not enough free seats for {0}"
 msgstr "Nincs elég szabad szék ehhez: {0}"
 
+#: src/components/routes/my-tickets/index.tsx:87
+msgid "Not enough seats for the selected attendees"
+msgstr "Nincs elég hely a kiválasztott résztvevőknek"
+
 #: src/ee/licensing/licenceNotice.ts:72
 msgid "Not in licence"
 msgstr "Nincs a licencben"
@@ -13456,12 +13564,12 @@ msgstr "Értesítési beállítások"
 msgid "Notify attendees and stop sales"
 msgstr "Résztvevők értesítése és az értékesítés leállítása"
 
-#: src/components/routes/event/Ferries/index.tsx:183
+#: src/components/routes/event/Ferries/index.tsx:189
 msgid "Notify booked guests"
 msgstr "Értesítse a foglaló vendégeket"
 
-#: src/components/routes/my-tickets/index.tsx:103
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:227
+#: src/components/routes/my-tickets/index.tsx:241
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:229
 msgid "Notify me if any single seat becomes available"
 msgstr ""
 
@@ -13607,7 +13715,7 @@ msgstr "Offline"
 msgid "Offline only"
 msgstr "Csak offline"
 
-#: src/components/routes/product-widget/Payment/index.tsx:107
+#: src/components/routes/product-widget/Payment/index.tsx:115
 msgid "Offline payment failed. Please try again or contact the event organizer."
 msgstr "Offline fizetés sikertelen. Kérjük, próbálja újra, vagy lépjen kapcsolatba az eseményszervezővel."
 
@@ -13754,7 +13862,7 @@ msgstr "Folyamatban"
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:32
 #: src/components/routes/event/OccurrencesTab/index.tsx:341
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:482
-#: src/components/routes/my-tickets/index.tsx:157
+#: src/components/routes/my-tickets/index.tsx:295
 #: src/components/routes/product-widget/OccurrenceSelector/index.tsx:393
 #: src/ee/box-office/components/layouts/BoxOffice/ReaderPicker.tsx:16
 #: src/ee/box-office/components/routes/organizer/Payments/TerminalReaders/index.tsx:37
@@ -13839,8 +13947,8 @@ msgstr "Csak akkor folytassa, ha épp most indította a csatlakoztatást egy eze
 msgid "Only members who can manage payments can change these instructions."
 msgstr "Ezeket az utasításokat csak a fizetések kezelésére jogosult tagok módosíthatják."
 
-#: src/components/routes/my-tickets/index.tsx:104
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:228
+#: src/components/routes/my-tickets/index.tsx:242
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:230
 msgid "Only notify me when enough seats are available for the whole group"
 msgstr ""
 
@@ -14088,7 +14196,7 @@ msgstr "megrendelés"
 #: src/components/modals/ManageAttendeeModal/index.tsx:159
 #: src/components/routes/event/Ferries/BookingsModal.tsx:111
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:36
-#: src/components/routes/my-tickets/index.tsx:171
+#: src/components/routes/my-tickets/index.tsx:309
 msgid "Order"
 msgstr "Megrendelés"
 
@@ -14117,7 +14225,7 @@ msgid "Order answers"
 msgstr "Rendelési válaszok"
 
 #: src/components/modals/CancelOrderModal/index.tsx:47
-#: src/components/routes/product-widget/CollectInformation/index.tsx:600
+#: src/components/routes/product-widget/CollectInformation/index.tsx:607
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:422
 msgid "Order cancelled"
 msgstr "Rendelés törölve"
@@ -14127,7 +14235,7 @@ msgid "Order Cancelled"
 msgstr "Megrendelés törölve"
 
 #: src/components/layouts/Checkout/index.tsx:376
-#: src/components/routes/product-widget/CollectInformation/index.tsx:590
+#: src/components/routes/product-widget/CollectInformation/index.tsx:597
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:432
 msgid "Order complete"
 msgstr "Rendelés befejezve"
@@ -14187,7 +14295,7 @@ msgstr "Megrendelés fizetettként megjelölve"
 msgid "Order Marked as Paid"
 msgstr "Megrendelés fizetettként megjelölve"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:615
+#: src/components/routes/product-widget/CollectInformation/index.tsx:622
 msgid "Order not found"
 msgstr "Rendelés nem található"
 
@@ -14268,7 +14376,7 @@ msgstr "Megrendelés frissítve"
 msgid "Order updated successfully"
 msgstr "A rendelés sikeresen frissítve"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:570
+#: src/components/routes/product-widget/CollectInformation/index.tsx:577
 msgid "Order was cancelled"
 msgstr "Rendelés törölve lett"
 
@@ -14467,11 +14575,11 @@ msgstr "Szabadtéri"
 msgid "Outgoing Messages"
 msgstr "Kimenő üzenetek"
 
-#: src/components/routes/event/Ferries/index.tsx:334
+#: src/components/routes/event/Ferries/index.tsx:359
 msgid "Overbooked"
 msgstr "Túlfoglalt"
 
-#: src/components/routes/event/Ferries/index.tsx:178
+#: src/components/routes/event/Ferries/index.tsx:184
 msgid "Overbooked by {over} seat(s): {committedSeats} booked or waitlist-held, only {bookable} bookable."
 msgstr ""
 
@@ -14525,7 +14633,7 @@ msgstr "Az oldal címe"
 msgid "Page layout"
 msgstr "Oldalelrendezés"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:168
+#: src/components/forms/StripeCheckoutForm/index.tsx:169
 msgid "Page no longer available"
 msgstr "Az oldal már nem elérhető"
 
@@ -14731,7 +14839,7 @@ msgstr "patrick@acme.com"
 msgid "Paused"
 msgstr "Szüneteltetve"
 
-#: src/components/routes/product-widget/Payment/index.tsx:213
+#: src/components/routes/product-widget/Payment/index.tsx:231
 msgid "Pay"
 msgstr "Fizetés"
 
@@ -14743,7 +14851,7 @@ msgstr "Fizetési határidő"
 msgid "Pay by {0}"
 msgstr "Fizetési határidő: {0}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:143
+#: src/components/routes/product-widget/Payment/index.tsx:151
 msgid "Pay for this order"
 msgstr "Rendelés kifizetése"
 
@@ -14776,7 +14884,7 @@ msgstr "Adattartalom"
 msgid "PayMe"
 msgstr "PayMe"
 
-#: src/components/routes/product-widget/Payment/index.tsx:181
+#: src/components/routes/product-widget/Payment/index.tsx:189
 msgid "PayMe / FPS / Bank transfer"
 msgstr "PayMe / FPS / banki átutalás"
 
@@ -14802,7 +14910,7 @@ msgstr "PayMe QR-kép URL-je"
 
 #: src/components/common/OrdersTable/index.tsx:314
 #: src/components/common/ProgressStepper/index.tsx:19
-#: src/components/routes/product-widget/Payment/index.tsx:144
+#: src/components/routes/product-widget/Payment/index.tsx:152
 msgid "Payment"
 msgstr "Fizetés"
 
@@ -14870,7 +14978,7 @@ msgstr "Fizetési link létrehozva"
 
 #: src/components/modals/ManageOrderModal/index.tsx:377
 #: src/components/routes/product-widget/OrderSummaryAndProducts/SubmitPaymentProof/index.tsx:65
-#: src/components/routes/product-widget/Payment/index.tsx:162
+#: src/components/routes/product-widget/Payment/index.tsx:170
 msgid "Payment method"
 msgstr "Fizetési mód"
 
@@ -14922,7 +15030,7 @@ msgstr "Fizetési bizonylat beküldve a szervező ellenőrzésére"
 msgid "Payment provider"
 msgstr "Fizetési szolgáltató"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:156
+#: src/components/forms/StripeCheckoutForm/index.tsx:157
 msgid "Payment received"
 msgstr "Fizetés megérkezett"
 
@@ -14956,7 +15064,7 @@ msgstr "Fizetési kérelem: {0}"
 msgid "Payment Status"
 msgstr "Fizetési állapot"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:122
+#: src/components/forms/StripeCheckoutForm/index.tsx:123
 msgid "Payment succeeded!"
 msgstr "Fizetés sikeres!"
 
@@ -14964,7 +15072,7 @@ msgstr "Fizetés sikeres!"
 msgid "Payment Terms"
 msgstr "Fizetési feltételek"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:58
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:59
 msgid "Payments not available"
 msgstr "Fizetések nem elérhetők"
 
@@ -15232,11 +15340,11 @@ msgstr "Móló hozzáadva"
 msgid "Pier updated"
 msgstr "Móló frissítve"
 
-#: src/components/routes/event/Ferries/index.tsx:281
+#: src/components/routes/event/Ferries/index.tsx:306
 msgid "Piers"
 msgstr "Mólók"
 
-#: src/components/routes/event/Ferries/index.tsx:215
+#: src/components/routes/event/Ferries/index.tsx:221
 msgid "Piers and sailings will be added to this event."
 msgstr "A mólók és járatok hozzá lesznek adva ehhez az eseményhez."
 
@@ -15258,7 +15366,7 @@ msgstr "Rögzítse a widgetet egy időpontra, vagy hagyja, hogy a látogatók v�
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:210
+#: src/components/routes/product-widget/Payment/index.tsx:228
 msgid "Place order"
 msgstr "Rendelés leadása"
 
@@ -15400,7 +15508,7 @@ msgstr "Kérlek, fizess {amount} összeget a(z) {0} regisztrációmért. A fizet
 msgid "Please provide an image."
 msgstr "Kérjük, adjon meg egy képet."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:76
 msgid "Please restart the checkout process."
 msgstr "Kérjük, indítsa újra a pénztári folyamatot."
 
@@ -15552,7 +15660,7 @@ msgid "Preview with sample data"
 msgstr "Előnézet mintaadatokkal"
 
 #: src/components/routes/event/CommunityRules/index.tsx:128
-#: src/components/routes/event/Ferries/index.tsx:221
+#: src/components/routes/event/Ferries/index.tsx:227
 msgid "Previous"
 msgstr "Előző"
 
@@ -15572,7 +15680,7 @@ msgstr "Előző fotó"
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
-#: src/components/routes/event/Ferries/index.tsx:180
+#: src/components/routes/event/Ferries/index.tsx:186
 msgid "Price"
 msgstr "Ár"
 
@@ -15643,7 +15751,7 @@ msgid "Print Ticket"
 msgstr "Jegy nyomtatása"
 
 #: src/components/layouts/Checkout/index.tsx:438
-#: src/components/routes/my-tickets/index.tsx:237
+#: src/components/routes/my-tickets/index.tsx:375
 msgid "Print Tickets"
 msgstr "Jegyek nyomtatása"
 
@@ -15925,7 +16033,7 @@ msgstr "A közzététellel az eseményoldalad nyilvánossá válik, és megnyíl
 #: src/components/common/WaitlistStats/index.tsx:14
 #: src/components/common/WaitlistTable/index.tsx:28
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:118
-#: src/components/routes/my-tickets/index.tsx:212
+#: src/components/routes/my-tickets/index.tsx:350
 msgid "Purchased"
 msgstr "Megvásárolt"
 
@@ -16337,11 +16445,16 @@ msgstr "Visszatérítés folyamatban"
 msgid "Refund Pending"
 msgstr "Visszatérítés függőben"
 
+#: src/components/common/RefundPolicy/index.tsx:15
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:79
+msgid "Refund policy"
+msgstr "Visszatérítési szabályzat"
+
 #: src/components/modals/RefundOrderModal/index.tsx:161
 msgid "Refund recorded successfully."
 msgstr "A visszatérítés sikeresen rögzítve."
 
-#: src/components/routes/event/Ferries/index.tsx:175
+#: src/components/routes/event/Ferries/index.tsx:181
 msgid "Refund request window override in hours"
 msgstr "Egyéni visszatérítési kérelmi időablak órákban"
 
@@ -16350,11 +16463,11 @@ msgstr "Egyéni visszatérítési kérelmi időablak órákban"
 msgid "Refund Status"
 msgstr "Visszatérítés állapota"
 
-#: src/components/routes/event/Ferries/index.tsx:115
+#: src/components/routes/event/Ferries/index.tsx:117
 msgid "Refund window must be between 1 and 720 hours"
 msgstr "A visszatérítési időablaknak 1 és 720 óra között kell lennie"
 
-#: src/components/routes/event/Ferries/index.tsx:275
+#: src/components/routes/event/Ferries/index.tsx:287
 msgid "Refund window saved"
 msgstr "Visszatérítési időablak mentve"
 
@@ -16696,7 +16809,7 @@ msgstr "Jelentés nem található"
 msgid "Reports"
 msgstr "Jelentések"
 
-#: src/components/routes/my-tickets/index.tsx:288
+#: src/components/routes/my-tickets/index.tsx:427
 msgid "Request a new link"
 msgstr "Új link kérése"
 
@@ -16711,6 +16824,10 @@ msgstr "Kérelmező"
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:381
 msgid "Require Billing Address"
 msgstr "Számlázási cím kötelező"
+
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:88
+msgid "Require customers to acknowledge the refund policy"
+msgstr "A visszatérítési szabályzat elfogadásának megkövetelése"
 
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:102
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:114
@@ -16741,7 +16858,7 @@ msgstr "Kétlépcsős hitelesítés előírása"
 #: src/components/routes/event/CommunityRules/index.tsx:64
 #: src/components/routes/event/CommunityRules/index.tsx:65
 #: src/components/routes/event/CommunityRules/index.tsx:66
-#: src/components/routes/event/Ferries/index.tsx:108
+#: src/components/routes/event/Ferries/index.tsx:110
 #: src/components/routes/event/Questions/QuestionRow.tsx:127
 #: src/ee/sso/components/SingleSignOn/index.tsx:69
 msgid "Required"
@@ -16946,8 +17063,8 @@ msgstr "Feladat újrapróbálása"
 msgid "Return"
 msgstr "Visszaút"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:61
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:79
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:62
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:80
 msgid "Return to Event"
 msgstr "Vissza az eseményhez"
 
@@ -17013,7 +17130,7 @@ msgstr "Az automatikus ellenőrzés által lehetséges spamként megjelölt esem
 msgid "Review security settings"
 msgstr "Biztonsági beállítások áttekintése"
 
-#: src/components/routes/product-widget/Payment/index.tsx:143
+#: src/components/routes/product-widget/Payment/index.tsx:151
 msgid "Review the order, then choose how to pay"
 msgstr "Ellenőrizd a rendelést, majd válaszd ki a fizetés módját"
 
@@ -17137,23 +17254,23 @@ msgstr "Időtartam"
 msgid "Runs events: products, orders, attendees, messages and check-in."
 msgstr "Eseményeket kezel: termékek, rendelések, résztvevők, üzenetek és beléptetés."
 
-#: src/components/routes/event/Ferries/index.tsx:155
+#: src/components/routes/event/Ferries/index.tsx:159
 msgid "Sailing added"
 msgstr "Járat hozzáadva"
 
-#: src/components/routes/event/Ferries/index.tsx:350
+#: src/components/routes/event/Ferries/index.tsx:375
 msgid "Sailing cancelled"
 msgstr "Indulás lemondva"
 
-#: src/components/routes/event/Ferries/index.tsx:347
+#: src/components/routes/event/Ferries/index.tsx:372
 msgid "Sailing confirmed"
 msgstr "Indulás megerősítve"
 
-#: src/components/routes/event/Ferries/index.tsx:334
+#: src/components/routes/event/Ferries/index.tsx:359
 msgid "Sailing occupancy"
 msgstr "Járat kihasználtsága"
 
-#: src/components/routes/event/Ferries/index.tsx:155
+#: src/components/routes/event/Ferries/index.tsx:159
 msgid "Sailing updated"
 msgstr "Járat frissítve"
 
@@ -17285,7 +17402,7 @@ msgstr "Ugyanaz, mint az eseménynél"
 msgid "Same as the event"
 msgstr "Ugyanaz, mint az eseményé"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:139
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:141
 msgid "Same boats for everyone in my group"
 msgstr "Ugyanazok a hajók a csoportom minden tagjának"
 
@@ -17317,12 +17434,12 @@ msgstr "Szombat"
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:215
 #: src/components/routes/event/CommunityRules/index.tsx:94
 #: src/components/routes/event/Ferries/index.tsx:72
-#: src/components/routes/event/Ferries/index.tsx:186
+#: src/components/routes/event/Ferries/index.tsx:192
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:98
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:273
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:313
 #: src/components/routes/event/Settings/Sections/EmailSettings/GeneralEmailSettings.tsx:81
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:153
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:184
 #: src/components/routes/event/Settings/Sections/HomepageAndCheckoutSettings/index.tsx:141
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:193
 #: src/components/routes/event/Settings/Sections/MiscSettings/index.tsx:94
@@ -17353,6 +17470,10 @@ msgstr "{saving}% megtakarítás a havi díjhoz képest"
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:524
 msgid "Save / download QR image"
 msgstr "QR-kép mentése / letöltése"
+
+#: src/components/routes/event/Ferries/index.tsx:303
+msgid "Save change cutoff"
+msgstr "Módosítási határidő mentése"
 
 #: src/components/common/SettingsPage/index.tsx:143
 #: src/components/common/WidgetEditor/index.tsx:204
@@ -17395,7 +17516,7 @@ msgstr "Kódok mentése"
 msgid "Save fee override"
 msgstr "Egyedi díj mentése"
 
-#: src/components/routes/event/Ferries/index.tsx:278
+#: src/components/routes/event/Ferries/index.tsx:290
 msgid "Save refund window"
 msgstr "Visszatérítési időablak mentése"
 
@@ -17713,7 +17834,7 @@ msgid "Search engine"
 msgstr "Keresőmotor"
 
 #: src/components/routes/event/CommunityRules/index.tsx:122
-#: src/components/routes/event/Ferries/index.tsx:217
+#: src/components/routes/event/Ferries/index.tsx:223
 msgid "Search events"
 msgstr "Események keresése"
 
@@ -17969,7 +18090,7 @@ msgstr "Megtekintve"
 msgid "Select {0}"
 msgstr "Válasszon {0}"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:89
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:116
 msgid "Select a category"
 msgstr "Válasszon egy kategóriát"
 
@@ -17977,11 +18098,11 @@ msgstr "Válasszon egy kategóriát"
 msgid "Select a date"
 msgstr "Válassz dátumot"
 
-#: src/components/routes/my-tickets/index.tsx:90
+#: src/components/routes/my-tickets/index.tsx:228
 msgid "Select a full sailing"
 msgstr ""
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:195
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:197
 msgid "Select a guaranteed backup"
 msgstr "Válasszon garantált tartalék indulást"
 
@@ -18007,7 +18128,7 @@ msgid "Select all on {0}"
 msgstr "Összes kijelölése ekkor: {0}"
 
 #: src/components/routes/event/CommunityRules/index.tsx:125
-#: src/components/routes/event/Ferries/index.tsx:218
+#: src/components/routes/event/Ferries/index.tsx:224
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
 msgid "Select an event"
 msgstr "Válasszon eseményt"
@@ -18027,6 +18148,14 @@ msgstr "Válasszon ki legalább egy felhasználót"
 #: src/components/modals/SendMessageModal/index.tsx:396
 msgid "Select attendee group"
 msgstr "Résztvevő csoport kiválasztása"
+
+#: src/components/routes/my-tickets/index.tsx:122
+msgid "Select attendees"
+msgstr "Résztvevők kiválasztása"
+
+#: src/components/routes/my-tickets/index.tsx:155
+msgid "Select attendees to choose a sailing."
+msgstr "A járat kiválasztásához válasszon résztvevőket."
 
 #: src/components/layouts/CheckIn/tabs/InlineCameraScanner.tsx:157
 msgid "Select camera"
@@ -18216,7 +18345,7 @@ msgid "Sells every product"
 msgstr "Minden terméket árul"
 
 #: src/components/routes/auth/Login/index.tsx:258
-#: src/components/routes/my-tickets/index.tsx:321
+#: src/components/routes/my-tickets/index.tsx:460
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:152
 msgid "Send"
 msgstr "Küldés"
@@ -18294,7 +18423,7 @@ msgstr "Küldje el ezt a linket annak, aki fizet, például a pénzügyi osztál
 msgid "Send this link to whoever is paying, such as your finance team. They'll see the amount due, the payment reference and how to pay. Your tickets aren't shown to them."
 msgstr "Küldje el ezt a linket annak, aki fizet, például a pénzügyi osztálynak. Látni fogja a fizetendő összeget, a közleményt és a fizetés módját. A jegyeit nem látja."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:747
+#: src/components/routes/product-widget/CollectInformation/index.tsx:754
 msgid "Send tickets to each guest's own email"
 msgstr "Jegyek küldése minden vendég saját e-mail-címére"
 
@@ -18604,7 +18733,7 @@ msgstr "Fizetési adatok megosztása"
 msgid "Shared Capacity Management"
 msgstr "Megosztott kapacitás kezelés"
 
-#: src/components/routes/event/Ferries/index.tsx:224
+#: src/components/routes/event/Ferries/index.tsx:230
 msgid "Shift dates by days"
 msgstr "Dátumok eltolása napokkal"
 
@@ -18783,6 +18912,10 @@ msgstr "Megjelenik az általad eladott rendeléseken"
 #: src/components/modals/CreateOrganizerModal/index.tsx:32
 msgid "Shown on your public page, tickets and emails."
 msgstr "Megjelenik a nyilvános oldalán, a jegyeken és az e-mailekben."
+
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:80
+msgid "Shown to customers before they complete their order."
+msgstr "A vásárlóknak a rendelés véglegesítése előtt jelenik meg."
 
 #: src/components/forms/CheckInListForm/index.tsx:146
 msgid "Shown to staff the first time they open the check-in page."
@@ -19216,10 +19349,10 @@ msgstr "Valami, amiből látja, hol használja, például „Zapier” vagy „W
 #: src/components/modals/RefundOrderModal/index.tsx:131
 #: src/components/modals/RefundOrderModal/index.tsx:136
 #: src/components/routes/auth/AcceptInvitation/index.tsx:61
-#: src/components/routes/product-widget/CollectInformation/index.tsx:328
-#: src/components/routes/product-widget/CollectInformation/index.tsx:629
-#: src/components/routes/product-widget/CollectInformation/index.tsx:641
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:74
+#: src/components/routes/product-widget/CollectInformation/index.tsx:333
+#: src/components/routes/product-widget/CollectInformation/index.tsx:636
+#: src/components/routes/product-widget/CollectInformation/index.tsx:648
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
 msgid "Something went wrong"
 msgstr "Valami hiba történt"
 
@@ -19236,7 +19369,7 @@ msgstr "Valami hiba történt, kérjük, próbálja újra, vagy vegye fel a kapc
 msgid "Something went wrong! Please try again"
 msgstr "Valami hiba történt! Kérjük, próbálja újra."
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:131
+#: src/components/forms/StripeCheckoutForm/index.tsx:132
 msgid "Something went wrong."
 msgstr "Valami hiba történt."
 
@@ -19245,9 +19378,9 @@ msgid "Something went wrong. Please try again later."
 msgstr "Valami hiba történt. Kérjük, próbálja újra később."
 
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:30
-#: src/components/forms/StripeCheckoutForm/index.tsx:68
-#: src/components/forms/StripeCheckoutForm/index.tsx:77
-#: src/components/forms/StripeCheckoutForm/index.tsx:80
+#: src/components/forms/StripeCheckoutForm/index.tsx:69
+#: src/components/forms/StripeCheckoutForm/index.tsx:78
+#: src/components/forms/StripeCheckoutForm/index.tsx:81
 #: src/components/layouts/Event/index.tsx:104
 #: src/components/layouts/OrganizerLayout/index.tsx:146
 #: src/components/routes/admin/DeletionRequests/index.tsx:64
@@ -19261,10 +19394,11 @@ msgstr "Valami hiba történt. Kérjük, próbálja újra később."
 #: src/components/routes/event/CommunityRules/index.tsx:169
 #: src/components/routes/event/CommunityRules/index.tsx:198
 #: src/components/routes/event/Ferries/BookingsModal.tsx:130
-#: src/components/routes/my-tickets/index.tsx:264
+#: src/components/routes/my-tickets/index.tsx:72
+#: src/components/routes/my-tickets/index.tsx:403
 #: src/components/routes/oauth/Connect/index.tsx:65
 #: src/components/routes/oauth/Connect/index.tsx:72
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:76
 #: src/components/routes/product-widget/SelectProducts/index.tsx:383
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:79
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:30
@@ -19295,7 +19429,7 @@ msgstr "Valami hiba történt. Kérjük, próbálja újra."
 msgid "Sorry, this promo code is not recognized"
 msgstr "Sajnáljuk, ez a promóciós kód nem felismerhető."
 
-#: src/components/routes/event/Ferries/index.tsx:181
+#: src/components/routes/event/Ferries/index.tsx:187
 msgid "Sort order"
 msgstr "Rendezési sorrend"
 
@@ -19308,7 +19442,7 @@ msgid "Source"
 msgstr "Forrás"
 
 #: src/components/routes/event/CommunityRules/index.tsx:125
-#: src/components/routes/event/Ferries/index.tsx:218
+#: src/components/routes/event/Ferries/index.tsx:224
 msgid "Source event"
 msgstr "Forrásesemény"
 
@@ -19407,12 +19541,12 @@ msgstr "A személyzet módosíthatja egy tétel árát eladás közben"
 msgid "Staff can't sign in until a PIN is set"
 msgstr "A személyzet nem tud bejelentkezni, amíg nincs PIN beállítva"
 
-#: src/components/routes/event/Ferries/index.tsx:170
-#: src/components/routes/event/Ferries/index.tsx:327
+#: src/components/routes/event/Ferries/index.tsx:174
+#: src/components/routes/event/Ferries/index.tsx:352
 msgid "Staff hold"
 msgstr "Személyzetnek fenntartott helyek"
 
-#: src/components/routes/event/Ferries/index.tsx:112
+#: src/components/routes/event/Ferries/index.tsx:114
 msgid "Staff hold must be between 0 and capacity"
 msgstr "A személyzetnek fenntartott helyek száma 0 és a kapacitás között lehet"
 
@@ -19535,7 +19669,7 @@ msgstr "Kezdő dátum"
 #: src/components/common/AdminEventsTable/index.tsx:98
 #: src/components/modals/DuplicateEventModal/index.tsx:238
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:448
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:123
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:154
 msgid "Start Date"
 msgstr "Kezdés dátuma"
 
@@ -19616,8 +19750,8 @@ msgstr "Holnap kezdődik"
 #: src/components/common/CheckoutQuestion/index.tsx:208
 #: src/components/common/LocationPicker/index.tsx:254
 #: src/components/modals/LocationEditModal/index.tsx:149
-#: src/components/routes/product-widget/CollectInformation/index.tsx:807
-#: src/components/routes/product-widget/CollectInformation/index.tsx:808
+#: src/components/routes/product-widget/CollectInformation/index.tsx:814
+#: src/components/routes/product-widget/CollectInformation/index.tsx:815
 msgid "State or Region"
 msgstr "Állam vagy régió"
 
@@ -19785,7 +19919,7 @@ msgstr "Stripe nincs csatlakoztatva"
 msgid "Stripe Payment ID"
 msgstr "Stripe fizetési azonosító"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:59
+#: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:60
 msgid "Stripe payments are not enabled for this event."
 msgstr "A Stripe fizetések nincsenek engedélyezve ehhez az eseményhez."
 
@@ -19923,7 +20057,7 @@ msgstr "Bejelentkezési lista sikeresen frissítve"
 msgid "Successfully Updated Email Settings"
 msgstr "E-mail beállítások sikeresen frissítve"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:61
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:68
 msgid "Successfully Updated Event"
 msgstr "Esemény sikeresen frissítve"
 
@@ -20011,7 +20145,7 @@ msgstr "Webhook sikeresen frissítve"
 msgid "Summary"
 msgstr "Összefoglaló"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:82
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:109
 msgid "Summer Music Festival {0}"
 msgstr "Nyári Zenei Fesztivál {0}"
 
@@ -20142,6 +20276,7 @@ msgid "Target accounts"
 msgstr "Célfiókok"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:134
+#: src/components/routes/my-tickets/index.tsx:157
 msgid "Target sailing"
 msgstr "Céljárat"
 
@@ -20219,9 +20354,9 @@ msgid "Taxes and Fees"
 msgstr "Adók és díjak"
 
 #: src/components/common/AttendeeTicket/index.tsx:151
-#: src/components/routes/event/Ferries/index.tsx:291
-#: src/components/routes/event/Ferries/index.tsx:321
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:173
+#: src/components/routes/event/Ferries/index.tsx:316
+#: src/components/routes/event/Ferries/index.tsx:346
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
 msgid "TBC"
 msgstr "Megerősítésre vár"
 
@@ -20420,6 +20555,10 @@ msgstr "A kártyaolvasó offline lett. Ellenőrizd az áramellátást és a Wi-F
 msgid "The card was declined"
 msgstr "A kártyát elutasították"
 
+#: src/components/routes/my-tickets/index.tsx:148
+msgid "The change deadline for your current sailing has passed or it has departed. You can only move to a later sailing with vacant seats; full sailings cannot be boarded."
+msgstr "A jelenlegi járat módosítási határideje lejárt, vagy a járat elindult. Csak későbbi, szabad helyekkel rendelkező járatra válthat; telt járatra nem lehet felszállni."
+
 #: src/components/layouts/CheckIn/index.tsx:89
 msgid "The check-in list you are looking for does not exist."
 msgstr "A keresett bejelentkezési lista nem létezik."
@@ -20432,9 +20571,13 @@ msgstr "A kód 10 percen belül lejár. Ellenőrizze a spam mappáját, ha nem l
 msgid "The currency in which the fixed fee is defined. It will be converted to the order currency at checkout."
 msgstr "Az a pénznem, amelyben a fix díj van meghatározva. A fizetéskor az order pénznemére lesz átváltva."
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:140
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:171
 msgid "The currency used for this event's ticket prices."
 msgstr "Az esemény jegyárainak pénzneme."
+
+#: src/components/routes/my-tickets/index.tsx:130
+msgid "The current sailing's manifest is locked."
+msgstr "A jelenlegi járat utaslistája zárolva van."
 
 #: src/ee/box-office/components/layouts/BoxOffice/CardTender.tsx:45
 msgid "The customer cancelled on the reader"
@@ -20526,7 +20669,7 @@ msgstr "A termékek maximális száma {0} számára {1}"
 msgid "The new event keeps this event's repeat schedule. You can change its dates after duplicating."
 msgstr "Az új esemény megtartja ennek az eseménynek az ismétlődési ütemezését. Az időpontokat a duplikálás után módosíthatod."
 
-#: src/components/routes/product-widget/Payment/index.tsx:185
+#: src/components/routes/product-widget/Payment/index.tsx:193
 msgid "The order starts with the lower available total. Your total may change if you switch between Credit card and PayMe / FPS / Bank transfer."
 msgstr "A rendelés a rendelkezésre álló alacsonyabb végösszeggel indul. A végösszeg változhat, ha a hitelkártya és a PayMe / FPS / banki átutalás között vált."
 
@@ -20694,7 +20837,7 @@ msgstr "A próbabejelentkezést megszakították."
 msgid "The tickets could not be linked"
 msgstr "A jegyeket nem sikerült összekapcsolni"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:149
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:180
 msgid "The timezone used for this event's dates and times."
 msgstr "Az esemény dátumaihoz és időpontjaihoz használt időzóna."
 
@@ -20743,6 +20886,10 @@ msgstr "Színház szektorokkal"
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:193
 msgid "Theme & Colors"
 msgstr "Téma és színek"
+
+#: src/components/routes/my-tickets/index.tsx:125
+msgid "There are no ferry bookings for this direction."
+msgstr "Ebben az irányban nincs kompfoglalás."
 
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1258
 msgid "There are no products available for this date. Please choose another date."
@@ -20855,7 +21002,7 @@ msgstr "Ez a válasz túl hosszú. Mentés előtt rövidítse le."
 
 #: src/components/common/CheckoutQuestion/index.tsx:285
 #: src/components/forms/QuestionForm/index.tsx:44
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1068
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1086
 msgid "This answer means you can't register for this event."
 msgstr "Ezzel a válasszal nem regisztrálhat erre az eseményre."
 
@@ -21051,7 +21198,7 @@ msgstr "Ez az esemény saját másolatot őriz az üléstervről."
 msgid "This event only"
 msgstr "Csak ez az esemény"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:107
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:138
 msgid "This event's dates and times are set on the occurrence schedule."
 msgstr "Ennek az eseménynek az időpontjait az időpontok ütemtervében állíthatja be."
 
@@ -21129,7 +21276,7 @@ msgstr "Ez általában átmeneti. Próbálja újra egy kis idő múlva."
 msgid "This licence expires on {0}. Renew before then to avoid interruption."
 msgstr "Ez a licenc {0} napon lejár. Újítsd meg előtte a megszakítás elkerülése érdekében."
 
-#: src/components/routes/my-tickets/index.tsx:281
+#: src/components/routes/my-tickets/index.tsx:420
 msgid "This link is invalid or has expired."
 msgstr "Ez a link érvénytelen vagy lejárt."
 
@@ -21157,7 +21304,7 @@ msgstr "Ez a név látható a végfelhasználók számára"
 msgid "This occurrence is at capacity"
 msgstr "Ez az időpont betelt"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:157
+#: src/components/forms/StripeCheckoutForm/index.tsx:158
 msgid "This order has already been paid."
 msgstr "Ez a megrendelés már ki lett fizetve."
 
@@ -21169,7 +21316,7 @@ msgstr "Ez a megrendelés már visszatérítésre került."
 msgid "This order has been cancelled."
 msgstr "Ez a megrendelés törölve lett."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:558
+#: src/components/routes/product-widget/CollectInformation/index.tsx:565
 msgid "This order has expired. Please start again."
 msgstr "Ez a megrendelés lejárt. Kérjük, kezdje újra."
 
@@ -21181,15 +21328,15 @@ msgstr "Ez a rendelés feldolgozás alatt áll."
 msgid "This order is complete."
 msgstr "Ez a megrendelés kész."
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:169
+#: src/components/forms/StripeCheckoutForm/index.tsx:170
 msgid "This order page is no longer available."
 msgstr "Ez a megrendelési oldal már nem elérhető."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:571
+#: src/components/routes/product-widget/CollectInformation/index.tsx:578
 msgid "This order was abandoned. You can start a new order anytime."
 msgstr "Ez a rendelés elhagyásra került. Bármikor kezdhet új rendelést."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:601
+#: src/components/routes/product-widget/CollectInformation/index.tsx:608
 msgid "This order was cancelled. You can start a new order anytime."
 msgstr "Ez a rendelés törölve lett. Bármikor kezdhet új rendelést."
 
@@ -21349,7 +21496,7 @@ msgstr "Csütörtök"
 msgid "Tick \"Trust this device\" when you sign in to skip the code on that browser for 30 days."
 msgstr "Jelölje be a \"Megbízom ebben az eszközben\" lehetőséget bejelentkezéskor, hogy azon a böngészőn 30 napig ne kelljen kódot megadni."
 
-#: src/components/routes/my-tickets/index.tsx:203
+#: src/components/routes/my-tickets/index.tsx:341
 #: src/hooks/useAttendeeActions.tsx:116
 msgid "ticket"
 msgstr "jegy"
@@ -21448,7 +21595,7 @@ msgstr "Jegy típusa"
 msgid "Ticketing & Sales"
 msgstr "Jegyértékesítés"
 
-#: src/components/routes/my-tickets/index.tsx:203
+#: src/components/routes/my-tickets/index.tsx:341
 msgid "tickets"
 msgstr "jegyek"
 
@@ -21460,7 +21607,7 @@ msgstr "jegyek"
 #: src/components/modals/RefundOrderModal/index.tsx:288
 #: src/components/modals/RefundOrderModal/index.tsx:321
 #: src/components/routes/admin/Dashboard/index.tsx:263
-#: src/components/routes/my-tickets/index.tsx:202
+#: src/components/routes/my-tickets/index.tsx:340
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:111
 #: src/utilites/homepageSections.ts:19
 msgid "Tickets"
@@ -21619,7 +21766,7 @@ msgstr "Időbeosztás"
 #: src/components/modals/CreateOrganizerModal/index.tsx:59
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:177
 #: src/components/routes/auth/AcceptInvitation/index.tsx:243
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:147
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:178
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:146
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:395
 #: src/components/routes/settings/Account/index.tsx:96
@@ -21858,6 +22005,7 @@ msgstr "Módosítsa a szűrőket, hogy több időpontot lásson."
 
 #: src/components/common/OrganizerReportTable/index.tsx:267
 #: src/components/common/ReportTable/index.tsx:248
+#: src/components/routes/my-tickets/index.tsx:167
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1121
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:54
 #: src/components/routes/settings/ApiKeys/index.tsx:189
@@ -21876,7 +22024,7 @@ msgid "Try again"
 msgstr "Újra"
 
 #: src/components/routes/auth/Login/index.tsx:239
-#: src/components/routes/my-tickets/index.tsx:302
+#: src/components/routes/my-tickets/index.tsx:441
 msgid "Try another email"
 msgstr "Próbáljon másik e-mailt"
 
@@ -22042,8 +22190,8 @@ msgstr "A megerősítéshez írd be a fiók nevét"
 msgid "Type the code your authenticator app shows for {0}."
 msgstr "Adja meg a hitelesítő alkalmazásban látható kódot a következőhöz: {0}."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1025
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1041
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1032
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1048
 msgid "Type the confirmation phrase: {0}"
 msgstr "Írja be a megerősítő mondatot: {0}"
 
@@ -22177,6 +22325,10 @@ msgstr "Nem hozzárendelt fiókok"
 msgid "unavailable"
 msgstr "nem elérhető"
 
+#: src/components/routes/my-tickets/index.tsx:89
+msgid "Unavailable for the selected attendees"
+msgstr "A kiválasztott résztvevőknek nem elérhető"
+
 #: src/ee/box-office/components/routes/organizer/Payments/TerminalReaders/index.tsx:41
 msgid "Unavailable, re-register"
 msgstr "Nem elérhető, regisztráld újra"
@@ -22231,7 +22383,7 @@ msgid "Unknown device"
 msgstr "Ismeretlen eszköz"
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
-#: src/components/routes/event/Ferries/index.tsx:321
+#: src/components/routes/event/Ferries/index.tsx:346
 msgid "Unknown pier"
 msgstr "Ismeretlen móló"
 
@@ -22401,11 +22553,11 @@ msgstr "Frissítés"
 msgid "Update capacity"
 msgstr "Kapacitás frissítése"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:74
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:101
 msgid "Update event name and description"
 msgstr "Az esemény nevének és leírásának frissítése"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:75
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:102
 msgid "Update event name, description and dates"
 msgstr "Eseménynév, leírás és dátumok frissítése"
 
@@ -22684,7 +22836,7 @@ msgstr "Valódi eseményekhez használod őket? Szerezz be egy Enterprise licenc
 msgid "Using your key"
 msgstr "A kulcs használata"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:148
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:179
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:147
 msgid "UTC"
 msgstr "UTC"
@@ -23012,12 +23164,12 @@ msgstr "Csak megtekintés"
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:57
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:72
 #: src/components/common/WaitlistTable/index.tsx:63
-#: src/components/routes/my-tickets/index.tsx:228
+#: src/components/routes/my-tickets/index.tsx:366
 msgid "View Order"
 msgstr "Rendelés megtekintése"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:158
-#: src/components/routes/product-widget/CollectInformation/index.tsx:593
+#: src/components/forms/StripeCheckoutForm/index.tsx:159
+#: src/components/routes/product-widget/CollectInformation/index.tsx:600
 msgid "View Order Details"
 msgstr "Rendelés részleteinek megtekintése"
 
@@ -23125,7 +23277,7 @@ msgstr "Sztornózva"
 msgid "Waiting"
 msgstr "Várakozik"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:580
+#: src/components/routes/product-widget/CollectInformation/index.tsx:587
 msgid "Waiting for payment"
 msgstr "Fizetésre vár"
 
@@ -23140,7 +23292,7 @@ msgstr "Várakozás a Stripe fizetési visszaigazolására…"
 #: src/components/forms/ProductForm/index.tsx:466
 #: src/components/layouts/AuthLayout/AuthShell.tsx:16
 #: src/components/layouts/Event/index.tsx:156
-#: src/components/routes/event/Ferries/index.tsx:343
+#: src/components/routes/event/Ferries/index.tsx:368
 #: src/components/routes/event/Settings/index.tsx:100
 #: src/components/routes/event/Settings/Sections/WaitlistSettings/index.tsx:55
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:73
@@ -23153,7 +23305,7 @@ msgstr "Várólista"
 msgid "Waitlist Enabled"
 msgstr "Várólista engedélyezve"
 
-#: src/components/routes/event/Ferries/index.tsx:328
+#: src/components/routes/event/Ferries/index.tsx:353
 msgid "Waitlist entries"
 msgstr ""
 
@@ -23165,11 +23317,11 @@ msgstr ""
 msgid "Waitlist entry removed"
 msgstr ""
 
-#: src/components/routes/event/Ferries/index.tsx:327
+#: src/components/routes/event/Ferries/index.tsx:352
 msgid "Waitlist hold"
 msgstr ""
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:615
+#: src/components/routes/product-widget/CollectInformation/index.tsx:622
 msgid "Waitlist offer expired"
 msgstr "Várólista ajánlat lejárt"
 
@@ -23210,7 +23362,7 @@ msgstr "Nem sikerült törölni a kategóriát. Kérjük, próbálja újra."
 msgid "We couldn't disconnect this Stripe account. Please try again."
 msgstr "Nem sikerült leválasztani ezt a Stripe-fiókot. Próbálja újra."
 
-#: src/components/routes/my-tickets/index.tsx:341
+#: src/components/routes/my-tickets/index.tsx:480
 msgid "We couldn't find any orders associated with this email address."
 msgstr "Nem találtunk ehhez az e-mail címhez tartozó rendeléseket."
 
@@ -23238,7 +23390,7 @@ msgstr "Nem találtuk a keresett rendelést. A link lejárhatott, vagy a rendel�
 msgid "We couldn't find the ticket you're looking for. The link may have expired or the ticket details may have changed."
 msgstr "Nem találtuk a keresett jegyet. A link lejárhatott, vagy a jegy adatai megváltozhattak."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:618
+#: src/components/routes/product-widget/CollectInformation/index.tsx:625
 msgid "We couldn't find this order. It may have been removed."
 msgstr "Nem találtuk ezt a rendelést. Lehet, hogy el lett távolítva."
 
@@ -23304,8 +23456,8 @@ msgstr "Nem sikerült bejelentkeztetni"
 msgid "We couldn't sign you in with {providerName}"
 msgstr "Nem sikerült bejelentkeztetni ezzel: {providerName}"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:630
-#: src/components/routes/product-widget/CollectInformation/index.tsx:642
+#: src/components/routes/product-widget/CollectInformation/index.tsx:637
+#: src/components/routes/product-widget/CollectInformation/index.tsx:649
 msgid "We hit a snag loading this page. Please try again."
 msgstr "Hiba történt az oldal betöltésekor. Kérjük, próbálja újra."
 
@@ -23367,7 +23519,7 @@ msgstr "E-mailben értesítjük, ha hely szabadul fel a(z) {productDisplayName} 
 msgid "We'll open a message composer with a pre-filled template after saving. You review and send it — nothing is sent automatically."
 msgstr "Mentés után megnyitunk egy üzenetszerkesztőt előre kitöltött sablonnal. Ön ellenőrzi és elküldi – semmi sem megy ki automatikusan."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:692
+#: src/components/routes/product-widget/CollectInformation/index.tsx:699
 msgid "We'll send your tickets to this email"
 msgstr "Erre az e-mail címre küldjük a jegyeit"
 
@@ -23880,7 +24032,7 @@ msgstr "Jógaóra"
 msgid "You"
 msgstr "Te"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1032
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1039
 msgid "You agree for yourself, and you are responsible for sharing these rules with everyone in your group."
 msgstr "A saját nevében fogadja el, és felelős azért, hogy ezeket a szabályokat megossza a csoport minden tagjával."
 
@@ -24132,7 +24284,7 @@ msgstr "Többé nem tud bejelentkezni ezzel: {0}. A fiókjába bejelentkezett t�
 msgid "You won't receive any more of these emails. Emails about your orders and account will still be sent."
 msgstr "Nem kapsz több ilyen e-mailt. A rendelésekkel és a fiókoddal kapcsolatos e-maileket továbbra is megkapod."
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:215
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:217
 msgid "You’ll be notified by email if a seat opens up. Once notified, you’ll have 12 hours to claim it."
 msgstr ""
 
@@ -24164,7 +24316,7 @@ msgstr "Biztonságosan fizet a Stripe-on keresztül. Bármikor lemondható."
 msgid "You'll set the dates and schedule after the event is created."
 msgstr "A dátumokat és az ütemezést az esemény létrehozása után állítod be."
 
-#: src/components/routes/my-tickets/index.tsx:109
+#: src/components/routes/my-tickets/index.tsx:247
 msgid "You're #{0} on this waitlist."
 msgstr ""
 
@@ -24216,7 +24368,7 @@ msgstr "Meghívást kapott"
 msgid "You've been invited to join a team. Open the invitation email we sent you to finish joining. If the link has expired, ask the person who invited you to send a new one."
 msgstr "Meghívást kapott egy csapathoz. A csatlakozás befejezéséhez nyissa meg az általunk küldött meghívó e-mailt. Ha a link lejárt, kérje meg a meghívót, hogy küldjön újat."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:675
+#: src/components/routes/product-widget/CollectInformation/index.tsx:682
 msgid "You've been offered a spot!"
 msgstr "Helyet ajánlottak neked!"
 
@@ -24312,7 +24464,7 @@ msgstr "A jelenlegi helyreállítási kódok azonnal érvénytelenné válnak. A
 msgid "Your details"
 msgstr "Az Ön adatai"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:689
+#: src/components/routes/product-widget/CollectInformation/index.tsx:696
 msgid "Your Details"
 msgstr "Az Ön adatai"
 
@@ -24339,6 +24491,10 @@ msgstr "Az eseményednek még nincs leírása."
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:48
 msgid "Your event is live!"
 msgstr "Az eseményed élőben van!"
+
+#: src/components/routes/my-tickets/index.tsx:68
+msgid "Your ferry booking has been updated."
+msgstr "A kompra szóló foglalása frissült."
 
 #: src/ee/licensing/components/LicenceModal/index.tsx:165
 msgid "Your Hi.Events Enterprise licence expired on {expiresAt}. Everything stays on until {graceEndsAt}. Renew before then to avoid interruption."
@@ -24476,7 +24632,7 @@ msgstr "Az Ön jelszava"
 msgid "Your password was reset. Sign in with your new password."
 msgstr "Jelszava vissza lett állítva. Jelentkezzen be az új jelszavával."
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:125
+#: src/components/forms/StripeCheckoutForm/index.tsx:126
 msgid "Your payment is processing."
 msgstr "Fizetése feldolgozás alatt áll."
 
@@ -24497,11 +24653,11 @@ msgstr "A fizetési linked lejárt"
 msgid "Your payment link is ready"
 msgstr "A fizetési linked elkészült"
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:128
+#: src/components/forms/StripeCheckoutForm/index.tsx:129
 msgid "Your payment was not successful, please try again."
 msgstr "Fizetése sikertelen volt, kérjük, próbálja újra."
 
-#: src/components/forms/StripeCheckoutForm/index.tsx:194
+#: src/components/forms/StripeCheckoutForm/index.tsx:195
 msgid "Your payment was unsuccessful. Please try again."
 msgstr "Fizetése sikertelen volt. Kérjük, próbálja újra."
 
@@ -24574,7 +24730,7 @@ msgstr "Jegyéhez:"
 msgid "Your ticket is still valid — no action is needed unless the new time doesn't work for you. Please reply to this email if you have any questions."
 msgstr "A jegye továbbra is érvényes – nincs teendője, hacsak az új időpont nem felel meg Önnek. Ha kérdése van, válaszoljon erre az e-mailre."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:591
+#: src/components/routes/product-widget/CollectInformation/index.tsx:598
 msgid "Your tickets have been confirmed."
 msgstr "A jegyei megerősítésre kerültek."
 
@@ -24590,7 +24746,7 @@ msgstr "Az ÁFA száma sorban áll az érvényesítésre"
 msgid "Your VAT number will be validated when you save"
 msgstr "Az ÁFA száma mentéskor lesz érvényesítve"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:617
+#: src/components/routes/product-widget/CollectInformation/index.tsx:624
 msgid "Your waitlist offer has expired and we were unable to complete your order. Please rejoin the waitlist to be notified when more spots become available."
 msgstr "Várólista ajánlata lejárt és nem tudtuk teljesíteni rendelését. Kérjük, csatlakozzon újra a várólistához, hogy értesítést kapjon, amikor több hely szabadul fel."
 
@@ -24603,7 +24759,7 @@ msgstr "az-on-webhelye.hu"
 msgid "YouTube"
 msgstr "YouTube"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:815
+#: src/components/routes/product-widget/CollectInformation/index.tsx:822
 msgid "ZIP / Postal Code"
 msgstr "Irányítószám / Postai irányítószám"
 
@@ -24613,7 +24769,7 @@ msgstr "Irányítószám / Postai irányítószám"
 msgid "Zip or Postal Code"
 msgstr "Irányítószám vagy postai irányítószám"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:816
+#: src/components/routes/product-widget/CollectInformation/index.tsx:823
 msgid "ZIP or Postal Code"
 msgstr "Irányítószám vagy postai irányítószám"
 

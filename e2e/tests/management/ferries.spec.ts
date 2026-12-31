@@ -20,7 +20,7 @@ test('duplicating a sailing prefills a new sailing without changing the original
     arrives_at: '2035-07-01T11:00:00Z', arrival_label: 'Island', boat_name: 'Original boat',
     capacity: 50, staff_hold: 5, min_passengers: 10, confirmation_deadline_at: '2035-06-30T10:00:00Z',
     include_processing_fee_on_refund: false, refund_window_hours: 24, description: 'Sailing description',
-    price: 12.5, is_hidden: true, sort_order: 3,
+    price: 12.5, is_hidden: true, sort_order: 3, change_cutoff_hours: 6, manifest_locked: true,
   });
 
   const ferries = new FerryPage(authedPage);
@@ -36,6 +36,8 @@ test('duplicating a sailing prefills a new sailing without changing the original
   await expect(dialog.getByLabel('Boat name')).toHaveValue('Original boat');
   await expect(dialog.getByLabel('Capacity')).toHaveValue('50');
   await expect(dialog.getByLabel('Staff hold')).toHaveValue('5');
+  await expect(dialog.getByLabel('Change cutoff override in hours')).toHaveValue('6');
+  await expect(dialog.getByLabel('Lock manifest for buyer changes')).toBeChecked();
   await expect(dialog.getByLabel('Minimum paid passengers')).toHaveValue('10');
   await expect(dialog.getByLabel('Decision deadline')).toHaveValue('2035-06-30T10:00');
   await expect(dialog.getByLabel('Include processing fee in refunds if this sailing is cancelled')).not.toBeChecked();
@@ -59,6 +61,8 @@ test('duplicating a sailing prefills a new sailing without changing the original
   expect(duplicate.booked_count).toBe(0);
   expect(duplicate.waitlist_count).toBe(0);
   expect(duplicate.waitlist_hold).toBe(0);
+  expect(duplicate.change_cutoff_hours).toBe(6);
+  expect(duplicate.manifest_locked).toBe(true);
   await expect(dialog).toBeHidden();
   await expect(ferries.row('Duplicate boat')).toBeVisible();
   const originalResponse = await authedPage.context().request.get(`${base}/sailings/${source.id}`, { headers });

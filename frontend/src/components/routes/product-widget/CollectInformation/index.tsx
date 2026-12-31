@@ -40,6 +40,7 @@ import {UserGeneratedContent} from "../../../common/UserGeneratedContent";
 import {answersByQuestionId, findDisqualifyingQuestion, indexQuestions} from "../../../../utilites/questionLogic.ts";
 import {useGetCheckoutRequirements} from "../../../../queries/useGetCheckoutRequirements.ts";
 import {CheckoutFerries, ferrySelectionsValid, FerryBackupSelections, FerrySelections, FerryWaitlistSelections} from "./CheckoutFerries.tsx";
+import {RefundPolicy} from "../../../common/RefundPolicy";
 
 const LoadingSkeleton = () =>
     (
@@ -104,6 +105,7 @@ export const CollectInformation = () => {
     const [ruleConfirmationPhrases, setRuleConfirmationPhrases] = useState<Record<number, string>>({});
     const [willShareRules, setWillShareRules] = useState(false);
     const [checkoutErrors, setCheckoutErrors] = useState<string[]>([]);
+    const [acknowledgedPolicy, setAcknowledgedPolicy] = useState<string | null>(null);
     const requirementsQuery = useGetCheckoutRequirements(
         eventId, orderShortId,
         order?.status === 'RESERVED' && !order.is_expired
@@ -227,6 +229,9 @@ export const CollectInformation = () => {
         total_gross: order.total_gross + ferryDelta,
         is_payment_required: order.total_gross + ferryDelta > 0,
     };
+    const refundPolicy = event?.refund_policy;
+    const refundPolicyAcknowledged = !!refundPolicy?.trim() && acknowledgedPolicy === refundPolicy;
+    const refundPolicyRequired = !!refundPolicy?.trim() && !!event?.require_refund_policy_acknowledgement;
 
     const areOrderDetailsComplete = () => {
         const {first_name, last_name, email} = form.values.order;
@@ -431,6 +436,7 @@ export const CollectInformation = () => {
                 || (!perRuleMode && !singlePhraseValid())
                 || !willShareRules) return;
         }
+        if (!previewOrder?.is_payment_required && refundPolicyRequired && !refundPolicyAcknowledged) return;
         setCheckoutErrors([]);
         const answeredQuestions = (entries: any[] | undefined) =>
             entries?.filter(entry => entry.response && Object.keys(entry.response).length > 0) ?? [];
@@ -438,6 +444,7 @@ export const CollectInformation = () => {
         const editOrderQuestions = answeredQuestions(orderQuestionValues);
         mutation.mutate({
             ...values,
+            ...(!previewOrder?.is_payment_required ? {refund_policy_acknowledged: refundPolicyAcknowledged} : {}),
             ...(editingFerries ? {order: {
                 ...orderValues,
                 ...(editOrderQuestions.length > 0 ? {questions: editOrderQuestions} : {}),
@@ -1045,6 +1052,15 @@ export const CollectInformation = () => {
                     </>}
                 </Card>}
 
+                {!previewOrder?.is_payment_required && (applicableRules.length === 0 || ruleStep >= applicableRules.length) && (
+                    <RefundPolicy
+                        policy={refundPolicy}
+                        required={refundPolicyRequired}
+                        acknowledged={refundPolicyAcknowledged}
+                        onChange={acknowledged => setAcknowledgedPolicy(acknowledged ? refundPolicy ?? null : null)}
+                    />
+                )}
+
                 <div className={classes.checkoutActions}>
                     <Button
                         className={classes.continueButton}
@@ -1052,7 +1068,9 @@ export const CollectInformation = () => {
                         disabled={!!ineligibleAnswer || !ferryValid || (ruleStep >= 0 && ruleStep < applicableRules.length)
                             || (ruleStep >= applicableRules.length && applicableRules.length > 0
                                 && (!willShareRules || applicableRules.some(rule => !ruleAgreed(rule))
-                                    || (!perRuleMode && !singlePhraseValid())))}
+                                    || (!perRuleMode && !singlePhraseValid())))
+                            || (!previewOrder?.is_payment_required && refundPolicyRequired && !refundPolicyAcknowledged
+                                && (applicableRules.length === 0 || ruleStep >= applicableRules.length))}
                         type="submit"
                         rightSection={previewOrder?.is_payment_required ? <IconArrowRight size={18}/> : undefined}
                         leftSection={!previewOrder?.is_payment_required ? <IconCheck size={18}/> : undefined}

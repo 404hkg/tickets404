@@ -51,6 +51,7 @@ class OrderResource extends BaseResource
             'last_name' => $this->getLastName(),
             'email' => $this->getEmail(),
             'created_at' => $this->getCreatedAt(),
+            'refund_policy_acknowledged_at' => $this->getRefundPolicyAcknowledgedAt(),
             'public_id' => $this->getPublicId(),
             'is_partially_refunded' => $this->isPartiallyRefunded(),
             'is_fully_refunded' => $this->isFullyRefunded(),

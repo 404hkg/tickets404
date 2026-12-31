@@ -92,6 +92,8 @@ class FerryHandler
             'confirmation_deadline_at' => ['nullable', 'date'],
             'include_processing_fee_on_refund' => ['sometimes', 'boolean'],
             'refund_window_hours' => ['nullable', 'integer', 'between:1,720'],
+            'change_cutoff_hours' => ['sometimes', 'nullable', 'integer', 'between:0,720'],
+            'manifest_locked' => ['sometimes', 'boolean'],
         ])->validate();
 
         if (($data['min_passengers'] ?? null) !== null && empty($data['confirmation_deadline_at'])) {
@@ -144,13 +146,19 @@ class FerryHandler
         return $this->service->refundWindowHours($eventId);
     }
 
-    public function saveRefundWindow(int $eventId, array $input): int
+    public function saveRefundWindow(int $eventId, array $input): array
     {
         $data = Validator::make($input, [
-            'refund_window_hours' => ['required', 'integer', 'between:1,720'],
+            'refund_window_hours' => ['required_without:ferry_change_cutoff_hours', 'integer', 'between:1,720'],
+            'ferry_change_cutoff_hours' => ['required_without:refund_window_hours', 'integer', 'between:0,720'],
         ])->validate();
 
-        return $this->service->saveRefundWindowHours($eventId, (int) $data['refund_window_hours']);
+        return $this->service->saveFerrySettings($eventId, $data);
+    }
+
+    public function changeCutoff(int $eventId): int
+    {
+        return $this->service->changeCutoffHours($eventId);
     }
 
     public function copy(int $sourceId, int $targetId, int $days): void

@@ -247,6 +247,8 @@ class CreateEventServiceTest extends TestCase
             $mock->shouldReceive('getTimezone')->andReturn('UTC');
             $mock->shouldReceive('getCurrency')->andReturn('USD');
             $mock->shouldReceive('getDescription')->andReturn('Desc');
+            $mock->shouldReceive('getRefundPolicy')->andReturnNull();
+            $mock->shouldReceive('getRequireRefundPolicyAcknowledgement')->andReturnFalse();
             $mock->shouldReceive('getLocationDetails')->andReturn(null);
             $mock->shouldReceive('getUserId')->andReturn(1);
             $mock->shouldReceive('getStatus')->andReturn('DRAFT');
@@ -579,6 +581,8 @@ class CreateEventServiceTest extends TestCase
             $mock->shouldReceive('getTimezone')->andReturn('UTC');
             $mock->shouldReceive('getCurrency')->andReturn('USD');
             $mock->shouldReceive('getDescription')->andReturn('Test Description');
+            $mock->shouldReceive('getRefundPolicy')->andReturnNull();
+            $mock->shouldReceive('getRequireRefundPolicyAcknowledgement')->andReturnFalse();
             $mock->shouldReceive('getLocationDetails')->andReturn('Test Location');
             $mock->shouldReceive('getUserId')->andReturn(1);
             $mock->shouldReceive('getStatus')->andReturn('active');
@@ -620,6 +624,8 @@ class CreateEventServiceTest extends TestCase
             $mock->shouldReceive('getTimezone')->andReturn('UTC');
             $mock->shouldReceive('getCurrency')->andReturn('USD');
             $mock->shouldReceive('getDescription')->andReturn('Test Description');
+            $mock->shouldReceive('getRefundPolicy')->andReturnNull();
+            $mock->shouldReceive('getRequireRefundPolicyAcknowledgement')->andReturnFalse();
             $mock->shouldReceive('getLocationDetails')->andReturn('Test Location');
             $mock->shouldReceive('getUserId')->andReturn(1);
             $mock->shouldReceive('getStatus')->andReturn('active');

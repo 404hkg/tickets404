@@ -24,6 +24,8 @@ class EventResource extends BaseResource
             'title' => $this->getTitle(),
             'category' => $this->getCategory(),
             'description' => $this->getDescription(),
+            'refund_policy' => $this->getRefundPolicy(),
+            'require_refund_policy_acknowledgement' => $this->getRequireRefundPolicyAcknowledgement(),
             'start_date' => $this->getStartDate(),
             'end_date' => $this->getEndDate(),
             'next_occurrence_start_date' => $this->getNextOccurrenceStartDate(),

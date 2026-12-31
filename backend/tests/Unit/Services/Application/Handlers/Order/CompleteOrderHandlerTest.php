@@ -35,6 +35,7 @@ use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderProductDataDTO
 use HiEvents\Services\Application\Handlers\Order\DTO\OrderQuestionsDTO;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
+use HiEvents\Services\Domain\Order\RefundPolicyAcknowledgementService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Domain\Question\QuestionVisibilityService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
@@ -160,6 +161,7 @@ class CompleteOrderHandlerTest extends TestCase
             $this->questionRepository,
             new QuestionVisibilityService,
             $this->ferryCheckoutService,
+            Mockery::mock(RefundPolicyAcknowledgementService::class)->shouldIgnoreMissing(),
         );
     }
 

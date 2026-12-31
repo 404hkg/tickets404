@@ -45,6 +45,7 @@ use HiEvents\Services\Application\Handlers\Order\DTO\OrderQuestionsDTO;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Ferry\FerryPaymentIntentCancellationService;
 use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
+use HiEvents\Services\Domain\Order\RefundPolicyAcknowledgementService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Domain\Question\QuestionVisibilityService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
@@ -80,6 +81,7 @@ class CompleteOrderHandler
         private readonly QuestionRepositoryInterface $questionRepository,
         private readonly QuestionVisibilityService $questionVisibilityService,
         private readonly FerryCheckoutService $ferryCheckoutService,
+        private readonly RefundPolicyAcknowledgementService $refundPolicyAcknowledgementService,
     ) {}
 
     /**
@@ -120,6 +122,9 @@ class CompleteOrderHandler
             if ($ferryTotal !== 0.0 || $previousFerryTotal !== 0.0) {
                 $order->setTotalGross(round($order->getTotalGross() - $previousFerryTotal + $ferryTotal, 2));
                 $order->setTotalBeforeAdditions(round($order->getTotalBeforeAdditions() - $previousFerryTotal + $ferryTotal, 2));
+            }
+            if (! $order->isPaymentRequired()) {
+                $this->refundPolicyAcknowledgementService->accept($order, $orderData->refund_policy_acknowledged);
             }
             $updatedOrder = $this->updateOrder($order, $orderDTO);
 
