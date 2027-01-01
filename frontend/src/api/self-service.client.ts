@@ -46,6 +46,13 @@ export interface FerryAssignment {
 }
 
 export const selfServiceClient = {
+    requestOrderOwnerAccessLink: async (eventId: IdParam, orderShortId: string): Promise<{message: string}> => {
+        const response = await publicApi.post(
+            `/events/${eventId}/order/${orderShortId}/request-access-link`
+        );
+        return response.data;
+    },
+
     ferryAssignments: async (eventId: IdParam, orderShortId: string): Promise<FerryAssignments> => {
         const response = await publicApi.get(`/events/${eventId}/order/${orderShortId}/ferry-assignments`);
         return response.data;

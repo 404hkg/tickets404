@@ -11,6 +11,7 @@ use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\SelfService\DTO\EditAttendeePublicDTO;
 use HiEvents\Services\Domain\Ferry\FerryDeparture;
+use HiEvents\Services\Domain\Order\OrderOwnerAuthorizationService;
 use HiEvents\Services\Domain\SelfService\DTO\EditAttendeeResultDTO;
 use HiEvents\Services\Domain\SelfService\SelfServiceEditAttendeeService;
 use Symfony\Component\Routing\Exception\ResourceNotFoundException;
@@ -25,6 +26,7 @@ class EditAttendeePublicHandler
         private readonly EventRepositoryInterface $eventRepository,
         private readonly SelfServiceEditAttendeeService $selfServiceEditAttendeeService,
         private readonly FerryBookingRepository $ferryBookingRepository,
+        private readonly OrderOwnerAuthorizationService $ownerAuthorizationService,
     ) {}
 
     /**
@@ -35,6 +37,7 @@ class EditAttendeePublicHandler
     {
         $this->loadAndValidateEvent($dto->eventId);
         $order = $this->loadAndValidateOrder($dto->orderShortId, $dto->eventId);
+        $this->ownerAuthorizationService->authorize($order, $dto->ownerAccessToken);
 
         $attendee = $this->attendeeRepository->findFirstWhere([
             AttendeeDomainObjectAbstract::SHORT_ID => $dto->attendeeShortId,

@@ -3,6 +3,7 @@
 namespace HiEvents\Http\Actions\Ferry\Public;
 
 use HiEvents\Exceptions\SelfServiceDisabledException;
+use HiEvents\Exceptions\UnauthorizedException;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Services\Application\Handlers\Ferry\FerryAssignmentPublicHandler;
 use Illuminate\Http\JsonResponse;
@@ -19,14 +20,20 @@ class FerryAssignmentActionPublic extends BaseAction
     /**
      * @response array{directions: array<int, array{direction: string, attendees: array<int, array{short_id: string, first_name: string, last_name: string, sailing_id: int}>, sailings: array<int, array{id: int, direction: string, departs_at: string, departure_pier: array{name: string|null}, remaining_seats: int, online_status: string, held_seats: int, is_offered: bool}>}>}
      */
-    public function show(int $eventId, string $orderShortId): JsonResponse
+    public function show(Request $request, int $eventId, string $orderShortId): JsonResponse
     {
         try {
-            return $this->jsonResponse($this->handler->assignments($eventId, $orderShortId));
+            return $this->jsonResponse($this->handler->assignments(
+                $eventId,
+                $orderShortId,
+                $request->input('owner_access_token'),
+            ));
         } catch (SelfServiceDisabledException $exception) {
             return $this->errorResponse($exception->getMessage(), $exception->getCode());
         } catch (ResourceNotFoundException $exception) {
             return $this->errorResponse($exception->getMessage(), 404);
+        } catch (UnauthorizedException $exception) {
+            return $this->errorResponse($exception->getMessage(), $exception->getCode());
         }
     }
 
@@ -47,11 +54,18 @@ class FerryAssignmentActionPublic extends BaseAction
                 'sailing_id' => (int) $assignment['sailing_id'],
             ], array_values($data['assignments']));
 
-            return $this->jsonResponse($this->handler->reassign($eventId, $orderShortId, $assignments));
+            return $this->jsonResponse($this->handler->reassign(
+                $eventId,
+                $orderShortId,
+                $assignments,
+                $request->input('owner_access_token'),
+            ));
         } catch (SelfServiceDisabledException $exception) {
             return $this->errorResponse($exception->getMessage(), $exception->getCode());
         } catch (ResourceNotFoundException $exception) {
             return $this->errorResponse($exception->getMessage(), 404);
+        } catch (UnauthorizedException $exception) {
+            return $this->errorResponse($exception->getMessage(), $exception->getCode());
         }
     }
 }

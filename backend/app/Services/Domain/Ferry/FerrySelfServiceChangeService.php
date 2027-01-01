@@ -266,6 +266,11 @@ class FerrySelfServiceChangeService
 
     private function handOverSeats(Collection $moves): void
     {
+        DB::table('ferry_provisional_action_tokens')
+            ->whereIn('booking_id', $moves->pluck('seat.id')->all())
+            ->whereNull('used_at')
+            ->update(['used_at' => now(), 'updated_at' => now()]);
+
         DB::table('attendee_ferry_bookings')
             ->whereIn('id', $moves->map(fn (array $move) => $move['seat']->id))
             ->update(['status' => 'RELEASED']);
@@ -377,13 +382,10 @@ class FerrySelfServiceChangeService
             'price_fixed' => true,
             'updated_at' => now(),
         ]);
-        if ($booking->provisional_sailing_id === null) {
-            DB::table('ferry_provisional_action_tokens')
-                ->where('booking_id', $booking->id)
-                ->where('action', 'KEEP_BACKUP')
-                ->whereNull('used_at')
-                ->update(['used_at' => now(), 'updated_at' => now()]);
-        }
+        DB::table('ferry_provisional_action_tokens')
+            ->where('booking_id', $booking->id)
+            ->whereNull('used_at')
+            ->update(['used_at' => now(), 'updated_at' => now()]);
     }
 
     private function attendeeData(object $event, object $booking, Collection $sailings, Collection $options): array

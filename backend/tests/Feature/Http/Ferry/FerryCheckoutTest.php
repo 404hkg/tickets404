@@ -565,6 +565,7 @@ class FerryCheckoutTest extends TestCase
         DB::table('ferry_provisional_action_tokens')->insert([
             'event_id' => $this->eventId,
             'booking_id' => $booking->id,
+            'attendee_id' => $this->attendeeId,
             'provisional_sailing_id' => $this->sailingId,
             'action' => 'KEEP_BACKUP',
             'token_hash' => hash('sha256', $token),

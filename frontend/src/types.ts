@@ -1474,6 +1474,7 @@ export interface ProductPurchaseExportFilters {
 }
 
 export interface Order {
+    owner_access?: boolean;
     id: IdParam;
     seats?: OrderSeat[];
     short_id: string;

@@ -51,6 +51,7 @@ import {useEditAttendeePublic} from "../../../../mutations/useEditAttendeePublic
 import {useEditOrderPublic} from "../../../../mutations/useEditOrderPublic";
 import {useResendAttendeeTicketPublic} from "../../../../mutations/useResendAttendeeTicketPublic";
 import {useResendOrderConfirmationPublic} from "../../../../mutations/useResendOrderConfirmationPublic";
+import {useRequestOrderOwnerAccessLink} from "../../../../mutations/useRequestOrderOwnerAccessLink";
 
 import {Attendee, Event, IdParam, LocationType, Order, Product} from "../../../../types.ts";
 import classes from './OrderSummaryAndProducts.module.scss';
@@ -588,6 +589,7 @@ export const OrderSummaryAndProducts = () => {
     const editOrderMutation = useEditOrderPublic();
     const resendAttendeeTicketMutation = useResendAttendeeTicketPublic();
     const resendOrderConfirmationMutation = useResendOrderConfirmationPublic();
+    const requestOwnerAccessLinkMutation = useRequestOrderOwnerAccessLink();
 
     const allowSelfEdit = (event?.settings?.allow_attendee_self_edit ?? false) && !isPayer;
 
@@ -724,6 +726,36 @@ export const OrderSummaryAndProducts = () => {
 
     if (order?.status !== 'COMPLETED' && order?.status !== 'CANCELLED' && order?.status !== 'AWAITING_OFFLINE_PAYMENT') {
         return <OrderStatus order={order}/>;
+    }
+
+    if (!order.owner_access) {
+        return (
+            <CheckoutContent>
+                <CheckoutStepTitle title={t`Summary`}/>
+                <Alert color="blue" title={t`Verify order ownership`} mb="lg">
+                    <Text size="sm" mb="md">
+                        {t`This order link does not include owner access. Request a fresh secure link sent to the buyer email address to view guest details or manage the order.`}
+                    </Text>
+                    <Button
+                        loading={requestOwnerAccessLinkMutation.isPending}
+                        onClick={() => requestOwnerAccessLinkMutation.mutate(
+                            {eventId: eventId!, orderShortId: orderShortId!},
+                            {
+                                onSuccess: () => showSuccess(t`If the order is eligible, an access link will be sent to the buyer email address.`),
+                                onError: () => showError(t`Could not request an access link. Please try again later.`),
+                            }
+                        )}
+                    >
+                        {t`Email me a secure order link`}
+                    </Button>
+                </Alert>
+                <InlineOrderSummary event={event} order={order} showBuyerProtection={false} defaultExpanded={false}/>
+                {order?.status === 'AWAITING_OFFLINE_PAYMENT' && <OfflinePaymentInstructions
+                    order={order}
+                    event={event}
+                />}
+            </CheckoutContent>
+        );
     }
 
     return (

@@ -10,6 +10,7 @@ use HiEvents\Enterprise\Seating\Http\Request\MoveAttendeeSeatRequest;
 use HiEvents\Enterprise\Seating\Services\Application\Handlers\DTO\ChangeAttendeeSeatPublicDTO;
 use HiEvents\Enterprise\Seating\Services\Application\Handlers\Public\ChangeAttendeeSeatPublicHandler;
 use HiEvents\Exceptions\SelfServiceDisabledException;
+use HiEvents\Exceptions\UnauthorizedException;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\ResponseCodes;
 use HiEvents\Resources\Attendee\AttendeeResourcePublic;
@@ -33,6 +34,7 @@ class ChangeAttendeeSeatPublicAction extends BaseAction
                 seat_uid: $request->validated('seat_uid'),
                 ip_address: $this->getClientIp($request) ?? '',
                 user_agent: $request->userAgent(),
+                owner_access_token: $request->input('owner_access_token'),
             ));
         } catch (SeatsUnavailableException $exception) {
             return $this->errorResponse(
@@ -46,6 +48,8 @@ class ChangeAttendeeSeatPublicAction extends BaseAction
             return $this->errorResponse($exception->getMessage(), $exception->getCode());
         } catch (ResourceNotFoundException $exception) {
             return $this->errorResponse($exception->getMessage(), ResponseCodes::HTTP_NOT_FOUND);
+        } catch (UnauthorizedException $exception) {
+            return $this->errorResponse($exception->getMessage(), $exception->getCode());
         }
 
         return $this->resourceResponse(AttendeeResourcePublic::class, $attendee);

@@ -31,6 +31,7 @@ class ResendAttendeeTicketPublicAction extends BaseAction
                 'attendeeShortId' => $attendeeShortId,
                 'ipAddress' => $this->getClientIp($request),
                 'userAgent' => $request->userAgent(),
+                'ownerAccessToken' => $request->input('owner_access_token'),
             ]));
 
             return $this->jsonResponse([

@@ -28,6 +28,7 @@ class ResendOrderConfirmationPublicAction extends BaseAction
                 'attendeeShortId' => null,
                 'ipAddress' => $this->getClientIp($request),
                 'userAgent' => $request->userAgent(),
+                'ownerAccessToken' => $request->input('owner_access_token'),
             ]));
 
             return $this->jsonResponse([

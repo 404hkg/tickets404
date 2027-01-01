@@ -380,6 +380,7 @@ use HiEvents\Http\Actions\Reports\GetOrganizerReportAction;
 use HiEvents\Http\Actions\Reports\GetReportAction;
 use HiEvents\Http\Actions\SelfService\EditAttendeePublicAction;
 use HiEvents\Http\Actions\SelfService\EditOrderPublicAction;
+use HiEvents\Http\Actions\SelfService\RequestOrderOwnerAccessLinkPublicAction;
 use HiEvents\Http\Actions\SelfService\ResendAttendeeTicketPublicAction;
 use HiEvents\Http\Actions\SelfService\ResendOrderConfirmationPublicAction;
 use HiEvents\Http\Actions\Sitemap\GetSitemapEventsAction;
@@ -1137,6 +1138,8 @@ $router->prefix('/public')->group(
 
         // Self-service order and attendee edits
         $router->prefix('/events/{event_id}/order/{order_short_id}')->group(function (Router $router): void {
+            $router->post('/request-access-link', RequestOrderOwnerAccessLinkPublicAction::class)
+                ->middleware('throttle:5,1,order-access-recovery');
             $router->patch('/', EditOrderPublicAction::class)->middleware('throttle:self-service-edit');
             $router->post('/resend-confirmation', ResendOrderConfirmationPublicAction::class)->middleware('throttle:self-service-email');
 

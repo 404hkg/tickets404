@@ -128,7 +128,7 @@ class GetOrderPublicHandler
     {
         $order
             ->setAccessedViaPaymentLink($access === OrderCheckoutAccess::PAYMENT_LINK)
-            ->setPaymentLinkUrl($this->paymentLinkTokenService->urlFor($order));
+            ->setPaymentLinkUrl($access->canPay() ? $this->paymentLinkTokenService->urlFor($order) : null);
     }
 
     private function getOrderDomainObject(GetOrderPublicDTO $getOrderData): ?OrderDomainObject
