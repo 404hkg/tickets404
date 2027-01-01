@@ -7,7 +7,7 @@
 
 {{ __(':direction ferry sailing', ['direction' => strtolower($sailing->direction)]) }}
 
-{{ \Illuminate\Support\Carbon::parse($sailing->departs_at, 'UTC')->setTimezone($timezone)->isoFormat('dddd, MMMM D [at] h:mm A z') }}
+{{ \Illuminate\Support\Carbon::parse($sailing->departs_at, $timezone)->isoFormat('dddd, MMMM D [at] h:mm A z') }}
 
 {{ $sailing->departure_pier_name ?? '' }} @if($sailing->arrival_label) → {{ $sailing->arrival_label }} @endif
 

@@ -1,7 +1,11 @@
+@php
+    $dateFormat = 'dddd, MMMM D, YYYY [at] h:mm A z';
+    $formatSailingTime = static fn (string $date) => \Illuminate\Support\Carbon::parse($date, $event->getTimezone())->isoFormat($dateFormat);
+@endphp
 @if ($type === 'CONFIRMED')
 {{ __('Your provisional ferry sailing for :event has been confirmed.', ['event' => $event->getTitle()]) }}
 
-{{ __('You are now booked on the sailing departing :departure.', ['departure' => $sailing->departs_at]) }}
+{{ __('You are now booked on the sailing departing :departure.', ['departure' => $formatSailingTime($sailing->departs_at)]) }}
 
 @foreach ($updates as $update)
 @if (isset($update['actionUrls']['KEEP_BACKUP']))
@@ -13,7 +17,7 @@
 
 @foreach ($updates as $update)
 @if ($update['backup'])
-{{ __('Your confirmed backup departs :departure from :pier.', ['departure' => $update['backup']?->departs_at, 'pier' => $update['backup']?->pier_name]) }}
+{{ __('Your confirmed backup departs :departure from :pier.', ['departure' => $formatSailingTime($update['backup']?->departs_at), 'pier' => $update['backup']?->pier_name]) }}
 @else
 {{ __('You do not have a backup sailing.') }}
 @endif
@@ -33,7 +37,7 @@
 @if (isset($update['actionUrls']['REQUEST_REFUND']))
 [{{ __('Request a refund') }}]({{ $update['actionUrls']['REQUEST_REFUND'] }})
 
-{{ __('The refund request deadline is :deadline.', ['deadline' => $update['refundDeadline']]) }}
+{{ __('The refund request deadline is :deadline.', ['deadline' => \Illuminate\Support\Carbon::parse($update['refundDeadline'])->setTimezone($event->getTimezone())->isoFormat($dateFormat)]) }}
 @endif
 @endforeach
 @endif

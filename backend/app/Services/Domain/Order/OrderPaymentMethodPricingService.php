@@ -137,11 +137,11 @@ class OrderPaymentMethodPricingService
     {
         foreach (['total_before_additions', 'total_tax', 'total_service_fee', 'total_gross'] as $field) {
             $getter = 'get'.str_replace(' ', '', ucwords(str_replace('_', ' ', $field)));
-            if (abs((float) $item->$getter() - (float) $pricing[$field]) > 0.00001) {
+            if (abs((float) $item->$getter() - Currency::round((float) $pricing[$field])) > 0.00001) {
                 return true;
             }
         }
 
-        return $item->getTaxesAndFeesRollup() !== $pricing['taxes_and_fees_rollup'];
+        return $item->getTaxesAndFeesRollup() != $pricing['taxes_and_fees_rollup'];
     }
 }

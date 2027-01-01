@@ -4,7 +4,11 @@ namespace Tests\Feature\Http\Ferry;
 
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Services\Domain\Ferry\FerryPaymentIntentCancellationService;
+use HiEvents\Services\Domain\Payment\Stripe\DTOs\CreatePaymentIntentResponseDTO;
+use HiEvents\Services\Domain\Payment\Stripe\StripePaymentIntentCreationService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
+use HiEvents\Services\Infrastructure\Stripe\StripeClientFactory;
+use HiEvents\Services\Infrastructure\Stripe\StripeConfigurationService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
@@ -12,6 +16,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Stripe\StripeClient;
 use Tests\Feature\Support\InsertsRecurringEventRows;
 use Tests\TestCase;
 
@@ -92,6 +97,49 @@ class FerryCheckoutPaymentGuardTest extends TestCase
     public static function ticketTotals(): array
     {
         return ['free tickets' => [0.0, 9.5], 'discounted tickets' => [7.0, 16.5]];
+    }
+
+    public function test_paying_reuses_the_open_payment_intent_when_pricing_is_unchanged(): void
+    {
+        Event::fake();
+        $this->app->instance(DomainEventDispatcherService::class, Mockery::mock(DomainEventDispatcherService::class)->shouldIgnoreMissing());
+        Mail::fake();
+        Queue::fake();
+        DB::table('orders')->where('id', $this->orderId)->update(['total_before_additions' => 10]);
+        DB::table('order_items')->where('order_id', $this->orderId)->update([
+            'price' => 10, 'total_before_additions' => 10, 'total_gross' => 10,
+            'fee_pricing_snapshot' => json_encode([
+                'fees' => [['name' => 'Fee', 'rate' => 3.5, 'type' => 'PERCENTAGE', 'payment_method_scope' => 'STRIPE']],
+                'taxes' => [['name' => 'Tax', 'rate' => 7, 'type' => 'PERCENTAGE']],
+            ]),
+        ]);
+        $item = DB::table('order_items')->where('order_id', $this->orderId)->first();
+        $this->insertAttendee($this->orderId, $this->productId, $this->priceId, $item->event_occurrence_id);
+        DB::table('attendee_ferry_bookings')->insert([
+            'event_id' => $this->eventId, 'order_id' => $this->orderId,
+            'attendee_id' => DB::table('attendees')->where('order_id', $this->orderId)->value('id'),
+            'direction' => 'OUTBOUND', 'ferry_sailing_id' => $this->sailingId,
+            'price' => 0, 'status' => 'RESERVED', 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $this->app->instance(StripeClientFactory::class, Mockery::mock(StripeClientFactory::class, [
+            'createForPlatform' => Mockery::mock(StripeClient::class),
+        ]));
+        $this->app->instance(StripeConfigurationService::class, Mockery::mock(StripeConfigurationService::class, [
+            'getPrimaryPlatform' => null,
+            'getPublicKey' => 'pk_test',
+        ]));
+        $intents = Mockery::mock(StripePaymentIntentCreationService::class);
+        $intents->shouldReceive('createPaymentIntentWithClient')->once()
+            ->andReturn(new CreatePaymentIntentResponseDTO(paymentIntentId: 'pi_first', clientSecret: 'pi_first_secret'));
+        $intents->shouldReceive('retrievePaymentIntentClientSecretWithClient')->twice()->andReturn('pi_first_secret');
+        $this->app->instance(StripePaymentIntentCreationService::class, $intents);
+        $url = "/public/events/{$this->eventId}/order/{$this->orderShortId}/stripe/payment_intent?session_identifier=".self::SESSION;
+
+        foreach (range(1, 3) as $ignored) {
+            $this->postJson($url)->assertOk()->assertJsonPath('client_secret', 'pi_first_secret');
+        }
+
+        $this->assertSame(['pi_first'], DB::table('stripe_payments')->where('order_id', $this->orderId)->pluck('payment_intent_id')->all());
     }
 
     public function test_free_order_requires_refund_policy_acknowledgement_before_completion(): void
