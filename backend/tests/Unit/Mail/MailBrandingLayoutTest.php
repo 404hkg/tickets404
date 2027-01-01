@@ -173,6 +173,7 @@ class MailBrandingLayoutTest extends TestCase
         $mail = new OrderSummary(
             order: (new OrderDomainObject)
                 ->setId(30)
+                ->setEventId(10)
                 ->setShortId('o_short')
                 ->setPublicId('ORD-1')
                 ->setTotalGross(0)

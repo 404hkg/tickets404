@@ -2,6 +2,7 @@
 
 namespace HiEvents\Http\Actions\SelfService;
 
+use Dedoc\Scramble\Attributes\QueryParameter;
 use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Exceptions\SelfServiceDisabledException;
 use HiEvents\Http\Actions\BaseAction;
@@ -18,6 +19,7 @@ class ResendAttendeeTicketPublicAction extends BaseAction
         private readonly ResendAttendeeTicketPublicHandler $handler
     ) {}
 
+    #[QueryParameter('owner_access_token', description: 'Signed order-owner access token included in order emails.', type: 'string')]
     public function __invoke(
         Request $request,
         int $eventId,
@@ -31,7 +33,7 @@ class ResendAttendeeTicketPublicAction extends BaseAction
                 'attendeeShortId' => $attendeeShortId,
                 'ipAddress' => $this->getClientIp($request),
                 'userAgent' => $request->userAgent(),
-                'ownerAccessToken' => $request->input('owner_access_token'),
+                'ownerAccessToken' => $request->query('owner_access_token'),
             ]));
 
             return $this->jsonResponse([

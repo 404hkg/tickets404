@@ -14129,6 +14129,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -14300,6 +14308,14 @@
             "name": "orderShortId",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
             "schema": {
               "type": "string"
             }
@@ -19386,6 +19402,14 @@
             }
           },
           {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "include",
             "in": "query",
             "description": "Comma-separated list of relations to include in the response.",
@@ -19453,6 +19477,14 @@
             "name": "orderShortId",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
             "schema": {
               "type": "string"
             }
@@ -28196,6 +28228,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -28227,7 +28267,7 @@
               }
             }
           },
-          "404": {
+          "400": {
             "description": "",
             "content": {
               "application/json": {
@@ -28250,7 +28290,7 @@
               }
             }
           },
-          "400": {
+          "404": {
             "description": "",
             "content": {
               "application/json": {
@@ -28328,6 +28368,91 @@
         "security": []
       }
     },
+    "/public/events/{eventId}/order/{orderShortId}/request-access-link": {
+      "post": {
+        "operationId": "selfService.requestOrderOwnerAccessLinkPublicAction",
+        "summary": "Request Order Owner Access Link (public)",
+        "tags": [
+          "Self Service"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "orderShortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "const": "If the order is eligible, an access link will be sent to the buyer email address."
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests. Retry once the rate limit window resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
     "/public/events/{eventId}/order/{orderShortId}/resend-confirmation": {
       "post": {
         "operationId": "selfService.resendOrderConfirmationPublicAction",
@@ -28348,6 +28473,14 @@
             "name": "orderShortId",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
             "schema": {
               "type": "string"
             }
@@ -28469,6 +28602,14 @@
             "name": "attendeeShortId",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
             "schema": {
               "type": "string"
             }
@@ -28606,6 +28747,14 @@
             "name": "attendeeShortId",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
             "schema": {
               "type": "string"
             }
@@ -38547,6 +38696,9 @@
       "OrderResourcePublic": {
         "type": "object",
         "properties": {
+          "owner_access": {
+            "type": "boolean"
+          },
           "short_id": {
             "type": "string"
           },
@@ -38888,9 +39040,6 @@
           "payment_status",
           "currency",
           "reserved_until",
-          "first_name",
-          "last_name",
-          "email",
           "public_id",
           "is_payment_required",
           "payment_link_created_at",

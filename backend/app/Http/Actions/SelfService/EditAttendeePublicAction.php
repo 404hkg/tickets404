@@ -2,6 +2,7 @@
 
 namespace HiEvents\Http\Actions\SelfService;
 
+use Dedoc\Scramble\Attributes\QueryParameter;
 use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Exceptions\SelfServiceDisabledException;
 use HiEvents\Http\Actions\BaseAction;
@@ -17,6 +18,7 @@ class EditAttendeePublicAction extends BaseAction
         private readonly EditAttendeePublicHandler $handler
     ) {}
 
+    #[QueryParameter('owner_access_token', description: 'Signed order-owner access token included in order emails.', type: 'string')]
     public function __invoke(
         EditAttendeePublicRequest $request,
         int $eventId,
@@ -33,7 +35,7 @@ class EditAttendeePublicAction extends BaseAction
                 'email' => $request->input('email'),
                 'ipAddress' => $this->getClientIp($request),
                 'userAgent' => $request->userAgent(),
-                'ownerAccessToken' => $request->input('owner_access_token'),
+                'ownerAccessToken' => $request->query('owner_access_token'),
             ]));
 
             $response = [

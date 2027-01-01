@@ -2,6 +2,7 @@
 
 namespace HiEvents\Http\Actions\SelfService;
 
+use Dedoc\Scramble\Attributes\QueryParameter;
 use HiEvents\Exceptions\SelfServiceDisabledException;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Request\SelfService\EditOrderPublicRequest;
@@ -16,6 +17,7 @@ class EditOrderPublicAction extends BaseAction
         private readonly EditOrderPublicHandler $handler
     ) {}
 
+    #[QueryParameter('owner_access_token', description: 'Signed order-owner access token included in order emails.', type: 'string')]
     public function __invoke(
         EditOrderPublicRequest $request,
         int $eventId,
@@ -30,7 +32,7 @@ class EditOrderPublicAction extends BaseAction
                 'email' => $request->input('email'),
                 'ipAddress' => $this->getClientIp($request),
                 'userAgent' => $request->userAgent(),
-                'ownerAccessToken' => $request->input('owner_access_token'),
+                'ownerAccessToken' => $request->query('owner_access_token'),
             ]));
 
             $response = [

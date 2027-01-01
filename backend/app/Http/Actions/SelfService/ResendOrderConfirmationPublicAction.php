@@ -2,6 +2,7 @@
 
 namespace HiEvents\Http\Actions\SelfService;
 
+use Dedoc\Scramble\Attributes\QueryParameter;
 use HiEvents\Exceptions\SelfServiceDisabledException;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Services\Application\Handlers\SelfService\DTO\ResendEmailPublicDTO;
@@ -16,6 +17,7 @@ class ResendOrderConfirmationPublicAction extends BaseAction
         private readonly ResendOrderConfirmationPublicHandler $handler
     ) {}
 
+    #[QueryParameter('owner_access_token', description: 'Signed order-owner access token included in order emails.', type: 'string')]
     public function __invoke(
         Request $request,
         int $eventId,
@@ -28,7 +30,7 @@ class ResendOrderConfirmationPublicAction extends BaseAction
                 'attendeeShortId' => null,
                 'ipAddress' => $this->getClientIp($request),
                 'userAgent' => $request->userAgent(),
-                'ownerAccessToken' => $request->input('owner_access_token'),
+                'ownerAccessToken' => $request->query('owner_access_token'),
             ]));
 
             return $this->jsonResponse([

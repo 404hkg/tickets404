@@ -2,6 +2,7 @@
 
 namespace HiEvents\Http\Actions\Ferry\Public;
 
+use Dedoc\Scramble\Attributes\QueryParameter;
 use HiEvents\Exceptions\SelfServiceDisabledException;
 use HiEvents\Exceptions\UnauthorizedException;
 use HiEvents\Http\Actions\BaseAction;
@@ -20,13 +21,14 @@ class FerryAssignmentActionPublic extends BaseAction
     /**
      * @response array{directions: array<int, array{direction: string, attendees: array<int, array{short_id: string, first_name: string, last_name: string, sailing_id: int}>, sailings: array<int, array{id: int, direction: string, departs_at: string, departure_pier: array{name: string|null}, remaining_seats: int, online_status: string, held_seats: int, is_offered: bool}>}>}
      */
+    #[QueryParameter('owner_access_token', description: 'Signed order-owner access token included in order emails.', type: 'string')]
     public function show(Request $request, int $eventId, string $orderShortId): JsonResponse
     {
         try {
             return $this->jsonResponse($this->handler->assignments(
                 $eventId,
                 $orderShortId,
-                $request->input('owner_access_token'),
+                $request->query('owner_access_token'),
             ));
         } catch (SelfServiceDisabledException $exception) {
             return $this->errorResponse($exception->getMessage(), $exception->getCode());
@@ -40,6 +42,7 @@ class FerryAssignmentActionPublic extends BaseAction
     /**
      * @response array{directions: array<int, array{direction: string, attendees: array<int, array{short_id: string, first_name: string, last_name: string, sailing_id: int}>, sailings: array<int, array{id: int, direction: string, departs_at: string, departure_pier: array{name: string|null}, remaining_seats: int, online_status: string, held_seats: int, is_offered: bool}>}>}
      */
+    #[QueryParameter('owner_access_token', description: 'Signed order-owner access token included in order emails.', type: 'string')]
     public function update(Request $request, int $eventId, string $orderShortId): JsonResponse
     {
         $data = Validator::make($request->all(), [
@@ -58,7 +61,7 @@ class FerryAssignmentActionPublic extends BaseAction
                 $eventId,
                 $orderShortId,
                 $assignments,
-                $request->input('owner_access_token'),
+                $request->query('owner_access_token'),
             ));
         } catch (SelfServiceDisabledException $exception) {
             return $this->errorResponse($exception->getMessage(), $exception->getCode());

@@ -26,6 +26,7 @@ class OrderResourcePublic extends BaseResource
 
         return [
             $this->mergeWhen($request->attributes->has('order_owner_access'), [
+                /** @var bool */
                 'owner_access' => $hasOwnerAccess,
             ]),
             'short_id' => $this->getShortId(),

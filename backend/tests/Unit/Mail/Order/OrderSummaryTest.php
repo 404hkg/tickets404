@@ -154,6 +154,7 @@ class OrderSummaryTest extends TestCase
 
         $order = (new OrderDomainObject)
             ->setId(30)
+            ->setEventId(10)
             ->setShortId('o_short')
             ->setPublicId('ORD-1')
             ->setTotalGross(42.50)
