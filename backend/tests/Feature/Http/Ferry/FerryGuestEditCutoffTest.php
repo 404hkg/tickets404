@@ -2,7 +2,10 @@
 
 namespace Tests\Feature\Http\Ferry;
 
+use HiEvents\Mail\Ferry\FerryGuestDetailsReminderMail;
 use HiEvents\Models\Order;
+use HiEvents\Repository\Interfaces\EventRepositoryInterface;
+use HiEvents\Services\Domain\Ferry\FerryGuestReminderService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -15,6 +18,8 @@ class FerryGuestEditCutoffTest extends TestCase
     use InsertsRecurringEventRows;
 
     private int $attendeeId;
+
+    private int $orderId;
 
     private string $url;
 
@@ -34,10 +39,16 @@ class FerryGuestEditCutoffTest extends TestCase
         $occurrenceId = $this->insertOccurrence(daysAhead: 30);
         $productId = $this->insertProduct();
         $priceId = $this->insertPrice($productId, null);
-        $orderId = $this->insertOrder('COMPLETED');
-        DB::table('orders')->where('id', $orderId)->update(['payment_status' => 'PAYMENT_RECEIVED']);
-        $this->insertAttendee($orderId, $productId, $priceId, $occurrenceId);
-        $attendee = DB::table('attendees')->where('order_id', $orderId)->first(['id', 'short_id']);
+        $this->orderId = $this->insertOrder('COMPLETED');
+        DB::table('orders')->where('id', $this->orderId)->update([
+            'payment_status' => 'PAYMENT_RECEIVED',
+            'email' => 'buyer@example.test',
+        ]);
+        $this->insertAttendee($this->orderId, $productId, $priceId, $occurrenceId);
+        $this->insertAttendee($this->orderId, $productId, $priceId, $occurrenceId);
+        DB::table('attendees')->where('order_id', $this->orderId)->update(['email' => 'buyer@example.test']);
+        $attendees = DB::table('attendees')->where('order_id', $this->orderId)->orderBy('id')->get(['id', 'short_id']);
+        $attendee = $attendees->last();
         $this->attendeeId = $attendee->id;
         $pierId = DB::table('event_ferry_piers')->insertGetId([
             'event_id' => $this->eventId, 'name' => 'Central', 'colour' => '#000000', 'symbol' => 'C',
@@ -47,12 +58,14 @@ class FerryGuestEditCutoffTest extends TestCase
             'event_id' => $this->eventId, 'direction' => 'OUTBOUND', 'departs_at' => '2027-02-27 12:45:00',
             'departure_pier_id' => $pierId, 'capacity' => 10, 'created_at' => now(), 'updated_at' => now(),
         ]);
-        DB::table('attendee_ferry_bookings')->insert([
-            'event_id' => $this->eventId, 'attendee_id' => $this->attendeeId, 'order_id' => $orderId,
-            'ferry_sailing_id' => $sailingId, 'direction' => 'OUTBOUND', 'price' => 0, 'status' => 'CONFIRMED',
-            'created_at' => now(), 'updated_at' => now(),
-        ]);
-        $orderShortId = Order::query()->findOrFail($orderId)->short_id;
+        foreach ($attendees as $guest) {
+            DB::table('attendee_ferry_bookings')->insert([
+                'event_id' => $this->eventId, 'attendee_id' => $guest->id, 'order_id' => $this->orderId,
+                'ferry_sailing_id' => $sailingId, 'direction' => 'OUTBOUND', 'price' => 0, 'status' => 'CONFIRMED',
+                'created_at' => now(), 'updated_at' => now(),
+            ]);
+        }
+        $orderShortId = Order::query()->findOrFail($this->orderId)->short_id;
         $this->url = "/public/events/{$this->eventId}/order/$orderShortId/attendees/{$attendee->short_id}";
     }
 
@@ -72,5 +85,33 @@ class FerryGuestEditCutoffTest extends TestCase
         $this->patchJson($this->url, ['first_name' => 'Alex'])->assertConflict();
 
         $this->assertDatabaseMissing('attendees', ['id' => $this->attendeeId, 'first_name' => 'Alex']);
+    }
+
+    public function test_buyer_is_reminded_once_to_add_missing_guest_emails(): void
+    {
+        $this->travelTo('2027-02-26 00:00:00');
+
+        app(FerryGuestReminderService::class)->sendDueReminders();
+        app(FerryGuestReminderService::class)->sendDueReminders();
+
+        Mail::assertQueuedCount(1);
+        Mail::assertQueued(FerryGuestDetailsReminderMail::class, fn ($mail) => $mail->hasTo('buyer@example.test'));
+        $this->assertStringContainsString('/summary', (new FerryGuestDetailsReminderMail(
+            app(EventRepositoryInterface::class)->findById($this->eventId),
+            'https://example.test/summary',
+        ))->render());
+    }
+
+    public function test_buyer_is_not_reminded_too_early_or_when_guest_emails_are_complete(): void
+    {
+        $this->travelTo('2027-02-24 00:00:00');
+        app(FerryGuestReminderService::class)->sendDueReminders();
+
+        $this->travelTo('2027-02-26 00:00:00');
+        DB::table('attendees')->where('id', $this->attendeeId)->update(['email' => 'guest@example.test']);
+        app(FerryGuestReminderService::class)->sendDueReminders();
+
+        Mail::assertNothingQueued();
+        $this->assertNull(DB::table('orders')->where('id', $this->orderId)->value('ferry_guest_reminder_sent_at'));
     }
 }
