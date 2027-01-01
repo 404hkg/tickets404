@@ -14132,83 +14132,129 @@
           }
         ],
         "responses": {
-          "404": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "items": {}
-                    }
-                  },
-                  "required": [
-                    "message",
-                    "errors"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "items": {}
-                    }
-                  },
-                  "required": [
-                    "message",
-                    "errors"
-                  ]
-                }
-              }
-            }
-          },
           "200": {
             "description": "",
             "content": {
               "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "directions": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "directions"
-                      ]
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "directions": {
-                          "type": "array",
-                          "items": false,
-                          "minItems": 0,
-                          "maxItems": 0
-                        }
-                      },
-                      "required": [
-                        "directions"
-                      ]
+                  "type": "object",
+                  "properties": {
+                    "directions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "direction": {
+                            "type": "string"
+                          },
+                          "attendees": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "short_id": {
+                                  "type": "string"
+                                },
+                                "first_name": {
+                                  "type": "string"
+                                },
+                                "last_name": {
+                                  "type": "string"
+                                },
+                                "sailing_id": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "short_id",
+                                "first_name",
+                                "last_name",
+                                "sailing_id"
+                              ]
+                            }
+                          },
+                          "sailings": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "direction": {
+                                  "type": "string"
+                                },
+                                "departs_at": {
+                                  "type": "string"
+                                },
+                                "departure_pier": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "name"
+                                  ]
+                                },
+                                "remaining_seats": {
+                                  "type": "integer"
+                                },
+                                "online_status": {
+                                  "type": "string"
+                                },
+                                "held_seats": {
+                                  "type": "integer"
+                                },
+                                "is_offered": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "direction",
+                                "departs_at",
+                                "departure_pier",
+                                "remaining_seats",
+                                "online_status",
+                                "held_seats",
+                                "is_offered"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "direction",
+                          "attendees",
+                          "sailings"
+                        ]
+                      }
                     }
+                  },
+                  "required": [
+                    "directions"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
                   ]
                 }
               }
@@ -14297,83 +14343,111 @@
           }
         },
         "responses": {
-          "404": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "items": {}
-                    }
-                  },
-                  "required": [
-                    "message",
-                    "errors"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "items": {}
-                    }
-                  },
-                  "required": [
-                    "message",
-                    "errors"
-                  ]
-                }
-              }
-            }
-          },
           "200": {
             "description": "",
             "content": {
               "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "directions": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "directions"
-                      ]
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "directions": {
-                          "type": "array",
-                          "items": false,
-                          "minItems": 0,
-                          "maxItems": 0
-                        }
-                      },
-                      "required": [
-                        "directions"
-                      ]
+                  "type": "object",
+                  "properties": {
+                    "directions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "direction": {
+                            "type": "string"
+                          },
+                          "attendees": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "short_id": {
+                                  "type": "string"
+                                },
+                                "first_name": {
+                                  "type": "string"
+                                },
+                                "last_name": {
+                                  "type": "string"
+                                },
+                                "sailing_id": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "short_id",
+                                "first_name",
+                                "last_name",
+                                "sailing_id"
+                              ]
+                            }
+                          },
+                          "sailings": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "direction": {
+                                  "type": "string"
+                                },
+                                "departs_at": {
+                                  "type": "string"
+                                },
+                                "departure_pier": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "name"
+                                  ]
+                                },
+                                "remaining_seats": {
+                                  "type": "integer"
+                                },
+                                "online_status": {
+                                  "type": "string"
+                                },
+                                "held_seats": {
+                                  "type": "integer"
+                                },
+                                "is_offered": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "direction",
+                                "departs_at",
+                                "departure_pier",
+                                "remaining_seats",
+                                "online_status",
+                                "held_seats",
+                                "is_offered"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "direction",
+                          "attendees",
+                          "sailings"
+                        ]
+                      }
                     }
+                  },
+                  "required": [
+                    "directions"
                   ]
                 }
               }
@@ -14381,6 +14455,24 @@
           },
           "422": {
             "$ref": "#/components/responses/ValidationException"
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
           },
           "429": {
             "description": "Too many requests. Retry once the rate limit window resets.",

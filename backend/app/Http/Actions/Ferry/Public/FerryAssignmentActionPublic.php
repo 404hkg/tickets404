@@ -16,6 +16,9 @@ class FerryAssignmentActionPublic extends BaseAction
         private readonly FerryAssignmentPublicHandler $handler,
     ) {}
 
+    /**
+     * @response array{directions: array<int, array{direction: string, attendees: array<int, array{short_id: string, first_name: string, last_name: string, sailing_id: int}>, sailings: array<int, array{id: int, direction: string, departs_at: string, departure_pier: array{name: string|null}, remaining_seats: int, online_status: string, held_seats: int, is_offered: bool}>}>}
+     */
     public function show(int $eventId, string $orderShortId): JsonResponse
     {
         try {
@@ -27,6 +30,9 @@ class FerryAssignmentActionPublic extends BaseAction
         }
     }
 
+    /**
+     * @response array{directions: array<int, array{direction: string, attendees: array<int, array{short_id: string, first_name: string, last_name: string, sailing_id: int}>, sailings: array<int, array{id: int, direction: string, departs_at: string, departure_pier: array{name: string|null}, remaining_seats: int, online_status: string, held_seats: int, is_offered: bool}>}>}
+     */
     public function update(Request $request, int $eventId, string $orderShortId): JsonResponse
     {
         $data = Validator::make($request->all(), [
