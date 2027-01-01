@@ -604,7 +604,7 @@ msgstr "{radius}px"
 msgid "{remaining} left"
 msgstr "残り{remaining}"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:226
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:235
 msgid "{remainingSeats} seats remaining"
 msgstr "残り{remainingSeats}席"
 
@@ -1378,7 +1378,7 @@ msgstr "このチェックインリストの説明を追加"
 msgid "Add a question with options above this one to show it only for certain answers."
 msgstr "特定の回答のときだけこの質問を表示するには、上に選択肢のある質問を追加してください。"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:267
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:276
 msgid "Add a seat on {pierName} · {departureTime}"
 msgstr "{pierName} · {departureTime} の座席を1つ追加"
 
@@ -2800,7 +2800,7 @@ msgstr "到着時刻は目安であり、乗船の進み具合や海の状況に
 #: src/components/routes/event/Ferries/index.tsx:171
 #: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/event/Ferries/index.tsx:347
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:223
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:232
 msgid "Arriving at"
 msgstr "到着地"
 
@@ -3405,10 +3405,6 @@ msgstr "Bluesky"
 #: src/components/common/ThemeColorControls/index.tsx:98
 msgid "Blurred cover"
 msgstr "ぼかしカバー"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:207
-msgid "boarding on the island"
-msgstr "島で乗船"
 
 #: src/components/routes/event/Ferries/index.tsx:172
 msgid "Boat name"
@@ -5136,7 +5132,7 @@ msgstr "確認"
 msgid "Confirm anyway"
 msgstr "それでも確定する"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:234
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:243
 msgid "Confirm by {confirmationDeadline}"
 msgstr "確認期限 {confirmationDeadline}"
 
@@ -5228,7 +5224,7 @@ msgstr "確認メールの送信先："
 msgid "Confirmed"
 msgstr "確認済み"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:283
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:292
 msgid "Confirmed backup sailing"
 msgstr "確定済みの代替便"
 
@@ -6968,9 +6964,13 @@ msgstr "配信済み"
 #: src/components/routes/event/Ferries/index.tsx:171
 #: src/components/routes/event/Ferries/index.tsx:345
 #: src/components/routes/event/Ferries/index.tsx:346
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:222
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:231
 msgid "Departing from"
 msgstr "出発地"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:215
+msgid "departs island"
+msgstr "島を出発"
 
 #: src/components/routes/event/Ferries/index.tsx:168
 msgid "Departure pier"
@@ -8369,7 +8369,7 @@ msgstr "Escキーで閉じる"
 msgid "Essential"
 msgstr "必須"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:220
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:229
 msgid "Est. arrival {arrivalDateLabel}{arrivalTime}"
 msgstr "到着予定 {arrivalDateLabel}{arrivalTime}"
 
@@ -10069,7 +10069,7 @@ msgstr "グループ"
 msgid "Guest"
 msgstr "ゲスト"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:167
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
 msgid "Guest {guestNumber}"
 msgstr "ゲスト {guestNumber}"
 
@@ -10597,8 +10597,8 @@ msgid "If a new tab did not open automatically, please click the button below to
 msgstr "新しいタブが自動的に開かない場合は、下のボタンをクリックしてチェックアウトに進んでください。"
 
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:150
-msgid "If a pending sailing does not run, guests who choose a refund or cannot take an alternative sailing follow the event's configured refund window. Refund claims may need to be submitted within the configured window after the sailing is marked as not running."
-msgstr "保留中の便が運航されない場合、返金を選択した方や代替便に乗れない方には、イベントに設定された返金期限が適用されます。運航中止と表示されてから、その期限内に返金を申請する必要がある場合があります。"
+msgid "If a pending sailing does not run and you cannot take an alternative sailing, check the refund deadline in your notice. If you already chose 'Refund my ticket if this sailing doesn't happen' at checkout, no action is needed."
+msgstr "保留中の運航が実施されず、代替便を利用できない場合は、お知らせの返金期限をご確認ください。チェックアウト時に「この運航が実施されない場合はチケットを返金する」をすでに選択している場合は、操作は必要ありません。"
 
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:185
 msgid "If blank, the address will be used to generate a Google Maps link"
@@ -10612,7 +10612,7 @@ msgstr "チェックすると、このカテゴリーは一般には非表示に
 msgid "If enabled, the organizer will receive an email notification when a new order is placed"
 msgstr "有効にすると、新しい注文が入ったときに主催者にメール通知が届きます"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:330
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:339
 msgid "If fewer seats open than your group needs, single-seat offers may go to later waitlist entries."
 msgstr "グループに必要な席数より少ない空席が出た場合、後から登録した方に1席ずつ案内されることがあります。"
 
@@ -10801,7 +10801,7 @@ msgstr "主催者が注文と照合できるよう、お支払いの際にこの
 
 #: src/components/common/AttendeeTicket/index.tsx:165
 #: src/components/routes/event/Ferries/index.tsx:365
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:216
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:225
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
 msgid "Included"
@@ -11090,7 +11090,7 @@ msgstr "{0} に参加"
 msgid "Join from anywhere"
 msgstr "どこからでも参加"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:303
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:312
 msgid "Join the waitlist for {sailingDate}"
 msgstr "{sailingDate}のキャンセル待ちに登録"
 
@@ -12216,7 +12216,7 @@ msgstr "1注文あたりの最小数"
 msgid "Minimum Price"
 msgstr "最低価格"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:231
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:240
 msgid "Minimum reached ({paidOptInCount} of {minPassengers}) — awaiting confirmation"
 msgstr "最低人数に到達（{minPassengers}人中{paidOptInCount}人）— 確認待ち"
 
@@ -12798,7 +12798,7 @@ msgstr "この日付の参加者はまだいません。"
 msgid "No attribution data found"
 msgstr "アトリビューションデータが見つかりません"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:298
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:307
 msgid "No backup seat will be reserved. For guests who cannot make any earlier or other sailing."
 msgstr "代替便の座席は確保されません。早い便や他の便に乗れない方向けです。"
 
@@ -13630,7 +13630,7 @@ msgid "Notify booked guests"
 msgstr "予約済みのゲストに通知"
 
 #: src/components/routes/my-tickets/index.tsx:241
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:325
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:334
 msgid "Notify me if any single seat becomes available"
 msgstr "1席でも空きが出たら通知する"
 
@@ -14009,7 +14009,7 @@ msgid "Only members who can manage payments can change these instructions."
 msgstr "この案内を変更できるのは、支払いを管理できるメンバーのみです。"
 
 #: src/components/routes/my-tickets/index.tsx:242
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:326
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:335
 msgid "Only notify me when enough seats are available for the whole group"
 msgstr "グループ全員分の席が空いた場合のみ通知する"
 
@@ -15142,7 +15142,7 @@ msgstr "入金"
 #: src/components/routes/admin/DeletionRequests/index.tsx:85
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:445
 #: src/components/routes/organizer/Payments/CapabilityList.tsx:60
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:211
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:220
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:23
 msgid "Pending"
 msgstr "保留中"
@@ -15159,7 +15159,7 @@ msgstr "保留中の招待"
 msgid "Pending invites"
 msgstr "保留中の招待"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:228
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:237
 msgid "Pending minimum passengers: {paidOptInCount} of {minPassengers} booked so far"
 msgstr "最低乗客数に未到達：現在{minPassengers}人中{paidOptInCount}人が予約"
 
@@ -16493,7 +16493,7 @@ msgstr "返金に失敗しました"
 msgid "Refund fallback selected at checkout"
 msgstr "購入時に代替手段として返金を選択"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:287
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:296
 msgid "Refund my ticket if this sailing doesn't happen"
 msgstr "この便が運航されない場合はチケットを返金する"
 
@@ -16684,7 +16684,7 @@ msgstr "{name} をこのイベントのラインナップから外しますか�
 msgid "Remove {profileName} from this event's lineup? Their profile stays saved for other events."
 msgstr "{profileName} をこのイベントのラインナップから外しますか？プロフィールは他のイベント用に保存されたままです。"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:257
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:266
 msgid "Remove a seat from {pierName} · {departureTime}"
 msgstr "{pierName} · {departureTime} の座席を1つ減らす"
 
@@ -18189,7 +18189,7 @@ msgstr "日付を選択"
 msgid "Select a full sailing"
 msgstr "満席の便を選択"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:284
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:293
 msgid "Select a guaranteed backup"
 msgstr "保証された代替便を選択"
 
@@ -20443,7 +20443,7 @@ msgstr "税金と手数料"
 #: src/components/common/AttendeeTicket/index.tsx:159
 #: src/components/routes/event/Ferries/index.tsx:316
 #: src/components/routes/event/Ferries/index.tsx:346
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:210
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:219
 msgid "TBC"
 msgstr "未定"
 
@@ -21881,7 +21881,7 @@ msgid "to"
 msgstr "〜"
 
 #: src/components/routes/event/messages.tsx:96
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:201
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:209
 msgid "To"
 msgstr "終了"
 
@@ -22597,6 +22597,10 @@ msgstr "未信頼"
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:216
 msgid "Unverified"
 msgstr "未確認"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:157
+msgid "Up to {hours} hours after cancellation; the deadline may be earlier."
+msgstr "{hours}時間以内（キャンセル後）。期限はそれより早い場合があります。"
 
 #: src/components/forms/ProductForm/ledgerSummaries.ts:118
 msgid "Up to {max} per order"
@@ -24371,7 +24375,7 @@ msgstr "今後 {0} でサインインできなくなります。あなたのア�
 msgid "You won't receive any more of these emails. Emails about your orders and account will still be sent."
 msgstr "今後これらのメールは届きません。注文やアカウントに関するメールは引き続き送信されます。"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:314
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:323
 msgid "You’ll be notified by email if a seat opens up. Once notified, you’ll have 12 hours to claim it."
 msgstr "空席が出たらメールでお知らせします。通知後、12時間以内に席を確保してください。"
 

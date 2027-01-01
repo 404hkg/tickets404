@@ -19,7 +19,10 @@ test('shows compact ferry cards, pending details, return wording and direction-s
   };
   const north = await create('ferry/piers', {name: 'North Pier', colour: '#123456', symbol: 'circle'});
   const south = await create('ferry/piers', {name: 'South Pier', colour: '#123456', symbol: 'triangle'});
+  const east = await create('ferry/piers', {name: 'East Pier', colour: '#123456', symbol: 'circle'});
   const home = await create('ferry/piers', {name: 'Home Pier', colour: '#123456', symbol: 'star'});
+  const settings = await request.put(`events/${event.eventId}/ferry/refund-window`, {data: {refund_window_hours: 36}});
+  expect(settings.ok(), await settings.text()).toBeTruthy();
   await create('ferry/sailings', {
     direction: 'OUTBOUND', departure_pier_id: north.id, departs_at: '2035-07-01T10:00:00Z',
     arrives_at: '2035-07-01T11:00:00Z', arrival_label: 'Island', boat_name: 'Confirmed boat',
@@ -29,7 +32,11 @@ test('shows compact ferry cards, pending details, return wording and direction-s
     direction: 'OUTBOUND', departure_pier_id: south.id, departs_at: '2035-07-01T12:00:00Z',
     arrives_at: '2035-07-01T13:00:00Z', arrival_label: 'Island', boat_name: 'Pending boat',
     capacity: 10, staff_hold: 0, price: 12.5, min_passengers: 6,
-    confirmation_deadline_at: '2035-06-30T10:00:00Z',
+    confirmation_deadline_at: '2035-06-30T10:00:00Z', refund_window_hours: 12,
+  });
+  await create('ferry/sailings', {
+    direction: 'OUTBOUND', departure_pier_id: east.id, departs_at: '2035-07-01T14:00:00Z',
+    capacity: 10, staff_hold: 0, min_passengers: 6, confirmation_deadline_at: '2035-06-30T10:00:00Z',
   });
   await create('ferry/sailings', {
     direction: 'RETURN', departure_pier_id: home.id, departs_at: '2035-07-02T10:00:00Z',
@@ -54,8 +61,8 @@ test('shows compact ferry cards, pending details, return wording and direction-s
   await expect(confirmedCard).toContainText('Included');
   await expect(pendingCard).toContainText(/12[.,]50/);
   await expect(returnCard).not.toContainText('Included');
-  await expect(returnSailing).toHaveAccessibleName(/To.*Home Pier.*boarding on the island/);
-  await expect(confirmed).not.toHaveAccessibleName(/boarding on the island/);
+  await expect(returnSailing).toHaveAccessibleName(/To.*Home Pier · departs island .+/);
+  await expect(confirmed).not.toHaveAccessibleName(/departs island/);
   await expect(confirmedCard).not.toContainText('Est. arrival');
   await expect(confirmedCard).not.toContainText('seats remaining');
   await expect(confirmedCard).not.toContainText('Confirmed boat');
@@ -71,6 +78,9 @@ test('shows compact ferry cards, pending details, return wording and direction-s
   await expect(helpBody).toBeVisible();
   await expect(page.getByText('Backup sailing:', {exact: true})).toBeVisible();
   await expect(page.getByText('Refund rules:', {exact: true})).toBeVisible();
+  await expect(page.getByText(/South Pier.*Up to 12 hours after cancellation/)).toBeVisible();
+  await expect(page.getByText(/East Pier.*Up to 36 hours after cancellation/)).toBeVisible();
+  await expect(page.getByText(/If you already chose 'Refund my ticket if this sailing doesn't happen'/)).toBeVisible();
 
   await confirmed.check();
   await expect(confirmedCard).toContainText('Est. arrival');

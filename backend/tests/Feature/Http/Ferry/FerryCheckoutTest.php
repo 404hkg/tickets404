@@ -144,6 +144,17 @@ class FerryCheckoutTest extends TestCase
         $this->assertSame(1, $service->requirements($this->eventId, $this->orderId)['sailings']['OUTBOUND'][0]['remaining_seats']);
     }
 
+    public function test_requirements_include_effective_refund_window_for_each_sailing(): void
+    {
+        DB::table('events')->where('id', $this->eventId)->update(['ferry_refund_window_hours' => 36]);
+        $overrideId = $this->createSailing(capacity: 3);
+        DB::table('event_ferry_sailings')->where('id', $overrideId)->update(['refund_window_hours' => 12]);
+
+        $sailings = collect(app(FerryCheckoutService::class)->requirements($this->eventId)['sailings']['OUTBOUND'])->keyBy('id');
+        $this->assertSame(36, $sailings[$this->sailingId]['refund_window_hours']);
+        $this->assertSame(12, $sailings[$overrideId]['refund_window_hours']);
+    }
+
     public function test_provisional_checkout_requires_and_reserves_a_confirmed_backup_seat(): void
     {
         DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update([
