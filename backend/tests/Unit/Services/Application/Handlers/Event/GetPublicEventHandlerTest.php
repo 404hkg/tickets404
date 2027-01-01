@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Services\Application\Handlers\Event;
 
+use Carbon\Carbon;
 use Closure;
 use HiEvents\DomainObjects\Enums\EventType;
 use HiEvents\DomainObjects\EventDomainObject;
@@ -217,6 +218,8 @@ class GetPublicEventHandlerTest extends TestCase
 
     public function test_handle_keeps_requested_occurrence_outside_public_cap(): void
     {
+        $this->travelTo(Carbon::parse('2025-01-01 00:00:00', 'UTC'));
+
         $linkedOccurrenceId = 5000;
         $data = new GetPublicEventDTO(
             eventId: 1,
