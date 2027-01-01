@@ -294,6 +294,309 @@ class DuplicateEventServiceTest extends TestCase
         $this->assertNotNull($lists->last()->event_occurrence_id);
     }
 
+    public function test_ferry_sailings_and_community_rules_are_duplicated_without_guest_state(): void
+    {
+        $eventId = $this->insertEvent();
+        $sourceStart = now()->utc()->addDays(10);
+        $targetStart = now()->utc()->addDays(20);
+        $this->insertOccurrence($eventId, $sourceStart->toDateTimeString());
+
+        DB::table('events')->where('id', $eventId)->update([
+            'ferry_refund_window_hours' => 48,
+            'ferry_change_cutoff_hours' => 6,
+        ]);
+        $pierId = DB::table('event_ferry_piers')->insertGetId([
+            'event_id' => $eventId,
+            'name' => 'Harbor Pier',
+            'short_description' => 'Main dock',
+            'colour' => '#123456',
+            'symbol' => 'anchor',
+            'sort_order' => 2,
+            'is_tbc' => false,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        $deletedPierId = DB::table('event_ferry_piers')->insertGetId([
+            'event_id' => $eventId,
+            'name' => 'Retired Pier',
+            'colour' => '#654321',
+            'symbol' => 'anchor',
+            'deleted_at' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        DB::table('event_ferry_sailings')->insert([
+            'event_id' => $eventId,
+            'direction' => 'INBOUND',
+            'departs_at' => $sourceStart->copy()->addHours(6)->toDateTimeString(),
+            'departure_pier_id' => $deletedPierId,
+            'arrival_label' => 'Harbor',
+            'capacity' => 80,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        $sailingId = DB::table('event_ferry_sailings')->insertGetId([
+            'event_id' => $eventId,
+            'direction' => 'OUTBOUND',
+            'departs_at' => $sourceStart->copy()->addHours(2)->toDateTimeString(),
+            'arrives_at' => $sourceStart->copy()->addHours(3)->toDateTimeString(),
+            'departure_pier_id' => $pierId,
+            'arrival_label' => 'Island',
+            'boat_name' => 'Sea Star',
+            'capacity' => 80,
+            'staff_hold' => 4,
+            'description' => 'Bring a jacket',
+            'price' => 12.50,
+            'is_hidden' => true,
+            'sort_order' => 3,
+            'min_passengers' => 5,
+            'confirmation_deadline_at' => $sourceStart->copy()->subDay()->toDateTimeString(),
+            'confirmation_status' => 'CANCELLED_NOT_MET',
+            'include_processing_fee_on_refund' => false,
+            'refund_window_hours' => 24,
+            'change_cutoff_hours' => 3,
+            'manifest_locked' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        foreach ([0, null] as $minimum) {
+            DB::table('event_ferry_sailings')->insert([
+                'event_id' => $eventId,
+                'direction' => 'INBOUND',
+                'departs_at' => $sourceStart->copy()->addHours(4)->toDateTimeString(),
+                'departure_pier_id' => $pierId,
+                'arrival_label' => 'Harbor',
+                'capacity' => 80,
+                'min_passengers' => $minimum,
+                'confirmation_status' => 'CANCELLED_NOT_MET',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+        DB::table('event_community_rule_settings')->insert([
+            'event_id' => $eventId,
+            'is_enabled' => true,
+            'confirmation_phrase' => 'I agree',
+            'rules_version' => 4,
+            'phrase_mode' => 'PER_RULE',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        DB::table('event_community_rules')->insert([
+            'event_id' => $eventId,
+            'title' => 'Leave no trace',
+            'body' => 'Pack out what you bring.',
+            'short_reminder' => 'Take your rubbish with you.',
+            'is_group_only' => true,
+            'is_active' => false,
+            'sort_order' => 4,
+            'version' => 3,
+            'confirmation_phrase' => 'I will pack out',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $categoryId = $this->insertCategory($eventId, 'Tickets', 1);
+        $productId = $this->insertProduct($eventId, $categoryId);
+        $priceId = $this->insertPrice($productId);
+        $occurrenceId = DB::table('event_occurrences')->where('event_id', $eventId)->value('id');
+        $orderId = DB::table('orders')->insertGetId([
+            'short_id' => 'ord_'.uniqid(),
+            'event_id' => $eventId,
+            'currency' => 'USD',
+            'status' => 'COMPLETED',
+            'public_id' => 'PUB_'.uniqid(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        $attendeeId = DB::table('attendees')->insertGetId([
+            'short_id' => 'att_'.uniqid(),
+            'email' => 'ferry-attendee@example.test',
+            'order_id' => $orderId,
+            'product_id' => $productId,
+            'product_price_id' => $priceId,
+            'event_id' => $eventId,
+            'event_occurrence_id' => $occurrenceId,
+            'public_id' => 'ATT_'.uniqid(),
+            'status' => 'ACTIVE',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        DB::table('attendee_ferry_bookings')->insert([
+            'event_id' => $eventId,
+            'order_id' => $orderId,
+            'attendee_id' => $attendeeId,
+            'direction' => 'OUTBOUND',
+            'ferry_sailing_id' => $sailingId,
+            'price' => 12.50,
+            'status' => 'CONFIRMED',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        DB::table('order_community_rule_agreements')->insert([
+            'event_id' => $eventId,
+            'order_id' => $orderId,
+            'rules_version' => 4,
+            'confirmation_phrase' => 'I agree',
+            'is_group_order' => false,
+            'agreed_rule_ids' => json_encode([]),
+            'accepted_at' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        DB::table('ferry_waitlist_entries')->insert([
+            'event_id' => $eventId,
+            'ferry_sailing_id' => $sailingId,
+            'order_id' => $orderId,
+            'attendee_ids' => json_encode([$attendeeId]),
+            'email' => 'ferry-attendee@example.test',
+            'token_hash' => str_repeat('a', 64),
+            'manage_token_encrypted' => 'encrypted-token',
+            'preference' => 'ANY',
+            'status' => 'WAITING',
+            'position' => 1,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $newEvent = $this->duplicate(
+            $eventId,
+            duplicateFerrySailings: true,
+            duplicateCommunityRules: true,
+            startDate: $targetStart->toDateTimeString(),
+        );
+
+        $newPier = DB::table('event_ferry_piers')
+            ->where('event_id', $newEvent->getId())
+            ->where('name', 'Harbor Pier')
+            ->first();
+        $newSailing = DB::table('event_ferry_sailings')
+            ->where('event_id', $newEvent->getId())
+            ->where('boat_name', 'Sea Star')
+            ->first();
+        $this->assertNotSame($pierId, $newPier->id);
+        $this->assertSame($newPier->id, $newSailing->departure_pier_id);
+        $this->assertSame($targetStart->copy()->addHours(2)->toDateTimeString(), $newSailing->departs_at);
+        $this->assertSame($targetStart->copy()->addHours(3)->toDateTimeString(), $newSailing->arrives_at);
+        $this->assertSame($targetStart->copy()->subDay()->toDateTimeString(), $newSailing->confirmation_deadline_at);
+        $this->assertSame('PROVISIONAL', $newSailing->confirmation_status);
+        $this->assertFalse((bool) $newSailing->manifest_locked);
+        $this->assertSame('Sea Star', $newSailing->boat_name);
+        $this->assertSame(80, $newSailing->capacity);
+        $this->assertSame(
+            'CONFIRMED',
+            DB::table('event_ferry_sailings')->where('event_id', $newEvent->getId())->where('min_passengers', 0)->value('confirmation_status'),
+        );
+        $this->assertSame(
+            'CONFIRMED',
+            DB::table('event_ferry_sailings')->where('event_id', $newEvent->getId())->whereNull('min_passengers')->value('confirmation_status'),
+        );
+        $clonedRetiredPier = DB::table('event_ferry_piers')
+            ->where('event_id', $newEvent->getId())
+            ->where('name', 'Retired Pier')
+            ->first();
+        $this->assertNotNull($clonedRetiredPier->deleted_at);
+        $this->assertSame(
+            $clonedRetiredPier->id,
+            DB::table('event_ferry_sailings')
+                ->where('event_id', $newEvent->getId())
+                ->where('departure_pier_id', $clonedRetiredPier->id)
+                ->value('departure_pier_id'),
+        );
+        $this->assertSame(48, DB::table('events')->where('id', $newEvent->getId())->value('ferry_refund_window_hours'));
+        $this->assertSame(6, DB::table('events')->where('id', $newEvent->getId())->value('ferry_change_cutoff_hours'));
+
+        $newSettings = DB::table('event_community_rule_settings')->where('event_id', $newEvent->getId())->first();
+        $newRule = DB::table('event_community_rules')->where('event_id', $newEvent->getId())->first();
+        $this->assertSame('PER_RULE', $newSettings->phrase_mode);
+        $this->assertSame(4, $newSettings->rules_version);
+        $this->assertSame('Leave no trace', $newRule->title);
+        $this->assertFalse((bool) $newRule->is_active);
+        $this->assertSame('I will pack out', $newRule->confirmation_phrase);
+        $this->assertSame(0, DB::table('attendee_ferry_bookings')->where('event_id', $newEvent->getId())->count());
+        $this->assertSame(0, DB::table('ferry_waitlist_entries')->where('event_id', $newEvent->getId())->count());
+        $this->assertSame(0, DB::table('order_community_rule_agreements')->where('event_id', $newEvent->getId())->count());
+    }
+
+    public function test_recurring_event_ferry_sailing_times_are_not_shifted(): void
+    {
+        $eventId = $this->insertRecurringEvent();
+        $sailingTime = now()->utc()->addDays(15)->setTime(18, 30);
+        $this->insertOccurrence($eventId, $sailingTime->toDateTimeString());
+        $pierId = DB::table('event_ferry_piers')->insertGetId([
+            'event_id' => $eventId,
+            'name' => 'Pier',
+            'colour' => '#123456',
+            'symbol' => 'anchor',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        DB::table('event_ferry_sailings')->insert([
+            'event_id' => $eventId,
+            'direction' => 'OUTBOUND',
+            'departs_at' => $sailingTime->copy()->addHours(1)->toDateTimeString(),
+            'departure_pier_id' => $pierId,
+            'arrival_label' => 'Island',
+            'capacity' => 80,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $newEvent = $this->duplicate(
+            $eventId,
+            duplicateFerrySailings: true,
+            startDate: now()->utc()->addDays(45)->toDateTimeString(),
+        );
+
+        $newSailing = DB::table('event_ferry_sailings')->where('event_id', $newEvent->getId())->first();
+        $this->assertSame($sailingTime->copy()->addHours(1)->toDateTimeString(), $newSailing->departs_at);
+        $this->assertSame('RECURRING', $newEvent->getType());
+        $this->assertSame(
+            $sailingTime->toDateTimeString(),
+            DB::table('event_occurrences')->where('event_id', $newEvent->getId())->value('start_date'),
+        );
+    }
+
+    public function test_ferry_sailing_times_shift_by_utc_occurrence_offset_across_dst(): void
+    {
+        $eventId = $this->insertEvent(timezone: 'America/New_York');
+        $sourceStart = Carbon::parse('2030-03-08 14:00:00', 'UTC');
+        $this->insertOccurrence($eventId, $sourceStart->toDateTimeString());
+        $pierId = DB::table('event_ferry_piers')->insertGetId([
+            'event_id' => $eventId,
+            'name' => 'Pier',
+            'colour' => '#123456',
+            'symbol' => 'anchor',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        DB::table('event_ferry_sailings')->insert([
+            'event_id' => $eventId,
+            'direction' => 'OUTBOUND',
+            'departs_at' => '2030-03-08 11:00:00',
+            'departure_pier_id' => $pierId,
+            'arrival_label' => 'Island',
+            'capacity' => 80,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $newEvent = $this->duplicate(
+            $eventId,
+            duplicateFerrySailings: true,
+            startDate: '2030-03-10 09:00:00',
+        );
+
+        $this->assertSame(
+            '2030-03-10 13:00:00',
+            DB::table('event_occurrences')->where('event_id', $newEvent->getId())->value('start_date'),
+        );
+        $this->assertSame(
+            '2030-03-10 11:00:00',
+            DB::table('event_ferry_sailings')->where('event_id', $newEvent->getId())->value('departs_at'),
+        );
+    }
+
     private function duplicate(
         int $eventId,
         bool $duplicateProducts = false,
@@ -304,12 +607,15 @@ class DuplicateEventServiceTest extends TestCase
         bool $duplicateOccurrences = true,
         bool $duplicateEmailTemplates = false,
         bool $duplicatePromoCodes = false,
+        bool $duplicateFerrySailings = false,
+        bool $duplicateCommunityRules = false,
+        ?string $startDate = null,
     ): EventDomainObject {
         return $this->app->make(DuplicateEventService::class)->duplicateEvent(
             eventId: (string) $eventId,
             accountId: (string) $this->accountId,
             title: 'Duplicated event',
-            startDate: now()->utc()->addDays(10)->toDateTimeString(),
+            startDate: $startDate ?? now()->utc()->addDays(10)->toDateTimeString(),
             duplicateProducts: $duplicateProducts,
             duplicateQuestions: $duplicateQuestions,
             duplicateSettings: false,
@@ -323,6 +629,8 @@ class DuplicateEventServiceTest extends TestCase
             duplicateOccurrences: $duplicateOccurrences,
             duplicateLineup: false,
             duplicateEmailTemplates: $duplicateEmailTemplates,
+            duplicateFerrySailings: $duplicateFerrySailings,
+            duplicateCommunityRules: $duplicateCommunityRules,
         );
     }
 

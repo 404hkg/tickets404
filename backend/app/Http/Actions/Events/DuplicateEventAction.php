@@ -54,6 +54,8 @@ class DuplicateEventAction extends BaseAction
                 duplicateLineup: $request->validated('duplicate_lineup') ?? true,
                 duplicateOccurrences: $request->validated('duplicate_occurrences') ?? true,
                 duplicateEmailTemplates: $request->validated('duplicate_email_templates') ?? true,
+                duplicateFerrySailings: $request->validated('duplicate_ferry_sailings') ?? true,
+                duplicateCommunityRules: $request->validated('duplicate_community_rules') ?? true,
                 description: $request->validated('description'),
                 endDate: $request->validated('end_date'),
             ));

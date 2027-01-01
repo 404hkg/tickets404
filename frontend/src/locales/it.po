@@ -628,7 +628,7 @@ msgstr "{seatsToChoose} senza posto"
 msgid "{selected} selected"
 msgstr "{selected} selezionati"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:272
+#: src/components/modals/DuplicateEventModal/index.tsx:286
 msgid "{selectedCount} of {totalCount}"
 msgstr "{selectedCount} di {totalCount}"
 
@@ -673,7 +673,7 @@ msgstr "{sold} venduti · illimitato"
 msgid "{timer} left"
 msgstr "Rimangono {timer}"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:108
+#: src/components/modals/DuplicateEventModal/index.tsx:112
 msgid "{title} (Copy)"
 msgstr "{title} (Copia)"
 
@@ -773,6 +773,10 @@ msgstr "<0>I webhook notificano istantaneamente i servizi esterni quando si veri
 #: src/components/common/PlatformFeesSettings/index.tsx:163
 msgid "≈ {0} at current rate"
 msgstr "≈ {0} al tasso attuale"
+
+#: src/components/routes/event/Ferries/index.tsx:177
+msgid "0 = confirmed sailing (no minimum)"
+msgstr "0 = corsa confermata (nessun minimo)"
 
 #: src/components/common/Countdown/index.tsx:42
 msgid "0 minutes and 0 seconds"
@@ -1852,7 +1856,7 @@ msgid "Affiliate updated successfully"
 msgstr "Affiliato aggiornato con successo"
 
 #: src/components/layouts/Event/index.tsx:148
-#: src/components/modals/DuplicateEventModal/index.tsx:126
+#: src/components/modals/DuplicateEventModal/index.tsx:130
 #: src/components/routes/event/Affiliates/index.tsx:67
 msgid "Affiliates"
 msgstr "Affiliati"
@@ -2784,7 +2788,6 @@ msgstr "L'arrivo non può precedere la partenza"
 msgid "Arrival pier"
 msgstr "Molo di arrivo"
 
-#: src/components/common/AttendeeTicket/index.tsx:163
 #: src/components/routes/event/Ferries/index.tsx:170
 msgid "Arrival time"
 msgstr "Ora di arrivo"
@@ -2793,8 +2796,8 @@ msgstr "Ora di arrivo"
 msgid "Arrival times are estimates only and depend on boarding progress and sea conditions."
 msgstr "Gli orari di arrivo sono solo indicativi e dipendono dall'avanzamento dell'imbarco e dalle condizioni del mare."
 
-#: src/components/common/AttendeeTicket/index.tsx:148
-#: src/components/common/AttendeeTicket/index.tsx:161
+#: src/components/common/AttendeeTicket/index.tsx:149
+#: src/components/common/AttendeeTicket/index.tsx:167
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
 #: src/components/routes/event/Ferries/BookingsModal.tsx:76
 #: src/components/routes/event/Ferries/index.tsx:171
@@ -2921,7 +2924,7 @@ msgstr "Presenze e tassi di check-in per tutti gli eventi"
 msgid "attendee"
 msgstr "partecipante"
 
-#: src/components/common/AttendeeTicket/index.tsx:101
+#: src/components/common/AttendeeTicket/index.tsx:102
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:98
 #: src/components/routes/product-widget/CollectInformation/index.tsx:913
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:365
@@ -3104,7 +3107,7 @@ msgstr "disponibile"
 msgid "Available"
 msgstr "Disponibile"
 
-#: src/components/common/AttendeeTicket/index.tsx:196
+#: src/components/common/AttendeeTicket/index.tsx:200
 msgid "Available once payment completes"
 msgstr "Disponibile al completamento del pagamento"
 
@@ -3536,7 +3539,7 @@ msgstr "Biglietteria aggiornata"
 msgid "Branding"
 msgstr "Marchio"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:156
+#: src/components/modals/DuplicateEventModal/index.tsx:170
 msgid "Branding & emails"
 msgstr "Branding ed email"
 
@@ -3789,7 +3792,7 @@ msgstr "Non puoi usare l'app di autenticazione o i codici di recupero?"
 #: src/components/modals/CreatePromoCodeModal/index.tsx:57
 #: src/components/modals/CreateTaxOrFeeModal/index.tsx:53
 #: src/components/modals/CreateWebhookModal/index.tsx:89
-#: src/components/modals/DuplicateEventModal/index.tsx:309
+#: src/components/modals/DuplicateEventModal/index.tsx:323
 #: src/components/modals/EditAffiliateModal/index.tsx:104
 #: src/components/modals/EditCapacityAssignmentModal/index.tsx:70
 #: src/components/modals/EditCheckInListModal/index.tsx:102
@@ -3933,7 +3936,7 @@ msgstr "La cancellazione cancellerà tutti i partecipanti associati a questo ord
 #: src/components/common/AttendeeList/index.tsx:74
 #: src/components/common/AttendeeStatusBadge/index.tsx:28
 #: src/components/common/AttendeeTable/index.tsx:286
-#: src/components/common/AttendeeTicket/index.tsx:92
+#: src/components/common/AttendeeTicket/index.tsx:93
 #: src/components/common/OrdersTable/index.tsx:265
 #: src/components/common/OrdersTable/index.tsx:279
 #: src/components/common/OrdersTable/index.tsx:392
@@ -3991,7 +3994,7 @@ msgstr "Assegnazione di Capacità creata con successo"
 msgid "Capacity Assignment deleted successfully"
 msgstr "Assegnazione di Capacità eliminata con successo"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:125
+#: src/components/modals/DuplicateEventModal/index.tsx:129
 msgid "Capacity assignments"
 msgstr "Assegnazioni di capienza"
 
@@ -4383,7 +4386,7 @@ msgstr "La lista di registrazione non è attiva"
 msgid "Check-in list not found"
 msgstr "Lista di registrazione non trovata"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:137
+#: src/components/modals/DuplicateEventModal/index.tsx:141
 msgid "Check-in lists"
 msgstr "Liste di check-in"
 
@@ -4476,7 +4479,7 @@ msgstr "Pagamento"
 msgid "Checkout · step {stepNumber} of {stepCount}"
 msgstr "Checkout · passaggio {stepNumber} di {stepCount}"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:130
+#: src/components/modals/DuplicateEventModal/index.tsx:134
 msgid "Checkout & entry"
 msgstr "Checkout e ingresso"
 
@@ -4498,7 +4501,7 @@ msgstr "Anteprima del checkout"
 msgid "Checkout Settings"
 msgstr "Impostazioni di Pagamento"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:158
+#: src/components/modals/DuplicateEventModal/index.tsx:172
 msgid "Checkout, payments, homepage design and SEO"
 msgstr "Checkout, pagamenti, design della pagina e SEO"
 
@@ -4735,7 +4738,7 @@ msgstr "Corso con maglietta aggiuntiva"
 msgid "Clear"
 msgstr "Cancella"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:279
+#: src/components/modals/DuplicateEventModal/index.tsx:293
 msgid "Clear all"
 msgstr "Deseleziona tutto"
 
@@ -4961,9 +4964,13 @@ msgstr "Parole chiave separate da virgole che descrivono l'evento. Queste sarann
 msgid "Commission"
 msgstr "Commissione"
 
-#: src/components/common/AttendeeTicket/index.tsx:177
+#: src/components/common/AttendeeTicket/index.tsx:181
 msgid "Community reminders"
 msgstr "Promemoria della comunità"
+
+#: src/components/modals/DuplicateEventModal/index.tsx:144
+msgid "Community rules"
+msgstr "Regole della comunità"
 
 #: src/components/layouts/Event/index.tsx:164
 #: src/components/routes/event/CommunityRules/index.tsx:174
@@ -5470,7 +5477,7 @@ msgstr "Conversione"
 msgid "Cookie settings"
 msgstr "Impostazioni dei cookie"
 
-#: src/components/common/AttendeeTicket/index.tsx:236
+#: src/components/common/AttendeeTicket/index.tsx:240
 #: src/components/common/CopyButton/index.tsx:14
 #: src/components/common/OfflinePaymentDetails/index.tsx:31
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:84
@@ -5614,7 +5621,7 @@ msgstr "Copia chiave"
 msgid "Copy link"
 msgstr "Copia link"
 
-#: src/components/common/AttendeeTicket/index.tsx:236
+#: src/components/common/AttendeeTicket/index.tsx:240
 #: src/components/modals/ShareModal/index.tsx:171
 msgid "Copy Link"
 msgstr "Copia Link"
@@ -5925,7 +5932,7 @@ msgstr "I conteggi includono tutte le date future. A ogni persona viene offerto 
 msgid "Cover"
 msgstr "Copertina"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:159
+#: src/components/modals/DuplicateEventModal/index.tsx:173
 msgid "Cover image"
 msgstr "Immagine di copertina"
 
@@ -6336,7 +6343,7 @@ msgstr "Sezioni personalizzate della homepage"
 msgid "Custom Maps URL"
 msgstr "URL Mappe personalizzate"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:161
+#: src/components/modals/DuplicateEventModal/index.tsx:175
 msgid "Custom order and ticket emails for this event"
 msgstr "Email personalizzate di ordine e biglietto per questo evento"
 
@@ -6482,7 +6489,7 @@ msgid "Dashboard"
 msgstr "Dashboard"
 
 #: src/components/common/AdminOrdersTable/index.tsx:94
-#: src/components/common/AttendeeTicket/index.tsx:110
+#: src/components/common/AttendeeTicket/index.tsx:111
 #: src/components/common/CheckInListTable/index.tsx:107
 #: src/components/common/OrderDetails/index.tsx:44
 #: src/components/common/WaitlistTable/index.tsx:187
@@ -6506,7 +6513,7 @@ msgctxt "Lineup spreadsheet column"
 msgid "Date"
 msgstr "Data"
 
-#: src/components/common/AttendeeTicket/index.tsx:110
+#: src/components/common/AttendeeTicket/index.tsx:111
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:443
 msgid "Date & Time"
 msgstr "Data e ora"
@@ -6577,7 +6584,7 @@ msgstr "date"
 msgid "Dates"
 msgstr "Date"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:141
+#: src/components/modals/DuplicateEventModal/index.tsx:150
 msgid "Dates & lineup"
 msgstr "Date e line-up"
 
@@ -6957,8 +6964,8 @@ msgstr "consegnate"
 msgid "Delivered"
 msgstr "Consegnate"
 
-#: src/components/common/AttendeeTicket/index.tsx:146
-#: src/components/common/AttendeeTicket/index.tsx:148
+#: src/components/common/AttendeeTicket/index.tsx:147
+#: src/components/common/AttendeeTicket/index.tsx:149
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
 #: src/components/routes/event/Ferries/index.tsx:171
@@ -6976,7 +6983,7 @@ msgstr "salpa dall’isola"
 msgid "Departure pier"
 msgstr "Pontile di partenza"
 
-#: src/components/common/AttendeeTicket/index.tsx:145
+#: src/components/common/AttendeeTicket/index.tsx:146
 #: src/components/routes/event/Ferries/index.tsx:169
 msgid "Departure time"
 msgstr "Ora di partenza"
@@ -6992,7 +6999,7 @@ msgstr "Profondità"
 #: src/components/forms/QuestionForm/index.tsx:123
 #: src/components/forms/TaxAndFeeForm/index.tsx:106
 #: src/components/modals/CreateEventModal/index.tsx:351
-#: src/components/modals/DuplicateEventModal/index.tsx:252
+#: src/components/modals/DuplicateEventModal/index.tsx:266
 #: src/components/routes/admin/SpamEvents/index.tsx:317
 #: src/components/routes/event/Ferries/index.tsx:185
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
@@ -7425,8 +7432,8 @@ msgstr "Duplica data"
 msgid "Duplicate event"
 msgstr "Duplica evento"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:213
-#: src/components/modals/DuplicateEventModal/index.tsx:311
+#: src/components/modals/DuplicateEventModal/index.tsx:227
+#: src/components/modals/DuplicateEventModal/index.tsx:325
 msgid "Duplicate Event"
 msgstr "Duplica Evento"
 
@@ -7657,7 +7664,7 @@ msgstr "Modifica configurazione"
 msgid "Edit Date"
 msgstr "Modifica data"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:264
+#: src/components/modals/DuplicateEventModal/index.tsx:278
 msgid "Edit description"
 msgstr "Modifica descrizione"
 
@@ -7948,7 +7955,7 @@ msgstr "E-mail salvata"
 msgid "Email saved and sending"
 msgstr "E-mail salvata e in invio"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:161
+#: src/components/modals/DuplicateEventModal/index.tsx:175
 msgid "Email templates"
 msgstr "Modelli email"
 
@@ -8059,7 +8066,7 @@ msgid "End can be after midnight. Separate several people with a semicolon."
 msgstr "La fine può essere dopo la mezzanotte. Separa più persone con un punto e virgola."
 
 #: src/components/common/AdminEventsTable/index.tsx:109
-#: src/components/modals/DuplicateEventModal/index.tsx:243
+#: src/components/modals/DuplicateEventModal/index.tsx:257
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:453
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:159
 msgid "End Date"
@@ -8070,7 +8077,7 @@ msgid "End date and time"
 msgstr "Data e ora di fine"
 
 #: src/components/modals/CreateEventModal/index.tsx:130
-#: src/components/modals/DuplicateEventModal/index.tsx:88
+#: src/components/modals/DuplicateEventModal/index.tsx:92
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:112
 #: src/components/routes/welcome/index.tsx:253
 msgid "End date must be after start date"
@@ -8482,7 +8489,7 @@ msgstr "Evento eliminato con successo"
 msgid "Event Details"
 msgstr "Dettagli Evento"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:202
+#: src/components/modals/DuplicateEventModal/index.tsx:216
 msgid "Event duplicated"
 msgstr "Evento duplicato"
 
@@ -9324,6 +9331,10 @@ msgstr "Traghetti"
 msgid "Ferry bookings"
 msgstr "Prenotazioni traghetto"
 
+#: src/components/modals/DuplicateEventModal/index.tsx:164
+msgid "Ferry sailings"
+msgstr "Corse dei traghetti"
+
 #: src/components/routes/event/Ferries/index.tsx:215
 msgid "Ferry schedule copied"
 msgstr "Orari dei traghetti copiati"
@@ -9653,7 +9664,7 @@ msgstr "Proxy FPS"
 msgid "FPS proxy type"
 msgstr "Tipo di proxy FPS"
 
-#: src/components/common/AttendeeTicket/index.tsx:171
+#: src/components/common/AttendeeTicket/index.tsx:175
 #: src/components/common/Currency/index.tsx:89
 #: src/components/common/Currency/index.tsx:128
 #: src/components/common/OrderSummary/index.tsx:71
@@ -9915,7 +9926,7 @@ msgstr "Assegna un orario a tutti"
 msgid "Give the embed enough height for the widget, or set Checkout opens in to New tab."
 msgstr "Dai all'elemento incorporato un'altezza sufficiente per il widget, oppure imposta \"Il pagamento si apre in\" su \"Nuova scheda\"."
 
-#: src/components/modals/DuplicateEventModal/index.tsx:83
+#: src/components/modals/DuplicateEventModal/index.tsx:87
 msgid "Give the new event a name"
 msgstr "Dai un nome al nuovo evento"
 
@@ -10799,7 +10810,7 @@ msgstr "Includi tasse e commissioni nel prezzo"
 msgid "Include this reference with your payment so the organizer can match it to your order."
 msgstr "Includi questo riferimento nel pagamento così l'organizzatore può abbinarlo al tuo ordine."
 
-#: src/components/common/AttendeeTicket/index.tsx:165
+#: src/components/common/AttendeeTicket/index.tsx:169
 #: src/components/routes/event/Ferries/index.tsx:365
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:225
 #: src/components/routes/settings/Billing/index.tsx:143
@@ -10889,7 +10900,7 @@ msgstr "Istruzioni"
 
 #: src/components/layouts/Event/index.tsx:167
 #: src/components/layouts/OrganizerLayout/index.tsx:130
-#: src/components/modals/DuplicateEventModal/index.tsx:165
+#: src/components/modals/DuplicateEventModal/index.tsx:179
 msgid "Integrations"
 msgstr "Integrazioni"
 
@@ -11580,7 +11591,7 @@ msgstr "Limitato dall'allocazione biglietti"
 msgid "Lineup"
 msgstr "Line-up"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:150
+#: src/components/modals/DuplicateEventModal/index.tsx:159
 msgid "Lineup & schedule"
 msgstr "Line-up e programma"
 
@@ -11753,8 +11764,8 @@ msgstr "Caricamento…"
 msgid "Loads content from {service}"
 msgstr "Carica contenuti da {service}"
 
-#: src/components/common/AttendeeTicket/index.tsx:122
-#: src/components/common/AttendeeTicket/index.tsx:129
+#: src/components/common/AttendeeTicket/index.tsx:123
+#: src/components/common/AttendeeTicket/index.tsx:130
 #: src/components/common/LocationPicker/index.tsx:173
 #: src/components/common/LocationPicker/index.tsx:221
 #: src/components/common/LocationPicker/index.tsx:294
@@ -12201,8 +12212,8 @@ msgid "Minimum paid passengers"
 msgstr "Numero minimo di passeggeri paganti"
 
 #: src/components/routes/event/Ferries/index.tsx:115
-msgid "Minimum passengers must be between 1 and capacity"
-msgstr "Il numero minimo di passeggeri deve essere compreso tra 1 e la capacità"
+msgid "Minimum passengers must be between 0 and capacity"
+msgstr "Il numero minimo di passeggeri deve essere compreso tra 0 e la capacità"
 
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:141
 msgid "Minimum passengers:"
@@ -12483,7 +12494,7 @@ msgstr "I Miei Biglietti"
 #: src/components/forms/ProductCategoryForm/index.tsx:16
 #: src/components/forms/ProductForm/index.tsx:203
 #: src/components/forms/TaxAndFeeForm/index.tsx:62
-#: src/components/modals/DuplicateEventModal/index.tsx:223
+#: src/components/modals/DuplicateEventModal/index.tsx:237
 #: src/components/routes/admin/Configurations/index.tsx:224
 #: src/components/routes/event/Ferries/BookingsModal.tsx:111
 #: src/components/routes/event/Ferries/index.tsx:61
@@ -12546,7 +12557,7 @@ msgstr "Devi cambiare account Stripe? Scollega questo."
 msgid "Needs a title or at least one person"
 msgstr "Serve un titolo o almeno una persona"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:299
+#: src/components/modals/DuplicateEventModal/index.tsx:313
 msgid "Needs products"
 msgstr "Richiede prodotti"
 
@@ -13945,7 +13956,7 @@ msgstr "Online e in presenza"
 msgid "Online & in-person — see schedule"
 msgstr "Online e in presenza: vedi la programmazione"
 
-#: src/components/common/AttendeeTicket/index.tsx:129
+#: src/components/common/AttendeeTicket/index.tsx:130
 #: src/components/modals/ManageOccurrenceModal/index.tsx:151
 #: src/components/widget/WidgetSections/index.tsx:59
 msgid "Online event"
@@ -14277,7 +14288,7 @@ msgstr "Ordine & biglietto"
 msgid "Order #"
 msgstr "N. ordine"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:135
+#: src/components/modals/DuplicateEventModal/index.tsx:139
 msgid "Order and attendee questions"
 msgstr "Domande sull'ordine e sui partecipanti"
 
@@ -14388,7 +14399,7 @@ msgstr "Proprietari di ordini con prodotti"
 msgid "Order placed, payment pending"
 msgstr "Ordine effettuato, pagamento in sospeso"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:135
+#: src/components/modals/DuplicateEventModal/index.tsx:139
 msgid "Order questions only. Attendee questions need products."
 msgstr "Solo domande sull'ordine. Le domande sui partecipanti richiedono prodotti."
 
@@ -14624,7 +14635,7 @@ msgstr "Altre Liste (Biglietto Non Incluso)"
 msgid "Other OIDC provider"
 msgstr "Altro provider OIDC"
 
-#: src/components/common/AttendeeTicket/index.tsx:143
+#: src/components/common/AttendeeTicket/index.tsx:144
 msgid "Outbound ferry"
 msgstr "Traghetto di andata"
 
@@ -14830,7 +14841,7 @@ msgstr "Le password non sono uguali"
 msgid "Past"
 msgstr "Passato"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:146
+#: src/components/modals/DuplicateEventModal/index.tsx:155
 msgid "Past and cancelled dates are skipped. Sales start at zero."
 msgstr "Le date passate e annullate vengono saltate. Le vendite partono da zero."
 
@@ -15292,7 +15303,7 @@ msgstr "Percentuale dell'importo della transazione"
 msgid "Performance"
 msgstr "Prestazione"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:151
+#: src/components/modals/DuplicateEventModal/index.tsx:160
 msgid "Performers, spaces and time slots"
 msgstr "Artisti, spazi e fasce orarie"
 
@@ -15734,7 +15745,7 @@ msgstr "Mese precedente"
 msgid "Previous photo"
 msgstr "Foto precedente"
 
-#: src/components/common/AttendeeTicket/index.tsx:170
+#: src/components/common/AttendeeTicket/index.tsx:174
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
@@ -15813,7 +15824,7 @@ msgstr "Stampa biglietto"
 msgid "Print Tickets"
 msgstr "Stampa Biglietti"
 
-#: src/components/common/AttendeeTicket/index.tsx:225
+#: src/components/common/AttendeeTicket/index.tsx:229
 msgid "Print to PDF"
 msgstr "Stampa in PDF"
 
@@ -15929,7 +15940,7 @@ msgid "Product(s)"
 msgstr "Prodotto/i"
 
 #: src/components/common/PromoCodeTable/index.tsx:75
-#: src/components/modals/DuplicateEventModal/index.tsx:123
+#: src/components/modals/DuplicateEventModal/index.tsx:127
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:421
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:58
 msgid "Products"
@@ -16017,7 +16028,7 @@ msgid "promo codes"
 msgstr "codici promo"
 
 #: src/components/layouts/AuthLayout/AuthShell.tsx:17
-#: src/components/modals/DuplicateEventModal/index.tsx:124
+#: src/components/modals/DuplicateEventModal/index.tsx:128
 msgid "Promo codes"
 msgstr "Codici promo"
 
@@ -16183,7 +16194,7 @@ msgid "Question updated"
 msgstr "Domanda aggiornata"
 
 #: src/components/layouts/EventHomepage/Sections/FaqSection.tsx:17
-#: src/components/modals/DuplicateEventModal/index.tsx:134
+#: src/components/modals/DuplicateEventModal/index.tsx:138
 msgid "Questions"
 msgstr "Domande"
 
@@ -17142,7 +17153,7 @@ msgstr "Riprova tutto"
 msgid "Retry Job"
 msgstr "Riprova lavoro"
 
-#: src/components/common/AttendeeTicket/index.tsx:143
+#: src/components/common/AttendeeTicket/index.tsx:144
 msgid "Return ferry"
 msgstr "Traghetto di ritorno"
 
@@ -17308,6 +17319,10 @@ msgstr "righe da correggere"
 msgid "Rows to show"
 msgstr "Righe da mostrare"
 
+#: src/components/modals/DuplicateEventModal/index.tsx:145
+msgid "Rules guests must confirm before checkout"
+msgstr "Regole che gli ospiti devono confermare prima di completare l’ordine"
+
 #: src/components/routes/event/CommunityRules/index.tsx:78
 #: src/ee/seating/components/routes/event/Seating/SeatingRulesCard.tsx:32
 msgid "Rules saved"
@@ -17461,7 +17476,7 @@ msgstr "Riepilogo vendite"
 msgid "Sales summary for {0}"
 msgstr "Riepilogo vendite per {0}"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:126
+#: src/components/modals/DuplicateEventModal/index.tsx:130
 msgid "Sales totals start at zero"
 msgstr "I totali delle vendite partono da zero"
 
@@ -17493,7 +17508,7 @@ msgstr "Come l'evento"
 msgid "Same boats for everyone in my group"
 msgstr "Gli stessi traghetti per tutti nel mio gruppo"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:167
+#: src/components/modals/DuplicateEventModal/index.tsx:181
 msgid "Same endpoints and signing secrets"
 msgstr "Stessi endpoint e segreti di firma"
 
@@ -17977,7 +17992,7 @@ msgstr "Ricerca in corso..."
 msgid "Seasonal"
 msgstr "Stagionale"
 
-#: src/components/common/AttendeeTicket/index.tsx:135
+#: src/components/common/AttendeeTicket/index.tsx:136
 #: src/components/modals/ManageAttendeeModal/index.tsx:170
 #: src/ee/seating/components/ManualSeatField/index.tsx:42
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:339
@@ -18205,7 +18220,7 @@ msgstr "Seleziona un livello"
 msgid "Select Account"
 msgstr "Seleziona Account"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:279
+#: src/components/modals/DuplicateEventModal/index.tsx:293
 #: src/components/routes/event/OccurrencesTab/GroupedOccurrenceTable/index.tsx:129
 msgid "Select all"
 msgstr "Seleziona tutto"
@@ -18737,7 +18752,7 @@ msgstr "Impostazione aggiornata"
 #: src/components/layouts/OrganizerLayout/index.tsx:119
 #: src/components/layouts/SettingsLayout/index.tsx:83
 #: src/components/layouts/SettingsLayout/index.tsx:90
-#: src/components/modals/DuplicateEventModal/index.tsx:158
+#: src/components/modals/DuplicateEventModal/index.tsx:172
 msgid "Settings"
 msgstr "Impostazioni"
 
@@ -19754,7 +19769,7 @@ msgid "Start date"
 msgstr "Data di inizio"
 
 #: src/components/common/AdminEventsTable/index.tsx:98
-#: src/components/modals/DuplicateEventModal/index.tsx:238
+#: src/components/modals/DuplicateEventModal/index.tsx:252
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:448
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:154
 msgid "Start Date"
@@ -20440,7 +20455,7 @@ msgstr "Tasse e commissioni"
 msgid "Taxes and Fees"
 msgstr "Tasse e Commissioni"
 
-#: src/components/common/AttendeeTicket/index.tsx:159
+#: src/components/common/AttendeeTicket/index.tsx:160
 #: src/components/routes/event/Ferries/index.tsx:316
 #: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:219
@@ -20752,13 +20767,9 @@ msgstr "Il link che hai cliccato non è valido."
 msgid "The maximum number of products for {0}is {1}"
 msgstr "Il numero massimo di prodotti per {0}è {1}"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:230
+#: src/components/modals/DuplicateEventModal/index.tsx:244
 msgid "The new event keeps this event's repeat schedule. You can change its dates after duplicating."
 msgstr "Il nuovo evento mantiene la programmazione ricorrente di questo evento. Puoi modificarne le date dopo la duplicazione."
-
-#: src/components/routes/product-widget/Payment/index.tsx:193
-msgid "The order starts with the lower available total. Your total may change if you switch between Credit card and PayMe / FPS / Bank transfer."
-msgstr "L’ordine inizia con il totale disponibile più basso. Il totale può cambiare se passi dalla carta di credito a PayMe / FPS / bonifico bancario o viceversa."
 
 #: src/components/layouts/Checkout/index.tsx:499
 msgid "The order was not paid in time, so the places are no longer held. Let {0} know so they can register again."
@@ -21516,7 +21527,7 @@ msgstr "Questa opzione di accesso non è disponibile"
 msgid "This space is reserved for wheelchair users and guests with access needs."
 msgstr "Questo spazio è riservato agli utenti di sedia a rotelle e agli ospiti con esigenze di accesso."
 
-#: src/components/common/AttendeeTicket/index.tsx:196
+#: src/components/common/AttendeeTicket/index.tsx:200
 msgid "This ticket is no longer valid"
 msgstr "Questo biglietto non è più valido"
 
@@ -21583,7 +21594,7 @@ msgstr "Seleziona \"Considera attendibile questo dispositivo\" quando accedi per
 msgid "ticket"
 msgstr "biglietto"
 
-#: src/components/common/AttendeeTicket/index.tsx:132
+#: src/components/common/AttendeeTicket/index.tsx:133
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:442
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:580
 #: src/components/forms/ProductForm/index.tsx:227
@@ -21628,11 +21639,11 @@ msgstr "Possessori di biglietti"
 msgid "Ticket Holders"
 msgstr "Titolari dei biglietti"
 
-#: src/components/common/AttendeeTicket/index.tsx:210
+#: src/components/common/AttendeeTicket/index.tsx:214
 msgid "Ticket ID"
 msgstr "ID biglietto"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:160
+#: src/components/modals/DuplicateEventModal/index.tsx:174
 msgid "Ticket logo"
 msgstr "Logo del biglietto"
 
@@ -21700,7 +21711,7 @@ msgstr "Biglietti"
 msgid "Tickets & Products"
 msgstr "Biglietti e prodotti"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:121
+#: src/components/modals/DuplicateEventModal/index.tsx:125
 msgid "Tickets & sales"
 msgstr "Biglietti e vendite"
 
@@ -21753,7 +21764,7 @@ msgstr "Biglietti venduti"
 msgid "tickets sold all time"
 msgstr "biglietti venduti in totale"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:123
+#: src/components/modals/DuplicateEventModal/index.tsx:127
 msgid "Tickets, prices, taxes & fees, add-ons and seat map"
 msgstr "Biglietti, prezzi, tasse e commissioni, extra e mappa dei posti"
 
@@ -21810,9 +21821,13 @@ msgstr "Fascia oraria aggiornata"
 msgid "Time slots"
 msgstr "Fasce orarie"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:151
+#: src/components/modals/DuplicateEventModal/index.tsx:160
 msgid "Time slots move with the new start date"
 msgstr "Le fasce orarie si spostano con la nuova data di inizio"
+
+#: src/components/modals/DuplicateEventModal/index.tsx:165
+msgid "Time slots move with the new start date; bookings and waitlists start empty"
+msgstr "Le fasce orarie si spostano in base alla nuova data di inizio; prenotazioni e liste d’attesa iniziano vuote"
 
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:554
 msgid "time slots to add"
@@ -22517,7 +22532,7 @@ msgstr "Luogo senza nome"
 msgid "Unnamed venue"
 msgstr "Sede senza nome"
 
-#: src/components/common/AttendeeTicket/index.tsx:92
+#: src/components/common/AttendeeTicket/index.tsx:93
 #: src/components/modals/ManageOrderModal/index.tsx:199
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:26
 msgid "Unpaid"
@@ -22623,7 +22638,7 @@ msgstr "Fino a 40 foto, almeno 400 × 300px. La prima viene mostrata più grande
 msgid "Upcoming"
 msgstr "In Arrivo"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:145
+#: src/components/modals/DuplicateEventModal/index.tsx:154
 #: src/components/routes/product-widget/OccurrenceSelector/index.tsx:244
 msgid "Upcoming dates"
 msgstr "Prossime date"
@@ -22764,7 +22779,7 @@ msgstr "URL è obbligatorio"
 msgid "URL must start with http:// or https://"
 msgstr "L'URL deve iniziare con http:// o https://"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:124
+#: src/components/modals/DuplicateEventModal/index.tsx:128
 msgid "Usage counts start at zero"
 msgstr "I contatori di utilizzo partono da zero"
 
@@ -23672,7 +23687,7 @@ msgstr "Il webhook invierà notifiche"
 
 #: src/components/layouts/Event/index.tsx:169
 #: src/components/layouts/OrganizerLayout/index.tsx:131
-#: src/components/modals/DuplicateEventModal/index.tsx:167
+#: src/components/modals/DuplicateEventModal/index.tsx:181
 #: src/components/routes/event/Webhooks/index.tsx:67
 #: src/components/routes/organizer/Webhooks/index.tsx:66
 msgid "Webhooks"
@@ -23767,7 +23782,7 @@ msgstr "A quali prodotti dovrebbe applicarsi questa capacità?"
 msgid "What should people expect?"
 msgstr "Cosa devono aspettarsi i partecipanti?"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:270
+#: src/components/modals/DuplicateEventModal/index.tsx:284
 msgid "What to copy"
 msgstr "Cosa copiare"
 
@@ -24840,6 +24855,10 @@ msgstr "I tuoi biglietti sono stati confermati."
 #: src/components/common/WidgetEditor/TypePicker.tsx:10
 msgid "Your timetable by day, with stage filters."
 msgstr "Il tuo programma per giorno, con filtri per palco."
+
+#: src/components/routes/product-widget/Payment/index.tsx:193
+msgid "Your total may change if you switch between payment methods due to third-party payment processing fees."
+msgstr "Il totale potrebbe cambiare se cambi metodo di pagamento a causa delle commissioni di elaborazione dei pagamenti di terze parti."
 
 #: src/components/routes/organizer/Payments/Vat/VatSettingsForm.tsx:68
 msgid "Your VAT number is queued for validation"

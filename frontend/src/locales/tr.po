@@ -628,7 +628,7 @@ msgstr "Koltuksuz {seatsToChoose}"
 msgid "{selected} selected"
 msgstr "{selected} seçildi"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:272
+#: src/components/modals/DuplicateEventModal/index.tsx:286
 msgid "{selectedCount} of {totalCount}"
 msgstr "{selectedCount} / {totalCount}"
 
@@ -673,7 +673,7 @@ msgstr "{sold} satıldı · sınırsız"
 msgid "{timer} left"
 msgstr "{timer} kaldı"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:108
+#: src/components/modals/DuplicateEventModal/index.tsx:112
 msgid "{title} (Copy)"
 msgstr "{title} (Kopya)"
 
@@ -773,6 +773,10 @@ msgstr "<0>Webhook'lar, kayıt sırasında CRM'inize veya posta listenize yeni b
 #: src/components/common/PlatformFeesSettings/index.tsx:163
 msgid "≈ {0} at current rate"
 msgstr "≈ {0} mevcut kurdan"
+
+#: src/components/routes/event/Ferries/index.tsx:177
+msgid "0 = confirmed sailing (no minimum)"
+msgstr "0 = onaylanmış sefer (asgari sayı yok)"
 
 #: src/components/common/Countdown/index.tsx:42
 msgid "0 minutes and 0 seconds"
@@ -1852,7 +1856,7 @@ msgid "Affiliate updated successfully"
 msgstr "Bağlı kuruluş başarıyla güncellendi"
 
 #: src/components/layouts/Event/index.tsx:148
-#: src/components/modals/DuplicateEventModal/index.tsx:126
+#: src/components/modals/DuplicateEventModal/index.tsx:130
 #: src/components/routes/event/Affiliates/index.tsx:67
 msgid "Affiliates"
 msgstr "Bağlı Kuruluşlar"
@@ -2784,7 +2788,6 @@ msgstr "Varış, kalkıştan önce olamaz"
 msgid "Arrival pier"
 msgstr "Varış iskelesi"
 
-#: src/components/common/AttendeeTicket/index.tsx:163
 #: src/components/routes/event/Ferries/index.tsx:170
 msgid "Arrival time"
 msgstr "Varış saati"
@@ -2793,8 +2796,8 @@ msgstr "Varış saati"
 msgid "Arrival times are estimates only and depend on boarding progress and sea conditions."
 msgstr "Varış saatleri yalnızca tahminidir ve binişin ilerleyişine ve deniz koşullarına bağlıdır."
 
-#: src/components/common/AttendeeTicket/index.tsx:148
-#: src/components/common/AttendeeTicket/index.tsx:161
+#: src/components/common/AttendeeTicket/index.tsx:149
+#: src/components/common/AttendeeTicket/index.tsx:167
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
 #: src/components/routes/event/Ferries/BookingsModal.tsx:76
 #: src/components/routes/event/Ferries/index.tsx:171
@@ -2921,7 +2924,7 @@ msgstr "Tüm etkinliklerdeki katılım ve giriş oranları"
 msgid "attendee"
 msgstr "katılımcı"
 
-#: src/components/common/AttendeeTicket/index.tsx:101
+#: src/components/common/AttendeeTicket/index.tsx:102
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:98
 #: src/components/routes/product-widget/CollectInformation/index.tsx:913
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:365
@@ -3104,7 +3107,7 @@ msgstr "müsait"
 msgid "Available"
 msgstr "Mevcut"
 
-#: src/components/common/AttendeeTicket/index.tsx:196
+#: src/components/common/AttendeeTicket/index.tsx:200
 msgid "Available once payment completes"
 msgstr "Ödeme tamamlandığında kullanılabilir"
 
@@ -3536,7 +3539,7 @@ msgstr "Gişe güncellendi"
 msgid "Branding"
 msgstr "Marka"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:156
+#: src/components/modals/DuplicateEventModal/index.tsx:170
 msgid "Branding & emails"
 msgstr "Marka ve e-postalar"
 
@@ -3789,7 +3792,7 @@ msgstr "Kimlik doğrulama uygulamanızı veya kurtarma kodlarınızı kullanamı
 #: src/components/modals/CreatePromoCodeModal/index.tsx:57
 #: src/components/modals/CreateTaxOrFeeModal/index.tsx:53
 #: src/components/modals/CreateWebhookModal/index.tsx:89
-#: src/components/modals/DuplicateEventModal/index.tsx:309
+#: src/components/modals/DuplicateEventModal/index.tsx:323
 #: src/components/modals/EditAffiliateModal/index.tsx:104
 #: src/components/modals/EditCapacityAssignmentModal/index.tsx:70
 #: src/components/modals/EditCheckInListModal/index.tsx:102
@@ -3933,7 +3936,7 @@ msgstr "İptal etmek, bu siparişle ilişkili tüm katılımcıları iptal edece
 #: src/components/common/AttendeeList/index.tsx:74
 #: src/components/common/AttendeeStatusBadge/index.tsx:28
 #: src/components/common/AttendeeTable/index.tsx:286
-#: src/components/common/AttendeeTicket/index.tsx:92
+#: src/components/common/AttendeeTicket/index.tsx:93
 #: src/components/common/OrdersTable/index.tsx:265
 #: src/components/common/OrdersTable/index.tsx:279
 #: src/components/common/OrdersTable/index.tsx:392
@@ -3991,7 +3994,7 @@ msgstr "Kapasite ataması başarıyla oluşturuldu"
 msgid "Capacity Assignment deleted successfully"
 msgstr "Kapasite ataması başarıyla silindi"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:125
+#: src/components/modals/DuplicateEventModal/index.tsx:129
 msgid "Capacity assignments"
 msgstr "Kapasite atamaları"
 
@@ -4383,7 +4386,7 @@ msgstr "Check-in listesi aktif değil"
 msgid "Check-in list not found"
 msgstr "Check-in listesi bulunamadı"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:137
+#: src/components/modals/DuplicateEventModal/index.tsx:141
 msgid "Check-in lists"
 msgstr "Giriş listeleri"
 
@@ -4476,7 +4479,7 @@ msgstr "Ödeme"
 msgid "Checkout · step {stepNumber} of {stepCount}"
 msgstr "Ödeme · adım {stepNumber}/{stepCount}"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:130
+#: src/components/modals/DuplicateEventModal/index.tsx:134
 msgid "Checkout & entry"
 msgstr "Ödeme ve giriş"
 
@@ -4498,7 +4501,7 @@ msgstr "Ödeme önizlemesi"
 msgid "Checkout Settings"
 msgstr "Ödeme Ayarları"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:158
+#: src/components/modals/DuplicateEventModal/index.tsx:172
 msgid "Checkout, payments, homepage design and SEO"
 msgstr "Ödeme adımı, ödemeler, sayfa tasarımı ve SEO"
 
@@ -4735,7 +4738,7 @@ msgstr "Tişört eklentili ders"
 msgid "Clear"
 msgstr "Temizle"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:279
+#: src/components/modals/DuplicateEventModal/index.tsx:293
 msgid "Clear all"
 msgstr "Tümünü kaldır"
 
@@ -4961,9 +4964,13 @@ msgstr "Etkinliği tanımlayan virgülle ayrılmış anahtar kelimeler. Bunlar a
 msgid "Commission"
 msgstr "Komisyon"
 
-#: src/components/common/AttendeeTicket/index.tsx:177
+#: src/components/common/AttendeeTicket/index.tsx:181
 msgid "Community reminders"
 msgstr "Topluluk hatırlatmaları"
+
+#: src/components/modals/DuplicateEventModal/index.tsx:144
+msgid "Community rules"
+msgstr "Topluluk kuralları"
 
 #: src/components/layouts/Event/index.tsx:164
 #: src/components/routes/event/CommunityRules/index.tsx:174
@@ -5470,7 +5477,7 @@ msgstr "Dönüşüm"
 msgid "Cookie settings"
 msgstr "Çerez ayarları"
 
-#: src/components/common/AttendeeTicket/index.tsx:236
+#: src/components/common/AttendeeTicket/index.tsx:240
 #: src/components/common/CopyButton/index.tsx:14
 #: src/components/common/OfflinePaymentDetails/index.tsx:31
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:84
@@ -5614,7 +5621,7 @@ msgstr "Anahtarı kopyala"
 msgid "Copy link"
 msgstr "Bağlantıyı kopyala"
 
-#: src/components/common/AttendeeTicket/index.tsx:236
+#: src/components/common/AttendeeTicket/index.tsx:240
 #: src/components/modals/ShareModal/index.tsx:171
 msgid "Copy Link"
 msgstr "Linki Kopyala"
@@ -5925,7 +5932,7 @@ msgstr "Sayılar tüm yaklaşan tarihleri içerir. Her kişiye katıldığı tar
 msgid "Cover"
 msgstr "Kapak"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:159
+#: src/components/modals/DuplicateEventModal/index.tsx:173
 msgid "Cover image"
 msgstr "Kapak görseli"
 
@@ -6336,7 +6343,7 @@ msgstr "Özel ana sayfa bölümleri"
 msgid "Custom Maps URL"
 msgstr "Özel Harita URL'si"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:161
+#: src/components/modals/DuplicateEventModal/index.tsx:175
 msgid "Custom order and ticket emails for this event"
 msgstr "Bu etkinlik için özel sipariş ve bilet e-postaları"
 
@@ -6482,7 +6489,7 @@ msgid "Dashboard"
 msgstr "Gösterge Paneli"
 
 #: src/components/common/AdminOrdersTable/index.tsx:94
-#: src/components/common/AttendeeTicket/index.tsx:110
+#: src/components/common/AttendeeTicket/index.tsx:111
 #: src/components/common/CheckInListTable/index.tsx:107
 #: src/components/common/OrderDetails/index.tsx:44
 #: src/components/common/WaitlistTable/index.tsx:187
@@ -6506,7 +6513,7 @@ msgctxt "Lineup spreadsheet column"
 msgid "Date"
 msgstr "Tarih"
 
-#: src/components/common/AttendeeTicket/index.tsx:110
+#: src/components/common/AttendeeTicket/index.tsx:111
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:443
 msgid "Date & Time"
 msgstr "Tarih ve Saat"
@@ -6577,7 +6584,7 @@ msgstr "tarih"
 msgid "Dates"
 msgstr "Tarihler"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:141
+#: src/components/modals/DuplicateEventModal/index.tsx:150
 msgid "Dates & lineup"
 msgstr "Tarihler ve sanatçılar"
 
@@ -6957,8 +6964,8 @@ msgstr "teslim edildi"
 msgid "Delivered"
 msgstr "Teslim edildi"
 
-#: src/components/common/AttendeeTicket/index.tsx:146
-#: src/components/common/AttendeeTicket/index.tsx:148
+#: src/components/common/AttendeeTicket/index.tsx:147
+#: src/components/common/AttendeeTicket/index.tsx:149
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
 #: src/components/routes/event/Ferries/index.tsx:171
@@ -6976,7 +6983,7 @@ msgstr "adan ayrılıyor"
 msgid "Departure pier"
 msgstr "Kalkış iskelesi"
 
-#: src/components/common/AttendeeTicket/index.tsx:145
+#: src/components/common/AttendeeTicket/index.tsx:146
 #: src/components/routes/event/Ferries/index.tsx:169
 msgid "Departure time"
 msgstr "Kalkış saati"
@@ -6992,7 +6999,7 @@ msgstr "Derinlik"
 #: src/components/forms/QuestionForm/index.tsx:123
 #: src/components/forms/TaxAndFeeForm/index.tsx:106
 #: src/components/modals/CreateEventModal/index.tsx:351
-#: src/components/modals/DuplicateEventModal/index.tsx:252
+#: src/components/modals/DuplicateEventModal/index.tsx:266
 #: src/components/routes/admin/SpamEvents/index.tsx:317
 #: src/components/routes/event/Ferries/index.tsx:185
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
@@ -7425,8 +7432,8 @@ msgstr "Tarihi çoğalt"
 msgid "Duplicate event"
 msgstr "Etkinliği çoğalt"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:213
-#: src/components/modals/DuplicateEventModal/index.tsx:311
+#: src/components/modals/DuplicateEventModal/index.tsx:227
+#: src/components/modals/DuplicateEventModal/index.tsx:325
 msgid "Duplicate Event"
 msgstr "Etkinliği Çoğalt"
 
@@ -7657,7 +7664,7 @@ msgstr "Yapılandırmayı Düzenle"
 msgid "Edit Date"
 msgstr "Tarihi düzenle"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:264
+#: src/components/modals/DuplicateEventModal/index.tsx:278
 msgid "Edit description"
 msgstr "Açıklamayı düzenle"
 
@@ -7948,7 +7955,7 @@ msgstr "E-posta kaydedildi"
 msgid "Email saved and sending"
 msgstr "E-posta kaydedildi ve gönderiliyor"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:161
+#: src/components/modals/DuplicateEventModal/index.tsx:175
 msgid "Email templates"
 msgstr "E-posta şablonları"
 
@@ -8059,7 +8066,7 @@ msgid "End can be after midnight. Separate several people with a semicolon."
 msgstr "Bitiş gece yarısından sonra olabilir. Birden fazla kişiyi noktalı virgülle ayırın."
 
 #: src/components/common/AdminEventsTable/index.tsx:109
-#: src/components/modals/DuplicateEventModal/index.tsx:243
+#: src/components/modals/DuplicateEventModal/index.tsx:257
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:453
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:159
 msgid "End Date"
@@ -8070,7 +8077,7 @@ msgid "End date and time"
 msgstr "Bitiş tarihi ve saati"
 
 #: src/components/modals/CreateEventModal/index.tsx:130
-#: src/components/modals/DuplicateEventModal/index.tsx:88
+#: src/components/modals/DuplicateEventModal/index.tsx:92
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:112
 #: src/components/routes/welcome/index.tsx:253
 msgid "End date must be after start date"
@@ -8482,7 +8489,7 @@ msgstr "Etkinlik başarıyla silindi"
 msgid "Event Details"
 msgstr "Etkinlik Detayları"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:202
+#: src/components/modals/DuplicateEventModal/index.tsx:216
 msgid "Event duplicated"
 msgstr "Etkinlik çoğaltıldı"
 
@@ -9324,6 +9331,10 @@ msgstr "Feribotlar"
 msgid "Ferry bookings"
 msgstr "Feribot rezervasyonları"
 
+#: src/components/modals/DuplicateEventModal/index.tsx:164
+msgid "Ferry sailings"
+msgstr "Feribot seferleri"
+
 #: src/components/routes/event/Ferries/index.tsx:215
 msgid "Ferry schedule copied"
 msgstr "Feribot tarifesi kopyalandı"
@@ -9653,7 +9664,7 @@ msgstr "FPS proxy'si"
 msgid "FPS proxy type"
 msgstr "FPS proxy türü"
 
-#: src/components/common/AttendeeTicket/index.tsx:171
+#: src/components/common/AttendeeTicket/index.tsx:175
 #: src/components/common/Currency/index.tsx:89
 #: src/components/common/Currency/index.tsx:128
 #: src/components/common/OrderSummary/index.tsx:71
@@ -9915,7 +9926,7 @@ msgstr "Herkese bir zaman verin"
 msgid "Give the embed enough height for the widget, or set Checkout opens in to New tab."
 msgstr "Yerleştirilen öğeye widget için yeterli yükseklik verin veya \"Ödeme şurada açılır\" ayarını \"Yeni sekme\" olarak belirleyin."
 
-#: src/components/modals/DuplicateEventModal/index.tsx:83
+#: src/components/modals/DuplicateEventModal/index.tsx:87
 msgid "Give the new event a name"
 msgstr "Yeni etkinliğe bir ad verin"
 
@@ -10799,7 +10810,7 @@ msgstr "Fiyata vergi ve ücretleri dahil et"
 msgid "Include this reference with your payment so the organizer can match it to your order."
 msgstr "Organizatörün ödemenizi siparişinizle eşleştirebilmesi için ödemenize bu referansı ekleyin."
 
-#: src/components/common/AttendeeTicket/index.tsx:165
+#: src/components/common/AttendeeTicket/index.tsx:169
 #: src/components/routes/event/Ferries/index.tsx:365
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:225
 #: src/components/routes/settings/Billing/index.tsx:143
@@ -10889,7 +10900,7 @@ msgstr "Talimatlar"
 
 #: src/components/layouts/Event/index.tsx:167
 #: src/components/layouts/OrganizerLayout/index.tsx:130
-#: src/components/modals/DuplicateEventModal/index.tsx:165
+#: src/components/modals/DuplicateEventModal/index.tsx:179
 msgid "Integrations"
 msgstr "Entegrasyonlar"
 
@@ -11580,7 +11591,7 @@ msgstr "Bilet tahsisi ile sınırlı"
 msgid "Lineup"
 msgstr "Kadro"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:150
+#: src/components/modals/DuplicateEventModal/index.tsx:159
 msgid "Lineup & schedule"
 msgstr "Sanatçılar ve program"
 
@@ -11753,8 +11764,8 @@ msgstr "Yükleniyor…"
 msgid "Loads content from {service}"
 msgstr "İçerik {service} üzerinden yüklenir"
 
-#: src/components/common/AttendeeTicket/index.tsx:122
-#: src/components/common/AttendeeTicket/index.tsx:129
+#: src/components/common/AttendeeTicket/index.tsx:123
+#: src/components/common/AttendeeTicket/index.tsx:130
 #: src/components/common/LocationPicker/index.tsx:173
 #: src/components/common/LocationPicker/index.tsx:221
 #: src/components/common/LocationPicker/index.tsx:294
@@ -12201,8 +12212,8 @@ msgid "Minimum paid passengers"
 msgstr "Minimum ücret ödeyen yolcu sayısı"
 
 #: src/components/routes/event/Ferries/index.tsx:115
-msgid "Minimum passengers must be between 1 and capacity"
-msgstr "Minimum yolcu sayısı 1 ile kapasite arasında olmalıdır"
+msgid "Minimum passengers must be between 0 and capacity"
+msgstr "Asgari yolcu sayısı 0 ile kapasite arasında olmalıdır"
 
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:141
 msgid "Minimum passengers:"
@@ -12483,7 +12494,7 @@ msgstr "Biletlerim"
 #: src/components/forms/ProductCategoryForm/index.tsx:16
 #: src/components/forms/ProductForm/index.tsx:203
 #: src/components/forms/TaxAndFeeForm/index.tsx:62
-#: src/components/modals/DuplicateEventModal/index.tsx:223
+#: src/components/modals/DuplicateEventModal/index.tsx:237
 #: src/components/routes/admin/Configurations/index.tsx:224
 #: src/components/routes/event/Ferries/BookingsModal.tsx:111
 #: src/components/routes/event/Ferries/index.tsx:61
@@ -12546,7 +12557,7 @@ msgstr "Stripe hesabını değiştirmeniz mi gerekiyor? Bunun bağlantısını k
 msgid "Needs a title or at least one person"
 msgstr "Bir başlık veya en az bir kişi gerekli"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:299
+#: src/components/modals/DuplicateEventModal/index.tsx:313
 msgid "Needs products"
 msgstr "Ürün gerektirir"
 
@@ -13945,7 +13956,7 @@ msgstr "Çevrimiçi ve yüz yüze"
 msgid "Online & in-person — see schedule"
 msgstr "Çevrimiçi ve yüz yüze — programa bakın"
 
-#: src/components/common/AttendeeTicket/index.tsx:129
+#: src/components/common/AttendeeTicket/index.tsx:130
 #: src/components/modals/ManageOccurrenceModal/index.tsx:151
 #: src/components/widget/WidgetSections/index.tsx:59
 msgid "Online event"
@@ -14277,7 +14288,7 @@ msgstr "Sipariş ve Bilet"
 msgid "Order #"
 msgstr "Sipariş no"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:135
+#: src/components/modals/DuplicateEventModal/index.tsx:139
 msgid "Order and attendee questions"
 msgstr "Sipariş ve katılımcı soruları"
 
@@ -14388,7 +14399,7 @@ msgstr "Ürünlere sahip sipariş sahipleri"
 msgid "Order placed, payment pending"
 msgstr "Sipariş verildi, ödeme bekleniyor"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:135
+#: src/components/modals/DuplicateEventModal/index.tsx:139
 msgid "Order questions only. Attendee questions need products."
 msgstr "Yalnızca sipariş soruları. Katılımcı soruları ürün gerektirir."
 
@@ -14624,7 +14635,7 @@ msgstr "Diğer Listeler (Bilet Dahil Değil)"
 msgid "Other OIDC provider"
 msgstr "Diğer OIDC sağlayıcısı"
 
-#: src/components/common/AttendeeTicket/index.tsx:143
+#: src/components/common/AttendeeTicket/index.tsx:144
 msgid "Outbound ferry"
 msgstr "Gidiş feribotu"
 
@@ -14830,7 +14841,7 @@ msgstr "Şifreler aynı değil"
 msgid "Past"
 msgstr "Geçmiş"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:146
+#: src/components/modals/DuplicateEventModal/index.tsx:155
 msgid "Past and cancelled dates are skipped. Sales start at zero."
 msgstr "Geçmiş ve iptal edilen tarihler atlanır. Satışlar sıfırdan başlar."
 
@@ -15292,7 +15303,7 @@ msgstr "İşlem tutarının yüzdesi"
 msgid "Performance"
 msgstr "Performans"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:151
+#: src/components/modals/DuplicateEventModal/index.tsx:160
 msgid "Performers, spaces and time slots"
 msgstr "Sanatçılar, alanlar ve zaman dilimleri"
 
@@ -15734,7 +15745,7 @@ msgstr "Önceki ay"
 msgid "Previous photo"
 msgstr "Önceki fotoğraf"
 
-#: src/components/common/AttendeeTicket/index.tsx:170
+#: src/components/common/AttendeeTicket/index.tsx:174
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:319
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
@@ -15813,7 +15824,7 @@ msgstr "Bileti Yazdır"
 msgid "Print Tickets"
 msgstr "Biletleri Yazdır"
 
-#: src/components/common/AttendeeTicket/index.tsx:225
+#: src/components/common/AttendeeTicket/index.tsx:229
 msgid "Print to PDF"
 msgstr "PDF'ye Yazdır"
 
@@ -15929,7 +15940,7 @@ msgid "Product(s)"
 msgstr "Ürün(ler)"
 
 #: src/components/common/PromoCodeTable/index.tsx:75
-#: src/components/modals/DuplicateEventModal/index.tsx:123
+#: src/components/modals/DuplicateEventModal/index.tsx:127
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:421
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:58
 msgid "Products"
@@ -16017,7 +16028,7 @@ msgid "promo codes"
 msgstr "promosyon kodları"
 
 #: src/components/layouts/AuthLayout/AuthShell.tsx:17
-#: src/components/modals/DuplicateEventModal/index.tsx:124
+#: src/components/modals/DuplicateEventModal/index.tsx:128
 msgid "Promo codes"
 msgstr "Promosyon kodları"
 
@@ -16183,7 +16194,7 @@ msgid "Question updated"
 msgstr "Soru güncellendi"
 
 #: src/components/layouts/EventHomepage/Sections/FaqSection.tsx:17
-#: src/components/modals/DuplicateEventModal/index.tsx:134
+#: src/components/modals/DuplicateEventModal/index.tsx:138
 msgid "Questions"
 msgstr "Sorular"
 
@@ -17142,7 +17153,7 @@ msgstr "Tümünü yeniden dene"
 msgid "Retry Job"
 msgstr "İşi yeniden dene"
 
-#: src/components/common/AttendeeTicket/index.tsx:143
+#: src/components/common/AttendeeTicket/index.tsx:144
 msgid "Return ferry"
 msgstr "Dönüş feribotu"
 
@@ -17308,6 +17319,10 @@ msgstr "düzeltilecek satır"
 msgid "Rows to show"
 msgstr "Gösterilecek satırlar"
 
+#: src/components/modals/DuplicateEventModal/index.tsx:145
+msgid "Rules guests must confirm before checkout"
+msgstr "Konukların siparişi tamamlamadan önce onaylaması gereken kurallar"
+
 #: src/components/routes/event/CommunityRules/index.tsx:78
 #: src/ee/seating/components/routes/event/Seating/SeatingRulesCard.tsx:32
 msgid "Rules saved"
@@ -17461,7 +17476,7 @@ msgstr "Satış özeti"
 msgid "Sales summary for {0}"
 msgstr "{0} için satış özeti"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:126
+#: src/components/modals/DuplicateEventModal/index.tsx:130
 msgid "Sales totals start at zero"
 msgstr "Satış toplamları sıfırdan başlar"
 
@@ -17493,7 +17508,7 @@ msgstr "Etkinlikle aynı"
 msgid "Same boats for everyone in my group"
 msgstr "Grubumdaki herkes için aynı tekneler"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:167
+#: src/components/modals/DuplicateEventModal/index.tsx:181
 msgid "Same endpoints and signing secrets"
 msgstr "Aynı uç noktalar ve imzalama anahtarları"
 
@@ -17977,7 +17992,7 @@ msgstr "Aranıyor..."
 msgid "Seasonal"
 msgstr "Mevsimlik"
 
-#: src/components/common/AttendeeTicket/index.tsx:135
+#: src/components/common/AttendeeTicket/index.tsx:136
 #: src/components/modals/ManageAttendeeModal/index.tsx:170
 #: src/ee/seating/components/ManualSeatField/index.tsx:42
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:339
@@ -18205,7 +18220,7 @@ msgstr "Bir seviye seçin"
 msgid "Select Account"
 msgstr "Hesap Seç"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:279
+#: src/components/modals/DuplicateEventModal/index.tsx:293
 #: src/components/routes/event/OccurrencesTab/GroupedOccurrenceTable/index.tsx:129
 msgid "Select all"
 msgstr "Tümünü seç"
@@ -18737,7 +18752,7 @@ msgstr "Ayar güncellendi"
 #: src/components/layouts/OrganizerLayout/index.tsx:119
 #: src/components/layouts/SettingsLayout/index.tsx:83
 #: src/components/layouts/SettingsLayout/index.tsx:90
-#: src/components/modals/DuplicateEventModal/index.tsx:158
+#: src/components/modals/DuplicateEventModal/index.tsx:172
 msgid "Settings"
 msgstr "Ayarlar"
 
@@ -19754,7 +19769,7 @@ msgid "Start date"
 msgstr "Başlangıç tarihi"
 
 #: src/components/common/AdminEventsTable/index.tsx:98
-#: src/components/modals/DuplicateEventModal/index.tsx:238
+#: src/components/modals/DuplicateEventModal/index.tsx:252
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:448
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:154
 msgid "Start Date"
@@ -20440,7 +20455,7 @@ msgstr "Vergiler ve ücretler"
 msgid "Taxes and Fees"
 msgstr "Vergiler ve Ücretler"
 
-#: src/components/common/AttendeeTicket/index.tsx:159
+#: src/components/common/AttendeeTicket/index.tsx:160
 #: src/components/routes/event/Ferries/index.tsx:316
 #: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:219
@@ -20752,13 +20767,9 @@ msgstr "Tıkladığınız bağlantı geçersiz."
 msgid "The maximum number of products for {0}is {1}"
 msgstr "{0} için maksimum ürün sayısı {1}"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:230
+#: src/components/modals/DuplicateEventModal/index.tsx:244
 msgid "The new event keeps this event's repeat schedule. You can change its dates after duplicating."
 msgstr "Yeni etkinlik bu etkinliğin tekrar programını korur. Tarihleri çoğalttıktan sonra değiştirebilirsiniz."
-
-#: src/components/routes/product-widget/Payment/index.tsx:193
-msgid "The order starts with the lower available total. Your total may change if you switch between Credit card and PayMe / FPS / Bank transfer."
-msgstr "Sipariş, mevcut olan daha düşük toplam tutarla başlar. Kredi kartı ile PayMe / FPS / banka havalesi arasında geçiş yaparsanız toplam tutar değişebilir."
 
 #: src/components/layouts/Checkout/index.tsx:499
 msgid "The order was not paid in time, so the places are no longer held. Let {0} know so they can register again."
@@ -21516,7 +21527,7 @@ msgstr "Bu giriş seçeneği kullanılamıyor"
 msgid "This space is reserved for wheelchair users and guests with access needs."
 msgstr "Bu alan tekerlekli sandalye kullanıcıları ve erişim ihtiyacı olan konuklar için ayrılmıştır."
 
-#: src/components/common/AttendeeTicket/index.tsx:196
+#: src/components/common/AttendeeTicket/index.tsx:200
 msgid "This ticket is no longer valid"
 msgstr "Bu bilet artık geçerli değil"
 
@@ -21583,7 +21594,7 @@ msgstr "Giriş yaparken \"Bu cihaza güven\" seçeneğini işaretleyerek o taray
 msgid "ticket"
 msgstr "bilet"
 
-#: src/components/common/AttendeeTicket/index.tsx:132
+#: src/components/common/AttendeeTicket/index.tsx:133
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:442
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:580
 #: src/components/forms/ProductForm/index.tsx:227
@@ -21628,11 +21639,11 @@ msgstr "Bilet sahipleri"
 msgid "Ticket Holders"
 msgstr "Bilet sahipleri"
 
-#: src/components/common/AttendeeTicket/index.tsx:210
+#: src/components/common/AttendeeTicket/index.tsx:214
 msgid "Ticket ID"
 msgstr "Bilet ID"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:160
+#: src/components/modals/DuplicateEventModal/index.tsx:174
 msgid "Ticket logo"
 msgstr "Bilet logosu"
 
@@ -21700,7 +21711,7 @@ msgstr "Biletler"
 msgid "Tickets & Products"
 msgstr "Biletler ve Ürünler"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:121
+#: src/components/modals/DuplicateEventModal/index.tsx:125
 msgid "Tickets & sales"
 msgstr "Biletler ve satış"
 
@@ -21753,7 +21764,7 @@ msgstr "Satılan biletler"
 msgid "tickets sold all time"
 msgstr "bugüne kadar satılan bilet"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:123
+#: src/components/modals/DuplicateEventModal/index.tsx:127
 msgid "Tickets, prices, taxes & fees, add-ons and seat map"
 msgstr "Biletler, fiyatlar, vergiler ve ücretler, eklentiler ve oturma planı"
 
@@ -21810,9 +21821,13 @@ msgstr "Zaman dilimi güncellendi"
 msgid "Time slots"
 msgstr "Zaman dilimleri"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:151
+#: src/components/modals/DuplicateEventModal/index.tsx:160
 msgid "Time slots move with the new start date"
 msgstr "Zaman dilimleri yeni başlangıç tarihiyle birlikte kayar"
+
+#: src/components/modals/DuplicateEventModal/index.tsx:165
+msgid "Time slots move with the new start date; bookings and waitlists start empty"
+msgstr "Zaman aralıkları yeni başlangıç tarihine göre kayar; rezervasyonlar ve bekleme listeleri boş başlar"
 
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:554
 msgid "time slots to add"
@@ -22517,7 +22532,7 @@ msgstr "Adsız konum"
 msgid "Unnamed venue"
 msgstr "Adsız mekân"
 
-#: src/components/common/AttendeeTicket/index.tsx:92
+#: src/components/common/AttendeeTicket/index.tsx:93
 #: src/components/modals/ManageOrderModal/index.tsx:199
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:26
 msgid "Unpaid"
@@ -22623,7 +22638,7 @@ msgstr "En fazla 40 fotoğraf, en az 400 × 300px. İlki en büyük gösterilir.
 msgid "Upcoming"
 msgstr "Yaklaşan"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:145
+#: src/components/modals/DuplicateEventModal/index.tsx:154
 #: src/components/routes/product-widget/OccurrenceSelector/index.tsx:244
 msgid "Upcoming dates"
 msgstr "Yaklaşan tarihler"
@@ -22764,7 +22779,7 @@ msgstr "URL gerekli"
 msgid "URL must start with http:// or https://"
 msgstr "URL http:// veya https:// ile başlamalıdır"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:124
+#: src/components/modals/DuplicateEventModal/index.tsx:128
 msgid "Usage counts start at zero"
 msgstr "Kullanım sayaçları sıfırdan başlar"
 
@@ -23672,7 +23687,7 @@ msgstr "Webhook bildirim gönderecek"
 
 #: src/components/layouts/Event/index.tsx:169
 #: src/components/layouts/OrganizerLayout/index.tsx:131
-#: src/components/modals/DuplicateEventModal/index.tsx:167
+#: src/components/modals/DuplicateEventModal/index.tsx:181
 #: src/components/routes/event/Webhooks/index.tsx:67
 #: src/components/routes/organizer/Webhooks/index.tsx:66
 msgid "Webhooks"
@@ -23767,7 +23782,7 @@ msgstr "Bu kapasite hangi ürünler için geçerli olmalı?"
 msgid "What should people expect?"
 msgstr "Katılımcılar neler bekleyebilir?"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:270
+#: src/components/modals/DuplicateEventModal/index.tsx:284
 msgid "What to copy"
 msgstr "Neler kopyalansın"
 
@@ -24840,6 +24855,10 @@ msgstr "Biletleriniz onaylandı."
 #: src/components/common/WidgetEditor/TypePicker.tsx:10
 msgid "Your timetable by day, with stage filters."
 msgstr "Sahne filtreleriyle günlere göre programınız."
+
+#: src/components/routes/product-widget/Payment/index.tsx:193
+msgid "Your total may change if you switch between payment methods due to third-party payment processing fees."
+msgstr "Üçüncü taraf ödeme işleme ücretleri nedeniyle ödeme yöntemini değiştirirseniz toplam tutarınız değişebilir."
 
 #: src/components/routes/organizer/Payments/Vat/VatSettingsForm.tsx:68
 msgid "Your VAT number is queued for validation"

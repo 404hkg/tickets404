@@ -6,6 +6,7 @@ use HiEvents\DomainObjects\Enums\Role;
 use HiEvents\Mail\Ferry\FerrySailingChangedMail;
 use HiEvents\Models\User;
 use HiEvents\Repository\FerryBookingRepository;
+use HiEvents\Services\Application\Handlers\Ferry\FerryHandler;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Ferry\FerryTicketDetailsService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -122,6 +123,97 @@ class FerryBookingTest extends TestCase
         $this->assertDatabaseHas('event_ferry_sailings', [
             'id' => $this->sailingId, 'capacity' => 3, 'staff_hold' => 1,
         ]);
+    }
+
+    public function test_zero_minimum_creates_a_confirmed_sailing_without_a_deadline(): void
+    {
+        $sailing = app(FerryHandler::class)->saveSailing($this->eventId, [
+            'direction' => 'OUTBOUND',
+            'departs_at' => now()->addDays(2)->toDateTimeString(),
+            'departure_pier_id' => $this->pierId,
+            'capacity' => 5,
+            'staff_hold' => 1,
+            'min_passengers' => 0,
+        ]);
+
+        $this->assertNull($sailing['min_passengers']);
+        $this->assertNull($sailing['confirmation_deadline_at']);
+        $this->assertSame('CONFIRMED', $sailing['confirmation_status']);
+        $this->assertDatabaseHas('event_ferry_sailings', [
+            'id' => $sailing['id'],
+            'min_passengers' => null,
+            'confirmation_status' => 'CONFIRMED',
+        ]);
+    }
+
+    public function test_removing_provisional_minimum_confirms_sailing_and_preserves_paid_backup_choice(): void
+    {
+        $backupId = $this->sailing();
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update([
+            'min_passengers' => 2,
+            'confirmation_deadline_at' => now()->addHours(2),
+            'confirmation_status' => 'PROVISIONAL',
+        ]);
+        $order = $this->booking('COMPLETED', null, 'Paid', 'PAYMENT_RECEIVED', $backupId);
+        $attendeeId = DB::table('attendees')->where('order_id', $order['order'])->value('id');
+        DB::table('attendee_ferry_bookings')->where('id', $order['booking'])->update([
+            'status' => 'CONFIRMED',
+            'provisional_sailing_id' => $this->sailingId,
+            'backup_sailing_id' => $backupId,
+            'provisional_paid_at' => now(),
+        ]);
+
+        $sailing = DB::table('event_ferry_sailings')->where('id', $this->sailingId)->first();
+        app(FerryHandler::class)->saveSailing($this->eventId, [
+            'direction' => $sailing->direction,
+            'departs_at' => $sailing->departs_at,
+            'departure_pier_id' => $sailing->departure_pier_id,
+            'capacity' => $sailing->capacity,
+            'staff_hold' => $sailing->staff_hold,
+            'min_passengers' => 0,
+            'confirmation_deadline_at' => null,
+        ], $this->sailingId);
+
+        $booking = DB::table('attendee_ferry_bookings')->where('attendee_id', $attendeeId)->first();
+        $this->assertSame('CONFIRMED', DB::table('event_ferry_sailings')->where('id', $this->sailingId)->value('confirmation_status'));
+        $this->assertNull(DB::table('event_ferry_sailings')->where('id', $this->sailingId)->value('min_passengers'));
+        $this->assertNull(DB::table('event_ferry_sailings')->where('id', $this->sailingId)->value('confirmation_deadline_at'));
+        $this->assertSame($this->sailingId, (int) $booking->ferry_sailing_id);
+        $this->assertNull($booking->provisional_sailing_id);
+        $this->assertSame($backupId, (int) $booking->backup_sailing_id);
+        $this->assertDatabaseHas('ferry_provisional_action_tokens', [
+            'booking_id' => $booking->id,
+            'action' => 'KEEP_BACKUP',
+        ]);
+        $this->assertDatabaseMissing('ferry_provisional_action_tokens', [
+            'booking_id' => $booking->id,
+            'action' => 'REQUEST_REFUND',
+        ]);
+        $this->assertSame('PAYMENT_RECEIVED', DB::table('orders')->where('id', $order['order'])->value('payment_status'));
+        $this->assertNull(DB::table('orders')->where('id', $order['order'])->value('refund_status'));
+    }
+
+    public function test_removing_minimum_does_not_reopen_a_cancelled_sailing(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update([
+            'min_passengers' => 2,
+            'confirmation_deadline_at' => now()->addHours(2),
+            'confirmation_status' => 'CANCELLED_NOT_MET',
+        ]);
+        $sailing = DB::table('event_ferry_sailings')->where('id', $this->sailingId)->first();
+
+        app(FerryHandler::class)->saveSailing($this->eventId, [
+            'direction' => $sailing->direction,
+            'departs_at' => $sailing->departs_at,
+            'departure_pier_id' => $sailing->departure_pier_id,
+            'capacity' => $sailing->capacity,
+            'staff_hold' => $sailing->staff_hold,
+            'min_passengers' => '',
+            'confirmation_deadline_at' => null,
+        ], $this->sailingId);
+
+        $this->assertSame('CANCELLED_NOT_MET', DB::table('event_ferry_sailings')->where('id', $this->sailingId)->value('confirmation_status'));
+        $this->assertNull(DB::table('event_ferry_sailings')->where('id', $this->sailingId)->value('min_passengers'));
     }
 
     public function test_search_matches_full_and_partial_attendee_names(): void

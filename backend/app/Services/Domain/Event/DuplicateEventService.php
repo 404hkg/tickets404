@@ -58,6 +58,7 @@ use HiEvents\Services\Domain\PromoCode\CreatePromoCodeService;
 use HiEvents\Services\Domain\Question\CreateQuestionService;
 use HiEvents\Services\Infrastructure\HtmlPurifier\HtmlPurifierService;
 use Illuminate\Database\DatabaseManager;
+use Illuminate\Support\Facades\DB;
 use Throwable;
 
 class DuplicateEventService
@@ -115,6 +116,8 @@ class DuplicateEventService
         bool $duplicateEmailTemplates = true,
         ?string $description = null,
         ?string $endDate = null,
+        bool $duplicateFerrySailings = true,
+        bool $duplicateCommunityRules = true,
     ): EventDomainObject {
         if ($duplicateProducts
             && $this->eventSeatMapLookupService->existsForEvent((int) $eventId)
@@ -142,6 +145,14 @@ class DuplicateEventService
             );
 
             $this->cloneEventLocation($event, $newEvent->getId());
+
+            if ($duplicateFerrySailings) {
+                $this->cloneFerrySailings($event, $newEvent);
+            }
+
+            if ($duplicateCommunityRules) {
+                $this->cloneCommunityRules($event->getId(), $newEvent->getId());
+            }
 
             $oldToNewOccurrenceMap = [];
             if ($duplicateOccurrences && $event->getType() === EventType::RECURRING->name) {
@@ -236,24 +247,168 @@ class DuplicateEventService
         ?string $startDate = null,
         ?string $endDate = null,
     ): EventDomainObject {
+        $eventData = (new EventDomainObject)
+            ->setOrganizerId($event->getOrganizerId())
+            ->setAccountId($event->getAccountId())
+            ->setUserId($event->getUserId())
+            ->setTitle($event->getTitle())
+            ->setCategory($event->getCategory())
+            ->setDescription($event->getDescription())
+            ->setAttributes($event->getAttributes())
+            ->setTimezone($event->getTimezone())
+            ->setCurrency($event->getCurrency())
+            ->setStatus($event->getStatus())
+            ->setType($event->getType())
+            ->setRecurrenceRule($this->stripStaleExclusions($event->getRecurrenceRule()));
+
         return $this->createEventService->createEvent(
-            eventData: (new EventDomainObject)
-                ->setOrganizerId($event->getOrganizerId())
-                ->setAccountId($event->getAccountId())
-                ->setUserId($event->getUserId())
-                ->setTitle($event->getTitle())
-                ->setCategory($event->getCategory())
-                ->setDescription($event->getDescription())
-                ->setAttributes($event->getAttributes())
-                ->setTimezone($event->getTimezone())
-                ->setCurrency($event->getCurrency())
-                ->setStatus($event->getStatus())
-                ->setType($event->getType())
-                ->setRecurrenceRule($this->stripStaleExclusions($event->getRecurrenceRule())),
+            eventData: $eventData,
             startDate: $startDate,
             endDate: $endDate,
             eventSettings: $cloneEventSettings ? $event->getEventSettings() : null,
         );
+    }
+
+    private function cloneFerrySailings(EventDomainObject $event, EventDomainObject $newEvent): void
+    {
+        $now = now();
+        DB::table('events')->where('id', $newEvent->getId())->update([
+            'ferry_refund_window_hours' => $event->getFerryRefundWindowHours(),
+            'ferry_change_cutoff_hours' => $event->getFerryChangeCutoffHours(),
+        ]);
+        $pierMap = [];
+        $piers = DB::table('event_ferry_piers')
+            ->where('event_id', $event->getId())
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        foreach ($piers as $pier) {
+            $newPierId = DB::table('event_ferry_piers')->insertGetId([
+                'event_id' => $newEvent->getId(),
+                'name' => $pier->name,
+                'short_description' => $pier->short_description,
+                'colour' => $pier->colour,
+                'symbol' => $pier->symbol,
+                'sort_order' => $pier->sort_order,
+                'is_tbc' => $pier->is_tbc,
+                'deleted_at' => $pier->deleted_at,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+            $pierMap[$pier->id] = $newPierId;
+        }
+
+        $shiftSeconds = $this->eventStartOffsetSeconds($event->getId(), $newEvent->getId());
+
+        DB::table('event_ferry_sailings')
+            ->where('event_id', $event->getId())
+            ->whereNull('deleted_at')
+            ->orderBy('departs_at')
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->each(function (object $sailing) use ($event, $newEvent, $pierMap, $shiftSeconds, $now) {
+                $newPierId = $pierMap[$sailing->departure_pier_id] ?? null;
+                if ($newPierId === null) {
+                    return;
+                }
+
+                $newMinimum = $sailing->min_passengers;
+                DB::table('event_ferry_sailings')->insert([
+                    'event_id' => $newEvent->getId(),
+                    'direction' => $sailing->direction,
+                    'departs_at' => $this->shiftFerryDateTime($sailing->departs_at, $shiftSeconds, $event->getTimezone()),
+                    'arrives_at' => $this->shiftFerryDateTime($sailing->arrives_at, $shiftSeconds, $event->getTimezone()),
+                    'departure_pier_id' => $newPierId,
+                    'arrival_label' => $sailing->arrival_label,
+                    'boat_name' => $sailing->boat_name,
+                    'capacity' => $sailing->capacity,
+                    'staff_hold' => $sailing->staff_hold,
+                    'description' => $sailing->description,
+                    'price' => $sailing->price,
+                    'is_hidden' => $sailing->is_hidden,
+                    'sort_order' => $sailing->sort_order,
+                    'min_passengers' => $newMinimum,
+                    'confirmation_deadline_at' => $this->shiftFerryDateTime($sailing->confirmation_deadline_at, $shiftSeconds, $event->getTimezone()),
+                    'confirmation_status' => (int) $newMinimum > 0 ? 'PROVISIONAL' : 'CONFIRMED',
+                    'include_processing_fee_on_refund' => $sailing->include_processing_fee_on_refund,
+                    'refund_window_hours' => $sailing->refund_window_hours,
+                    'change_cutoff_hours' => $sailing->change_cutoff_hours,
+                    'manifest_locked' => false,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ]);
+            });
+    }
+
+    private function shiftFerryDateTime(?string $dateTime, int $shiftSeconds, ?string $timezone): ?string
+    {
+        if ($dateTime === null || $shiftSeconds === 0) {
+            return $dateTime;
+        }
+
+        return Carbon::parse($dateTime, $timezone ?? 'UTC')
+            ->addSeconds($shiftSeconds)
+            ->format('Y-m-d H:i:s');
+    }
+
+    private function eventStartOffsetSeconds(int $sourceEventId, int $newEventId): int
+    {
+        $sourceStart = DB::table('event_occurrences')
+            ->where('event_id', $sourceEventId)
+            ->whereNull('deleted_at')
+            ->orderBy('start_date')
+            ->value('start_date');
+        $newStart = DB::table('event_occurrences')
+            ->where('event_id', $newEventId)
+            ->whereNull('deleted_at')
+            ->orderBy('start_date')
+            ->value('start_date');
+
+        if ($sourceStart === null || $newStart === null) {
+            return 0;
+        }
+
+        return (int) Carbon::parse($sourceStart, 'UTC')
+            ->diffInSeconds(Carbon::parse($newStart, 'UTC'), false);
+    }
+
+    private function cloneCommunityRules(int $eventId, int $newEventId): void
+    {
+        $now = now();
+        $settings = DB::table('event_community_rule_settings')->where('event_id', $eventId)->first();
+        if ($settings !== null) {
+            DB::table('event_community_rule_settings')->insert([
+                'event_id' => $newEventId,
+                'is_enabled' => $settings->is_enabled,
+                'confirmation_phrase' => $settings->confirmation_phrase,
+                'rules_version' => $settings->rules_version,
+                'phrase_mode' => $settings->phrase_mode,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+        }
+
+        DB::table('event_community_rules')
+            ->where('event_id', $eventId)
+            ->whereNull('deleted_at')
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->each(fn (object $rule) => DB::table('event_community_rules')->insert([
+                'event_id' => $newEventId,
+                'title' => $rule->title,
+                'body' => $rule->body,
+                'short_reminder' => $rule->short_reminder,
+                'is_group_only' => $rule->is_group_only,
+                'is_active' => $rule->is_active,
+                'sort_order' => $rule->sort_order,
+                'version' => $rule->version,
+                'confirmation_phrase' => $rule->confirmation_phrase,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]));
     }
 
     private function cloneEventLocation(EventDomainObject $event, int $newEventId): void

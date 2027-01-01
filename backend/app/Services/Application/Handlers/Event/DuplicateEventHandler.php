@@ -36,6 +36,8 @@ class DuplicateEventHandler
             duplicateLineup: $data->duplicateLineup,
             duplicateOccurrences: $data->duplicateOccurrences,
             duplicateEmailTemplates: $data->duplicateEmailTemplates,
+            duplicateFerrySailings: $data->duplicateFerrySailings,
+            duplicateCommunityRules: $data->duplicateCommunityRules,
             description: $data->description,
             endDate: $data->endDate,
         );

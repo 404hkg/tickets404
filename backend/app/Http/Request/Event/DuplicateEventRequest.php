@@ -27,6 +27,8 @@ class DuplicateEventRequest extends BaseRequest
             'duplicate_ticket_logo' => ['boolean', 'required'],
             'duplicate_occurrences' => ['boolean', 'nullable'],
             'duplicate_email_templates' => ['boolean', 'nullable'],
+            'duplicate_ferry_sailings' => ['boolean', 'nullable'],
+            'duplicate_community_rules' => ['boolean', 'nullable'],
         ];
 
         return array_merge($eventValidations, $duplicateValidations);

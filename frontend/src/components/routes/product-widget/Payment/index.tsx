@@ -190,7 +190,7 @@ const Payment = () => {
                                 </button>
                             </div>
                         </div>
-                        <Text size="sm" c="dimmed">{t`The order starts with the lower available total. Your total may change if you switch between Credit card and PayMe / FPS / Bank transfer.`}</Text>
+                        <Text size="sm" c="dimmed">{t`Your total may change if you switch between payment methods due to third-party payment processing fees.`}</Text>
                     </>
                 )}
 

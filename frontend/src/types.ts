@@ -832,6 +832,8 @@ export interface EventDuplicatePayload extends EventBase {
     duplicate_lineup: boolean;
     duplicate_occurrences?: boolean;
     duplicate_email_templates?: boolean;
+    duplicate_ferry_sailings?: boolean;
+    duplicate_community_rules?: boolean;
 }
 
 export enum EventStatus {
@@ -1365,11 +1367,13 @@ export interface AttendeeFerryBooking {
     direction: 'OUTBOUND' | 'RETURN';
     sailing_id?: number;
     price?: number;
+    show_price?: boolean;
     departure_pier: {
         name: string;
         symbol: 'circle' | 'triangle' | 'square' | 'diamond' | 'star';
         colour: string;
         is_tbc: boolean;
+        short_description?: string | null;
     };
     departs_at: string;
     arrives_at: string | null;
