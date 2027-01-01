@@ -1530,6 +1530,7 @@ export interface Order {
     offline_payment_note?: string | null;
     payment_due_at?: string | null;
     payment_proof_submitted_at?: string | null;
+    payment_proof_token?: string;
     payment_proof_method?: string | null;
     payment_proof_reference?: string | null;
     payment_proof_note?: string | null;

@@ -15,7 +15,7 @@ export const SubmitPaymentProof = ({order, helpNote}: Props) => {
     const {eventId, orderShortId} = useParams();
     const location = useLocation();
     const queryClient = useQueryClient();
-    const proofToken = new URLSearchParams(location.search).get("proof_token");
+    const proofToken = new URLSearchParams(location.search).get("proof_token") ?? order.payment_proof_token;
     const form = useForm({
         initialValues: {
             method: "FPS" as "FPS" | "PayMe" | "Other",

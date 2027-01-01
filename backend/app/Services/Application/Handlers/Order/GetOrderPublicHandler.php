@@ -30,6 +30,7 @@ use HiEvents\Services\Application\Handlers\Order\DTO\GetOrderPublicDTO;
 use HiEvents\Services\Domain\Order\FpsHkqrPayloadGenerator;
 use HiEvents\Services\Domain\Order\OfflinePaymentDeadlineService;
 use HiEvents\Services\Domain\Order\OfflinePaymentInstructionsRenderService;
+use HiEvents\Services\Domain\Order\OrderPaymentProofTokenService;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderPaymentLinkTokenService;
 use HiEvents\Services\Domain\Subscription\AccountSubscriptionAccessService;
@@ -45,6 +46,7 @@ class GetOrderPublicHandler
         private readonly AccountSubscriptionAccessService $accountSubscriptionAccessService,
         private readonly FpsHkqrPayloadGenerator $fpsHkqrPayloadGenerator,
         private readonly OfflinePaymentDeadlineService $offlinePaymentDeadlineService,
+        private readonly OrderPaymentProofTokenService $paymentProofTokenService,
     ) {}
 
     public function handle(GetOrderPublicDTO $getOrderData): OrderDomainObject
@@ -59,6 +61,13 @@ class GetOrderPublicHandler
             $this->authorizeReservedOrder($order);
         } elseif ($order->hasPaymentLink()) {
             $this->markPaymentLinkAccess($order, $this->checkoutAccessService->resolve($order));
+        }
+
+        if (
+            $order->isOrderAwaitingOfflinePayment()
+            && $this->checkoutAccessService->resolve($order) === OrderCheckoutAccess::OWNER
+        ) {
+            $order->setPaymentProofUploadToken($this->paymentProofTokenService->tokenFor($order));
         }
 
         $this->offlinePaymentInstructionsRenderService->renderForOrder($order);

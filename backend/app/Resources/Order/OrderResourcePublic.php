@@ -56,6 +56,9 @@ class OrderResourcePublic extends BaseResource
             'payment_due_at' => $this->getPaymentDueAt(),
             'payment_proof_submitted_at' => $this->getPaymentProofSubmittedAt(),
             'fps_qr_payload' => $this->getFpsQrPayload(),
+            $this->mergeWhen($this->getPaymentProofUploadToken() !== null, fn () => [
+                'payment_proof_token' => $this->getPaymentProofUploadToken(),
+            ]),
             $this->mergeWhen($this->getPaymentLinkUrl() !== null && ($this->isOrderReserved() || $this->isOrderAwaitingOfflinePayment()), fn () => [
                 'payment_link_url' => $this->getPaymentLinkUrl(),
             ]),
