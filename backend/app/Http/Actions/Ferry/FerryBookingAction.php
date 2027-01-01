@@ -42,14 +42,23 @@ class FerryBookingAction extends BaseAction
         $sailing = $this->handler->sailing($eventId, $sailingId);
         $filename = 'ferry-'.strtolower($sailing['direction']).'-'.Carbon::parse($sailing['departs_at'])->format('Y-m-d-Hi').'.csv';
 
-        return new StreamedResponse(function () use ($bookings, $sailing) {
+        $backups = $bookings->pluck('backup_sailing_id')->filter()->unique()
+            ->mapWithKeys(fn (int $id) => [$id => $this->handler->sailing($eventId, $id)]);
+
+        return new StreamedResponse(function () use ($bookings, $sailing, $backups) {
             $handle = fopen('php://output', 'w');
-            fputcsv($handle, ['Attendee Name', 'Email', 'Order Short ID', 'Order Status', 'Booking Status', 'Ticket Name', 'Direction', 'Pier', 'Departure Time', 'Boat Name', 'Booked At']);
+            fputcsv($handle, ['Attendee Name', 'Email', 'Order Short ID', 'Order Status', 'Booking Status', 'Ticket Name', 'Direction', 'Pier', 'Departure Time', 'Boat Name', 'Booked At', 'Provisional Status', 'Fallback']);
             foreach ($bookings as $booking) {
                 $booking = [
                     $booking['attendee_name'], $booking['email'], $booking['order_short_id'], $booking['order_status'],
                     $booking['booking_status'], $booking['ticket_name'], $booking['direction'], $sailing['departure_pier']['name'],
                     $sailing['departs_at'], $sailing['boat_name'], $booking['created_at'],
+                    match ($booking['provisional_status']) {
+                        'OPTED_IN' => __('Opted in (provisional)'),
+                        'PENDING_CONFIRMATION' => __('Pending confirmation'),
+                        default => null,
+                    },
+                    $this->fallbackLabel($booking, $backups->get($booking['backup_sailing_id'])),
                 ];
                 $row = array_map(function ($value) {
                     if (is_string($value) && preg_match('/^[\x00-\x20\x7f]*[=+\-@]/', $value)) {
@@ -66,6 +75,23 @@ class FerryBookingAction extends BaseAction
             'Content-Disposition' => 'attachment; filename="'.$filename.'"',
             'Cache-Control' => 'no-store',
         ]);
+    }
+
+    private function fallbackLabel(array $booking, ?array $backup): ?string
+    {
+        if ($backup !== null) {
+            return __('Backup sailing: :sailing', [
+                'sailing' => implode(' · ', array_filter([
+                    $backup['departs_at'],
+                    $backup['departure_pier']['name'],
+                    $backup['boat_name'],
+                ])),
+            ]);
+        }
+
+        return $booking['provisional_status'] !== null && $booking['refund_if_not_running']
+            ? __('Refund if cancelled')
+            : null;
     }
 
     public function waitlist(int $eventId, int $sailingId): JsonResponse

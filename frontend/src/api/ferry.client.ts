@@ -61,6 +61,8 @@ export interface FerryBooking {
     booking_status: string;
     refund_if_not_running: boolean;
     ticket_name: string | null;
+    provisional_status: "OPTED_IN" | "PENDING_CONFIRMATION" | null;
+    backup_sailing_id: number | null;
 }
 
 export interface FerryWaitlistEntry {
