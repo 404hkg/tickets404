@@ -17,6 +17,8 @@ class FerryGuestReminderService
 {
     private const REMINDER_HOURS = 48;
 
+    private const MIN_HOURS_BEFORE_CUTOFF = 24;
+
     public function __construct(
         private readonly FerryBookingRepository $bookingRepository,
         private readonly EventRepositoryInterface $eventRepository,
@@ -27,7 +29,7 @@ class FerryGuestReminderService
     {
         DB::table('event_ferry_sailings')
             ->whereNull('deleted_at')
-            ->whereBetween('departs_at', [now()->subDay(), now()->addHours(self::REMINDER_HOURS + 24)])
+            ->where('departs_at', '>=', now()->subDay())
             ->distinct()
             ->pluck('event_id')
             ->each(fn ($eventId) => $this->remindBuyers((int) $eventId));
@@ -66,7 +68,11 @@ class FerryGuestReminderService
                 ));
 
                 return $attendees->count() > 1 && $editable->flatten(1)->contains(
-                    fn (object $sailing) => FerryDeparture::departsWithin($sailing, $sailing->timezone ?: 'UTC', self::REMINDER_HOURS)
+                    fn (object $sailing) => FerryDeparture::departsWithin(
+                        $sailing,
+                        $sailing->timezone ?: 'UTC',
+                        max(self::REMINDER_HOURS, FerryDeparture::changeCutoffHours($sailing, $sailing) + self::MIN_HOURS_BEFORE_CUTOFF),
+                    )
                 );
             });
 
