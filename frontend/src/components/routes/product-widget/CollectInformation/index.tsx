@@ -455,9 +455,12 @@ export const CollectInformation = () => {
                 const {questions: productQuestions, ...productValues} = product;
                 const editProductQuestions = answeredQuestions(productQuestions);
                 const useGroupDefaults = ticketIndices.length > 1 && ticketIndices.includes(index);
+                const guestNumber = ticketIndices.indexOf(index) + 1;
+                const usePlaceholderName = hasFerries && guestNumber > 1
+                    && !(individualDetails && (product.first_name.trim() || product.last_name.trim()));
                 const contact = useGroupDefaults ? {
-                    first_name: (individualDetails && product.first_name.trim()) || values.order.first_name,
-                    last_name: (individualDetails && product.last_name.trim()) || values.order.last_name,
+                    first_name: usePlaceholderName ? t`Guest` : (individualDetails && product.first_name.trim()) || values.order.first_name,
+                    last_name: usePlaceholderName ? String(guestNumber) : (individualDetails && product.last_name.trim()) || values.order.last_name,
                     email: (individualDetails && individualEmails && product.email.trim()) || values.order.email,
                     email_confirmation: (individualDetails && individualEmails && product.email.trim()) ? product.email_confirmation : values.order.email,
                 } : {};
@@ -485,7 +488,7 @@ export const CollectInformation = () => {
                     ...(Object.keys(requestedWaitlist).length > 0 ? {ferry_waitlist: requestedWaitlist} : {}),
                 };
             }),
-            ...(ticketIndices.length > 1 && individualDetails ? {individual_attendee_details: true} : {}),
+            ...(ticketIndices.length > 1 && (individualDetails || hasFerries) ? {individual_attendee_details: true} : {}),
             ...(requirements.community_rules.settings.is_enabled ? {
                 community_rules: {
                     agreed_rule_ids: [...new Set(agreedRuleIds)],
