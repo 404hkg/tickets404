@@ -165,6 +165,34 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertLessThan(strpos($html, 'Date &amp; Time:'), strpos($html, 'View Ticket'));
     }
 
+    public function test_pending_offline_payment_mail_uses_pending_confirmation_subject_and_heading(): void
+    {
+        $this->order->setStatus(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        $attendees = collect([
+            $this->attendee(101, 'a_first', $this->firstDate),
+            $this->attendee(102, 'a_second', $this->secondDate),
+        ]);
+        $this->order->setAttendees($attendees);
+
+        $mail = $this->mail($attendees);
+        $html = $mail->render();
+
+        $this->assertSame('Your order for Jazz Nights is pending confirmation', $mail->envelope()->subject);
+        $this->assertStringContainsString('Your order for Jazz Nights is pending confirmation', $html);
+        $this->assertStringNotContainsString('🎉', $html);
+        $this->assertStringNotContainsString('You\'re going to', html_entity_decode($html, ENT_QUOTES));
+    }
+
+    public function test_confirmed_mail_keeps_celebratory_heading(): void
+    {
+        $attendees = collect([$this->attendee(101, 'a_first', $this->firstDate)]);
+        $this->order->setAttendees($attendees);
+
+        $html = html_entity_decode($this->mail($attendees)->render(), ENT_QUOTES);
+
+        $this->assertStringContainsString('You\'re going to Jazz Nights! 🎉', $html);
+    }
+
     public function test_ticket_mail_renders_ferry_booking_and_community_reminders(): void
     {
         $mail = new AttendeeTicketMail(

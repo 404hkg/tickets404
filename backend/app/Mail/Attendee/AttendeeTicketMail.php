@@ -71,14 +71,26 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
     public function envelope(): Envelope
     {
         $replacements = ['event' => Str::limit($this->event->getTitle(), 50)];
-        $subject = $this->renderedTemplate?->subject ?? ($this->tickets()->count() > 1
-            ? __('🎟️ Your Tickets for :event', $replacements)
-            : __('🎟️ Your Ticket for :event', $replacements));
+        $subject = $this->renderedTemplate?->subject ?? $this->defaultSubject($replacements);
 
         return new Envelope(
             replyTo: $this->eventSettings->getSupportEmail(),
             subject: $subject,
         );
+    }
+
+    /**
+     * @param  array<string, string>  $replacements
+     */
+    private function defaultSubject(array $replacements): string
+    {
+        if ($this->order->isOrderAwaitingOfflinePayment()) {
+            return __('Your order for :event is pending confirmation', $replacements);
+        }
+
+        return $this->tickets()->count() > 1
+            ? __('🎟️ Your Tickets for :event', $replacements)
+            : __('🎟️ Your Ticket for :event', $replacements);
     }
 
     public function content(): Content
