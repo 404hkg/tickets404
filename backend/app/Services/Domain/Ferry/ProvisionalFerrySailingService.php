@@ -237,6 +237,7 @@ class ProvisionalFerrySailingService
             'token' => $plainToken,
             'action' => $token->action,
             'targets' => $targets,
+            'timezone' => DB::table('events')->where('id', $booking->event_id)->value('timezone') ?: 'UTC',
             'refund_deadline_at' => $token->refund_deadline_at,
         ];
     }

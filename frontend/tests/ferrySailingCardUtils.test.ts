@@ -4,6 +4,9 @@ import type {CheckoutRequirements, CheckoutSailing} from "../src/api/order.clien
 import {getFerrySailingCardPresentation} from "../src/components/routes/product-widget/CollectInformation/ferrySailingCardUtils.ts";
 import {
     ferrySelectionsValid,
+    getAssignedCount,
+    getSailingIndices,
+    setSailingCount,
 } from "../src/components/routes/product-widget/CollectInformation/ferrySailingSelections.ts";
 import type {FerryBackupSelections, FerrySelections} from "../src/components/routes/product-widget/CollectInformation/ferrySailingSelections.ts";
 
@@ -72,4 +75,42 @@ test("a refund selection satisfies a pending sailing without requiring a confirm
 
     assert.equal(ferrySelectionsValid(requirements, [0], selections, noBackup), false);
     assert.equal(ferrySelectionsValid(requirements, [0], selections, refundBackup), true);
+});
+
+const countRequirements = (): CheckoutRequirements => ({
+    sailings: {
+        OUTBOUND: [createSailing(), createSailing({id: 2, is_provisional: true, confirmation_status: "PROVISIONAL"})],
+        RETURN: [],
+    },
+} as unknown as CheckoutRequirements);
+
+test("split sailing counts are only valid once every ticket is assigned", () => {
+    const requirements = countRequirements();
+    const indices = [0, 1, 2, 3];
+    const first = setSailingCount(requirements, indices, {}, {}, "OUTBOUND", 1, 2);
+
+    assert.equal(getAssignedCount(requirements, indices, first.selections, "OUTBOUND"), 2);
+    assert.equal(ferrySelectionsValid(requirements, indices, first.selections, first.backups), false);
+
+    const second = setSailingCount(requirements, indices, first.selections, first.backups, "OUTBOUND", 2, 5);
+
+    assert.equal(getAssignedCount(requirements, indices, second.selections, "OUTBOUND"), 4);
+    assert.deepEqual(getSailingIndices(indices, second.selections, "OUTBOUND", 2), [2, 3]);
+    assert.equal(ferrySelectionsValid(requirements, indices, second.selections, second.backups), false);
+    assert.equal(ferrySelectionsValid(requirements, indices, second.selections, {
+        2: {OUTBOUND: "REFUND"}, 3: {OUTBOUND: "REFUND"},
+    }), true);
+});
+
+test("changing a sailing count keeps its shared backup choice in step", () => {
+    const requirements = countRequirements();
+    const indices = [0, 1, 2];
+    const grown = setSailingCount(requirements, indices, {0: {OUTBOUND: 2}}, {0: {OUTBOUND: "REFUND"}}, "OUTBOUND", 2, 3);
+
+    assert.deepEqual(grown.backups, {0: {OUTBOUND: "REFUND"}, 1: {OUTBOUND: "REFUND"}, 2: {OUTBOUND: "REFUND"}});
+
+    const shrunk = setSailingCount(requirements, indices, grown.selections, grown.backups, "OUTBOUND", 2, 1);
+
+    assert.deepEqual(shrunk.selections, {0: {OUTBOUND: 2}, 1: {}, 2: {}});
+    assert.deepEqual(shrunk.backups, {0: {OUTBOUND: "REFUND"}, 1: {}, 2: {}});
 });

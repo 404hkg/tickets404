@@ -32,3 +32,50 @@ export const ferrySelectionsValid = (
                     && backupCount <= backup.remaining_seats));
     });
 });
+
+export const getSailingIndices = (
+    indices: number[],
+    selections: FerrySelections,
+    direction: FerryDirection,
+    sailingId: number,
+) => indices.filter(index => selections[index]?.[direction] === sailingId);
+
+export const getAssignedCount = (
+    requirements: CheckoutRequirements,
+    indices: number[],
+    selections: FerrySelections,
+    direction: FerryDirection,
+) => indices.filter(index => requirements.sailings[direction]
+    .some(sailing => sailing.id === selections[index]?.[direction])).length;
+
+export const setSailingCount = (
+    requirements: CheckoutRequirements,
+    indices: number[],
+    selections: FerrySelections,
+    backups: FerryBackupSelections,
+    direction: FerryDirection,
+    sailingId: number,
+    count: number,
+) => {
+    const sailings = requirements.sailings[direction];
+    const assigned = getSailingIndices(indices, selections, direction, sailingId);
+    const unassigned = indices.filter(index => !sailings.some(sailing => sailing.id === selections[index]?.[direction]));
+    const removed = assigned.slice(Math.max(count, 0));
+    const added = unassigned.slice(0, Math.max(count - assigned.length, 0));
+    const nextSelections = {...selections};
+    const nextBackups = {...backups};
+    const sharedBackup = assigned.length ? backups[assigned[0]]?.[direction] : undefined;
+
+    [...removed, ...added].forEach(index => {
+        nextSelections[index] = {...nextSelections[index]};
+        nextBackups[index] = {...nextBackups[index]};
+        delete nextSelections[index][direction];
+        delete nextBackups[index][direction];
+    });
+    added.forEach(index => {
+        nextSelections[index][direction] = sailingId;
+        if (sharedBackup !== undefined) nextBackups[index][direction] = sharedBackup;
+    });
+
+    return {selections: nextSelections, backups: nextBackups};
+};

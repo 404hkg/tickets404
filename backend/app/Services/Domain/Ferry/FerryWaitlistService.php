@@ -337,8 +337,7 @@ class FerryWaitlistService
             'held_seats' => (int) $offer->held_seats,
             'preference' => $entry->preference,
             'action' => request()->query('action', 'claim'),
-            'departure_date' => Carbon::parse($sailing->departs_at, 'UTC')
-                ->setTimezone($event->timezone ?: 'UTC')
+            'departure_date' => Carbon::parse($sailing->departs_at, $event->timezone ?: 'UTC')
                 ->isoFormat('dddd, MMMM D [at] h:mm A z'),
             'expires_at' => Carbon::parse($offer->expires_at)->setTimezone($event->timezone ?: 'UTC')->isoFormat('MMMM D, YYYY [at] h:mm A z'),
             'claim_url' => Url::getApiUrl("public/events/{$entry->event_id}/ferry/waitlist/{$token}/confirm"),

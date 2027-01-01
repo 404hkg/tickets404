@@ -65,6 +65,21 @@ class FerryBookingRepository
             });
     }
 
+    public function attendeeSailings(int $eventId, int $attendeeId): Collection
+    {
+        return $this->activeBookings($eventId)
+            ->join('event_ferry_sailings', 'event_ferry_sailings.id', '=', 'attendee_ferry_bookings.ferry_sailing_id')
+            ->join('events', 'events.id', '=', 'attendee_ferry_bookings.event_id')
+            ->where('attendee_ferry_bookings.attendee_id', $attendeeId)
+            ->get([
+                'event_ferry_sailings.departs_at',
+                'event_ferry_sailings.change_cutoff_hours',
+                'event_ferry_sailings.manifest_locked',
+                'events.timezone',
+                'events.ferry_change_cutoff_hours',
+            ]);
+    }
+
     public function counts(int $eventId): Collection
     {
         return $this->activeBookings($eventId)

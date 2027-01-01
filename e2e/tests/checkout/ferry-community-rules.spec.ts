@@ -154,11 +154,12 @@ for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
       await page.getByLabel(/^Meal preference/).nth(0).fill('Vegetarian');
       await page.getByLabel(/^Meal preference/).nth(1).fill('Vegan');
       await page.getByLabel('Same boats for everyone in my group').uncheck();
-      for (const label of mode === 'buyer' ? ['Guest 1', 'Guest 2'] : ['Alex Chan', 'Sam Lee']) {
-        await expect(page.getByText(label, {exact: true})).toBeVisible();
-      }
-      await page.getByRole('radio', {name: /North Pier/}).nth(0).check();
-      await page.getByRole('radio', {name: /North Pier/}).nth(1).check();
+      await expect(page.getByText('Total assigned: 0 / 2', {exact: true})).toBeVisible();
+      const addSeat = page.getByRole('button', {name: /^Add a seat on North Pier/});
+      await addSeat.click();
+      await addSeat.click();
+      await expect(page.getByText('Total assigned: 2 / 2', {exact: true})).toBeVisible();
+      await expect(page.getByText(mode === 'buyer' ? 'Guest 1, Guest 2' : 'Alex Chan, Sam Lee', {exact: true})).toBeVisible();
       if (mode === 'emails') {
         await page.getByLabel(/^Confirm Email Address/).nth(1).fill(guestEmails[1]);
         await page.getByRole('button', {name: 'Complete Order'}).click();
@@ -173,7 +174,7 @@ for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
       expect(payload.products.map((product: {first_name: string; last_name: string; email: string; email_confirmation: string}) =>
         [product.first_name, product.last_name, product.email, product.email_confirmation]))
         .toEqual(mode === 'buyer'
-          ? [['Ferry', 'Buyer', buyerEmail, buyerEmail], ['Ferry', 'Buyer', buyerEmail, buyerEmail]]
+          ? [['Ferry', 'Buyer', buyerEmail, buyerEmail], ['Guest', '2', buyerEmail, buyerEmail]]
           : [['Alex', 'Chan', mode === 'emails' ? guestEmails[0] : buyerEmail, mode === 'emails' ? guestEmails[0] : buyerEmail],
             ['Sam', 'Lee', mode === 'emails' ? guestEmails[1] : buyerEmail, mode === 'emails' ? guestEmails[1] : buyerEmail]]);
       const response = await request.get(`events/${event.eventId}/ferry/sailings/${sailing.id}/bookings`);
@@ -181,7 +182,7 @@ for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
       const bookings = (await response.json()).data;
       expect(bookings.map((booking: {attendee_name: string; email: string}) => [booking.attendee_name, booking.email]))
         .toEqual(mode === 'buyer'
-          ? [['Ferry Buyer', buyerEmail], ['Ferry Buyer', buyerEmail]]
+          ? [['Ferry Buyer', buyerEmail], ['Guest 2', buyerEmail]]
           : [['Alex Chan', mode === 'emails' ? guestEmails[0] : buyerEmail], ['Sam Lee', mode === 'emails' ? guestEmails[1] : buyerEmail]]);
       const csv = await request.get(`events/${event.eventId}/ferry/sailings/${sailing.id}/bookings/export`);
       expect(csv.ok()).toBeTruthy();

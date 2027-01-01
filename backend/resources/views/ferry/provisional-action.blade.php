@@ -13,14 +13,14 @@
             <label for="target_sailing_id">{{ __('Available sailings') }}</label>
             <select id="target_sailing_id" name="target_sailing_id" required>
                 @foreach ($targets as $target)
-                    <option value="{{ $target->id }}">{{ $target->departs_at }}</option>
+                    <option value="{{ $target->id }}">{{ \Illuminate\Support\Carbon::parse($target->departs_at, $timezone)->isoFormat('dddd, MMMM D, YYYY [at] h:mm A z') }}</option>
                 @endforeach
             </select>
             <button type="submit">{{ __('Change sailing') }}</button>
         </form>
     @else
         <h1>{{ __('Request a refund') }}</h1>
-        <p>{{ __('Refund requests close at :deadline.', ['deadline' => $refund_deadline_at]) }}</p>
+        <p>{{ __('Refund requests close at :deadline.', ['deadline' => \Illuminate\Support\Carbon::parse($refund_deadline_at, 'UTC')->setTimezone($timezone)->isoFormat('dddd, MMMM D, YYYY [at] h:mm A z')]) }}</p>
         <form method="post">
             @csrf
             <input type="hidden" name="token" value="{{ $token }}">

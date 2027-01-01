@@ -814,6 +814,12 @@ export const OrderSummaryAndProducts = () => {
                             </Button>
                         </Group>
 
+                        {allowSelfEdit && order.attendees.length > 1 && order.attendees.some(attendee => attendee.ferry_bookings?.length) && (
+                            <Text size="sm" c="dimmed" mb="sm">
+                                {t`Add each guest's name and email before the ferry change cutoff, so they receive their own ticket and sailing updates.`}
+                            </Text>
+                        )}
+
                         <Card>
                             <div className={classes.guestList}>
                                 {order.attendees.map((attendee) => (

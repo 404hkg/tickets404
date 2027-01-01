@@ -28,6 +28,10 @@ class FerryCheckoutService
         $this->releaseInactiveBookings($eventId);
 
         $sailings = $this->visibleSailings($eventId);
+        $timezone = DB::table('events')->where('id', $eventId)->value('timezone') ?: 'UTC';
+        $toEventIso = static fn (?string $date) => $date === null
+            ? null
+            : Carbon::parse($date, $timezone)->toIso8601String();
         $grouped = ['OUTBOUND' => [], 'RETURN' => []];
         foreach ($sailings as $sailing) {
             $remainingSeats = $this->waitlist->availableSeats($eventId, (int) $sailing->id);
@@ -50,8 +54,8 @@ class FerryCheckoutService
             $grouped[$sailing->direction][] = [
                 'id' => (int) $sailing->id,
                 'direction' => $sailing->direction,
-                'departs_at' => $sailing->departs_at,
-                'arrives_at' => $sailing->arrives_at,
+                'departs_at' => $toEventIso($sailing->departs_at),
+                'arrives_at' => $toEventIso($sailing->arrives_at),
                 'arrival_label' => $sailing->arrival_label,
                 'boat_name' => $sailing->boat_name,
                 'capacity' => (int) $sailing->capacity,
@@ -59,7 +63,7 @@ class FerryCheckoutService
                 'remaining_seats' => $remainingSeats,
                 'confirmation_status' => $sailing->confirmation_status,
                 'min_passengers' => $sailing->min_passengers === null ? null : (int) $sailing->min_passengers,
-                'confirmation_deadline_at' => $sailing->confirmation_deadline_at,
+                'confirmation_deadline_at' => $toEventIso($sailing->confirmation_deadline_at),
                 'paid_opt_in_count' => $this->paidOptInCount((int) $sailing->id),
                 'is_provisional' => $sailing->confirmation_status === 'PROVISIONAL',
                 'price' => (float) $sailing->price,
