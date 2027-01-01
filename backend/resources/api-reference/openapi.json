@@ -11843,6 +11843,9 @@
                           "booking_status": {
                             "type": "string"
                           },
+                          "refund_if_not_running": {
+                            "type": "boolean"
+                          },
                           "ticket_name": {
                             "type": "string"
                           }
@@ -11858,6 +11861,7 @@
                           "order_short_id",
                           "order_status",
                           "booking_status",
+                          "refund_if_not_running",
                           "ticket_name"
                         ]
                       }
@@ -12249,6 +12253,9 @@
                             "booking_status": {
                               "type": "string"
                             },
+                            "refund_if_not_running": {
+                              "type": "boolean"
+                            },
                             "ticket_name": {
                               "type": "string"
                             }
@@ -12264,6 +12271,7 @@
                             "order_short_id",
                             "order_status",
                             "booking_status",
+                            "refund_if_not_running",
                             "ticket_name"
                           ]
                         },
@@ -33188,6 +33196,26 @@
                         "null"
                       ],
                       "minimum": 1
+                    }
+                  }
+                },
+                "ferry_refund_if_not_running": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "OUTBOUND": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "RETURN": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
                     }
                   }
                 },

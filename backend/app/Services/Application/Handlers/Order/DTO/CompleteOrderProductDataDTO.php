@@ -20,6 +20,7 @@ class CompleteOrderProductDataDTO extends BaseDTO
         public readonly ?array $ferry_sailings = null,
         public readonly ?array $ferry_backup_sailings = null,
         public readonly ?array $ferry_waitlist = null,
+        public readonly ?array $ferry_refund_if_not_running = null,
     ) {}
 
     public function isTicketProduct(): bool

@@ -292,6 +292,7 @@ export interface CreateTaxOrFeePayload {
   is_active: boolean;
   is_default: boolean;
   description?: string;
+  payment_method_scope?: 'ALL' | 'STRIPE_ONLY' | 'OFFLINE_ONLY';
 }
 
 export interface BoxOffice {

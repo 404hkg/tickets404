@@ -59,6 +59,7 @@ export interface FerryBooking {
     order_short_id: string | null;
     order_status: string | null;
     booking_status: string;
+    refund_if_not_running: boolean;
     ticket_name: string | null;
 }
 

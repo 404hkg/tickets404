@@ -64,10 +64,6 @@ msgstr "{0} {1} on jo kirjautunut sisään · {seatLabel}"
 msgid "{0} / {1} paid"
 msgstr "{0} / {1} maksanut"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:185
-msgid "{0} / {1} passengers needed"
-msgstr "{0} / {1} matkustajaa tarvitaan"
-
 #: src/hooks/useCheckInController.tsx:195
 msgid "{0} <0>checked in</0>"
 msgstr "{0} <0>kirjautunut sisään</0>"
@@ -162,7 +158,7 @@ msgstr "{0}-logo"
 msgid "{0} must now sign in with {providerName}"
 msgstr "{0} on nyt kirjauduttava sisään palvelun {providerName} kautta"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1016
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1025
 msgid "{0} of {1}"
 msgstr "{0}/{1}"
 
@@ -251,10 +247,6 @@ msgstr "{0} paikkaa siirretty toiseen hintaryhmään"
 msgid "{0} seats released for sale"
 msgstr "{0} paikkaa vapautettu myyntiin"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:189
-msgid "{0} seats remaining"
-msgstr "{0} paikkaa jäljellä"
-
 #: src/ee/seating/components/routes/event/Seating/SyncFromSourceModal.tsx:33
 msgid "{0} seats removed"
 msgstr "{0} paikkaa poistettu"
@@ -283,7 +275,7 @@ msgstr "{0} myyty"
 msgid "{0} standing"
 msgstr "{0} seisomapaikkaa"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:871
+#: src/components/routes/product-widget/CollectInformation/index.tsx:880
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:93
 msgid "{0} tickets"
 msgstr "{0} lippua"
@@ -612,6 +604,10 @@ msgstr "{radius}px"
 msgid "{remaining} left"
 msgstr "{remaining} jäljellä"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:232
+msgid "{remainingSeats} seats remaining"
+msgstr "{remainingSeats} paikkaa jäljellä"
+
 #: src/components/routes/my-tickets/index.tsx:94
 msgid "{remainingSeats} vacant seats"
 msgstr "{remainingSeats} vapaata paikkaa"
@@ -862,7 +858,7 @@ msgstr "1 paikka valittavana"
 msgid "1 slot"
 msgstr "1 aikaväli"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:870
+#: src/components/routes/product-widget/CollectInformation/index.tsx:879
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:92
 msgid "1 ticket"
 msgstr "1 lippu"
@@ -999,6 +995,10 @@ msgstr "Kapea kortti, jossa tiedot on keskitetty. Sopii pienempiin ja yksityisii
 #: src/components/routes/welcome/index.tsx:119
 msgid "A new verification code has been sent to your email"
 msgstr "Uusi vahvistuskoodi on lähetetty sähköpostiisi"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:145
+msgid "A pending sailing only runs if it reaches its required passenger minimum by the Confirm by date."
+msgstr "Odotustilassa oleva vuoro liikennöidään vain, jos vaadittu matkustajamäärä saavutetaan vahvistuksen määräpäivään mennessä."
 
 #: src/components/routes/event/Lineup/ProfileImagesField.tsx:73
 msgid "A profile can have up to {MAX_IMAGES} photos."
@@ -1523,7 +1523,7 @@ msgstr "Lisää sijainti"
 msgid "Add multiple times if you run several sessions per day."
 msgstr "Lisää useita aikoja, jos järjestät useita istuntoja päivässä."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:744
+#: src/components/routes/product-widget/CollectInformation/index.tsx:753
 msgid "Add names for each guest"
 msgstr "Lisää jokaisen vieraan nimi"
 
@@ -1753,8 +1753,8 @@ msgstr "Osoiterivi 1"
 
 #: src/components/common/LocationPicker/index.tsx:237
 #: src/components/modals/LocationEditModal/index.tsx:144
-#: src/components/routes/product-widget/CollectInformation/index.tsx:794
-#: src/components/routes/product-widget/CollectInformation/index.tsx:795
+#: src/components/routes/product-widget/CollectInformation/index.tsx:803
+#: src/components/routes/product-widget/CollectInformation/index.tsx:804
 msgid "Address Line 1"
 msgstr "Osoiterivi 1"
 
@@ -1764,8 +1764,8 @@ msgstr "Osoiterivi 2"
 
 #: src/components/common/LocationPicker/index.tsx:242
 #: src/components/modals/LocationEditModal/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:799
-#: src/components/routes/product-widget/CollectInformation/index.tsx:800
+#: src/components/routes/product-widget/CollectInformation/index.tsx:808
+#: src/components/routes/product-widget/CollectInformation/index.tsx:809
 msgid "Address Line 2"
 msgstr "Osoiterivi 2"
 
@@ -2107,7 +2107,7 @@ msgstr "Salli asiakkaiden liittyä jonotuslistalle, kun tämä tuote on loppuunm
 msgid "Allow discounts"
 msgstr "Salli alennukset"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:143
+#: src/components/routes/event/Ferries/BookingsModal.tsx:144
 msgid "Allow overbooking"
 msgstr "Salli ylivaraus"
 
@@ -2781,19 +2781,18 @@ msgstr "Saapumislaituri"
 msgid "Arrival time"
 msgstr "Saapumisaika"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:139
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:127
 msgid "Arrival times are estimates only and depend on boarding progress and sea conditions."
 msgstr "Saapumisajat ovat vain arvioita ja riippuvat matkustajien alukseen nousun etenemisestä sekä meriolosuhteista."
 
 #: src/components/common/AttendeeTicket/index.tsx:148
 #: src/components/common/AttendeeTicket/index.tsx:161
-#: src/components/routes/event/Ferries/BookingsModal.tsx:74
 #: src/components/routes/event/Ferries/BookingsModal.tsx:75
+#: src/components/routes/event/Ferries/BookingsModal.tsx:76
 #: src/components/routes/event/Ferries/index.tsx:171
 #: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/event/Ferries/index.tsx:347
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:173
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:177
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:229
 msgid "Arriving at"
 msgstr "Saapuminen"
 
@@ -2916,7 +2915,7 @@ msgstr "osallistuja"
 
 #: src/components/common/AttendeeTicket/index.tsx:101
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:98
-#: src/components/routes/product-widget/CollectInformation/index.tsx:901
+#: src/components/routes/product-widget/CollectInformation/index.tsx:910
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:365
 msgid "Attendee"
 msgstr "Osallistuja"
@@ -3118,7 +3117,7 @@ msgid "Awaiting"
 msgstr "Odottaa"
 
 #: src/components/modals/SendMessageModal/index.tsx:436
-#: src/components/routes/event/Ferries/BookingsModal.tsx:23
+#: src/components/routes/event/Ferries/BookingsModal.tsx:24
 msgid "Awaiting offline payment"
 msgstr "Odottaa offline-maksua"
 
@@ -3180,10 +3179,10 @@ msgid "Back to Accounts"
 msgstr "Takaisin tileihin"
 
 #: src/components/forms/StripeCheckoutForm/index.tsx:171
-#: src/components/routes/product-widget/CollectInformation/index.tsx:580
-#: src/components/routes/product-widget/CollectInformation/index.tsx:610
-#: src/components/routes/product-widget/CollectInformation/index.tsx:639
-#: src/components/routes/product-widget/CollectInformation/index.tsx:651
+#: src/components/routes/product-widget/CollectInformation/index.tsx:589
+#: src/components/routes/product-widget/CollectInformation/index.tsx:619
+#: src/components/routes/product-widget/CollectInformation/index.tsx:648
+#: src/components/routes/product-widget/CollectInformation/index.tsx:660
 msgid "Back to Event"
 msgstr "Takaisin tapahtumaan"
 
@@ -3240,6 +3239,10 @@ msgstr "Tausta"
 #: src/components/common/ThemeColorControls/index.tsx:110
 msgid "Background Color"
 msgstr "Taustaväri"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:148
+msgid "Backup sailing:"
+msgstr "Varavuoro:"
 
 #: src/components/common/CapacityHelp/index.tsx:54
 #: src/ee/seating/components/lib/templates.ts:106
@@ -3358,7 +3361,7 @@ msgstr "Sijoitus"
 msgid "Billing"
 msgstr "Näkyvyystaso"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:788
+#: src/components/routes/product-widget/CollectInformation/index.tsx:797
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:338
 msgid "Billing Address"
 msgstr "Laskutusosoite"
@@ -3395,6 +3398,10 @@ msgstr "Bluesky"
 msgid "Blurred cover"
 msgstr "Sumennettu kansikuva"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:213
+msgid "boarding on the island"
+msgstr "laivaan nousu saarella"
+
 #: src/components/routes/event/Ferries/index.tsx:172
 msgid "Boat name"
 msgstr "Veneen nimi"
@@ -3425,7 +3432,7 @@ msgstr "Varattu"
 msgid "Booking limit for this date"
 msgstr "Varausraja tälle päivämäärälle"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:127
+#: src/components/routes/event/Ferries/BookingsModal.tsx:128
 msgid "Booking moved"
 msgstr "Varaus siirretty"
 
@@ -3433,7 +3440,7 @@ msgstr "Varaus siirretty"
 msgid "Booking or service fee"
 msgstr "Varaus- tai palvelumaksu"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:112
+#: src/components/routes/event/Ferries/BookingsModal.tsx:113
 msgid "Booking status"
 msgstr "Varauksen tila"
 
@@ -3672,7 +3679,7 @@ msgstr "Jatkamalla hyväksyt <0>käyttöehtomme</0> ja <1>tietosuojaselosteemme<
 msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgstr "Jatkamalla hyväksyt <0>käyttöehdot</0> ja <1>tietosuojaselosteen</1>."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1101
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1110
 #: src/components/routes/product-widget/Payment/index.tsx:243
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "Jatkamalla hyväksyt <0>{0}:n käyttöehdot</0>"
@@ -3801,7 +3808,7 @@ msgstr "Etkö voi käyttää todennussovellusta tai palautuskoodeja?"
 #: src/components/routes/admin/DeletionRequests/index.tsx:178
 #: src/components/routes/event/CommunityRules/index.tsx:93
 #: src/components/routes/event/CommunityRules/index.tsx:132
-#: src/components/routes/event/Ferries/BookingsModal.tsx:147
+#: src/components/routes/event/Ferries/BookingsModal.tsx:148
 #: src/components/routes/event/Ferries/index.tsx:71
 #: src/components/routes/event/Ferries/index.tsx:191
 #: src/components/routes/event/Ferries/index.tsx:232
@@ -4701,8 +4708,8 @@ msgstr "Keskikerros"
 #: src/components/common/CheckoutQuestion/index.tsx:205
 #: src/components/common/LocationPicker/index.tsx:249
 #: src/components/modals/LocationEditModal/index.tsx:148
-#: src/components/routes/product-widget/CollectInformation/index.tsx:808
-#: src/components/routes/product-widget/CollectInformation/index.tsx:809
+#: src/components/routes/product-widget/CollectInformation/index.tsx:817
+#: src/components/routes/product-widget/CollectInformation/index.tsx:818
 msgid "City"
 msgstr "Kaupunki"
 
@@ -4748,13 +4755,9 @@ msgstr "Tyhjennys poistaa kaikki päivämääräkohtaiset ylitykset. Vaikutuksen
 msgid "Click Add Elements, then Embed Code, then Embed HTML, and place it on the page."
 msgstr "Napsauta ”Add Elements”, sitten ”Embed Code” ja sitten ”Embed HTML”, ja sijoita elementti sivulle."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:22
-msgid "Click Place order first to reserve the tickets and ferry seats. Do not transfer money yet — the PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen."
-msgstr "Napsauta ensin Tee tilaus -painiketta varataksesi liput ja lauttapaikat. Älä vielä siirrä rahaa — PayMe / FPS -QR-koodi, maksuviite ja tarkka summa näkyvät heti seuraavassa näkymässä."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:23
-msgid "Click Place order first to reserve your tickets and ferry seats. Do not transfer money yet — your PayMe / FPS QR code, payment reference, and exact amount will appear immediately on the next screen (and be emailed to you)."
-msgstr "Napsauta ensin Tee tilaus -painiketta varataksesi lippusi ja lauttapaikkasi. Älä vielä siirrä rahaa — PayMe / FPS -QR-koodisi, maksuviitteesi ja tarkka summa näkyvät heti seuraavassa näkymässä (ja lähetetään sinulle sähköpostitse)."
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:21
+msgid "Click Place order first — do not transfer money yet."
+msgstr "Napsauta ensin Tee tilaus — älä siirrä rahaa vielä."
 
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:61
 msgid "Click seats or drag a box around them, then change their band, mark them accessible or remove them."
@@ -5003,11 +5006,11 @@ msgstr "Yritys"
 msgid "complete"
 msgstr "valmis"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1079
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1088
 msgid "Complete Order"
 msgstr "Viimeistele tilaus"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:590
+#: src/components/routes/product-widget/CollectInformation/index.tsx:599
 #: src/components/routes/product-widget/Payment/index.tsx:233
 msgid "Complete Payment"
 msgstr "Suorita maksu"
@@ -5022,11 +5025,11 @@ msgstr "Viimeistele myynti"
 msgid "Complete Stripe setup"
 msgstr "Viimeistele Stripe-asetukset"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:685
+#: src/components/routes/product-widget/CollectInformation/index.tsx:694
 msgid "Complete your order to secure your tickets. This offer is time-limited, so don't wait too long."
 msgstr "Viimeistele tilauksesi varmistaaksesi liput. Tarjous on voimassa vain rajoitetun ajan, joten toimi pian."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:588
+#: src/components/routes/product-widget/CollectInformation/index.tsx:597
 msgid "Complete your payment to secure your tickets."
 msgstr "Suorita maksusi varmistaaksesi liput."
 
@@ -5125,15 +5128,19 @@ msgstr "Vahvista"
 msgid "Confirm anyway"
 msgstr "Vahvista silti"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:240
+msgid "Confirm by {confirmationDeadline}"
+msgstr "Vahvistettava viimeistään {confirmationDeadline}"
+
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:128
 msgid "Confirm comp"
 msgstr "Vahvista vapaalippu"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:733
-#: src/components/routes/product-widget/CollectInformation/index.tsx:734
-#: src/components/routes/product-widget/CollectInformation/index.tsx:734
-#: src/components/routes/product-widget/CollectInformation/index.tsx:949
-#: src/components/routes/product-widget/CollectInformation/index.tsx:950
+#: src/components/routes/product-widget/CollectInformation/index.tsx:742
+#: src/components/routes/product-widget/CollectInformation/index.tsx:743
+#: src/components/routes/product-widget/CollectInformation/index.tsx:743
+#: src/components/routes/product-widget/CollectInformation/index.tsx:958
+#: src/components/routes/product-widget/CollectInformation/index.tsx:959
 msgid "Confirm Email Address"
 msgstr "Vahvista sähköpostiosoite"
 
@@ -5213,7 +5220,7 @@ msgstr "Vahvistus lähetetty osoitteeseen"
 msgid "Confirmed"
 msgstr "Vahvistettu"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:196
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:248
 msgid "Confirmed backup sailing"
 msgstr "Vahvistettu varalähtö"
 
@@ -5395,7 +5402,7 @@ msgstr "Jatka kassalle"
 msgid "Continue to Checkout"
 msgstr "Siirry kassalle"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1078
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1087
 msgid "Continue to community rules"
 msgstr "Jatka yhteisön sääntöihin"
 
@@ -5417,7 +5424,7 @@ msgstr "Siirry seuraavaan vaiheeseen"
 msgid "Continue to payment"
 msgstr "Jatka maksuun"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1079
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1088
 msgid "Continue to Payment"
 msgstr "Siirry maksuvaiheeseen"
 
@@ -5479,7 +5486,7 @@ msgstr "Evästeasetukset"
 msgid "Copied"
 msgstr "Kopioitu"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:911
+#: src/components/routes/product-widget/CollectInformation/index.tsx:920
 msgid "Copied from above"
 msgstr "Kopioitu yllä olevasta"
 
@@ -5566,7 +5573,7 @@ msgstr "Kopioi komento"
 msgid "Copy customer link"
 msgstr "Kopioi asiakkaan linkki"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:775
+#: src/components/routes/product-widget/CollectInformation/index.tsx:784
 msgid "Copy details to first attendee"
 msgstr "Kopioi tiedot ensimmäiselle osallistujalle"
 
@@ -5901,7 +5908,7 @@ msgstr "Vahvistussähköpostia ei voitu lähettää. Yritä uudelleen."
 #: src/components/common/CheckoutQuestion/index.tsx:217
 #: src/components/common/LocationPicker/index.tsx:268
 #: src/components/modals/LocationEditModal/index.tsx:157
-#: src/components/routes/product-widget/CollectInformation/index.tsx:828
+#: src/components/routes/product-widget/CollectInformation/index.tsx:837
 msgid "Country"
 msgstr "Maa"
 
@@ -6620,10 +6627,6 @@ msgstr "Poistetaanko {0} käytöstä? Hän ei voi kirjautua ennen kuin aktivoit 
 msgid "December"
 msgstr "Joulukuu"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:186
-msgid "Decision by {0}"
-msgstr "Päätös viimeistään {0}"
-
 #: src/components/routes/event/Ferries/index.tsx:179
 msgid "Decision deadline"
 msgstr "Päätöksen määräaika"
@@ -6952,13 +6955,12 @@ msgstr "Toimitettu"
 
 #: src/components/common/AttendeeTicket/index.tsx:146
 #: src/components/common/AttendeeTicket/index.tsx:148
-#: src/components/routes/event/Ferries/BookingsModal.tsx:73
 #: src/components/routes/event/Ferries/BookingsModal.tsx:74
+#: src/components/routes/event/Ferries/BookingsModal.tsx:75
 #: src/components/routes/event/Ferries/index.tsx:171
 #: src/components/routes/event/Ferries/index.tsx:345
 #: src/components/routes/event/Ferries/index.tsx:346
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:171
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:173
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:228
 msgid "Departing from"
 msgstr "Lähtöpaikka"
 
@@ -7022,7 +7024,7 @@ msgstr "Työpöytä"
 #: src/components/modals/ManageOrderModal/index.tsx:369
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:103
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:417
-#: src/components/routes/product-widget/CollectInformation/index.tsx:669
+#: src/components/routes/product-widget/CollectInformation/index.tsx:678
 #: src/components/routes/product-widget/SelectProducts/index.tsx:578
 msgid "Details"
 msgstr "Yksityiskohdat"
@@ -7279,7 +7281,7 @@ msgid "Download a template with your current lineup"
 msgstr "Lataa malli nykyisellä esiintyjälistallasi"
 
 #: src/components/common/DownloadCsvButton/index.tsx:48
-#: src/components/routes/event/Ferries/BookingsModal.tsx:102
+#: src/components/routes/event/Ferries/BookingsModal.tsx:103
 msgid "Download CSV"
 msgstr "Lataa CSV"
 
@@ -7815,7 +7817,7 @@ msgstr "Kelpoiset sisäänkirjautumislistat"
 #: src/components/routes/auth/ForgotPassword/index.tsx:69
 #: src/components/routes/auth/Login/index.tsx:187
 #: src/components/routes/auth/Register/index.tsx:153
-#: src/components/routes/event/Ferries/BookingsModal.tsx:110
+#: src/components/routes/event/Ferries/BookingsModal.tsx:111
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:36
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:99
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:70
@@ -7846,11 +7848,11 @@ msgstr "Sähköposti ja mallit"
 msgid "Email address"
 msgstr "Sähköpostiosoite"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:724
-#: src/components/routes/product-widget/CollectInformation/index.tsx:725
-#: src/components/routes/product-widget/CollectInformation/index.tsx:725
-#: src/components/routes/product-widget/CollectInformation/index.tsx:939
-#: src/components/routes/product-widget/CollectInformation/index.tsx:940
+#: src/components/routes/product-widget/CollectInformation/index.tsx:733
+#: src/components/routes/product-widget/CollectInformation/index.tsx:734
+#: src/components/routes/product-widget/CollectInformation/index.tsx:734
+#: src/components/routes/product-widget/CollectInformation/index.tsx:948
+#: src/components/routes/product-widget/CollectInformation/index.tsx:949
 msgid "Email Address"
 msgstr "Sähköpostiosoite"
 
@@ -8359,6 +8361,10 @@ msgstr "Esc sulkee"
 msgid "Essential"
 msgstr "Välttämättömät"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:226
+msgid "Est. arrival {arrivalDateLabel}{arrivalTime}"
+msgstr "Arvioitu saapuminen {arrivalDateLabel}{arrivalTime}"
+
 #: src/ee/box-office/components/layouts/BoxOffice/CartPanel.tsx:159
 msgid "Estimated total"
 msgstr "Arvioitu kokonaissumma"
@@ -8812,7 +8818,7 @@ msgstr "Vie vastaukset"
 msgid "Export CSV"
 msgstr "Vie CSV-muodossa"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:98
+#: src/components/routes/event/Ferries/BookingsModal.tsx:99
 #: src/mutations/useExportAnswers.ts:39
 msgid "Export failed. Please try again."
 msgstr "Vienti epäonnistui. Yritä uudelleen."
@@ -9305,7 +9311,7 @@ msgstr "Kulut ohitettu"
 msgid "Ferries"
 msgstr "Lautat"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:88
+#: src/components/routes/event/Ferries/BookingsModal.tsx:89
 #: src/components/routes/event/Ferries/index.tsx:367
 msgid "Ferry bookings"
 msgstr "Lauttavaraukset"
@@ -9317,7 +9323,7 @@ msgstr "Lautta-aikataulu kopioitu"
 #: src/components/common/InlineOrderSummary/index.tsx:140
 #: src/components/common/OrderSummary/index.tsx:58
 #: src/components/forms/StripeCheckoutForm/index.tsx:200
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:137
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:125
 #: src/components/routes/product-widget/Payment/index.tsx:65
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:80
 msgid "Ferry selections"
@@ -9345,7 +9351,7 @@ msgstr "Vähemmän paikkoja"
 msgid "File is too large. Maximum size is 5MB."
 msgstr "Tiedosto on liian suuri. Maksimikoko on 5 Mt."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:767
+#: src/components/routes/product-widget/CollectInformation/index.tsx:776
 msgid "Fill in your details above first"
 msgstr "Täytä ensin tietosi yläpuolelta"
 
@@ -9451,9 +9457,9 @@ msgstr "Ensimmäinen laskun numero"
 #: src/components/modals/ManageAttendeeModal/index.tsx:226
 #: src/components/modals/ManageOrderModal/index.tsx:330
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:34
-#: src/components/routes/product-widget/CollectInformation/index.tsx:707
-#: src/components/routes/product-widget/CollectInformation/index.tsx:707
-#: src/components/routes/product-widget/CollectInformation/index.tsx:922
+#: src/components/routes/product-widget/CollectInformation/index.tsx:716
+#: src/components/routes/product-widget/CollectInformation/index.tsx:716
+#: src/components/routes/product-widget/CollectInformation/index.tsx:931
 #: src/components/routes/settings/Profile/index.tsx:199
 #: src/components/routes/settings/Profile/index.tsx:200
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:182
@@ -9466,8 +9472,8 @@ msgstr "Etunimi"
 #: src/components/modals/JoinWaitlistModal/index.tsx:180
 #: src/components/routes/auth/AcceptInvitation/index.tsx:226
 #: src/components/routes/auth/Register/index.tsx:139
-#: src/components/routes/product-widget/CollectInformation/index.tsx:706
-#: src/components/routes/product-widget/CollectInformation/index.tsx:921
+#: src/components/routes/product-widget/CollectInformation/index.tsx:715
+#: src/components/routes/product-widget/CollectInformation/index.tsx:930
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:55
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:55
 msgid "First Name"
@@ -9737,7 +9743,6 @@ msgid "Front right"
 msgstr "Edessä oikealla"
 
 #: src/components/routes/my-tickets/index.tsx:85
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:189
 msgid "Full"
 msgstr "Täynnä"
 
@@ -9873,7 +9878,7 @@ msgstr "Valmistele tapahtumasi"
 #: src/components/routes/event/Ferries/index.tsx:333
 #: src/components/routes/my-tickets/index.tsx:114
 #: src/components/routes/my-tickets/index.tsx:227
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:148
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:139
 msgid "Getting back"
 msgstr "Paluumatka"
 
@@ -9881,7 +9886,7 @@ msgstr "Paluumatka"
 #: src/components/routes/event/Ferries/index.tsx:333
 #: src/components/routes/my-tickets/index.tsx:113
 #: src/components/routes/my-tickets/index.tsx:227
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:148
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:139
 msgid "Getting there"
 msgstr "Menomatka"
 
@@ -9940,7 +9945,7 @@ msgstr "Palaa profiiliin"
 msgid "Go back to the app you were connecting and start again."
 msgstr "Palaa sovellukseen, jota olit yhdistämässä, ja aloita alusta."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:627
+#: src/components/routes/product-widget/CollectInformation/index.tsx:636
 msgid "Go to Event Page"
 msgstr "Siirry tapahtumasivulle"
 
@@ -10055,9 +10060,9 @@ msgstr "Ryhmät"
 msgid "Guest"
 msgstr "Vieras"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
-msgid "Guest {0}"
-msgstr "Vieras {0}"
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:135
+msgid "Guest {guestNumber}"
+msgstr "Vieras {guestNumber}"
 
 #: src/components/layouts/Event/index.tsx:151
 msgid "Guest Management"
@@ -10142,7 +10147,7 @@ msgstr "hello@awesome-events.com"
 msgid "Help us improve by telling us why you're leaving"
 msgstr "Auta meitä parantamaan kertomalla, miksi lähdet"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:745
+#: src/components/routes/product-widget/CollectInformation/index.tsx:754
 msgid "Helpful if your group is taking different ferries."
 msgstr "Hyödyllistä, jos ryhmäsi matkustaa eri lautoilla."
 
@@ -10453,6 +10458,10 @@ msgstr "Näin kapasiteetti toimii"
 msgid "How did you hear about us?"
 msgstr "Mistä kuulit meistä?"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:141
+msgid "How do pending sailings work?"
+msgstr "Miten odottavat vuorot toimivat?"
+
 #: src/components/forms/PromoCodeForm/index.tsx:117
 msgid "How is the discount applied?"
 msgstr "Miten alennus sovelletaan?"
@@ -10482,7 +10491,7 @@ msgstr "Kuinka monta kertaa tätä koodia voi käyttää?"
 msgid "How many?"
 msgstr "Montako?"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:19
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:18
 msgid "How PayMe / FPS / Bank transfer works"
 msgstr "Näin PayMe / FPS / pankkisiirto toimii"
 
@@ -10530,7 +10539,7 @@ msgstr "Vahvistan vastuuni rekisterinpitäjänä"
 msgid "I acknowledge the refund policy"
 msgstr "Hyväksyn hyvityskäytännön"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1021
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1030
 msgid "I agree"
 msgstr "Hyväksyn"
 
@@ -10558,7 +10567,7 @@ msgstr "Olen tallentanut palautuskoodini turvalliseen paikkaan"
 msgid "I understand"
 msgstr "Ymmärrän"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1042
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1051
 msgid "I will"
 msgstr "Lupaan tehdä niin"
 
@@ -10578,6 +10587,10 @@ msgstr "Jos avain vuotaa, mitätöi se heti ja luo uusi."
 msgid "If a new tab did not open automatically, please click the button below to continue to checkout."
 msgstr "Jos uusi välilehti ei avautunut automaattisesti, napsauta alla olevaa painiketta jatkaaksesi kassaan."
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:153
+msgid "If a pending sailing does not run, guests who choose a refund or cannot take an alternative sailing follow the event's configured refund window. Refund claims may need to be submitted within the configured window after the sailing is marked as not running."
+msgstr "Jos odottavaa vuoroa ei liikennöidä, palautuksen valitseviin tai vaihtoehtoista vuoroa käyttämään kykenemättömiin vieraisiin sovelletaan tapahtumalle määritettyä palautusaikaa. Palautushakemus on ehkä tehtävä tämän ajan kuluessa siitä, kun vuoro on merkitty peruuntuneeksi."
+
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:185
 msgid "If blank, the address will be used to generate a Google Maps link"
 msgstr "Jos kenttä jätetään tyhjäksi, osoite käytetään Google Maps -linkin luomiseen"
@@ -10590,7 +10603,7 @@ msgstr "Jos valittuna, tämä kategoria piilotetaan julkiselta yleisöltä."
 msgid "If enabled, the organizer will receive an email notification when a new order is placed"
 msgstr "Jos käytössä, järjestäjä saa sähköpostin aina kun uusi tilaus tehdään"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:234
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:297
 msgid "If fewer seats open than your group needs, single-seat offers may go to later waitlist entries."
 msgstr ""
 
@@ -10601,6 +10614,10 @@ msgstr "Jos widget ei näy, tietoturvalisäosa saattaa poistaa skriptejä. Salli
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:174
 msgid "If you cancel within 30 days, access comes back, but your events stay unpublished until you publish them again."
 msgstr "Jos perut 30 päivän kuluessa, käyttöoikeus palautuu, mutta tapahtumasi pysyvät julkaisemattomina, kunnes julkaiset ne uudelleen."
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:149
+msgid "If you choose a pending sailing, you can select a confirmed backup sailing or choose a refund if the sailing does not run."
+msgstr "Jos valitset odottavan vuoron, voit valita vahvistetun varavuoron tai palautuksen siltä varalta, ettei vuoroa liikennöidä."
 
 #: src/components/routes/settings/Profile/index.tsx:179
 msgid "If you did not request this change, please immediately change your password."
@@ -10775,7 +10792,7 @@ msgstr "Lisää tämä viite maksuusi, jotta järjestäjä voi yhdistää sen ti
 
 #: src/components/common/AttendeeTicket/index.tsx:165
 #: src/components/routes/event/Ferries/index.tsx:365
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:190
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:222
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
 msgid "Included"
@@ -10999,7 +11016,7 @@ msgstr "Se näytetään ohjeidesi yläpuolella, jotta voit yhdistää jokaisen m
 msgid "Italian"
 msgstr "Italia"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:901
+#: src/components/routes/product-widget/CollectInformation/index.tsx:910
 msgid "Item"
 msgstr "Tuote"
 
@@ -11064,7 +11081,7 @@ msgstr "Liity tiliin {0}"
 msgid "Join from anywhere"
 msgstr "Liity mistä tahansa"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:205
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:268
 msgid "Join the waitlist for {sailingDate}"
 msgstr ""
 
@@ -11136,7 +11153,7 @@ msgstr "Jatka muokkaamista"
 msgid "Keep it short — banners show a single line. {0}/200"
 msgstr "Pidä se lyhyenä — bannerit näyttävät yhden rivin. {0}/200"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:842
+#: src/components/routes/product-widget/CollectInformation/index.tsx:851
 msgid "Keep me updated on news and events from {0}"
 msgstr "Pidä minut ajan tasalla uutisista ja tapahtumista kohteessa {0}"
 
@@ -11300,11 +11317,11 @@ msgstr "Sukunimi"
 #: src/components/modals/JoinWaitlistModal/index.tsx:185
 #: src/components/routes/auth/AcceptInvitation/index.tsx:232
 #: src/components/routes/auth/Register/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:713
-#: src/components/routes/product-widget/CollectInformation/index.tsx:714
-#: src/components/routes/product-widget/CollectInformation/index.tsx:714
-#: src/components/routes/product-widget/CollectInformation/index.tsx:928
-#: src/components/routes/product-widget/CollectInformation/index.tsx:929
+#: src/components/routes/product-widget/CollectInformation/index.tsx:722
+#: src/components/routes/product-widget/CollectInformation/index.tsx:723
+#: src/components/routes/product-widget/CollectInformation/index.tsx:723
+#: src/components/routes/product-widget/CollectInformation/index.tsx:937
+#: src/components/routes/product-widget/CollectInformation/index.tsx:938
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:62
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:62
 msgid "Last Name"
@@ -11374,7 +11391,7 @@ msgstr "Jätä tyhjäksi käyttääksesi oletussanaa \"Invoice\""
 msgid "Leave both empty to show everything that's on sale."
 msgstr "Jätä molemmat tyhjiksi näyttääksesi kaiken myynnissä olevan."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1093
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1102
 msgid "Leave checkout"
 msgstr "Poistu kassalta"
 
@@ -11406,7 +11423,7 @@ msgstr "Jätä päälle kattaaksesi kaikki tapahtuman liput. Poista käytöstä 
 msgid "Leave on to sell every ticket and product on the event. Turn off to pick specific ones."
 msgstr "Pidä päällä myydäksesi kaikkia tapahtuman lippuja ja tuotteita. Kytke pois päältä valitaksesi tietyt."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:755
+#: src/components/routes/product-widget/CollectInformation/index.tsx:764
 msgid "Leave unchecked to send all tickets to your email above."
 msgstr "Jätä valitsematta, jos haluat kaikki liput yllä antamaasi sähköpostiin."
 
@@ -11709,7 +11726,7 @@ msgstr "Webhookeja ladataan"
 #: src/components/common/ReportTable/index.tsx:213
 #: src/components/routes/event/CommunityRules/index.tsx:125
 #: src/components/routes/event/CommunityRules/index.tsx:176
-#: src/components/routes/event/Ferries/BookingsModal.tsx:104
+#: src/components/routes/event/Ferries/BookingsModal.tsx:105
 #: src/components/routes/event/Ferries/index.tsx:224
 #: src/components/routes/event/Ferries/index.tsx:312
 #: src/components/routes/event/Ferries/index.tsx:336
@@ -12178,6 +12195,10 @@ msgstr "Maksavien matkustajien vähimmäismäärä"
 msgid "Minimum passengers must be between 1 and capacity"
 msgstr "Matkustajien vähimmäismäärän on oltava 1:n ja kapasiteetin välillä"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:144
+msgid "Minimum passengers:"
+msgstr "Matkustajien vähimmäismäärä:"
+
 #: src/components/forms/ProductForm/index.tsx:532
 msgid "Minimum Per Order"
 msgstr "Vähimmäismäärä tilauksessa"
@@ -12185,6 +12206,10 @@ msgstr "Vähimmäismäärä tilauksessa"
 #: src/components/forms/ProductForm/index.tsx:319
 msgid "Minimum Price"
 msgstr "Minimihinta"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:237
+msgid "Minimum reached ({paidOptInCount} of {minPassengers}) — awaiting confirmation"
+msgstr "Vähimmäismäärä saavutettu ({paidOptInCount} / {minPassengers}) — odottaa vahvistusta"
 
 #: src/components/routes/event/Settings/Sections/WaitlistSettings/index.tsx:75
 msgid "minutes"
@@ -12341,9 +12366,9 @@ msgstr "Siirrä kaikki tapahtumat ja järjestäjäsivut luonnoksiksi ja estä j�
 msgid "Move attendee"
 msgstr "Siirrä osallistuja"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:118
-#: src/components/routes/event/Ferries/BookingsModal.tsx:133
-#: src/components/routes/event/Ferries/BookingsModal.tsx:148
+#: src/components/routes/event/Ferries/BookingsModal.tsx:119
+#: src/components/routes/event/Ferries/BookingsModal.tsx:134
+#: src/components/routes/event/Ferries/BookingsModal.tsx:149
 msgid "Move booking"
 msgstr "Siirrä varaus"
 
@@ -12451,7 +12476,7 @@ msgstr "Lippuni"
 #: src/components/forms/TaxAndFeeForm/index.tsx:62
 #: src/components/modals/DuplicateEventModal/index.tsx:223
 #: src/components/routes/admin/Configurations/index.tsx:224
-#: src/components/routes/event/Ferries/BookingsModal.tsx:110
+#: src/components/routes/event/Ferries/BookingsModal.tsx:111
 #: src/components/routes/event/Ferries/index.tsx:61
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:279
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:71
@@ -12637,7 +12662,7 @@ msgstr "Uusi widget"
 
 #: src/components/routes/event/CommunityRules/index.tsx:129
 #: src/components/routes/event/Ferries/index.tsx:228
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1037
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1046
 #: src/ee/seating/components/SeatPicker/index.tsx:124
 msgid "Next"
 msgstr "Seuraava"
@@ -12674,11 +12699,11 @@ msgstr "Seuraava: {nextFormatted}"
 msgid "Next: how to pay"
 msgstr "Seuraavaksi: näin maksat"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:671
+#: src/components/routes/product-widget/CollectInformation/index.tsx:680
 msgid "Next: payment"
 msgstr "Seuraavaksi: maksu"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:672
+#: src/components/routes/product-widget/CollectInformation/index.tsx:681
 #: src/components/routes/product-widget/Payment/index.tsx:152
 msgid "Next: review your order"
 msgstr "Seuraavaksi: tarkastele tilaustasi"
@@ -12763,6 +12788,10 @@ msgstr "Tälle päivälle ei ole vielä osallistujia."
 #: src/components/routes/admin/Attribution/index.tsx:183
 msgid "No attribution data found"
 msgstr "Ei attribuutiotietoja löytynyt"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:263
+msgid "No backup seat will be reserved. For guests who cannot make any earlier or other sailing."
+msgstr "Varapaikkaa ei varata. Vieraille, jotka eivät voi käyttää aiempaa tai muuta vuoroa."
 
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:301
 msgid "No Box Offices"
@@ -13212,7 +13241,7 @@ msgid "No results"
 msgstr "Ei tuloksia"
 
 #: src/components/routes/admin/Announcements/AnnouncementTargetPicker.tsx:62
-#: src/components/routes/event/Ferries/BookingsModal.tsx:106
+#: src/components/routes/event/Ferries/BookingsModal.tsx:107
 msgid "No results found"
 msgstr "Tuloksia ei löytynyt"
 
@@ -13592,7 +13621,7 @@ msgid "Notify booked guests"
 msgstr "Ilmoita varauksen tehneille vieraille"
 
 #: src/components/routes/my-tickets/index.tsx:241
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:229
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:292
 msgid "Notify me if any single seat becomes available"
 msgstr ""
 
@@ -13971,7 +14000,7 @@ msgid "Only members who can manage payments can change these instructions."
 msgstr "Vain jäsenet, joilla on oikeus hallita maksuja, voivat muuttaa näitä ohjeita."
 
 #: src/components/routes/my-tickets/index.tsx:242
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:230
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:293
 msgid "Only notify me when enough seats are available for the whole group"
 msgstr ""
 
@@ -14221,7 +14250,7 @@ msgstr "tilaus"
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:261
 #: src/components/modals/ManageAttendeeModal/index.tsx:159
-#: src/components/routes/event/Ferries/BookingsModal.tsx:111
+#: src/components/routes/event/Ferries/BookingsModal.tsx:112
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:36
 #: src/components/routes/my-tickets/index.tsx:309
 msgid "Order"
@@ -14252,7 +14281,7 @@ msgid "Order answers"
 msgstr "Tilauksen vastaukset"
 
 #: src/components/modals/CancelOrderModal/index.tsx:47
-#: src/components/routes/product-widget/CollectInformation/index.tsx:607
+#: src/components/routes/product-widget/CollectInformation/index.tsx:616
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:422
 msgid "Order cancelled"
 msgstr "Tilaus peruutettu"
@@ -14262,7 +14291,7 @@ msgid "Order Cancelled"
 msgstr "Tilaus peruutettu"
 
 #: src/components/layouts/Checkout/index.tsx:376
-#: src/components/routes/product-widget/CollectInformation/index.tsx:597
+#: src/components/routes/product-widget/CollectInformation/index.tsx:606
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:432
 msgid "Order complete"
 msgstr "Tila valmis"
@@ -14322,7 +14351,7 @@ msgstr "Tilaus merkitty maksetuksi"
 msgid "Order Marked as Paid"
 msgstr "Tilaus merkitty maksetuksi"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:622
+#: src/components/routes/product-widget/CollectInformation/index.tsx:631
 msgid "Order not found"
 msgstr "Tilausta ei löytynyt"
 
@@ -14366,7 +14395,7 @@ msgstr "Tilausviite"
 msgid "Order Refunded"
 msgstr "Tilaus hyvitetty"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:111
+#: src/components/routes/event/Ferries/BookingsModal.tsx:112
 msgid "Order status"
 msgstr "Tilauksen tila"
 
@@ -14403,7 +14432,7 @@ msgstr "Tilaus päivitetty"
 msgid "Order updated successfully"
 msgstr "Tilaus päivitettiin onnistuneesti."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:577
+#: src/components/routes/product-widget/CollectInformation/index.tsx:586
 msgid "Order was cancelled"
 msgstr "Tilaus peruttiin"
 
@@ -14982,15 +15011,7 @@ msgstr "Maksu epäonnistui"
 msgid "Payment hold duration"
 msgstr "Maksuvarauksen kesto"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:30
-msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order, and we'll email them to you."
-msgstr "Maksuohjeet ja maksettava summa näkyvät heti seuraavassa näkymässä tilauksen tekemisen jälkeen, ja lähetämme ne sinulle sähköpostitse."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
-msgid "Payment instructions and the amount due appear immediately on the next screen after placing the order."
-msgstr "Maksuohjeet ja maksettava summa näkyvät heti seuraavassa näkymässä tilauksen tekemisen jälkeen."
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:37
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:34
 msgid "Payment is due within {holdHours} hours after placing your order. The ticket sale deadline may be earlier."
 msgstr "Maksu tulee suorittaa {holdHours} tunnin kuluessa tilauksen tekemisestä. Lipunmyynnin määräaika voi olla aiemmin."
 
@@ -15112,6 +15133,7 @@ msgstr "Tilitykset"
 #: src/components/routes/admin/DeletionRequests/index.tsx:85
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:445
 #: src/components/routes/organizer/Payments/CapabilityList.tsx:60
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:217
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:23
 msgid "Pending"
 msgstr "Odottaa"
@@ -15127,6 +15149,10 @@ msgstr "Odottavat kutsut"
 #: src/components/routes/settings/Team/index.tsx:164
 msgid "Pending invites"
 msgstr "Odottavat kutsut"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:234
+msgid "Pending minimum passengers: {paidOptInCount} of {minPassengers} booked so far"
+msgstr "Matkustajien vähimmäismäärä odottaa: tähän mennessä varattu {paidOptInCount} / {minPassengers}"
 
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:115
 msgid "Pending review"
@@ -15401,10 +15427,6 @@ msgstr "Tee tilaus"
 msgid "Place tables"
 msgstr "Sijoita pöytiä"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
-msgid "Place your order. Your places are held and your tickets are issued, marked as unpaid."
-msgstr "Tee tilauksesi. Paikkasi varataan ja lippusi annetaan maksamattomiksi merkittyinä."
-
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:269
 #: src/components/modals/ManageOrderModal/index.tsx:166
 msgid "Placed"
@@ -15477,7 +15499,7 @@ msgid "Please check your ticket for the updated time. Your tickets are still val
 msgstr "Tarkista lippusi päivitetyn ajan varalta. Lippusi ovat edelleen voimassa — toimenpiteitä ei tarvita, ellei uusi aika sovi sinulle. Vastaa tähän sähköpostiin, jos sinulla on kysyttävää."
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:480
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:36
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:33
 msgid "Please complete payment by {0}. Your tickets and ferry seats will be released automatically if payment is not received in time."
 msgstr "Suorita maksu viimeistään {0}. Lippusi ja lauttapaikkasi vapautetaan automaattisesti, jos maksua ei saada ajoissa."
 
@@ -15810,6 +15832,11 @@ msgstr "Käsittelymaksu (sisältyy)"
 #: src/components/modals/RefundOrderModal/index.tsx:231
 msgid "Processing fee (retained)"
 msgstr "Käsittelymaksu (pidätetään)"
+
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:278
+#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:349
+msgid "Processing fee may apply to credit card payment."
+msgstr "Luottokorttimaksusta voidaan periä käsittelymaksu."
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:441
 msgid "Processing order"
@@ -16453,6 +16480,14 @@ msgstr "Hyvitys epäonnistui"
 msgid "Refund Failed"
 msgstr "Hyvitys epäonnistui"
 
+#: src/components/routes/event/Ferries/BookingsModal.tsx:118
+msgid "Refund if this sailing does not run"
+msgstr "Palautus, jos tätä vuoroa ei liikennöidä"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:252
+msgid "Refund my ticket if this sailing doesn't happen"
+msgstr "Palauta lippuni hinta, jos tämä vuoro ei toteudu"
+
 #: src/components/modals/RefundOrderModal/index.tsx:243
 #: src/hooks/useOrderActions.tsx:137
 msgid "Refund order"
@@ -16484,6 +16519,10 @@ msgstr "Hyvitys tallennettu onnistuneesti"
 #: src/components/routes/event/Ferries/index.tsx:181
 msgid "Refund request window override in hours"
 msgstr "Hyvityspyynnön mukautettu aika tunteina"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:152
+msgid "Refund rules:"
+msgstr "Palautusehdot:"
 
 #: src/components/routes/event/orders.tsx:80
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:324
@@ -16561,6 +16600,10 @@ msgstr "Vapauta {0} paikkaa {dateCount} päivämääränä"
 msgid "Release tiers in order"
 msgstr "Julkaise tasot järjestyksessä"
 
+#: src/components/routes/event/Ferries/BookingsModal.tsx:23
+msgid "Released"
+msgstr "Vapautettu"
+
 #: src/components/layouts/CheckIn/tabs/SearchTab.tsx:115
 #: src/components/layouts/CheckIn/tabs/SearchTab.tsx:142
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:94
@@ -16571,8 +16614,8 @@ msgstr "Jäljellä"
 msgid "Remaining amount excluding processing fee"
 msgstr "Jäljellä oleva summa ilman käsittelymaksua"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:77
-#: src/components/routes/event/Ferries/BookingsModal.tsx:142
+#: src/components/routes/event/Ferries/BookingsModal.tsx:78
+#: src/components/routes/event/Ferries/BookingsModal.tsx:143
 msgid "Remaining seats"
 msgstr "Jäljellä olevat paikat"
 
@@ -16958,7 +17001,7 @@ msgstr "Lähetä lippu uudelleen"
 msgid "Resend ticket email"
 msgstr "Lähetä lippusähköposti uudelleen"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:145
+#: src/components/routes/event/Ferries/BookingsModal.tsx:146
 msgid "Resend updated email to guest"
 msgstr "Lähetä päivitetty sähköposti uudelleen vieraalle"
 
@@ -17433,7 +17476,7 @@ msgstr "Sama kuin tapahtumassa"
 msgid "Same as the event"
 msgstr "Sama kuin tapahtumalla"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:141
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:129
 msgid "Same boats for everyone in my group"
 msgstr "Samat veneet kaikille ryhmässäni"
 
@@ -17756,7 +17799,7 @@ msgstr "Kuvakaappaus tai PDF"
 #: src/components/layouts/CheckIn/index.tsx:77
 #: src/components/modals/CreateEventModal/ChipSelect.tsx:128
 #: src/components/modals/CreateEventModal/ChipSelect.tsx:129
-#: src/components/routes/event/Ferries/BookingsModal.tsx:91
+#: src/components/routes/event/Ferries/BookingsModal.tsx:92
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/ScanTab.tsx:42
 msgid "Search"
 msgstr "Hae"
@@ -18133,7 +18176,7 @@ msgstr "Valitse päivämäärä"
 msgid "Select a full sailing"
 msgstr ""
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:197
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:249
 msgid "Select a guaranteed backup"
 msgstr "Valitse taattu varalähtö"
 
@@ -18454,7 +18497,7 @@ msgstr "Lähetä tämä linkki maksajalle, esimerkiksi taloushallinnolle. Hän n
 msgid "Send this link to whoever is paying, such as your finance team. They'll see the amount due, the payment reference and how to pay. Your tickets aren't shown to them."
 msgstr "Lähetä tämä linkki maksajalle, esimerkiksi taloushallinnolle. Hän näkee maksettavan summan, maksuviitteen ja maksuohjeet. Lippujasi ei näytetä hänelle."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:754
+#: src/components/routes/product-widget/CollectInformation/index.tsx:763
 msgid "Send tickets to each guest's own email"
 msgstr "Lähetä liput kunkin vieraan omaan sähköpostiin"
 
@@ -19380,9 +19423,9 @@ msgstr "Jotain, mistä näet, missä sitä käytetään, kuten ”Zapier” tai 
 #: src/components/modals/RefundOrderModal/index.tsx:131
 #: src/components/modals/RefundOrderModal/index.tsx:136
 #: src/components/routes/auth/AcceptInvitation/index.tsx:61
-#: src/components/routes/product-widget/CollectInformation/index.tsx:333
-#: src/components/routes/product-widget/CollectInformation/index.tsx:636
-#: src/components/routes/product-widget/CollectInformation/index.tsx:648
+#: src/components/routes/product-widget/CollectInformation/index.tsx:335
+#: src/components/routes/product-widget/CollectInformation/index.tsx:645
+#: src/components/routes/product-widget/CollectInformation/index.tsx:657
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
 msgid "Something went wrong"
 msgstr "Jotain meni pieleen"
@@ -19424,7 +19467,7 @@ msgstr "Jotain meni pieleen. Yritä myöhemmin uudelleen."
 #: src/components/routes/event/CommunityRules/index.tsx:156
 #: src/components/routes/event/CommunityRules/index.tsx:169
 #: src/components/routes/event/CommunityRules/index.tsx:198
-#: src/components/routes/event/Ferries/BookingsModal.tsx:130
+#: src/components/routes/event/Ferries/BookingsModal.tsx:131
 #: src/components/routes/my-tickets/index.tsx:72
 #: src/components/routes/my-tickets/index.tsx:403
 #: src/components/routes/oauth/Connect/index.tsx:65
@@ -19781,8 +19824,8 @@ msgstr "Alkaa huomenna"
 #: src/components/common/CheckoutQuestion/index.tsx:208
 #: src/components/common/LocationPicker/index.tsx:254
 #: src/components/modals/LocationEditModal/index.tsx:149
-#: src/components/routes/product-widget/CollectInformation/index.tsx:814
-#: src/components/routes/product-widget/CollectInformation/index.tsx:815
+#: src/components/routes/product-widget/CollectInformation/index.tsx:823
+#: src/components/routes/product-widget/CollectInformation/index.tsx:824
 msgid "State or Region"
 msgstr "Osavaltio tai alue"
 
@@ -20306,7 +20349,7 @@ msgstr "Napauta, aseta tai vedä kortti lukijassa {readerLabel}"
 msgid "Target accounts"
 msgstr "Kohdista tilit"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:134
+#: src/components/routes/event/Ferries/BookingsModal.tsx:135
 #: src/components/routes/my-tickets/index.tsx:157
 msgid "Target sailing"
 msgstr "Kohdevuoro"
@@ -20387,7 +20430,7 @@ msgstr "Verot ja maksut"
 #: src/components/common/AttendeeTicket/index.tsx:159
 #: src/components/routes/event/Ferries/index.tsx:316
 #: src/components/routes/event/Ferries/index.tsx:346
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:216
 msgid "TBC"
 msgstr "Vahvistetaan myöhemmin"
 
@@ -20720,7 +20763,7 @@ msgstr "Tilausta ei maksettu ajoissa, joten paikkasi on vapautettu. Palaa tapaht
 msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
 msgstr "Tilaus merkitään hyvitetyksi. Sinun pitää palauttaa maksu asiakkaalle itse."
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:32
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
 msgid "The organizer confirms your order once your payment arrives."
 msgstr "Järjestäjä vahvistaa tilauksesi, kun maksusi on saapunut."
 
@@ -21033,7 +21076,7 @@ msgstr "Tämä vastaus on liian pitkä. Lyhennä sitä ennen tallentamista."
 
 #: src/components/common/CheckoutQuestion/index.tsx:285
 #: src/components/forms/QuestionForm/index.tsx:44
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1086
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1095
 msgid "This answer means you can't register for this event."
 msgstr "Tällä vastauksella et voi rekisteröityä tähän tapahtumaan."
 
@@ -21347,7 +21390,7 @@ msgstr "Tilauksesta on jo tehty hyvitys."
 msgid "This order has been cancelled."
 msgstr "Tilaus on peruttu."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:565
+#: src/components/routes/product-widget/CollectInformation/index.tsx:574
 msgid "This order has expired. Please start again."
 msgstr "Tilaus on vanhentunut. Aloita uudelleen."
 
@@ -21363,11 +21406,11 @@ msgstr "Tilaus on valmis."
 msgid "This order page is no longer available."
 msgstr "Tilaussivu ei ole enää saatavilla."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:578
+#: src/components/routes/product-widget/CollectInformation/index.tsx:587
 msgid "This order was abandoned. You can start a new order anytime."
 msgstr "Tilaus jäi kesken. Voit aloittaa uuden tilauksen milloin tahansa."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:608
+#: src/components/routes/product-widget/CollectInformation/index.tsx:617
 msgid "This order was cancelled. You can start a new order anytime."
 msgstr "Tilaus peruttiin. Voit aloittaa uuden tilauksen milloin tahansa."
 
@@ -21394,11 +21437,6 @@ msgstr "Tämä maksulinkki on vanhentunut"
 #: src/components/common/EmailTemplateEditor/EmailTemplatePreviewPane.tsx:70
 msgid "This preview shows how your email will look with sample data. Actual emails will use real values."
 msgstr "Tässä esikatselussa näet, miltä sähköpostisi näyttää esimerkkitietojen avulla. Todellisissa sähköposteissa käytetään oikeita arvoja."
-
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:278
-#: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:349
-msgid "This price uses the lower available total. It may change if you switch between card and offline payment."
-msgstr "Tässä hinnassa käytetään saatavilla olevista vaihtoehdoista pienintä kokonaissummaa. Se voi muuttua, jos vaihdat kortti- ja offline-maksun välillä."
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:117
 msgid "This product cannot be deleted because it is associated with an order. You can hide it instead."
@@ -21539,7 +21577,7 @@ msgstr "lippu"
 #: src/components/modals/CreateAttendeeModal/index.tsx:247
 #: src/components/modals/ManageAttendeeModal/index.tsx:147
 #: src/components/modals/ManageAttendeeModal/index.tsx:277
-#: src/components/routes/event/Ferries/BookingsModal.tsx:112
+#: src/components/routes/event/Ferries/BookingsModal.tsx:113
 msgid "Ticket"
 msgstr "Lippu"
 
@@ -21830,6 +21868,7 @@ msgid "to"
 msgstr "–"
 
 #: src/components/routes/event/messages.tsx:96
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:207
 msgid "To"
 msgstr "Vastaanottaja"
 
@@ -22221,8 +22260,8 @@ msgstr "Vahvista kirjoittamalla tilin nimi"
 msgid "Type the code your authenticator app shows for {0}."
 msgstr "Syötä koodi, jonka todennussovelluksesi näyttää tilille {0}."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1032
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1048
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1041
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1057
 msgid "Type the confirmation phrase: {0}"
 msgstr "Kirjoita vahvistuslauseke: {0}"
 
@@ -22413,7 +22452,7 @@ msgstr "Tuntematon osallistuja"
 msgid "Unknown device"
 msgstr "Tuntematon laite"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:74
+#: src/components/routes/event/Ferries/BookingsModal.tsx:75
 #: src/components/routes/event/Ferries/index.tsx:346
 msgid "Unknown pier"
 msgstr "Tuntematon laituri"
@@ -23200,7 +23239,7 @@ msgid "View Order"
 msgstr "Näytä tilaus"
 
 #: src/components/forms/StripeCheckoutForm/index.tsx:159
-#: src/components/routes/product-widget/CollectInformation/index.tsx:600
+#: src/components/routes/product-widget/CollectInformation/index.tsx:609
 msgid "View Order Details"
 msgstr "Näytä tilauksen tiedot"
 
@@ -23308,7 +23347,7 @@ msgstr "Mitätöity"
 msgid "Waiting"
 msgstr "Odottaa"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:587
+#: src/components/routes/product-widget/CollectInformation/index.tsx:596
 msgid "Waiting for payment"
 msgstr "Odottaa maksua"
 
@@ -23352,7 +23391,7 @@ msgstr ""
 msgid "Waitlist hold"
 msgstr ""
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:622
+#: src/components/routes/product-widget/CollectInformation/index.tsx:631
 msgid "Waitlist offer expired"
 msgstr "Jonotuslistatarjous on vanhentunut"
 
@@ -23421,7 +23460,7 @@ msgstr "Etsimääsi tilausta ei löytynyt. Linkki on ehkä vanhentunut tai tilau
 msgid "We couldn't find the ticket you're looking for. The link may have expired or the ticket details may have changed."
 msgstr "Etsimääsi lippua ei löytynyt. Linkki on ehkä vanhentunut tai lipun tiedot ovat saattaneet muuttua."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:625
+#: src/components/routes/product-widget/CollectInformation/index.tsx:634
 msgid "We couldn't find this order. It may have been removed."
 msgstr "Tätä tilausta ei löytynyt. Se on ehkä poistettu."
 
@@ -23434,7 +23473,7 @@ msgid "We couldn't load the check-in lists. Please try again."
 msgstr "Sisäänkirjautumislistojen lataaminen ei onnistunut. Yritä uudelleen."
 
 #: src/components/common/ErrorLoadingMessage/index.tsx:13
-#: src/components/routes/event/Ferries/BookingsModal.tsx:105
+#: src/components/routes/event/Ferries/BookingsModal.tsx:106
 msgid "We couldn't load the data. Please try again."
 msgstr "Tietojen lataaminen ei onnistunut. Yritä uudelleen."
 
@@ -23487,8 +23526,8 @@ msgstr "Emme voineet kirjata sinua sisään"
 msgid "We couldn't sign you in with {providerName}"
 msgstr "Emme voineet kirjata sinua sisään palvelulla {providerName}"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:637
-#: src/components/routes/product-widget/CollectInformation/index.tsx:649
+#: src/components/routes/product-widget/CollectInformation/index.tsx:646
+#: src/components/routes/product-widget/CollectInformation/index.tsx:658
 msgid "We hit a snag loading this page. Please try again."
 msgstr "Tämän sivun lataamisessa ilmeni ongelma. Yritä uudelleen."
 
@@ -23550,7 +23589,7 @@ msgstr "Ilmoitamme sinulle sähköpostitse, jos tuotteelle {productDisplayName} 
 msgid "We'll open a message composer with a pre-filled template after saving. You review and send it — nothing is sent automatically."
 msgstr "Tallennuksen jälkeen avaamme viestieditorin, jossa on valmiiksi täytetty mallipohja. Tarkistat ja lähetät viestin itse — mitään ei lähetetä automaattisesti."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:699
+#: src/components/routes/product-widget/CollectInformation/index.tsx:708
 msgid "We'll send your tickets to this email"
 msgstr "Lähetämme liput tähän sähköpostiosoitteeseen"
 
@@ -24063,7 +24102,7 @@ msgstr "Joogatunti"
 msgid "You"
 msgstr "Sinä"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1039
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1048
 msgid "You agree for yourself, and you are responsible for sharing these rules with everyone in your group."
 msgstr "Hyväksyt omasta puolestasi ja olet vastuussa näiden sääntöjen jakamisesta kaikille ryhmäsi jäsenille."
 
@@ -24315,7 +24354,7 @@ msgstr "Et voi enää kirjautua palvelulla {0}. Tiliisi kirjautuneet muut laitte
 msgid "You won't receive any more of these emails. Emails about your orders and account will still be sent."
 msgstr "Et saa enää näitä sähköposteja. Tilauksiisi ja tiliisi liittyviä sähköposteja lähetetään edelleen."
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:217
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:280
 msgid "You’ll be notified by email if a seat opens up. Once notified, you’ll have 12 hours to claim it."
 msgstr ""
 
@@ -24399,7 +24438,7 @@ msgstr "Sinut on kutsuttu"
 msgid "You've been invited to join a team. Open the invitation email we sent you to finish joining. If the link has expired, ask the person who invited you to send a new one."
 msgstr "Sinut on kutsuttu liittymään tiimiin. Avaa lähettämämme kutsusähköposti viimeistelläksesi liittymisen. Jos linkki on vanhentunut, pyydä sinut kutsunutta henkilöä lähettämään uusi kutsu."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:682
+#: src/components/routes/product-widget/CollectInformation/index.tsx:691
 msgid "You've been offered a spot!"
 msgstr "Sinulle on tarjottu paikkaa!"
 
@@ -24495,7 +24534,7 @@ msgstr "Nykyiset palautuskoodisi lakkaavat toimimasta heti. Vahvista syöttämä
 msgid "Your details"
 msgstr "Tietosi"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:696
+#: src/components/routes/product-widget/CollectInformation/index.tsx:705
 msgid "Your Details"
 msgstr "Tietosi"
 
@@ -24663,6 +24702,14 @@ msgstr "Salasanasi"
 msgid "Your password was reset. Sign in with your new password."
 msgstr "Salasanasi on nollattu. Kirjaudu uudella salasanallasi."
 
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:27
+msgid "Your PayMe / FPS QR code, payment reference, and exact amount appear immediately on the next screen (and are emailed to you)."
+msgstr "PayMe- / FPS-QR-koodi, maksuviite ja tarkka summa näkyvät heti seuraavassa näkymässä ja lähetetään sähköpostiisi."
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
+msgid "Your PayMe / FPS QR code, payment reference, and exact amount appear immediately on the next screen."
+msgstr "PayMe- / FPS-QR-koodi, maksuviite ja tarkka summa näkyvät heti seuraavassa näkymässä."
+
 #: src/components/forms/StripeCheckoutForm/index.tsx:126
 msgid "Your payment is processing."
 msgstr "Maksuasi käsitellään."
@@ -24761,7 +24808,11 @@ msgstr "Lippusi tapahtumaan"
 msgid "Your ticket is still valid — no action is needed unless the new time doesn't work for you. Please reply to this email if you have any questions."
 msgstr "Lippusi on edelleen voimassa — sinun ei tarvitse tehdä mitään, ellei uusi aika sovi sinulle. Vastaa tähän sähköpostiin, jos sinulla on kysyttävää."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:598
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:22
+msgid "Your tickets and ferry seats are held, marked as unpaid."
+msgstr "Lippusi ja lauttapaikkasi on varattu ja merkitty maksamattomiksi."
+
+#: src/components/routes/product-widget/CollectInformation/index.tsx:607
 msgid "Your tickets have been confirmed."
 msgstr "Lippusi on vahvistettu."
 
@@ -24777,7 +24828,7 @@ msgstr "ALV-tunnisteesi odottaa vahvistamista"
 msgid "Your VAT number will be validated when you save"
 msgstr "ALV-tunnisteesi vahvistetaan tallennuksen yhteydessä"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:624
+#: src/components/routes/product-widget/CollectInformation/index.tsx:633
 msgid "Your waitlist offer has expired and we were unable to complete your order. Please rejoin the waitlist to be notified when more spots become available."
 msgstr "Jonotuslistatarjouksesi on vanhentunut emmekä voineet viimeistellä tilaustasi. Liity uudelleen jonotuslistalle, jotta saat ilmoituksen uusien paikkojen vapautuessa."
 
@@ -24790,7 +24841,7 @@ msgstr "oma-sivusto.fi"
 msgid "YouTube"
 msgstr "YouTube"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:822
+#: src/components/routes/product-widget/CollectInformation/index.tsx:831
 msgid "ZIP / Postal Code"
 msgstr "Postinumero"
 
@@ -24800,7 +24851,7 @@ msgstr "Postinumero"
 msgid "Zip or Postal Code"
 msgstr "Postinumero"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:823
+#: src/components/routes/product-widget/CollectInformation/index.tsx:832
 msgid "ZIP or Postal Code"
 msgstr "Postinumero"
 

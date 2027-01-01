@@ -836,7 +836,7 @@ class FerryWaitlistService
             ->whereIn('attendee_id', $attendeeIds)
             ->where('direction', $sailing->direction)
             ->whereIn('status', ['RESERVED', 'CONFIRMED'])
-            ->whereNull('provisional_sailing_id')
+            ->where(fn ($query) => $query->whereNull('provisional_sailing_id')->orWhere('refund_if_not_running', true))
             ->pluck('id');
         DB::table('attendee_ferry_bookings')
             ->where('event_id', $entry->event_id)
@@ -846,7 +846,9 @@ class FerryWaitlistService
             ->whereIn('status', ['RESERVED', 'CONFIRMED'])
             ->update([
                 'ferry_sailing_id' => $sailing->id,
-                'backup_sailing_id' => DB::raw('CASE WHEN provisional_sailing_id IS NULL THEN NULL ELSE '.(int) $sailing->id.' END'),
+                'backup_sailing_id' => DB::raw('CASE WHEN provisional_sailing_id IS NULL OR refund_if_not_running THEN NULL ELSE '.(int) $sailing->id.' END'),
+                'provisional_paid_at' => DB::raw('CASE WHEN refund_if_not_running THEN NULL ELSE provisional_paid_at END'),
+                'provisional_sailing_id' => DB::raw('CASE WHEN refund_if_not_running THEN NULL ELSE provisional_sailing_id END'),
                 'price_fixed' => true,
                 'updated_at' => now(),
             ]);

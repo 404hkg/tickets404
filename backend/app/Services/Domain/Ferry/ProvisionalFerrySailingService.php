@@ -4,6 +4,7 @@ namespace HiEvents\Services\Domain\Ferry;
 
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
+use HiEvents\Jobs\Ferry\RefundCancelledProvisionalFerryJob;
 use HiEvents\Mail\Ferry\ProvisionalFerrySailingMail;
 use HiEvents\Mail\Ferry\ProvisionalManualRefundAlertMail;
 use HiEvents\Repository\Eloquent\Value\Relationship;
@@ -117,18 +118,35 @@ class ProvisionalFerrySailingService
             ]);
             $notices = [];
             foreach ($this->eligibleOptIns($sailingId, paidOnly: false) as $booking) {
+                $refundChoice = filter_var($booking->refund_if_not_running, FILTER_VALIDATE_BOOLEAN);
+                DB::table('ferry_provisional_action_tokens')->where('booking_id', $booking->id)
+                    ->whereNull('used_at')->update(['used_at' => now(), 'updated_at' => now()]);
                 DB::table('attendee_ferry_bookings')->where('id', $booking->id)->update([
                     'provisional_sailing_id' => null,
                     'provisional_paid_at' => null,
+                    'status' => $refundChoice ? 'RELEASED' : $booking->status,
                     'updated_at' => now(),
                 ]);
                 $deadline = $this->refundDeadline($eventId, $sailing, $booking);
-                $urls = [
+                $urls = $refundChoice ? [] : [
                     'CHANGE_SAILING' => $this->issueToken($eventId, $sailingId, $booking, 'CHANGE_SAILING', $deadline),
                 ];
                 if ($booking->order_status === 'COMPLETED'
-                    && in_array($booking->payment_status, ['PAYMENT_RECEIVED', 'NO_PAYMENT_REQUIRED'], true)) {
-                    $urls['REQUEST_REFUND'] = $this->issueToken($eventId, $sailingId, $booking, 'REQUEST_REFUND', $deadline);
+                    && in_array($booking->payment_status, ['PAYMENT_RECEIVED', 'NO_PAYMENT_REQUIRED'], true)
+                    && (! $refundChoice || (
+                        (float) $booking->total_gross > (float) $booking->total_refunded
+                        && ((float) $booking->price > 0 || DB::table('order_items')->where('order_id', $booking->order_id)
+                            ->where('product_price_id', $booking->product_price_id)->where('total_gross', '>', 0)->exists())
+                    ))) {
+                    $url = $this->issueToken($eventId, $sailingId, $booking, 'REQUEST_REFUND', $deadline);
+                    if ($refundChoice) {
+                        $tokenId = DB::table('ferry_provisional_action_tokens')
+                            ->where('token_hash', hash('sha256', basename($url)))->value('id');
+                        RefundCancelledProvisionalFerryJob::dispatch((int) $tokenId)->afterCommit();
+
+                        continue;
+                    }
+                    $urls['REQUEST_REFUND'] = $url;
                 }
                 $notices[] = ['booking' => $booking, 'urls' => $urls, 'deadline' => $deadline];
             }
@@ -230,10 +248,12 @@ class ProvisionalFerrySailingService
         abort_if($token === null || $token->used_at !== null || now()->greaterThan($token->expires_at), 404);
         if ($token->action === 'REQUEST_REFUND') {
             $this->requestRefund($token);
-            DB::table('ferry_provisional_action_tokens')->where('id', $token->id)->whereNull('used_at')->update(['used_at' => now(), 'updated_at' => now()]);
+            DB::table('ferry_provisional_action_tokens')->where('booking_id', $token->booking_id)
+                ->whereNull('used_at')->update(['used_at' => now(), 'updated_at' => now()]);
 
             return;
         }
+
         DB::transaction(function () use ($token, $targetSailingId) {
             $lockedToken = DB::table('ferry_provisional_action_tokens')->where('id', $token->id)->lockForUpdate()->first();
             abort_if($lockedToken->used_at !== null || now()->greaterThan($lockedToken->expires_at), 404);
@@ -259,14 +279,58 @@ class ProvisionalFerrySailingService
                 'status' => 'CONFIRMED',
                 'updated_at' => now(),
             ]);
-            DB::table('ferry_provisional_action_tokens')->where('id', $lockedToken->id)->update([
-                'used_at' => now(),
-                'updated_at' => now(),
-            ]);
+            DB::table('ferry_provisional_action_tokens')->where('booking_id', $lockedToken->booking_id)
+                ->whereNull('used_at')->update([
+                    'used_at' => now(),
+                    'updated_at' => now(),
+                ]);
             DB::afterCommit(function () use ($lockedToken, $oldSailingId, $targetId) {
                 $this->waitlist->processAvailableSeats((int) $lockedToken->event_id, $oldSailingId);
                 $this->waitlist->processAvailableSeats((int) $lockedToken->event_id, (int) $targetId);
             });
+        });
+    }
+
+    public function processAutomaticRefund(int $tokenId): void
+    {
+        $token = DB::table('ferry_provisional_action_tokens')->where('id', $tokenId)->first();
+        if ($token === null || $token->used_at !== null) {
+            return;
+        }
+        $existing = DB::table('order_refund_requests')
+            ->join('orders', 'orders.id', '=', 'order_refund_requests.order_id')
+            ->where('order_refund_requests.request_id', $token->request_id)
+            ->first(['order_refund_requests.status', 'orders.refund_status']);
+        if ($existing !== null && ($existing->status === 'COMPLETED'
+            || ($existing->status === 'PENDING' && $existing->refund_status === 'REFUND_PENDING'))) {
+            $this->finishAutomaticRefund($tokenId, true);
+
+            return;
+        }
+        $this->requestRefund($token);
+        $this->finishAutomaticRefund($tokenId, true);
+    }
+
+    public function finishAutomaticRefund(int $tokenId, bool $submitted): void
+    {
+        DB::transaction(function () use ($tokenId, $submitted) {
+            $token = DB::table('ferry_provisional_action_tokens')->where('id', $tokenId)->lockForUpdate()->first();
+            if ($token === null || $token->used_at !== null) {
+                return;
+            }
+            $booking = DB::table('attendee_ferry_bookings')
+                ->join('attendees', 'attendees.id', '=', 'attendee_ferry_bookings.attendee_id')
+                ->join('orders', 'orders.id', '=', 'attendee_ferry_bookings.order_id')
+                ->where('attendee_ferry_bookings.id', $token->booking_id)
+                ->first(['attendee_ferry_bookings.*', 'attendees.email as attendee_email', 'orders.email as order_email']);
+            $sailing = DB::table('event_ferry_sailings')->where('id', $token->provisional_sailing_id)->first();
+            if ($booking === null || $sailing === null) {
+                return;
+            }
+            DB::table('ferry_provisional_action_tokens')->where('id', $tokenId)->update(['used_at' => now(), 'updated_at' => now()]);
+            $this->sendNotices((int) $token->event_id, $sailing, $submitted ? 'REFUND_SUBMITTED' : 'REFUND_FAILED', [
+                ['booking' => $booking, 'urls' => [], 'deadline' => null],
+            ]);
         });
     }
 
@@ -288,9 +352,12 @@ class ProvisionalFerrySailingService
                 'attendees.first_name',
                 'attendees.last_name',
                 'attendees.email as attendee_email',
+                'attendees.product_price_id',
                 'orders.email as order_email',
                 'orders.status as order_status',
                 'orders.payment_status',
+                'orders.total_gross',
+                'orders.total_refunded',
             ]);
     }
 
@@ -306,8 +373,10 @@ class ProvisionalFerrySailingService
                 'status' => 'CONFIRMED',
                 'updated_at' => now(),
             ]);
-            $url = $this->issueToken($eventId, (int) $sailing->id, $booking, 'KEEP_BACKUP', null);
-            $notices[] = ['booking' => $booking, 'urls' => ['KEEP_BACKUP' => $url], 'deadline' => null];
+            $urls = $booking->backup_sailing_id === null ? [] : [
+                'KEEP_BACKUP' => $this->issueToken($eventId, (int) $sailing->id, $booking, 'KEEP_BACKUP', null),
+            ];
+            $notices[] = ['booking' => $booking, 'urls' => $urls, 'deadline' => null];
         }
         $this->sendNotices($eventId, $sailing, 'CONFIRMED', $notices);
         DB::afterCommit(function () use ($eventId, $bookings) {
@@ -325,7 +394,9 @@ class ProvisionalFerrySailingService
         $occurrences = DB::table('event_occurrences')->where('event_id', $eventId)->whereNull('deleted_at')
             ->orderBy('start_date')->get(['start_date']);
         $cap = $occurrences->count() > 1
-        ? DB::table('event_ferry_sailings')->where('event_id', $eventId)->where('id', $booking->backup_sailing_id)->value('departs_at')
+        ? ($booking->backup_sailing_id === null
+            ? $cancelledSailing->departs_at
+            : DB::table('event_ferry_sailings')->where('event_id', $eventId)->where('id', $booking->backup_sailing_id)->value('departs_at'))
         : $occurrences->first()?->start_date;
         if ($cap !== null) {
             $capTimezone = $occurrences->count() > 1 ? ($event->timezone ?: 'UTC') : 'UTC';
@@ -386,6 +457,8 @@ class ProvisionalFerrySailingService
                 'attendee_ferry_bookings.order_id',
                 'attendee_ferry_bookings.attendee_id',
                 'attendee_ferry_bookings.event_id',
+                'attendee_ferry_bookings.price as ferry_price',
+                'attendee_ferry_bookings.refund_if_not_running',
                 'attendees.product_price_id',
                 'orders.total_gross',
                 'orders.total_refunded',
@@ -396,6 +469,15 @@ class ProvisionalFerrySailingService
             ]);
         abort_if($booking === null || $booking->status !== 'COMPLETED'
             || ! in_array($booking->payment_status, ['PAYMENT_RECEIVED', 'NO_PAYMENT_REQUIRED'], true), 409);
+        $existingRequest = DB::table('order_refund_requests')->where('order_id', $booking->order_id)
+            ->where('request_id', $token->request_id)->first();
+        if ($existingRequest !== null) {
+            $this->refunds->execute((int) $booking->event_id, (int) $booking->order_id, [
+                'request_id' => $token->request_id,
+            ]);
+
+            return;
+        }
         $items = DB::table('order_items')->where('order_id', $booking->order_id)->get();
         $item = $items->firstWhere('product_price_id', $booking->product_price_id);
         abort_if($item === null || (int) $item->quantity < 1, 409);
@@ -418,7 +500,8 @@ class ProvisionalFerrySailingService
             $feeMinor = intdiv($feeMinor, $quantity) + ($position < $feeMinor % $quantity ? 1 : 0);
         }
         $available = max(0, round((float) $booking->total_gross - (float) $booking->total_refunded, 2));
-        $amount = min($available, ($grossMinor + $feeMinor) / 100);
+        $amount = min($available, ($grossMinor + $feeMinor) / 100
+            + (filter_var($booking->refund_if_not_running, FILTER_VALIDATE_BOOLEAN) ? (float) $booking->ferry_price : 0));
         abort_if($amount <= 0, 409);
         $this->refunds->handle((int) $booking->event_id, (int) $booking->order_id, [
             'request_id' => $token->request_id,
@@ -426,7 +509,8 @@ class ProvisionalFerrySailingService
             'ticket_action' => 'VOID_SELECTED',
             'attendee_ids' => [(int) $booking->attendee_id],
             'amount' => number_format($amount, 2, '.', ''),
-            'notify_buyer' => $booking->payment_provider !== 'OFFLINE',
+            'notify_buyer' => ! filter_var($booking->refund_if_not_running, FILTER_VALIDATE_BOOLEAN)
+                && $booking->payment_provider !== 'OFFLINE',
             'include_processing_fee' => $includeFee,
             'manual_payout' => $booking->payment_provider === 'OFFLINE',
         ]);

@@ -5,7 +5,7 @@ import {
   enableOfflinePayments,
   OFFLINE_PAYMENT_INSTRUCTIONS,
 } from '../../api/factory';
-import { uniqueEmail } from '../../utils/unique';
+import { uniqueEmail, uniqueName } from '../../utils/unique';
 
 test.describe('offline payment checkout', () => {
   test('a buyer completes an offline-payment order and it is marked as paid', { tag: '@smoke' }, async ({ page, api, account, mailpit }) => {
@@ -34,9 +34,20 @@ test.describe('offline payment checkout', () => {
     await checkout.continueToPayment();
 
     await expect(page.getByRole('link', { name: 'Change: Ferry selections' })).toBeHidden();
-    await expect(page.getByTestId('pay-later-steps')).toBeVisible();
+    const paymentSteps = page.getByTestId('pay-later-steps');
+    await expect(paymentSteps).toBeVisible();
     await expect(page.getByText('How PayMe / FPS / Bank transfer works')).toBeVisible();
-    await expect(page.getByText('Click Place order first to reserve your tickets and ferry seats. Do not transfer money yet', { exact: false })).toBeVisible();
+    await expect(page.getByText('Click Place order first — do not transfer money yet.', { exact: true })).toHaveCount(1);
+    await expect(paymentSteps.locator('li')).toHaveCount(3);
+    await expect(paymentSteps.locator('li').nth(0)).toHaveText(
+      'Click Place order first — do not transfer money yet. Your tickets and ferry seats are held, marked as unpaid.',
+    );
+    await expect(paymentSteps.locator('li').nth(1)).toHaveText(
+      'Your PayMe / FPS QR code, payment reference, and exact amount appear immediately on the next screen (and are emailed to you).',
+    );
+    await expect(paymentSteps.locator('li').nth(2)).toHaveText(
+      'The organizer confirms your order once your payment arrives.',
+    );
     await expect(page.getByText(OFFLINE_PAYMENT_INSTRUCTIONS)).toBeHidden();
     await expect(page.getByText('FPS proxy: 1234567')).toBeHidden();
     await expect(page.getByText('Example Payee')).toBeHidden();
@@ -83,5 +94,37 @@ test.describe('offline payment checkout', () => {
       .poll(async () => (await mailpit.search(buyerEmail)).length, { timeout: 15_000 })
       .toBeGreaterThan(emailsBeforePayment);
     await mailpit.waitForMessage(buyerEmail, { subjectContains: 'Your Order is Confirmed' });
+  });
+
+  test('shows the credit-card processing fee note when a fee varies by payment method', async ({ page, api, account }) => {
+    const { id: accountId } = await api.getAccount();
+    const fee = await api.createTaxOrFee(accountId, {
+      name: uniqueName('Card Processing Fee'),
+      calculation_type: 'FIXED',
+      type: 'FEE',
+      rate: 2,
+      is_active: true,
+      is_default: false,
+      payment_method_scope: 'STRIPE_ONLY',
+    });
+    const event = await createLiveEventWithProduct(api, {
+      organizerId: account.organizerId,
+      price: 25,
+      taxIds: [fee.id],
+    });
+    await enableOfflinePayments(api, event.eventId);
+    await api.updateEventSettings(event.eventId, { payment_providers: ['STRIPE', 'OFFLINE'] });
+
+    const checkout = new CheckoutPage(page);
+    await checkout.gotoPublicEvent(event.eventId, event.slug);
+    await checkout.setFirstProductQuantity(1);
+
+    await expect(page.getByText('Processing fee may apply to credit card payment.', { exact: true })).toBeVisible();
+    await expect(
+      page.getByText(
+        'This price uses the lower available total. It may change if you switch between card and offline payment.',
+        { exact: true },
+      ),
+    ).toHaveCount(0);
   });
 });
