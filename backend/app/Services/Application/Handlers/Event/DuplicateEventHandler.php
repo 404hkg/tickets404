@@ -38,6 +38,7 @@ class DuplicateEventHandler
             duplicateEmailTemplates: $data->duplicateEmailTemplates,
             duplicateFerrySailings: $data->duplicateFerrySailings,
             duplicateCommunityRules: $data->duplicateCommunityRules,
+            duplicatePaymentSettings: $data->duplicatePaymentSettings,
             description: $data->description,
             endDate: $data->endDate,
         );
