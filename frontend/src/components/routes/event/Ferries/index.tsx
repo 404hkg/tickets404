@@ -112,8 +112,8 @@ function SailingModal({sailing, duplicate, direction, piers, actions, timezone, 
             arrives_at: (value, values) => value && value < values.departs_at ? t`Arrival must not be before departure` : null,
             capacity: value => Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= 500 ? null : t`Capacity must be between 1 and 500`,
             staff_hold: (value, values) => Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= Number(values.capacity) ? null : t`Staff hold must be between 0 and capacity`,
-            min_passengers: (value, values) => value == null || (Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= Number(values.capacity)) ? null : t`Minimum passengers must be between 1 and capacity`,
-            confirmation_deadline_at: (value, values) => values.min_passengers == null || value ? null : t`Enter a confirmation deadline`,
+            min_passengers: (value, values) => value == null || (Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= Number(values.capacity)) ? null : t`Minimum passengers must be between 0 and capacity`,
+            confirmation_deadline_at: (value, values) => Number(values.min_passengers) > 0 && !value ? t`Enter a confirmation deadline` : null,
             refund_window_hours: value => value == null || (Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= 720) ? null : t`Refund window must be between 1 and 720 hours`,
             change_cutoff_hours: value => value == null || String(value).trim() === "" || (Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= 720) ? null : t`Change cutoff must be between 0 and 720 hours`,
             price: value => !canEditPrice || (String(value).trim() !== "" && Number(value) >= 0) ? null : t`Enter a valid price`,
@@ -147,7 +147,7 @@ function SailingModal({sailing, duplicate, direction, piers, actions, timezone, 
                             description: values.description.trim() || null,
                             capacity: Number(values.capacity),
                             staff_hold: Number(values.staff_hold),
-                            min_passengers: values.min_passengers == null ? null : Number(values.min_passengers),
+                            min_passengers: values.min_passengers == null || Number(values.min_passengers) === 0 ? null : Number(values.min_passengers),
                             confirmation_deadline_at: values.confirmation_deadline_at ? timeInZone(values.confirmation_deadline_at) : null,
                             include_processing_fee_on_refund: values.include_processing_fee_on_refund,
                             refund_window_hours: values.refund_window_hours == null ? null : Number(values.refund_window_hours),
@@ -174,8 +174,8 @@ function SailingModal({sailing, duplicate, direction, piers, actions, timezone, 
                 <NumberInput label={t`Staff hold`} required min={0} max={Number(form.values.capacity)} allowDecimal={false} {...form.getInputProps("staff_hold")}/>
                 <NumberInput label={t`Change cutoff override in hours`} description={t`Buyers cannot move onto this sailing within this many hours of departure. Leave blank to use the event default.`} min={0} max={720} allowDecimal={false} {...form.getInputProps("change_cutoff_hours")}/>
                 <Checkbox label={t`Lock manifest for buyer changes`} description={t`Buyers cannot move onto this sailing. They can only move off it to a later sailing once its change cutoff has passed.`} {...form.getInputProps("manifest_locked", {type: "checkbox"})}/>
-                <NumberInput label={t`Minimum paid passengers`} min={1} max={Number(form.values.capacity)} allowDecimal={false} {...form.getInputProps("min_passengers")}/>
-                {form.values.min_passengers != null && <>
+                <NumberInput label={t`Minimum paid passengers`} description={t`0 = confirmed sailing (no minimum)`} min={0} max={Number(form.values.capacity)} allowDecimal={false} {...form.getInputProps("min_passengers")}/>
+                {Number(form.values.min_passengers) > 0 && <>
                     <TextInput type="datetime-local" label={t`Decision deadline`} description={timezone} required {...form.getInputProps("confirmation_deadline_at")}/>
                     <Checkbox label={t`Include processing fee in refunds if this sailing is cancelled`} {...form.getInputProps("include_processing_fee_on_refund", {type: "checkbox"})}/>
                     <NumberInput label={t`Refund request window override in hours`} min={1} max={720} allowDecimal={false} {...form.getInputProps("refund_window_hours")}/>

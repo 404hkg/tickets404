@@ -14,6 +14,7 @@ class FerryService
         private readonly FerryRepositoryInterface $repository,
         private readonly FerrySailingChangeNotificationService $sailingChangeNotificationService,
         private readonly FerryWaitlistService $waitlist,
+        private readonly ProvisionalFerrySailingService $provisionalSailings,
     ) {}
 
     public function piers(int $eventId): array
@@ -119,6 +120,13 @@ class FerryService
         bool $notifyGuests = false,
         ?string $changeNote = null,
     ): array {
+        if (array_key_exists('min_passengers', $data)
+            && $data['min_passengers'] !== null
+            && is_numeric($data['min_passengers'])
+            && (int) $data['min_passengers'] === 0) {
+            $data['min_passengers'] = null;
+        }
+
         $timezone = $this->repository->timezone($eventId);
         foreach (['departs_at', 'arrives_at', 'confirmation_deadline_at'] as $field) {
             if (! empty($data[$field])) {
@@ -142,13 +150,10 @@ class FerryService
             $effectiveMinimum = array_key_exists('min_passengers', $data)
                 ? $data['min_passengers']
                 : ($previous->min_passengers ?? null);
-            if ($previous !== null && ($previous->confirmation_status ?? 'CONFIRMED') === 'PROVISIONAL'
-                && ($previous->min_passengers ?? null) !== null
-                && array_key_exists('min_passengers', $data) && $data['min_passengers'] === null) {
-                throw ValidationException::withMessages([
-                    'min_passengers' => __('Confirm or cancel this provisional sailing before removing its minimum.'),
-                ]);
-            }
+            $isRemovingProvisionalMinimum = $previous !== null
+                && $previousConfirmationStatus === 'PROVISIONAL'
+                && array_key_exists('min_passengers', $data)
+                && $effectiveMinimum === null;
             $counts = $this->repository->bookingCounts($eventId);
             $capacity = $sailingId === null ? null : $this->waitlist->capacitySnapshot($eventId, $sailingId);
             $booked = $sailingId === null ? 0 : $capacity['active_booked_seats'];
@@ -160,6 +165,9 @@ class FerryService
                     ]);
                 }
                 $data['confirmation_status'] = 'PROVISIONAL';
+            }
+            if ($isRemovingProvisionalMinimum) {
+                $data['confirmation_status'] = 'CONFIRMED';
             }
             $bookable = (int) $data['capacity'] - (int) $data['staff_hold'];
             $committedSeats = $booked + ($capacity['active_waitlist_holds'] ?? 0);
@@ -174,6 +182,9 @@ class FerryService
             $previousPier = $previous === null
                 ? null
                 : $this->repository->piersIncludingDeleted($eventId)->firstWhere('id', $previous->departure_pier_id);
+            if ($isRemovingProvisionalMinimum) {
+                $this->provisionalSailings->confirmIfReady($eventId, (int) $sailingId, override: true);
+            }
             $sailing = $sailingId === null
                 ? $this->repository->createSailing($eventId, [
                     ...$data,

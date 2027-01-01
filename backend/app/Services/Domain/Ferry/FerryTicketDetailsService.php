@@ -22,6 +22,18 @@ class FerryTicketDetailsService
         }
 
         $timezone = DB::table('events')->where('id', $eventId)->value('timezone') ?? 'UTC';
+        $priceVariation = DB::table('event_ferry_sailings')
+            ->join('event_ferry_piers', 'event_ferry_piers.id', '=', 'event_ferry_sailings.departure_pier_id')
+            ->where('event_ferry_sailings.event_id', $eventId)
+            ->whereNull('event_ferry_sailings.deleted_at')
+            ->whereNull('event_ferry_piers.deleted_at')
+            ->where('event_ferry_sailings.is_hidden', false)
+            ->whereIn('event_ferry_sailings.confirmation_status', ['CONFIRMED', 'PROVISIONAL'])
+            ->select('event_ferry_sailings.direction')
+            ->selectRaw('MIN(event_ferry_sailings.price) as min_price, MAX(event_ferry_sailings.price) as max_price')
+            ->groupBy('event_ferry_sailings.direction')
+            ->get()
+            ->mapWithKeys(fn ($row) => [$row->direction => (float) $row->min_price !== (float) $row->max_price]);
 
         return $this->bookingRepository->activeBookings($eventId)
             ->join('event_ferry_sailings', 'event_ferry_sailings.id', '=', 'attendee_ferry_bookings.ferry_sailing_id')
@@ -43,17 +55,20 @@ class FerryTicketDetailsService
                 'event_ferry_piers.symbol as pier_symbol',
                 'event_ferry_piers.colour as pier_colour',
                 'event_ferry_piers.is_tbc as pier_is_tbc',
+                'event_ferry_piers.short_description as pier_short_description',
             ])
             ->groupBy('attendee_id')
             ->map(fn ($bookings) => $bookings->map(fn ($booking) => [
                 'direction' => $booking->direction,
                 'sailing_id' => (int) $booking->ferry_sailing_id,
                 'price' => (float) $booking->price,
+                'show_price' => $priceVariation->get($booking->direction, false),
                 'departure_pier' => [
                     'name' => $booking->pier_name,
                     'symbol' => $booking->pier_symbol,
                     'colour' => $booking->pier_colour,
                     'is_tbc' => filter_var($booking->pier_is_tbc, FILTER_VALIDATE_BOOLEAN),
+                    'short_description' => $booking->pier_short_description,
                 ],
                 'departs_at' => $this->formatDate($booking->departs_at, $timezone),
                 'arrives_at' => $booking->arrives_at === null ? null : $this->formatDate($booking->arrives_at, $timezone),

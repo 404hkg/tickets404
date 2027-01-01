@@ -144,6 +144,31 @@ class FerryCheckoutTest extends TestCase
         $this->assertSame(1, $service->requirements($this->eventId, $this->orderId)['sailings']['OUTBOUND'][0]['remaining_seats']);
     }
 
+    public function test_ticket_details_include_pier_remarks_and_show_prices_only_when_sailings_differ(): void
+    {
+        $pierId = DB::table('event_ferry_sailings')->where('id', $this->sailingId)->value('departure_pier_id');
+        DB::table('event_ferry_piers')->where('id', $pierId)->update(['short_description' => 'Pier 3 https://example.com']);
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId]);
+        $service = app(FerryTicketDetailsService::class);
+
+        $details = $service->forAttendee($this->eventId, $this->attendeeId);
+        $this->assertSame('Pier 3 https://example.com', $details[0]['departure_pier']['short_description']);
+        $this->assertFalse($details[0]['show_price']);
+
+        $otherSailing = $this->createSailing(capacity: 3);
+        DB::table('event_ferry_sailings')->where('id', $otherSailing)->update(['price' => 10]);
+        $this->assertTrue($service->forAttendee($this->eventId, $this->attendeeId)[0]['show_price']);
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 10]);
+        $this->assertFalse($service->forAttendee($this->eventId, $this->attendeeId)[0]['show_price']);
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['price' => 0]);
+        DB::table('event_ferry_sailings')->where('id', $otherSailing)->update(['is_hidden' => true]);
+        $this->assertFalse($service->forAttendee($this->eventId, $this->attendeeId)[0]['show_price']);
+        DB::table('event_ferry_sailings')->where('id', $otherSailing)->update(['is_hidden' => false]);
+        $otherPier = DB::table('event_ferry_sailings')->where('id', $otherSailing)->value('departure_pier_id');
+        DB::table('event_ferry_piers')->where('id', $otherPier)->update(['deleted_at' => now()]);
+        $this->assertFalse($service->forAttendee($this->eventId, $this->attendeeId)[0]['show_price']);
+    }
+
     public function test_requirements_include_effective_refund_window_for_each_sailing(): void
     {
         DB::table('events')->where('id', $this->eventId)->update(['ferry_refund_window_hours' => 36]);

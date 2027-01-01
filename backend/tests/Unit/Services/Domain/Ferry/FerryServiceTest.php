@@ -21,6 +21,7 @@ class FerryServiceTest extends TestCase
             Mockery::mock(FerryRepositoryInterface::class),
             Mockery::mock(FerrySailingChangeNotificationService::class),
             Mockery::mock(FerryWaitlistService::class),
+            Mockery::mock(ProvisionalFerrySailingService::class),
         );
 
         $this->assertSame('2030-03-02 23:45:00', $service->shiftDate('2030-02-28 23:45:00', 2));
@@ -71,6 +72,18 @@ class FerryServiceTest extends TestCase
         }
     }
 
+    public function test_zero_and_blank_minimum_are_normalized_to_no_minimum(): void
+    {
+        $input = [...$this->sailingInput(), 'arrives_at' => null, 'min_passengers' => null];
+        $service = Mockery::mock(FerryService::class);
+        $service->shouldReceive('saveSailing')->times(3)->with(1, $input, null, false, null)->andReturn([]);
+        $handler = new FerryHandler($service, Mockery::mock(ProvisionalFerrySailingService::class));
+
+        foreach ([0, '0', ''] as $minimum) {
+            $handler->saveSailing(1, [...$input, 'min_passengers' => $minimum]);
+        }
+    }
+
     public function test_sailing_with_active_bookings_cannot_be_deleted(): void
     {
         DB::shouldReceive('transaction')->once()->andReturnUsing(fn ($callback) => $callback());
@@ -82,7 +95,7 @@ class FerryServiceTest extends TestCase
 
         $this->expectException(ValidationException::class);
 
-        (new FerryService($repository, Mockery::mock(FerrySailingChangeNotificationService::class), Mockery::mock(FerryWaitlistService::class)))->deleteSailing(1, 2);
+        (new FerryService($repository, Mockery::mock(FerrySailingChangeNotificationService::class), Mockery::mock(FerryWaitlistService::class), Mockery::mock(ProvisionalFerrySailingService::class)))->deleteSailing(1, 2);
     }
 
     public function test_schedule_changes_register_a_notification_after_commit(): void
@@ -103,7 +116,7 @@ class FerryServiceTest extends TestCase
             changed: ['departs_at' => '2030-06-01 11:00:00'],
         );
 
-        (new FerryService($repository, $notification, $this->waitlistForSavedSailing()))->saveSailing(1, $this->sailingInput(), 2, true);
+        (new FerryService($repository, $notification, $this->waitlistForSavedSailing(), Mockery::mock(ProvisionalFerrySailingService::class)))->saveSailing(1, $this->sailingInput(), 2, true);
     }
 
     public function test_direction_changes_register_a_notification_after_commit(): void
@@ -119,7 +132,7 @@ class FerryServiceTest extends TestCase
 
         (new FerryService($this->sailingRepository(
             changed: ['direction' => 'RETURN'],
-        ), $notification, $this->waitlistForSavedSailing()))->saveSailing(1, $this->sailingInput(), 2, true);
+        ), $notification, $this->waitlistForSavedSailing(), Mockery::mock(ProvisionalFerrySailingService::class)))->saveSailing(1, $this->sailingInput(), 2, true);
     }
 
     public function test_non_schedule_edits_do_not_register_notifications(): void
@@ -128,7 +141,7 @@ class FerryServiceTest extends TestCase
         $notification = Mockery::mock(FerrySailingChangeNotificationService::class);
         $notification->shouldNotReceive('queueAfterCommit');
 
-        (new FerryService($this->sailingRepository(['description' => 'Corrected typo']), $notification, $this->waitlistForSavedSailing()))
+        (new FerryService($this->sailingRepository(['description' => 'Corrected typo']), $notification, $this->waitlistForSavedSailing(), Mockery::mock(ProvisionalFerrySailingService::class)))
             ->saveSailing(1, $this->sailingInput(), 2, true);
     }
 
@@ -138,7 +151,7 @@ class FerryServiceTest extends TestCase
         $notification = Mockery::mock(FerrySailingChangeNotificationService::class);
         $notification->shouldNotReceive('queueAfterCommit');
 
-        (new FerryService($this->sailingRepository(['departs_at' => '2030-06-01 11:00:00']), $notification, $this->waitlistForSavedSailing()))
+        (new FerryService($this->sailingRepository(['departs_at' => '2030-06-01 11:00:00']), $notification, $this->waitlistForSavedSailing(), Mockery::mock(ProvisionalFerrySailingService::class)))
             ->saveSailing(1, $this->sailingInput(), 2, false);
     }
 
@@ -148,7 +161,7 @@ class FerryServiceTest extends TestCase
         $notification = Mockery::mock(FerrySailingChangeNotificationService::class);
         $notification->shouldNotReceive('queueAfterCommit');
 
-        (new FerryService($this->sailingRepository(['departs_at' => '2030-06-01 11:00:00']), $notification, $this->waitlistForSavedSailing()))
+        (new FerryService($this->sailingRepository(['departs_at' => '2030-06-01 11:00:00']), $notification, $this->waitlistForSavedSailing(), Mockery::mock(ProvisionalFerrySailingService::class)))
             ->saveSailing(1, $this->sailingInput(), 2);
     }
 

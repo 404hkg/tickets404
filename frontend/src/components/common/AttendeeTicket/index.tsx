@@ -13,6 +13,7 @@ import {formatAddress} from "../../../utilites/addressUtilities.ts";
 import {PoweredByFooter} from "../PoweredByFooter";
 import {EventDateRange} from "../EventDateRange";
 import {ReactNode} from "react";
+import {splitHttpLinks} from "../../../utilites/splitHttpLinks.ts";
 
 const DEFAULT_ACCENT_COLOR = '#6B46C1';
 
@@ -158,11 +159,14 @@ export const AttendeeTicket = ({
                                         </span>
                                         {booking.departure_pier.is_tbc && <span className={classes.ferryTbc}>{t`TBC`}</span>}
                                     </div>
-                                    {booking.direction === 'OUTBOUND' && booking.arrival_label && <p className={classes.ferryArrival}>{t`Arriving at`}: {booking.arrival_label}</p>}
-                                    {(booking.arrives_at || booking.boat_name) && <p className={classes.ferryArrival}>
-                                        {[booking.arrives_at && `${t`Arrival time`}: ${formatDateWithLocale(booking.arrives_at, 'timeOnly', event.timezone)}`, booking.boat_name].filter(Boolean).join(' · ')}
+                                    {booking.departure_pier.short_description && <p className={classes.ferryArrival}>
+                                        {splitHttpLinks(booking.departure_pier.short_description).map((part, index) =>
+                                            part.url ? <a key={index} href={part.url} target="_blank" rel="noopener noreferrer">{part.text}</a> : part.text
+                                        )}
                                     </p>}
-                                    {booking.price != null && <p className={classes.ferryArrival}>{booking.price > 0 ? formatCurrency(booking.price, event.currency) : t`Included`}</p>}
+                                    {booking.direction === 'OUTBOUND' && booking.arrival_label && <p className={classes.ferryArrival}>{t`Arriving at`}: {booking.arrival_label}</p>}
+                                    {booking.boat_name && <p className={classes.ferryArrival}>{booking.boat_name}</p>}
+                                    {booking.show_price && booking.price != null && <p className={classes.ferryArrival}>{booking.price > 0 ? formatCurrency(booking.price, event.currency) : t`Included`}</p>}
                                 </div>
                             ))}
 

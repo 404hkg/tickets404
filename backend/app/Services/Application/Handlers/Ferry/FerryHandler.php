@@ -73,6 +73,11 @@ class FerryHandler
 
     public function saveSailing(int $eventId, array $input, ?int $sailingId = null): array
     {
+        if (array_key_exists('min_passengers', $input)
+            && ($input['min_passengers'] === '' || $input['min_passengers'] === 0 || $input['min_passengers'] === '0')) {
+            $input['min_passengers'] = null;
+        }
+
         $data = Validator::make($input, [
             'direction' => ['required', Rule::enum(FerryDirection::class)],
             'departs_at' => ['required', 'date'],
@@ -88,13 +93,17 @@ class FerryHandler
             'sort_order' => ['sometimes', 'integer', 'min:0'],
             'notify_guests' => ['sometimes', 'boolean'],
             'change_note' => ['nullable', 'string', 'max:500'],
-            'min_passengers' => ['nullable', 'integer', 'min:1', 'lte:capacity'],
+            'min_passengers' => ['nullable', 'integer', 'min:0', 'lte:capacity'],
             'confirmation_deadline_at' => ['nullable', 'date'],
             'include_processing_fee_on_refund' => ['sometimes', 'boolean'],
             'refund_window_hours' => ['nullable', 'integer', 'between:1,720'],
             'change_cutoff_hours' => ['sometimes', 'nullable', 'integer', 'between:0,720'],
             'manifest_locked' => ['sometimes', 'boolean'],
         ])->validate();
+
+        if (($data['min_passengers'] ?? null) !== null && (int) $data['min_passengers'] === 0) {
+            $data['min_passengers'] = null;
+        }
 
         if (($data['min_passengers'] ?? null) !== null && empty($data['confirmation_deadline_at'])) {
             throw ValidationException::withMessages([

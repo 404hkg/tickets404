@@ -35,6 +35,8 @@ type CopyOptionKey =
     | 'duplicate_event_cover_image'
     | 'duplicate_ticket_logo'
     | 'duplicate_email_templates'
+    | 'duplicate_ferry_sailings'
+    | 'duplicate_community_rules'
     | 'duplicate_webhooks';
 
 type DuplicateEventFormValues = Record<CopyOptionKey, boolean> & {
@@ -77,6 +79,8 @@ export const DuplicateEventModal = ({onClose, eventId}: DuplicateEventModalProps
             duplicate_event_cover_image: true,
             duplicate_ticket_logo: true,
             duplicate_email_templates: true,
+            duplicate_ferry_sailings: true,
+            duplicate_community_rules: true,
             duplicate_webhooks: true,
         },
         validate: {
@@ -135,6 +139,11 @@ export const DuplicateEventModal = ({onClose, eventId}: DuplicateEventModalProps
                     description: productsSelected ? t`Order and attendee questions` : t`Order questions only. Attendee questions need products.`,
                 },
                 {key: 'duplicate_check_in_lists', label: t`Check-in lists`, requiresProducts: true},
+                {
+                    key: 'duplicate_community_rules',
+                    label: t`Community rules`,
+                    description: t`Rules guests must confirm before checkout`,
+                },
             ],
         },
         {
@@ -149,6 +158,11 @@ export const DuplicateEventModal = ({onClose, eventId}: DuplicateEventModalProps
                     key: 'duplicate_lineup',
                     label: t`Lineup & schedule`,
                     description: isRecurring ? t`Performers, spaces and time slots` : t`Time slots move with the new start date`,
+                },
+                {
+                    key: 'duplicate_ferry_sailings',
+                    label: t`Ferry sailings`,
+                    description: t`Time slots move with the new start date; bookings and waitlists start empty`,
                 },
             ],
         },
