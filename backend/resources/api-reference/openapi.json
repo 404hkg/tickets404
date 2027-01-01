@@ -11848,6 +11848,23 @@
                           },
                           "ticket_name": {
                             "type": "string"
+                          },
+                          "provisional_status": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "OPTED_IN",
+                              "PENDING_CONFIRMATION",
+                              null
+                            ]
+                          },
+                          "backup_sailing_id": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
                           }
                         },
                         "required": [
@@ -11862,7 +11879,9 @@
                           "order_status",
                           "booking_status",
                           "refund_if_not_running",
-                          "ticket_name"
+                          "ticket_name",
+                          "provisional_status",
+                          "backup_sailing_id"
                         ]
                       }
                     }
@@ -12258,6 +12277,23 @@
                             },
                             "ticket_name": {
                               "type": "string"
+                            },
+                            "provisional_status": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "OPTED_IN",
+                                "PENDING_CONFIRMATION",
+                                null
+                              ]
+                            },
+                            "backup_sailing_id": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
                             }
                           },
                           "required": [
@@ -12272,7 +12308,9 @@
                             "order_status",
                             "booking_status",
                             "refund_if_not_running",
-                            "ticket_name"
+                            "ticket_name",
+                            "provisional_status",
+                            "backup_sailing_id"
                           ]
                         },
                         "source_sailing": {
@@ -14045,6 +14083,304 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Too many requests. Retry once the rate limit window resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/public/events/{eventId}/order/{orderShortId}/ferry-assignments": {
+      "get": {
+        "operationId": "ferryAssignmentActionPublic.show",
+        "summary": "Ferry Assignment (public)",
+        "tags": [
+          "Ferry / Public"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "orderShortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "errors"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "errors"
+                  ]
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "directions": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "directions"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "directions": {
+                          "type": "array",
+                          "items": false,
+                          "minItems": 0,
+                          "maxItems": 0
+                        }
+                      },
+                      "required": [
+                        "directions"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests. Retry once the rate limit window resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "put": {
+        "operationId": "ferryAssignmentActionPublic.update",
+        "summary": "Ferry Assignment (public)",
+        "tags": [
+          "Ferry / Public"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "orderShortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "assignments": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "attendee_short_id": {
+                          "type": "string",
+                          "maxLength": 255
+                        },
+                        "sailing_id": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "required": [
+                        "attendee_short_id",
+                        "sailing_id"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 200
+                  }
+                },
+                "required": [
+                  "assignments"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "errors"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "errors"
+                  ]
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "directions": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "directions"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "directions": {
+                          "type": "array",
+                          "items": false,
+                          "minItems": 0,
+                          "maxItems": 0
+                        }
+                      },
+                      "required": [
+                        "directions"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
           },
           "429": {
             "description": "Too many requests. Retry once the rate limit window resets.",
@@ -34201,6 +34537,12 @@
               "boolean",
               "null"
             ]
+          },
+          "duplicate_payment_settings": {
+            "type": [
+              "boolean",
+              "null"
+            ]
           }
         },
         "required": [
@@ -38240,6 +38582,12 @@
               "null"
             ]
           },
+          "payment_proof_token": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "payment_link_url": {
             "type": [
               "string",
@@ -39920,6 +40268,16 @@
           "type": {
             "type": "string"
           },
+          "product_type": {
+            "type": "string",
+            "enum": [
+              "TICKET",
+              "GENERAL"
+            ]
+          },
+          "is_addon_only": {
+            "type": "boolean"
+          },
           "event_id": {
             "type": "integer"
           },
@@ -39943,6 +40301,8 @@
           "id",
           "title",
           "type",
+          "product_type",
+          "is_addon_only",
           "event_id",
           "product_category_id"
         ],
