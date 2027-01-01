@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Resources\Event;
 
+use Carbon\Carbon;
 use HiEvents\DomainObjects\Enums\EventType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
@@ -14,6 +15,8 @@ class EventResourcePublicTest extends TestCase
 {
     public function test_public_resource_does_not_recap_occurrences_after_handler_preserves_linked_occurrence(): void
     {
+        $this->travelTo(Carbon::parse('2026-01-01 00:00:00', 'UTC'));
+
         $occurrences = collect(range(1, 200))
             ->map(fn (int $id) => $this->makeOccurrence($id))
             ->push($this->makeOccurrence(250));

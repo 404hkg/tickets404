@@ -61,6 +61,7 @@ export interface CheckoutSailing {
     paid_opt_in_count: number;
     confirmation_deadline_at: string | null;
     is_provisional: boolean;
+    refund_window_hours?: number | null;
     departure_pier: {
         name: string;
         colour: string | null;

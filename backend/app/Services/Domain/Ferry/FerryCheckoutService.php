@@ -28,7 +28,8 @@ class FerryCheckoutService
         $this->releaseInactiveBookings($eventId);
 
         $sailings = $this->visibleSailings($eventId);
-        $timezone = DB::table('events')->where('id', $eventId)->value('timezone') ?: 'UTC';
+        $event = DB::table('events')->where('id', $eventId)->first(['timezone', 'ferry_refund_window_hours']);
+        $timezone = ($event->timezone ?? null) ?: 'UTC';
         $toEventIso = static fn (?string $date) => $date === null
             ? null
             : Carbon::parse($date, $timezone)->toIso8601String();
@@ -51,6 +52,7 @@ class FerryCheckoutService
                     max(0, (int) $sailing->capacity - (int) $sailing->staff_hold - $this->activeOptInCount((int) $sailing->id) + $ownOptIns),
                 );
             }
+            $refundWindow = $sailing->refund_window_hours ?? $event->ferry_refund_window_hours ?? null;
             $grouped[$sailing->direction][] = [
                 'id' => (int) $sailing->id,
                 'direction' => $sailing->direction,
@@ -66,6 +68,7 @@ class FerryCheckoutService
                 'confirmation_deadline_at' => $toEventIso($sailing->confirmation_deadline_at),
                 'paid_opt_in_count' => $this->paidOptInCount((int) $sailing->id),
                 'is_provisional' => $sailing->confirmation_status === 'PROVISIONAL',
+                'refund_window_hours' => $refundWindow === null ? null : (int) $refundWindow,
                 'price' => (float) $sailing->price,
                 'description' => $sailing->description,
                 'departure_pier' => [
@@ -708,6 +711,7 @@ class FerryCheckoutService
                 'event_ferry_sailings.min_passengers',
                 'event_ferry_sailings.confirmation_deadline_at',
                 'event_ferry_sailings.description',
+                'event_ferry_sailings.refund_window_hours',
                 'event_ferry_piers.name as departure_pier_name',
                 'event_ferry_piers.colour as departure_pier_colour',
                 'event_ferry_piers.symbol as departure_pier_symbol',

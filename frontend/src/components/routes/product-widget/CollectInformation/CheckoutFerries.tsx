@@ -147,8 +147,16 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                     </Text>
                     <Text size="sm">
                         <strong>{t`Refund rules:`}</strong>{' '}
-                        {t`If a pending sailing does not run, guests who choose a refund or cannot take an alternative sailing follow the event's configured refund window. Refund claims may need to be submitted within the configured window after the sailing is marked as not running.`}
+                        {t`If a pending sailing does not run and you cannot take an alternative sailing, check the refund deadline in your notice. If you already chose 'Refund my ticket if this sailing doesn't happen' at checkout, no action is needed.`}
                     </Text>
+                    {requirements.sailings[direction].filter(sailing => sailing.is_provisional && sailing.refund_window_hours != null).map(sailing => {
+                        const hours = sailing.refund_window_hours;
+                        const date = formatDateWithLocale(sailing.departs_at, 'shortDateTime', timezone);
+                        return <Text size="sm" key={sailing.id}>
+                            <strong>{sailing.departure_pier.name} · {date}:</strong>{' '}
+                            {t`Up to ${hours} hours after cancellation; the deadline may be earlier.`}
+                        </Text>;
+                    })}
                 </div>
             </details>}
             {requirements.sailings[direction].map(sailing => {
@@ -202,10 +210,11 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                                 <span style={{color: sailing.departure_pier.colour || undefined}}>
                                     {symbols[sailing.departure_pier.symbol ?? ''] ?? ''}
                                 </span>{' '}
-                                {sailing.departure_pier.name} · {departureTime}
-                                {direction === 'RETURN' && <Text component="span" size="xs" c="dimmed">
-                                    {' '}{t`boarding on the island`}
+                                {sailing.departure_pier.name} ·{' '}
+                                {direction === 'RETURN' && <Text component="span" size="xs" fw={400} c="dimmed">
+                                    {t`departs island`}{' '}
                                 </Text>}
+                                {departureTime}
                             </Text>
                             {sailing.departure_pier.is_tbc && <Badge size="xs" variant="light">{t`TBC`}</Badge>}
                             {sailing.is_provisional && <Badge size="xs" color="yellow" variant="light">{t`Pending`}</Badge>}

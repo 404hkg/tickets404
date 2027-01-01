@@ -604,7 +604,7 @@ msgstr "{radius}px"
 msgid "{remaining} left"
 msgstr "Zbývá {remaining}"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:226
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:235
 msgid "{remainingSeats} seats remaining"
 msgstr "{remainingSeats} míst zbývá"
 
@@ -1378,7 +1378,7 @@ msgstr "Přidejte popis pro tento seznam odbavení"
 msgid "Add a question with options above this one to show it only for certain answers."
 msgstr "Nad tuto otázku přidejte otázku s možnostmi, aby se zobrazovala jen u určitých odpovědí."
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:267
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:276
 msgid "Add a seat on {pierName} · {departureTime}"
 msgstr "Přidat místo: {pierName} · {departureTime}"
 
@@ -2800,7 +2800,7 @@ msgstr "Časy příjezdu jsou pouze orientační a závisí na průběhu nástup
 #: src/components/routes/event/Ferries/index.tsx:171
 #: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/event/Ferries/index.tsx:347
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:223
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:232
 msgid "Arriving at"
 msgstr "Příjezd do"
 
@@ -3405,10 +3405,6 @@ msgstr "Bluesky"
 #: src/components/common/ThemeColorControls/index.tsx:98
 msgid "Blurred cover"
 msgstr "Rozmazaný titulní obrázek"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:207
-msgid "boarding on the island"
-msgstr "nalodění na ostrově"
 
 #: src/components/routes/event/Ferries/index.tsx:172
 msgid "Boat name"
@@ -5136,7 +5132,7 @@ msgstr "Potvrdit"
 msgid "Confirm anyway"
 msgstr "Přesto potvrdit"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:234
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:243
 msgid "Confirm by {confirmationDeadline}"
 msgstr "Potvrdit do {confirmationDeadline}"
 
@@ -5228,7 +5224,7 @@ msgstr "Potvrzení odesláno na"
 msgid "Confirmed"
 msgstr "Potvrzeno"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:283
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:292
 msgid "Confirmed backup sailing"
 msgstr "Potvrzená náhradní plavba"
 
@@ -6968,9 +6964,13 @@ msgstr "Doručeno"
 #: src/components/routes/event/Ferries/index.tsx:171
 #: src/components/routes/event/Ferries/index.tsx:345
 #: src/components/routes/event/Ferries/index.tsx:346
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:222
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:231
 msgid "Departing from"
 msgstr "Odjezd z"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:215
+msgid "departs island"
+msgstr "odjíždí z ostrova"
 
 #: src/components/routes/event/Ferries/index.tsx:168
 msgid "Departure pier"
@@ -8369,7 +8369,7 @@ msgstr "Esc pro zavření"
 msgid "Essential"
 msgstr "Nezbytné"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:220
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:229
 msgid "Est. arrival {arrivalDateLabel}{arrivalTime}"
 msgstr "Předpokládaný příjezd {arrivalDateLabel}{arrivalTime}"
 
@@ -10069,7 +10069,7 @@ msgstr "Skupiny"
 msgid "Guest"
 msgstr "Host"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:167
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
 msgid "Guest {guestNumber}"
 msgstr "Host {guestNumber}"
 
@@ -10597,8 +10597,8 @@ msgid "If a new tab did not open automatically, please click the button below to
 msgstr "Pokud se nová karta neotevřela automaticky, pokračujte k pokladně kliknutím na tlačítko níže."
 
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:150
-msgid "If a pending sailing does not run, guests who choose a refund or cannot take an alternative sailing follow the event's configured refund window. Refund claims may need to be submitted within the configured window after the sailing is marked as not running."
-msgstr "Pokud se čekající plavba neuskuteční, na hosty, kteří zvolí vrácení peněz nebo nemohou využít náhradní plavbu, se vztahuje lhůta pro vrácení nastavená pro událost. Žádost může být nutné podat v této lhůtě po označení plavby jako neuskutečněné."
+msgid "If a pending sailing does not run and you cannot take an alternative sailing, check the refund deadline in your notice. If you already chose 'Refund my ticket if this sailing doesn't happen' at checkout, no action is needed."
+msgstr "Pokud naplánovaná plavba neproběhne a nemůžete se přesunout na jinou plavbu, zjistěte lhůtu pro vrácení peněz v oznámení. Pokud jste při objednávce již zvolili možnost „Vrátit cenu vstupenky, pokud tato plavba nebude uskutečněna“, není nutná žádná další akce."
 
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:185
 msgid "If blank, the address will be used to generate a Google Maps link"
@@ -10612,7 +10612,7 @@ msgstr "Pokud je zaškrtnuto, tato kategorie bude skryta před veřejností."
 msgid "If enabled, the organizer will receive an email notification when a new order is placed"
 msgstr "Pokud je zapnuto, organizátor obdrží e-mailové upozornění při vytvoření nové objednávky"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:330
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:339
 msgid "If fewer seats open than your group needs, single-seat offers may go to later waitlist entries."
 msgstr ""
 
@@ -10801,7 +10801,7 @@ msgstr "Uveďte tuto referenci u platby, aby ji organizátor mohl přiřadit k v
 
 #: src/components/common/AttendeeTicket/index.tsx:165
 #: src/components/routes/event/Ferries/index.tsx:365
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:216
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:225
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
 msgid "Included"
@@ -11090,7 +11090,7 @@ msgstr "Připojit se k {0}"
 msgid "Join from anywhere"
 msgstr "Připojte se odkudkoli"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:303
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:312
 msgid "Join the waitlist for {sailingDate}"
 msgstr ""
 
@@ -12216,7 +12216,7 @@ msgstr "Minimum na objednávku"
 msgid "Minimum Price"
 msgstr "Minimální cena"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:231
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:240
 msgid "Minimum reached ({paidOptInCount} of {minPassengers}) — awaiting confirmation"
 msgstr "Minimum dosaženo ({paidOptInCount} z {minPassengers}) — čeká na potvrzení"
 
@@ -12798,7 +12798,7 @@ msgstr "Pro tento termín zatím nejsou žádní účastníci."
 msgid "No attribution data found"
 msgstr "Nebyla nalezena žádná data o zdrojích"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:298
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:307
 msgid "No backup seat will be reserved. For guests who cannot make any earlier or other sailing."
 msgstr "Náhradní místo nebude rezervováno. Pro hosty, kteří nemohou využít dřívější ani jinou plavbu."
 
@@ -13630,7 +13630,7 @@ msgid "Notify booked guests"
 msgstr "Upozornit hosty s rezervací"
 
 #: src/components/routes/my-tickets/index.tsx:241
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:325
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:334
 msgid "Notify me if any single seat becomes available"
 msgstr ""
 
@@ -14009,7 +14009,7 @@ msgid "Only members who can manage payments can change these instructions."
 msgstr "Tyto pokyny mohou měnit pouze členové s oprávněním spravovat platby."
 
 #: src/components/routes/my-tickets/index.tsx:242
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:326
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:335
 msgid "Only notify me when enough seats are available for the whole group"
 msgstr ""
 
@@ -15142,7 +15142,7 @@ msgstr "Výplaty"
 #: src/components/routes/admin/DeletionRequests/index.tsx:85
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:445
 #: src/components/routes/organizer/Payments/CapabilityList.tsx:60
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:211
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:220
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:23
 msgid "Pending"
 msgstr "Čekající"
@@ -15159,7 +15159,7 @@ msgstr "Čekající pozvánky"
 msgid "Pending invites"
 msgstr "Čekající pozvánky"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:228
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:237
 msgid "Pending minimum passengers: {paidOptInCount} of {minPassengers} booked so far"
 msgstr "Čeká se na minimální počet cestujících: dosud rezervováno {paidOptInCount} z {minPassengers}"
 
@@ -16493,7 +16493,7 @@ msgstr "Refundace selhala"
 msgid "Refund fallback selected at checkout"
 msgstr "Vrácení peněz jako záložní možnost zvoleno při objednávce"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:287
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:296
 msgid "Refund my ticket if this sailing doesn't happen"
 msgstr "Vraťte mi peníze za vstupenku, pokud se tato plavba neuskuteční"
 
@@ -16684,7 +16684,7 @@ msgstr "Odebrat {name} z line-upu této události? Profil zůstane uložen pro d
 msgid "Remove {profileName} from this event's lineup? Their profile stays saved for other events."
 msgstr "Odebrat {profileName} z line-upu této události? Profil zůstane uložen pro další události."
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:257
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:266
 msgid "Remove a seat from {pierName} · {departureTime}"
 msgstr "Odebrat místo: {pierName} · {departureTime}"
 
@@ -18189,7 +18189,7 @@ msgstr "Vyberte datum"
 msgid "Select a full sailing"
 msgstr ""
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:284
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:293
 msgid "Select a guaranteed backup"
 msgstr "Vyberte garantovanou náhradní plavbu"
 
@@ -20443,7 +20443,7 @@ msgstr "Daně a poplatky"
 #: src/components/common/AttendeeTicket/index.tsx:159
 #: src/components/routes/event/Ferries/index.tsx:316
 #: src/components/routes/event/Ferries/index.tsx:346
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:210
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:219
 msgid "TBC"
 msgstr "Bude upřesněno"
 
@@ -21881,7 +21881,7 @@ msgid "to"
 msgstr "do"
 
 #: src/components/routes/event/messages.tsx:96
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:201
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:209
 msgid "To"
 msgstr "Komu"
 
@@ -22597,6 +22597,10 @@ msgstr "Nedůvěryhodné"
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:216
 msgid "Unverified"
 msgstr "Neověřeno"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:157
+msgid "Up to {hours} hours after cancellation; the deadline may be earlier."
+msgstr "Do {hours} hodin po zrušení; lhůta může být kratší."
 
 #: src/components/forms/ProductForm/ledgerSummaries.ts:118
 msgid "Up to {max} per order"
@@ -24371,7 +24375,7 @@ msgstr "Přes {0} se již nebudete moci přihlásit. Ostatní zařízení přihl
 msgid "You won't receive any more of these emails. Emails about your orders and account will still be sent."
 msgstr "Tyto e-maily už nebudete dostávat. E-maily o vašich objednávkách a účtu budete dostávat i nadále."
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:314
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:323
 msgid "You’ll be notified by email if a seat opens up. Once notified, you’ll have 12 hours to claim it."
 msgstr ""
 

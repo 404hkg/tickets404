@@ -604,7 +604,7 @@ msgstr "{radius}px"
 msgid "{remaining} left"
 msgstr "{remaining} kaldı"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:226
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:235
 msgid "{remainingSeats} seats remaining"
 msgstr "{remainingSeats} koltuk kaldı"
 
@@ -1378,7 +1378,7 @@ msgstr "Bu check-in listesi için açıklama ekleyin"
 msgid "Add a question with options above this one to show it only for certain answers."
 msgstr "Bu soruyu yalnızca belirli yanıtlarda göstermek için üstüne seçenekli bir soru ekleyin."
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:267
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:276
 msgid "Add a seat on {pierName} · {departureTime}"
 msgstr "{pierName} · {departureTime} için bir koltuk ekle"
 
@@ -2800,7 +2800,7 @@ msgstr "Varış saatleri yalnızca tahminidir ve binişin ilerleyişine ve deniz
 #: src/components/routes/event/Ferries/index.tsx:171
 #: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/event/Ferries/index.tsx:347
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:223
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:232
 msgid "Arriving at"
 msgstr "Varış yeri"
 
@@ -3405,10 +3405,6 @@ msgstr "Bluesky"
 #: src/components/common/ThemeColorControls/index.tsx:98
 msgid "Blurred cover"
 msgstr "Bulanık kapak"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:207
-msgid "boarding on the island"
-msgstr "adadan biniş"
 
 #: src/components/routes/event/Ferries/index.tsx:172
 msgid "Boat name"
@@ -5136,7 +5132,7 @@ msgstr "Onayla"
 msgid "Confirm anyway"
 msgstr "Yine de onayla"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:234
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:243
 msgid "Confirm by {confirmationDeadline}"
 msgstr "Onay son tarihi: {confirmationDeadline}"
 
@@ -5228,7 +5224,7 @@ msgstr "Onay gönderildi:"
 msgid "Confirmed"
 msgstr "Onaylandı"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:283
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:292
 msgid "Confirmed backup sailing"
 msgstr "Onaylanmış yedek sefer"
 
@@ -6968,9 +6964,13 @@ msgstr "Teslim edildi"
 #: src/components/routes/event/Ferries/index.tsx:171
 #: src/components/routes/event/Ferries/index.tsx:345
 #: src/components/routes/event/Ferries/index.tsx:346
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:222
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:231
 msgid "Departing from"
 msgstr "Kalkış yeri"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:215
+msgid "departs island"
+msgstr "adan ayrılıyor"
 
 #: src/components/routes/event/Ferries/index.tsx:168
 msgid "Departure pier"
@@ -8369,7 +8369,7 @@ msgstr "Kapatmak için Esc"
 msgid "Essential"
 msgstr "Zorunlu"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:220
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:229
 msgid "Est. arrival {arrivalDateLabel}{arrivalTime}"
 msgstr "Tahmini varış {arrivalDateLabel}{arrivalTime}"
 
@@ -10069,7 +10069,7 @@ msgstr "Gruplar"
 msgid "Guest"
 msgstr "Misafir"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:167
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
 msgid "Guest {guestNumber}"
 msgstr "Misafir {guestNumber}"
 
@@ -10597,8 +10597,8 @@ msgid "If a new tab did not open automatically, please click the button below to
 msgstr "Yeni bir sekme otomatik olarak açılmadıysa, ödemeye devam etmek için lütfen aşağıdaki düğmeyi tıklayın."
 
 #: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:150
-msgid "If a pending sailing does not run, guests who choose a refund or cannot take an alternative sailing follow the event's configured refund window. Refund claims may need to be submitted within the configured window after the sailing is marked as not running."
-msgstr "Bekleyen bir sefer gerçekleşmezse para iadesini seçen veya alternatif bir sefere katılamayan konuklar için etkinlikte belirlenen iade süresi geçerlidir. Seferin gerçekleşmeyeceği işaretlendikten sonra iade taleplerinin bu süre içinde iletilmesi gerekebilir."
+msgid "If a pending sailing does not run and you cannot take an alternative sailing, check the refund deadline in your notice. If you already chose 'Refund my ticket if this sailing doesn't happen' at checkout, no action is needed."
+msgstr "Bekleyen bir sefer gerçekleşmezse ve alternatif bir seferi kullanamıyorsanız, bildiriminizdeki geri ödeme son tarihini kontrol edin. Ödeme sırasında daha önce “Bu sefer gerçekleşmezse biletimi iade et” seçeneğini belirlediyseniz herhangi bir işlem yapmanız gerekmez."
 
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:185
 msgid "If blank, the address will be used to generate a Google Maps link"
@@ -10612,7 +10612,7 @@ msgstr "İşaretlenirse, bu kategori herkese açık görünümden gizlenir."
 msgid "If enabled, the organizer will receive an email notification when a new order is placed"
 msgstr "Etkinleştirilirse, yeni bir sipariş verildiğinde organizatör e-posta bildirimi alacak"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:330
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:339
 msgid "If fewer seats open than your group needs, single-seat offers may go to later waitlist entries."
 msgstr "Grubunuzun ihtiyacından daha az koltuk açılırsa, tekli koltuk teklifleri bekleme listesindeki sonraki kişilere sunulabilir."
 
@@ -10801,7 +10801,7 @@ msgstr "Organizatörün ödemenizi siparişinizle eşleştirebilmesi için ödem
 
 #: src/components/common/AttendeeTicket/index.tsx:165
 #: src/components/routes/event/Ferries/index.tsx:365
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:216
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:225
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
 msgid "Included"
@@ -11090,7 +11090,7 @@ msgstr "{0} ekibine katıl"
 msgid "Join from anywhere"
 msgstr "Her yerden katılın"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:303
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:312
 msgid "Join the waitlist for {sailingDate}"
 msgstr "{sailingDate} tarihli sefer için bekleme listesine katılın"
 
@@ -12216,7 +12216,7 @@ msgstr "Sipariş Başına Minimum"
 msgid "Minimum Price"
 msgstr "Minimum Fiyat"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:231
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:240
 msgid "Minimum reached ({paidOptInCount} of {minPassengers}) — awaiting confirmation"
 msgstr "Asgari sayıya ulaşıldı ({paidOptInCount} / {minPassengers}) — onay bekleniyor"
 
@@ -12798,7 +12798,7 @@ msgstr "Bu tarih için henüz katılımcı yok."
 msgid "No attribution data found"
 msgstr "Atıf verisi bulunamadı"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:298
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:307
 msgid "No backup seat will be reserved. For guests who cannot make any earlier or other sailing."
 msgstr "Yedek koltuk ayrılmayacaktır. Daha erken veya başka bir sefere katılamayan konuklar içindir."
 
@@ -13630,7 +13630,7 @@ msgid "Notify booked guests"
 msgstr "Rezervasyon yapan misafirleri bilgilendir"
 
 #: src/components/routes/my-tickets/index.tsx:241
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:325
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:334
 msgid "Notify me if any single seat becomes available"
 msgstr "Herhangi bir tekli koltuk açıldığında bana bildir"
 
@@ -14009,7 +14009,7 @@ msgid "Only members who can manage payments can change these instructions."
 msgstr "Bu talimatları yalnızca ödemeleri yönetebilen üyeler değiştirebilir."
 
 #: src/components/routes/my-tickets/index.tsx:242
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:326
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:335
 msgid "Only notify me when enough seats are available for the whole group"
 msgstr "Yalnızca tüm grup için yeterli sayıda koltuk olduğunda bana bildir"
 
@@ -15142,7 +15142,7 @@ msgstr "Ödemeler"
 #: src/components/routes/admin/DeletionRequests/index.tsx:85
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:445
 #: src/components/routes/organizer/Payments/CapabilityList.tsx:60
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:211
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:220
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:23
 msgid "Pending"
 msgstr "Beklemede"
@@ -15159,7 +15159,7 @@ msgstr "Bekleyen davetler"
 msgid "Pending invites"
 msgstr "Bekleyen davetler"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:228
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:237
 msgid "Pending minimum passengers: {paidOptInCount} of {minPassengers} booked so far"
 msgstr "Asgari yolcu sayısı bekleniyor: şimdiye kadar {paidOptInCount} / {minPassengers} rezervasyon"
 
@@ -16493,7 +16493,7 @@ msgstr "İade Başarısız"
 msgid "Refund fallback selected at checkout"
 msgstr "Ödeme sırasında yedek seçenek olarak para iadesi seçildi"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:287
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:296
 msgid "Refund my ticket if this sailing doesn't happen"
 msgstr "Bu sefer gerçekleşmezse biletimi iade et"
 
@@ -16684,7 +16684,7 @@ msgstr "{name} bu etkinliğin kadrosundan kaldırılsın mı? Profili diğer etk
 msgid "Remove {profileName} from this event's lineup? Their profile stays saved for other events."
 msgstr "{profileName} bu etkinliğin kadrosundan kaldırılsın mı? Profili diğer etkinlikler için kayıtlı kalır."
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:257
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:266
 msgid "Remove a seat from {pierName} · {departureTime}"
 msgstr "{pierName} · {departureTime} için bir koltuk çıkar"
 
@@ -18189,7 +18189,7 @@ msgstr "Bir tarih seçin"
 msgid "Select a full sailing"
 msgstr "Dolu bir sefer seçin"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:284
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:293
 msgid "Select a guaranteed backup"
 msgstr "Garantili bir yedek sefer seçin"
 
@@ -20443,7 +20443,7 @@ msgstr "Vergiler ve Ücretler"
 #: src/components/common/AttendeeTicket/index.tsx:159
 #: src/components/routes/event/Ferries/index.tsx:316
 #: src/components/routes/event/Ferries/index.tsx:346
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:210
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:219
 msgid "TBC"
 msgstr "Belirlenecek"
 
@@ -21881,7 +21881,7 @@ msgid "to"
 msgstr "-"
 
 #: src/components/routes/event/messages.tsx:96
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:201
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:209
 msgid "To"
 msgstr "Kime"
 
@@ -22597,6 +22597,10 @@ msgstr "Güvenilmez"
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:216
 msgid "Unverified"
 msgstr "Doğrulanmamış"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:157
+msgid "Up to {hours} hours after cancellation; the deadline may be earlier."
+msgstr "İptalden sonraki {hours} saate kadar; son tarih daha erken olabilir."
 
 #: src/components/forms/ProductForm/ledgerSummaries.ts:118
 msgid "Up to {max} per order"
@@ -24371,7 +24375,7 @@ msgstr "Artık {0} ile giriş yapamayacaksınız. Hesabınızda oturum açmış 
 msgid "You won't receive any more of these emails. Emails about your orders and account will still be sent."
 msgstr "Artık bu e-postaları almayacaksınız. Siparişleriniz ve hesabınızla ilgili e-postalar gönderilmeye devam edecek."
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:314
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:323
 msgid "You’ll be notified by email if a seat opens up. Once notified, you’ll have 12 hours to claim it."
 msgstr "Bir koltuk açıldığında e-posta ile bilgilendirileceksiniz. Bildirimden sonra koltuğu almak için 12 saatiniz olacak."
 
