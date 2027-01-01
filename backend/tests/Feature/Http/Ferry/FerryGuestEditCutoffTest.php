@@ -102,6 +102,16 @@ class FerryGuestEditCutoffTest extends TestCase
         ))->render());
     }
 
+    public function test_buyer_is_reminded_when_guests_still_have_placeholder_names(): void
+    {
+        DB::table('attendees')->where('id', $this->attendeeId)->update(['first_name' => 'Ferry', 'last_name' => 'Buyer – Guest 2']);
+        $this->travelTo('2027-02-26 00:00:00');
+
+        app(FerryGuestReminderService::class)->sendDueReminders();
+
+        Mail::assertQueued(FerryGuestDetailsReminderMail::class, fn ($mail) => $mail->hasTo('buyer@example.test'));
+    }
+
     public function test_buyer_is_reminded_before_a_long_change_cutoff_closes(): void
     {
         DB::table('event_ferry_sailings')->where('event_id', $this->eventId)->update(['change_cutoff_hours' => 72]);

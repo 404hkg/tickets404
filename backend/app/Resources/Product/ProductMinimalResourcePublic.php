@@ -17,6 +17,9 @@ class ProductMinimalResourcePublic extends JsonResource
             'id' => $this->getId(),
             'title' => $this->getTitle(),
             'type' => $this->getType(),
+            /** @var 'TICKET'|'GENERAL' */
+            'product_type' => $this->getProductType(),
+            'is_addon_only' => $this->getIsAddonOnly(),
             'event_id' => $this->getEventId(),
             'prices' => $this->when(
                 (bool) $this->getProductPrices(),

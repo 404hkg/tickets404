@@ -40,6 +40,7 @@ import {UserGeneratedContent} from "../../../common/UserGeneratedContent";
 import {answersByQuestionId, findDisqualifyingQuestion, indexQuestions} from "../../../../utilites/questionLogic.ts";
 import {useGetCheckoutRequirements} from "../../../../queries/useGetCheckoutRequirements.ts";
 import {CheckoutFerries, ferrySelectionsValid, FerryBackupSelections, FerrySelections, FerryWaitlistSelections} from "./CheckoutFerries.tsx";
+import {isGuestProduct} from "../../../../utilites/products.ts";
 import {RefundPolicy} from "../../../common/RefundPolicy";
 
 const LoadingSkeleton = () =>
@@ -170,7 +171,7 @@ export const CollectInformation = () => {
 
         const attendeeProductIds = new Set<IdParam>(
             products
-                .filter(product => product && product.product_type === 'TICKET')
+                .filter(product => isGuestProduct(product))
                 .map(product => product!.id)
         );
 
@@ -186,6 +187,28 @@ export const CollectInformation = () => {
 
     const totalTicketAttendees = getTicketAttendeeIndices().length;
     const ticketIndices = getTicketAttendeeIndices();
+
+    const getGuestName = (index: number): { first_name: string, last_name: string } => {
+        const guestNumber = ticketIndices.indexOf(index) + 1;
+        const attendee = form.values.products?.[index];
+        const buyerFirstName = form.values.order.first_name.trim();
+        const buyerLastName = form.values.order.last_name.trim();
+
+        if (individualDetails && (attendee?.first_name.trim() || attendee?.last_name.trim())) {
+            return {
+                first_name: attendee.first_name.trim() || form.values.order.first_name,
+                last_name: attendee.last_name.trim() || form.values.order.last_name,
+            };
+        }
+        if (guestNumber === 1 && (buyerFirstName || buyerLastName)) {
+            return {first_name: form.values.order.first_name, last_name: form.values.order.last_name};
+        }
+        if (!buyerFirstName && !buyerLastName) {
+            return {first_name: t`Guest`, last_name: String(guestNumber)};
+        }
+
+        return {first_name: buyerFirstName, last_name: `${buyerLastName} – ${t`Guest ${guestNumber}`}`.trim()};
+    };
     const applicableRules = requirements?.community_rules.settings.is_enabled
         ? requirements.community_rules.rules.filter(rule => !rule.is_group_only || totalTicketAttendees >= 2)
         : [];
@@ -440,6 +463,17 @@ export const CollectInformation = () => {
         }
         if (!previewOrder?.is_payment_required && refundPolicyRequired && !refundPolicyAcknowledged) return;
         setCheckoutErrors([]);
+        const buyerContact = {
+            first_name: values.order.first_name,
+            last_name: values.order.last_name,
+            email: values.order.email,
+            email_confirmation: values.order.email,
+        };
+        const nonGuestTicketProductIds = new Set<IdParam>(
+            (products ?? [])
+                .filter(product => product?.product_type === 'TICKET' && !isGuestProduct(product))
+                .map(product => product!.id)
+        );
         const answeredQuestions = (entries: any[] | undefined) =>
             entries?.filter(entry => entry.response && Object.keys(entry.response).length > 0) ?? [];
         const {questions: orderQuestionValues, ...orderValues} = values.order;
@@ -455,15 +489,16 @@ export const CollectInformation = () => {
                 const {questions: productQuestions, ...productValues} = product;
                 const editProductQuestions = answeredQuestions(productQuestions);
                 const useGroupDefaults = ticketIndices.length > 1 && ticketIndices.includes(index);
-                const guestNumber = ticketIndices.indexOf(index) + 1;
-                const usePlaceholderName = hasFerries && guestNumber > 1
-                    && !(individualDetails && (product.first_name.trim() || product.last_name.trim()));
-                const contact = useGroupDefaults ? {
-                    first_name: usePlaceholderName ? t`Guest` : (individualDetails && product.first_name.trim()) || values.order.first_name,
-                    last_name: usePlaceholderName ? String(guestNumber) : (individualDetails && product.last_name.trim()) || values.order.last_name,
+                const guestName = hasFerries ? getGuestName(index) : {
+                    first_name: (individualDetails && product.first_name.trim()) || values.order.first_name,
+                    last_name: (individualDetails && product.last_name.trim()) || values.order.last_name,
+                };
+                const groupContact = useGroupDefaults ? {
+                    ...guestName,
                     email: (individualDetails && individualEmails && product.email.trim()) || values.order.email,
                     email_confirmation: (individualDetails && individualEmails && product.email.trim()) ? product.email_confirmation : values.order.email,
                 } : {};
+                const contact = nonGuestTicketProductIds.has(product.product_id) ? buyerContact : groupContact;
                 const requestedWaitlist = Object.fromEntries(
                     Object.entries(ferryWaitlistSelections[index] ?? {}).filter(([direction, selection]) =>
                         requirements.sailings[direction as 'OUTBOUND' | 'RETURN']
@@ -666,7 +701,7 @@ export const CollectInformation = () => {
 
     const orderRequiresAttendeeDetails = orderItems?.some(orderItem => {
         const product = products?.find(product => product!.id === orderItem.product_id);
-        return product?.product_type === 'TICKET';
+        return isGuestProduct(product);
     });
 
     const ineligibleAnswer = findIneligibleAnswer();
@@ -860,7 +895,7 @@ export const CollectInformation = () => {
 
                 {orderItems?.map(orderItem => {
                     const product = products?.find(product => product!.id === orderItem.product_id);
-                    const productRequiresDetails = product?.product_type === 'TICKET'
+                    const productRequiresDetails = isGuestProduct(product)
                         && (totalTicketAttendees > 1 ? individualDetails : !isPerOrderCollection);
                     const productHasQuestions = productQuestions?.some(question => question.product_ids?.includes(orderItem.product_id));
 
@@ -910,7 +945,7 @@ export const CollectInformation = () => {
                                                     </div>
                                                     <div className={classes.attendeeInfo}>
                                                         <h4>
-                                                            {product.product_type === 'TICKET' ? t`Attendee` : t`Item`} {index + 1}
+                                                            {isGuestProduct(product) ? t`Attendee` : t`Item`} {index + 1}
                                                         </h4>
                                                         <span className={classes.attendeeTicketType}>
                                                             {[orderItem?.item_name, seatsForItem(orderItem?.id)[index]?.seat_label]
@@ -997,14 +1032,12 @@ export const CollectInformation = () => {
                 {hasFerries && <CheckoutFerries
                     requirements={requirements}
                     indices={ticketIndices}
-                    names={individualDetails && ticketIndices.some(index => {
-                        const attendee = form.values.products[index];
-                        return attendee && (attendee.first_name.trim() || attendee.last_name.trim())
-                            && (attendee.first_name !== form.values.order.first_name || attendee.last_name !== form.values.order.last_name);
-                    }) ? Object.fromEntries(ticketIndices.map(index => {
-                        const attendee = form.values.products[index];
-                        return [index, `${attendee?.first_name.trim() || form.values.order.first_name} ${attendee?.last_name.trim() || form.values.order.last_name}`.trim()];
-                    })) : {}}
+                    names={form.values.order.first_name.trim() || form.values.order.last_name.trim()
+                        ? Object.fromEntries(ticketIndices.map(index => {
+                            const {first_name, last_name} = getGuestName(index);
+                            return [index, `${first_name} ${last_name}`.trim()];
+                        }))
+                        : {}}
                     selections={ferrySelections}
                     backups={ferryBackupSelections}
                     waitlistSelections={ferryWaitlistSelections}

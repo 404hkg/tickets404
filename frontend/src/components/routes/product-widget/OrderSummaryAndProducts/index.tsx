@@ -28,7 +28,7 @@ import {eventCheckoutPath} from "../../../../utilites/urlHelper.ts";
 import {dateToBrowserTz} from "../../../../utilites/dates.ts";
 import {formatAddress} from "../../../../utilites/addressUtilities.ts";
 import {getEventLocationDisplay, resolveEventLocation} from "../../../../utilites/effectiveLocation.ts";
-import {getAttendeeProductTitle} from "../../../../utilites/products.ts";
+import {getAttendeeProductTitle, isGuestProduct} from "../../../../utilites/products.ts";
 import {showSuccess, showError} from "../../../../utilites/notifications.tsx";
 
 import {Card} from "../../../common/Card";
@@ -575,6 +575,7 @@ export const OrderSummaryAndProducts = () => {
     const [editingAttendee, setEditingAttendee] = useState<Attendee | null>(null);
     const [editOrderModalOpened, setEditOrderModalOpened] = useState(false);
     const isPayer = !!order?.is_payment_link_payer;
+    const guestAttendees = (order?.attendees ?? []).filter(attendee => isGuestProduct(attendee.product));
 
     useEffect(() => {
         if (eventId && order && (order.status === 'COMPLETED' || order.status === 'AWAITING_OFFLINE_PAYMENT')) {
@@ -795,7 +796,7 @@ export const OrderSummaryAndProducts = () => {
 
                 {(order.status === 'COMPLETED' && !isPayer) && <AddToCalendarCTA event={event} occurrence={order.order_items?.[0]?.event_occurrence}/>}
 
-                {(!isPayer && order?.attendees && order.attendees.length > 0) && (
+                {(!isPayer && guestAttendees.length > 0) && (
                     <>
                         <Group justify="space-between" align="center">
                             <h1 className={classes.heading}>
@@ -814,7 +815,7 @@ export const OrderSummaryAndProducts = () => {
                             </Button>
                         </Group>
 
-                        {allowSelfEdit && order.attendees.length > 1 && order.attendees.some(attendee => attendee.ferry_bookings?.length) && (
+                        {allowSelfEdit && guestAttendees.length > 1 && guestAttendees.some(attendee => attendee.ferry_bookings?.length) && (
                             <Text size="sm" c="dimmed" mb="sm">
                                 {t`Add each guest's name and email before the ferry change cutoff, so they receive their own ticket and sailing updates.`}
                             </Text>
@@ -822,7 +823,7 @@ export const OrderSummaryAndProducts = () => {
 
                         <Card>
                             <div className={classes.guestList}>
-                                {order.attendees.map((attendee) => (
+                                {guestAttendees.map((attendee) => (
                                     <GuestListItem
                                         key={attendee.id}
                                         attendee={attendee}
