@@ -2,6 +2,7 @@
 
 namespace HiEvents\Http\Actions\SelfService;
 
+use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Exceptions\SelfServiceDisabledException;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Request\SelfService\EditAttendeePublicRequest;
@@ -43,7 +44,7 @@ class EditAttendeePublicAction extends BaseAction
             }
 
             return $this->jsonResponse($response);
-        } catch (SelfServiceDisabledException $e) {
+        } catch (SelfServiceDisabledException|ResourceConflictException $e) {
             return $this->errorResponse($e->getMessage(), $e->getCode());
         } catch (ResourceNotFoundException $e) {
             return $this->errorResponse($e->getMessage(), 404);
