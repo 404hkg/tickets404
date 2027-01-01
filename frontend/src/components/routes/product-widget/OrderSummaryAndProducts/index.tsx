@@ -29,6 +29,7 @@ import {dateToBrowserTz} from "../../../../utilites/dates.ts";
 import {formatAddress} from "../../../../utilites/addressUtilities.ts";
 import {getEventLocationDisplay, resolveEventLocation} from "../../../../utilites/effectiveLocation.ts";
 import {getAttendeeProductTitle, isGuestProduct} from "../../../../utilites/products.ts";
+import {FerryAssignments} from "./FerryAssignments";
 import {showSuccess, showError} from "../../../../utilites/notifications.tsx";
 
 import {Card} from "../../../common/Card";
@@ -819,6 +820,11 @@ export const OrderSummaryAndProducts = () => {
                             <Text size="sm" c="dimmed" mb="sm">
                                 {t`Add each guest's name and email before the ferry change cutoff, so they receive their own ticket and sailing updates.`}
                             </Text>
+                        )}
+
+                        {allowSelfEdit && order.status === 'COMPLETED' && guestAttendees.length > 1
+                            && guestAttendees.some(attendee => attendee.ferry_bookings?.length) && (
+                            <FerryAssignments eventId={eventId} orderShortId={orderShortId as string} timezone={event.timezone}/>
                         )}
 
                         <Card>
