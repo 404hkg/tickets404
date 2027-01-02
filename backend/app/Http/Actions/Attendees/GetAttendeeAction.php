@@ -14,6 +14,7 @@ use HiEvents\DomainObjects\QuestionAndAnswerViewDomainObject;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
+use HiEvents\Repository\OrderRefundRequestRepository;
 use HiEvents\Resources\Attendee\AttendeeResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -22,8 +23,10 @@ class GetAttendeeAction extends BaseAction
 {
     private AttendeeRepositoryInterface $attendeeRepository;
 
-    public function __construct(AttendeeRepositoryInterface $attendeeRepository)
-    {
+    public function __construct(
+        AttendeeRepositoryInterface $attendeeRepository,
+        private readonly OrderRefundRequestRepository $refundRequests,
+    ) {
         $this->attendeeRepository = $attendeeRepository;
     }
 
@@ -67,6 +70,11 @@ class GetAttendeeAction extends BaseAction
         if (! $attendee) {
             return $this->notFoundResponse();
         }
+        $attendee->setPendingRefund(in_array(
+            $attendeeId,
+            $this->refundRequests->pendingAttendeeIds([$attendee->getOrderId()]),
+            true,
+        ));
 
         return $this->resourceResponse(AttendeeResource::class, $attendee);
     }

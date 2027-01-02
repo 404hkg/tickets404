@@ -2,10 +2,10 @@
 
 namespace HiEvents\Resources\Order;
 
+use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\Enums\Permission;
 use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\OrderDomainObject;
-use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\Helper\Url;
 use HiEvents\Resources\Attendee\AttendeeResource;
@@ -14,6 +14,7 @@ use HiEvents\Resources\Order\Invoice\InvoiceResource;
 use HiEvents\Resources\Question\QuestionAnswerViewResource;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 /**
  * @mixin OrderDomainObject
@@ -42,6 +43,7 @@ class OrderResource extends BaseResource
                 'total_fee' => $this->getTotalFee(),
                 'refund_processing_fee' => $this->when($this->refundProcessingFee !== null, $this->refundProcessingFee),
                 'total_refunded' => $this->getTotalRefunded(),
+                'pending_refund_amount' => $this->getPendingRefundAmount(),
                 'taxes_and_fees_rollup' => $this->getTaxesAndFeesRollup(),
             ]),
             /** @var 'RESERVED'|'CANCELLED'|'COMPLETED'|'AWAITING_OFFLINE_PAYMENT'|'ABANDONED' */
@@ -121,7 +123,7 @@ class OrderResource extends BaseResource
     /**
      * @return array{active: int, cancelled: int, by_item: array<string, array{active?: int, cancelled?: int}>}|null
      */
-    private function attendeeCounts(?\Illuminate\Support\Collection $attendees): ?array
+    private function attendeeCounts(?Collection $attendees): ?array
     {
         if ($attendees === null) {
             return null;

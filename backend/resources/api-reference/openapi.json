@@ -11977,6 +11977,7 @@
                             "enum": [
                               "OPTED_IN",
                               "PENDING_CONFIRMATION",
+                              "CANCELLED_NOT_MET",
                               null
                             ]
                           },
@@ -11985,6 +11986,35 @@
                               "integer",
                               "null"
                             ]
+                          },
+                          "pending_sailing": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "pier_name": {
+                                    "type": "string"
+                                  },
+                                  "departs_at": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "pier_name",
+                                  "departs_at"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "can_edit_backup_choice": {
+                            "type": "boolean"
                           }
                         },
                         "required": [
@@ -12001,7 +12031,9 @@
                           "refund_if_not_running",
                           "ticket_name",
                           "provisional_status",
-                          "backup_sailing_id"
+                          "backup_sailing_id",
+                          "pending_sailing",
+                          "can_edit_backup_choice"
                         ]
                       }
                     }
@@ -12406,6 +12438,7 @@
                               "enum": [
                                 "OPTED_IN",
                                 "PENDING_CONFIRMATION",
+                                "CANCELLED_NOT_MET",
                                 null
                               ]
                             },
@@ -12414,6 +12447,31 @@
                                 "integer",
                                 "null"
                               ]
+                            },
+                            "pending_sailing": {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "properties": {
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "pier_name": {
+                                  "type": "string"
+                                },
+                                "departs_at": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "pier_name",
+                                "departs_at"
+                              ]
+                            },
+                            "can_edit_backup_choice": {
+                              "type": "boolean"
                             }
                           },
                           "required": [
@@ -12430,7 +12488,9 @@
                             "refund_if_not_running",
                             "ticket_name",
                             "provisional_status",
-                            "backup_sailing_id"
+                            "backup_sailing_id",
+                            "pending_sailing",
+                            "can_edit_backup_choice"
                           ]
                         },
                         "source_sailing": {
@@ -12455,6 +12515,99 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "description": "The authenticated user is not allowed to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/ferry/bookings/{bookingId}/backup-choice": {
+      "put": {
+        "operationId": "ferryBookingAction.updateBackupChoice",
+        "summary": "Ferry Booking",
+        "tags": [
+          "Ferry"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "bookingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "backup_sailing_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Confirmed backup sailing ID, or null to request a refund if the pending sailing is cancelled."
+                  }
+                },
+                "required": [
+                  "backup_sailing_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No content"
           },
           "401": {
             "$ref": "#/components/responses/AuthenticationException"
@@ -18981,6 +19134,104 @@
           },
           "401": {
             "$ref": "#/components/responses/AuthenticationException"
+          },
+          "403": {
+            "description": "The authenticated user is not allowed to perform this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/orders/{orderId}/mark-refunded": {
+      "post": {
+        "operationId": "payment.markOrderAsRefundedAction",
+        "summary": "Mark Order As Refunded",
+        "tags": [
+          "Orders / Payment"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarkOrderAsRefundedRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "`OrderResource`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/OrderResource"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
           },
           "403": {
             "description": "The authenticated user is not allowed to perform this action.",
@@ -31889,6 +32140,9 @@
                   "CANCELLED"
                 ]
               },
+              "pending_refund": {
+                "type": "boolean"
+              },
               "first_name": {
                 "type": "string"
               },
@@ -32087,6 +32341,7 @@
               "event_id",
               "email",
               "status",
+              "pending_refund",
               "first_name",
               "last_name",
               "public_id",
@@ -32400,6 +32655,9 @@
               "CANCELLED"
             ]
           },
+          "pending_refund": {
+            "type": "boolean"
+          },
           "first_name": {
             "type": "string"
           },
@@ -32598,6 +32856,7 @@
           "event_id",
           "email",
           "status",
+          "pending_refund",
           "first_name",
           "last_name",
           "public_id",
@@ -37807,6 +38066,19 @@
         ],
         "title": "LocationResource"
       },
+      "MarkOrderAsRefundedRequest": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500
+          }
+        },
+        "title": "MarkOrderAsRefundedRequest"
+      },
       "MeResource": {
         "type": "object",
         "properties": {
@@ -38338,6 +38610,13 @@
           "product_id": {
             "type": "integer"
           },
+          "product_type": {
+            "type": "string",
+            "enum": [
+              "TICKET",
+              "GENERAL"
+            ]
+          },
           "event_occurrence_id": {
             "type": [
               "integer",
@@ -38372,6 +38651,7 @@
           "order_id",
           "quantity",
           "product_id",
+          "product_type",
           "event_occurrence_id",
           "band_key",
           "item_name"
@@ -38527,6 +38807,12 @@
           },
           "total_refunded": {
             "type": "number"
+          },
+          "pending_refund_amount": {
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "taxes_and_fees_rollup": {
             "anyOf": [

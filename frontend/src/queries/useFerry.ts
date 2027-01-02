@@ -100,3 +100,13 @@ export const useMoveFerryBooking = (eventId: IdParam) => {
         onError: () => queryClient.invalidateQueries({queryKey: ["ferry", eventId]}),
     });
 };
+
+export const useUpdateFerryBackupChoice = (eventId: IdParam) => {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: ({bookingId, backupSailingId}: {bookingId: number; backupSailingId: number | null}) =>
+            ferryClient.updateBackupChoice(eventId, bookingId, backupSailingId),
+        onSuccess: () => queryClient.invalidateQueries({queryKey: ["ferry", eventId]}),
+        onError: () => queryClient.invalidateQueries({queryKey: ["ferry", eventId]}),
+    });
+};

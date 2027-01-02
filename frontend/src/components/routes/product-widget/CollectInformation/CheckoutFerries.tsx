@@ -277,19 +277,17 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                         </div>
                         <Text size="xs" c="dimmed" className={classes.ferrySailingDate}>{departureDate}</Text>
                     </div>
-                    {sailing.departure_pier.short_description && (
-                        <Text size="sm" className={classes.ferryPierNote}>
+                    {presentation.showPrice && <Text size="sm" c="dimmed">
+                        {sailing.price > 0 ? formatCurrency(sailing.price, currency) : t`Included`}
+                    </Text>}
+                    {presentation.expanded && <Stack gap={2} className={classes.ferrySailingDetails}>
+                        {sailing.departure_pier.short_description && <Text size="sm" c="dimmed" className={classes.ferryPierNote}>
                             {splitHttpLinks(sailing.departure_pier.short_description).map((part, index) =>
                                 part.url
                                     ? <a key={index} href={part.url} target="_blank" rel="noopener noreferrer">{part.text}</a>
                                     : part.text
                             )}
-                        </Text>
-                    )}
-                    {presentation.showPrice && <Text size="sm" c="dimmed">
-                        {sailing.price > 0 ? formatCurrency(sailing.price, currency) : t`Included`}
-                    </Text>}
-                    {presentation.expanded && <Stack gap={2} className={classes.ferrySailingDetails}>
+                        </Text>}
                         {sailing.arrives_at && arrivalTime && <Text size="sm" c="dimmed">
                             {departureDate} · {t`Est. arrival ${arrivalDateLabel}${arrivalTime}`}
                         </Text>}

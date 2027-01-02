@@ -15,6 +15,8 @@ import {OrderStatusBadge} from "../../common/OrderStatusBadge";
 import {useForm} from "@mantine/form";
 import {useEffect, useState} from "react";
 import {useMutation} from "@tanstack/react-query";
+import {GET_EVENT_ORDERS_QUERY_KEY} from "../../../queries/useGetEventOrders.ts";
+import {queryClient} from "../../../utilites/queryClient.ts";
 import {useEditOrder} from "../../../mutations/useEditOrder";
 import {useFormErrorResponseHandler} from "../../../hooks/useFormErrorResponseHandler";
 import {showError, showSuccess} from "../../../utilites/notifications";
@@ -66,6 +68,17 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
             refetchOrder();
         },
         onError: () => showError(t`Could not reject payment proof`),
+    });
+    const [refundNote, setRefundNote] = useState("");
+    const markRefundMutation = useMutation({
+        mutationFn: () => orderClient.markAsRefunded(eventId!, orderId, refundNote || null),
+        onSuccess: () => {
+            showSuccess(t`Order marked as refunded`);
+            setRefundNote("");
+            refetchOrder();
+            queryClient.invalidateQueries({queryKey: [GET_EVENT_ORDERS_QUERY_KEY, eventId]});
+        },
+        onError: () => showError(t`Could not mark order as refunded`),
     });
     const access = useAccess();
     const {getOrderActions, orderActionModals} = useOrderActions({
@@ -135,10 +148,20 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
     const canViewFinancials = access.can('VIEW_FINANCIALS');
 
     const showPaymentProof = async () => {
+        if (!order) return;
         setProofPreviewLoading(true);
         try {
             const blob = await orderClient.downloadPaymentProof(eventId!, orderId);
-            setProofPreviewUrl(URL.createObjectURL(blob));
+            const url = URL.createObjectURL(blob);
+            if (['heic', 'heif'].includes(order.payment_proof_file_type?.toLowerCase() ?? '')) {
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `payment-proof.${order.payment_proof_file_type}`;
+                link.click();
+                window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+            } else {
+                setProofPreviewUrl(url);
+            }
         } catch {
             showError(t`Could not load payment proof`);
         } finally {
@@ -174,6 +197,13 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
     ];
 
     const operatorName = order.box_office_operator_name;
+    const offlinePaymentNote = order.offline_payment_note;
+    const proofMethod = order.payment_proof_method;
+    const proofReference = order.payment_proof_reference;
+    const proofNote = order.payment_proof_note;
+    const paymentLinkRelativeDate = order.payment_link_created_at
+        ? relativeDate(order.payment_link_created_at)
+        : null;
     const fields: DrawerStat[] = [
         {
             label: t`Email`,
@@ -224,7 +254,7 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
                     <Tooltip label={prettyDate(order.offline_payment_reported_at, event.timezone)} position="bottom" withArrow>
                         <span>{relativeDate(order.offline_payment_reported_at)}</span>
                     </Tooltip>
-                    {order.offline_payment_note && <div>{t`Note: ${order.offline_payment_note}`}</div>}
+                    {offlinePaymentNote && <div>{t`Note`}: {offlinePaymentNote}</div>}
                 </>
             ),
         }] : []),
@@ -235,9 +265,9 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
                     <Tooltip label={prettyDate(order.payment_proof_submitted_at, event.timezone)} position="bottom" withArrow>
                         <span>{relativeDate(order.payment_proof_submitted_at)}</span>
                     </Tooltip>
-                    {order.payment_proof_method && <div>{t`Method: ${order.payment_proof_method}`}</div>}
-                    {order.payment_proof_reference && <div>{t`Reference: ${order.payment_proof_reference}`}</div>}
-                    {order.payment_proof_note && <div>{t`Note: ${order.payment_proof_note}`}</div>}
+                    {proofMethod && <div>{t`Method`}: {proofMethod}</div>}
+                    {proofReference && <div>{t`Reference`}: {proofReference}</div>}
+                    {proofNote && <div>{t`Note`}: {proofNote}</div>}
                 </>
             ),
         }] : []),
@@ -245,7 +275,7 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
             label: t`Payment link`,
             value: (
                 <Tooltip label={prettyDate(order.payment_link_created_at, event.timezone)} position="bottom" withArrow>
-                    <span>{t`Created ${relativeDate(order.payment_link_created_at)}`}</span>
+                    <span>{t`Created`} {paymentLinkRelativeDate}</span>
                 </Tooltip>
             ),
         }] : []),
@@ -256,6 +286,10 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
         ...(order.total_refunded > 0 ? [{
             label: t`Total refunded`,
             value: <Currency currency={order.currency} price={order.total_refunded}/>,
+        }] : []),
+        ...(order.pending_refund_amount != null ? [{
+            label: t`Pending refund`,
+            value: <Currency currency={order.currency} price={order.pending_refund_amount}/>,
         }] : []),
         ...(order.address ? [{
             label: t`Address`,
@@ -371,6 +405,33 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
                         <SideDrawerFields fields={fields}/>
                     </SideDrawerSection>
 
+                    {access.can('ISSUE_REFUNDS')
+                        && ['REFUND_PENDING', 'REFUND_FAILED'].includes(order.refund_status ?? '')
+                        && (order.payment_provider === 'OFFLINE' || order.is_manually_created)
+                        && (
+                            <SideDrawerSection title={t`Manual refund`}>
+                                <Text size="sm">
+                                    {t`Refund pending`}: <Currency currency={order.currency} price={order.pending_refund_amount ?? 0}/>
+                                </Text>
+                                <WriteAccess>
+                                    <Textarea
+                                        mt="md"
+                                        label={t`Refund note or reference (optional)`}
+                                        value={refundNote}
+                                        onChange={(event) => setRefundNote(event.currentTarget.value)}
+                                        maxLength={500}
+                                    />
+                                    <Button
+                                        mt="sm"
+                                        loading={markRefundMutation.isPending}
+                                        onClick={() => markRefundMutation.mutate()}
+                                    >
+                                        {t`Mark as refunded`}
+                                    </Button>
+                                </WriteAccess>
+                            </SideDrawerSection>
+                        )}
+
                     {order.payment_proof_submitted_at && (canViewFinancials || access.can('ISSUE_REFUNDS')) && (
                         <SideDrawerSection title={t`Payment proof`}>
                             {canViewFinancials && (
@@ -386,9 +447,16 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
                                         {t`Payment proof submitted`}: {formatDateWithLocale(order.payment_proof_submitted_at, 'fullDateTime', event.timezone)}
                                     </Text>
                                     <Button loading={proofPreviewLoading} onClick={showPaymentProof} variant="default">
-                                        {t`Preview uploaded proof`}
+                                        {['heic', 'heif'].includes(order.payment_proof_file_type?.toLowerCase() ?? '')
+                                            ? t`Download payment proof`
+                                            : t`Preview uploaded proof`}
                                     </Button>
-                                    {proofPreviewUrl && (
+                                    {['heic', 'heif'].includes(order.payment_proof_file_type?.toLowerCase() ?? '') && (
+                                        <Text size="sm" c="dimmed">
+                                            {t`Preview isn't supported in this browser. Download the file to view it.`}
+                                        </Text>
+                                    )}
+                                    {proofPreviewUrl && !['heic', 'heif'].includes(order.payment_proof_file_type?.toLowerCase() ?? '') && (
                                         order.payment_proof_file_type === 'pdf'
                                             ? <iframe title={t`Payment proof`} src={proofPreviewUrl} sandbox="" width="100%" height="480"/>
                                             : <img src={proofPreviewUrl} alt={t`Payment proof`} style={{maxWidth: "100%"}}/>

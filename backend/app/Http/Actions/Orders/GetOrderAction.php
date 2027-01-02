@@ -14,6 +14,7 @@ use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Repository\Eloquent\Value\OrderAndDirection;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Repository\OrderRefundRequestRepository;
 use HiEvents\Resources\Order\OrderResource;
 use HiEvents\Services\Domain\Order\RefundProcessingFeeService;
 use Illuminate\Http\JsonResponse;
@@ -22,8 +23,11 @@ class GetOrderAction extends BaseAction
 {
     private OrderRepositoryInterface $orderRepository;
 
-    public function __construct(OrderRepositoryInterface $orderRepository, private readonly RefundProcessingFeeService $refundProcessingFeeService)
-    {
+    public function __construct(
+        OrderRepositoryInterface $orderRepository,
+        private readonly RefundProcessingFeeService $refundProcessingFeeService,
+        private readonly OrderRefundRequestRepository $refundRequests,
+    ) {
         $this->orderRepository = $orderRepository;
     }
 
@@ -66,6 +70,11 @@ class GetOrderAction extends BaseAction
         }
 
         $order->refundProcessingFee = $this->refundProcessingFeeService->forOrder($order);
+        $order->setPendingRefundAmount($this->refundRequests->pendingAmounts([$orderId])[$orderId] ?? null);
+        $pendingAttendeeIds = $this->refundRequests->pendingAttendeeIds([$orderId]);
+        foreach ($order->getAttendees() ?? [] as $attendee) {
+            $attendee->setPendingRefund(in_array($attendee->getId(), $pendingAttendeeIds, true));
+        }
 
         return $this->resourceResponse(OrderResource::class, $order);
     }

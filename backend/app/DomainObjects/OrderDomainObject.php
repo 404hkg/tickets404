@@ -39,6 +39,8 @@ class OrderDomainObject extends Generated\OrderDomainObjectAbstract implements I
 
     public ?string $sessionIdentifier = null;
 
+    private ?float $pendingRefundAmount = null;
+
     private ?string $paymentLinkUrl = null;
 
     private ?string $paymentProofUploadToken = null;
@@ -72,6 +74,18 @@ class OrderDomainObject extends Generated\OrderDomainObjectAbstract implements I
         $this->payment_due_at = $value;
 
         return $this;
+    }
+
+    public function setPendingRefundAmount(?float $amount): self
+    {
+        $this->pendingRefundAmount = $amount;
+
+        return $this;
+    }
+
+    public function getPendingRefundAmount(): ?float
+    {
+        return $this->pendingRefundAmount;
     }
 
     public function getPaymentDueAt(): ?string

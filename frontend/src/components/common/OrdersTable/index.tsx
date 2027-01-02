@@ -288,6 +288,8 @@ export const OrdersTable = ({orders, event, compact}: OrdersTableProps) => {
                 enableHiding: true,
                 cell: (info: CellContext<Order, unknown>) => {
                     const order = info.row.original;
+                    const totalRefunded = formatCurrency(order.total_refunded, order.currency);
+                    const pendingRefund = formatCurrency(order.pending_refund_amount ?? 0, order.currency);
                     return (
                         <div className={classes.amountDetails}>
                             <Text className={classes.amountGross}>
@@ -299,10 +301,10 @@ export const OrdersTable = ({orders, event, compact}: OrdersTableProps) => {
                             </Text>
                             {order.refund_status && (
                                 <Text className={classes.refundedAmount} data-refund-status={order.refund_status}>
-                                    {order.refund_status === 'REFUNDED' && t`Refunded: ${formatCurrency(order.total_refunded, order.currency)}`}
-                                    {order.refund_status === 'PARTIALLY_REFUNDED' && t`Partially refunded: ${formatCurrency(order.total_refunded, order.currency)}`}
-                                    {order.refund_status === 'REFUND_PENDING' && t`Refund pending`}
-                                    {order.refund_status === 'REFUND_FAILED' && t`Refund failed`}
+                                    {order.refund_status === 'REFUNDED' && <>{t`Refunded`}: {totalRefunded}</>}
+                                    {order.refund_status === 'PARTIALLY_REFUNDED' && <>{t`Partially refunded`}: {totalRefunded}</>}
+                                    {order.refund_status === 'REFUND_PENDING' && <>{t`Refund pending`}: {pendingRefund}</>}
+                                    {order.refund_status === 'REFUND_FAILED' && <>{t`Refund failed`}: {pendingRefund}</>}
                                 </Text>
                             )}
                         </div>

@@ -20,6 +20,8 @@ class AttendeeDomainObject extends Generated\AttendeeDomainObjectAbstract implem
 
     public ?AttendeeCheckInDomainObject $checkIn = null;
 
+    private bool $pendingRefund = false;
+
     /** @var Collection<AttendeeCheckInDomainObject>|null */
     private ?Collection $checkIns = null;
 
@@ -85,6 +87,18 @@ class AttendeeDomainObject extends Generated\AttendeeDomainObjectAbstract implem
     public function setOrder(?OrderDomainObject $order): void
     {
         $this->order = $order;
+    }
+
+    public function setPendingRefund(bool $pendingRefund): self
+    {
+        $this->pendingRefund = $pendingRefund;
+
+        return $this;
+    }
+
+    public function hasPendingRefund(): bool
+    {
+        return $this->pendingRefund;
     }
 
     public function getFullName(): string

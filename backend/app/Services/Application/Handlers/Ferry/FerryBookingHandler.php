@@ -21,6 +21,26 @@ class FerryBookingHandler
         private readonly FerryWaitlistService $waitlist,
     ) {}
 
+    /**
+     * @return Collection<int, array{
+     *   id: int,
+     *   attendee_id: int,
+     *   ferry_sailing_id: int,
+     *   direction: string,
+     *   created_at: string,
+     *   attendee_name: string,
+     *   email: string|null,
+     *   order_short_id: string|null,
+     *   order_status: string,
+     *   booking_status: string,
+     *   refund_if_not_running: bool,
+     *   ticket_name: string|null,
+     *   provisional_status: string|null,
+     *   backup_sailing_id: int|null,
+     *   pending_sailing: array{id: int, pier_name: string|null, departs_at: string}|null,
+     *   can_edit_backup_choice: bool
+     * }>
+     */
     public function bookings(int $eventId, int $sailingId, array $input, bool $includeOrderReference): Collection
     {
         $data = Validator::make($input, ['search' => ['nullable', 'string', 'max:255']])->validate();
@@ -62,5 +82,18 @@ class FerryBookingHandler
                 'target_sailing' => $target,
             ];
         });
+    }
+
+    public function updateBackupChoice(int $eventId, int $bookingId, array $input): void
+    {
+        $data = Validator::make($input, [
+            'backup_sailing_id' => ['present', 'nullable', 'integer', 'min:1'],
+        ])->validate();
+
+        $this->bookings->updateBackupChoice(
+            $eventId,
+            $bookingId,
+            isset($data['backup_sailing_id']) ? (int) $data['backup_sailing_id'] : null,
+        );
     }
 }

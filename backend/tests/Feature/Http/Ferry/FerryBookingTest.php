@@ -117,9 +117,14 @@ class FerryBookingTest extends TestCase
             ->assertJsonPath('data.0.backup_sailing_id', $backupId);
         $csv = $this->get($this->base()."/sailings/{$this->sailingId}/bookings/export", $this->headers())
             ->assertOk()->streamedContent();
-        $this->assertStringContainsString('"Opted in (provisional)","Backup sailing: ', $csv);
+        $rows = array_map(fn (string $row) => str_getcsv($row, ',', '"', '\\'), explode("\n", trim($csv)));
+        $row = array_combine($rows[0], $rows[1]);
+        $this->assertSame('Opted in (provisional)', $row['Provisional Status']);
+        $this->assertStringStartsWith('Pending sailing: Pier · ', $row['Pending Sailing']);
+        $this->assertStringStartsWith('Backup sailing: ', $row['Fallback']);
         $this->getJson($this->base()."/sailings/{$backupId}/bookings", $this->headers())
-            ->assertOk()->assertJsonPath('data.0.provisional_status', null);
+            ->assertOk()->assertJsonPath('data.0.provisional_status', 'OPTED_IN')
+            ->assertJsonPath('data.0.pending_sailing.id', $this->sailingId);
 
         DB::table('attendee_ferry_bookings')->where('id', $paid['booking'])->update([
             'ferry_sailing_id' => $this->sailingId, 'backup_sailing_id' => null,
@@ -127,7 +132,11 @@ class FerryBookingTest extends TestCase
         ]);
         $csv = $this->get($this->base()."/sailings/{$this->sailingId}/bookings/export", $this->headers())
             ->assertOk()->streamedContent();
-        $this->assertStringContainsString('"Pending confirmation","Refund if cancelled"', $csv);
+        $rows = array_map(fn (string $row) => str_getcsv($row, ',', '"', '\\'), explode("\n", trim($csv)));
+        $row = array_combine($rows[0], $rows[1]);
+        $this->assertSame('Pending confirmation', $row['Provisional Status']);
+        $this->assertStringStartsWith('Pending sailing: Pier · ', $row['Pending Sailing']);
+        $this->assertSame('Refund if cancelled', $row['Fallback']);
     }
 
     public function test_sailing_edits_cannot_reduce_bookable_capacity_below_active_bookings(): void

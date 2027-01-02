@@ -72,6 +72,7 @@ export const AttendeeList = ({order, products, refetchOrder, questionAnswers = [
                                         {fullName}
                                     </Text>
                                     {attendee.status === 'CANCELLED' && <Badge color="red" size="xs">{t`Cancelled`}</Badge>}
+                                    {attendee.pending_refund && <Badge color="orange" size="xs">{t`Pending refund`}</Badge>}
                                     {product?.title && (
                                         <Text size="xs" className={classes.product} lineClamp={1}>
                                             {product.title}

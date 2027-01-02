@@ -61,8 +61,10 @@ export interface FerryBooking {
     booking_status: string;
     refund_if_not_running: boolean;
     ticket_name: string | null;
-    provisional_status: "OPTED_IN" | "PENDING_CONFIRMATION" | null;
+    provisional_status: "OPTED_IN" | "PENDING_CONFIRMATION" | "CANCELLED_NOT_MET" | null;
     backup_sailing_id: number | null;
+    pending_sailing: {id: number; pier_name: string; departs_at: string} | null;
+    can_edit_backup_choice: boolean;
 }
 
 export interface FerryWaitlistEntry {
@@ -91,6 +93,8 @@ export const ferryClient = {
         api.get<Blob>(`${base(eventId)}/sailings/${sailingId}/bookings/export`, {responseType: "blob"}),
     moveBooking: async (eventId: IdParam, bookingId: number, targetSailingId: number, allowOverbook: boolean, notifyGuest: boolean) =>
         api.put(`${base(eventId)}/bookings/${bookingId}/move`, {target_sailing_id: targetSailingId, allow_overbook: allowOverbook, notify_guest: notifyGuest}),
+    updateBackupChoice: async (eventId: IdParam, bookingId: number, backupSailingId: number | null) =>
+        api.put(`${base(eventId)}/bookings/${bookingId}/backup-choice`, {backup_sailing_id: backupSailingId}),
     updateWaitlist: async (eventId: IdParam, entryId: number, status: "LEFT" | "WAITING") =>
         api.put(`${base(eventId)}/waitlist/${entryId}`, {status}),
     savePier: async (eventId: IdParam, pier: FerryPierInput, id?: number) =>

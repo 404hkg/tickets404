@@ -144,16 +144,11 @@ $transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .ferryPierNote {
-  margin-top: 4px;
-  padding: 6px 8px;
-  border-left: 3px solid #b45309;
-  border-radius: 4px;
-  background: #fffbeb;
-  color: #78350f;
+  margin-top: 0;
   line-height: 1.4;
 
   a {
-    color: #1d4ed8;
+    color: var(--checkout-accent, var(--mantine-color-anchor));
     text-decoration: underline;
   }
 }
@@ -162,7 +157,7 @@ $transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   color: var(--checkout-text-primary, #111827);
 
   a {
-    color: #1d4ed8;
+    color: var(--checkout-accent, var(--mantine-color-anchor));
     text-decoration: underline;
   }
 }

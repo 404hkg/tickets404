@@ -34,6 +34,8 @@ const getOrderStatuses = () => [
 ];
 
 const getRefundStatuses = () => [
+    {label: t`Refund pending`, value: 'REFUND_PENDING'},
+    {label: t`Refund failed`, value: 'REFUND_FAILED'},
     {label: t`Refunded`, value: 'REFUNDED'},
     {label: t`Partially Refunded`, value: 'PARTIALLY_REFUNDED'},
 ];

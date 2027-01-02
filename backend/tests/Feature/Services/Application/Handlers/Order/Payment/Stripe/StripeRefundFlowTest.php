@@ -6,6 +6,8 @@ use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\Status\OrderPaymentStatus;
 use HiEvents\DomainObjects\Status\OrderRefundStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
+use HiEvents\Jobs\Ferry\RefundCancelledProvisionalFerryJob;
+use HiEvents\Mail\Ferry\ProvisionalFerrySailingMail;
 use HiEvents\Mail\Order\GroupAttendeeCancelledMail;
 use HiEvents\Mail\Order\GroupOrderRefundSummaryMail;
 use HiEvents\Mail\Order\OrderRefunded;
@@ -13,11 +15,17 @@ use HiEvents\Models\User;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\CancelOrderHandler;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsCancellationService;
+use HiEvents\Services\Domain\EventStatistics\EventStatisticsRefundService;
+use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
+use HiEvents\Services\Domain\Ferry\ProvisionalFerrySailingService;
 use HiEvents\Services\Domain\Payment\Stripe\EventHandlers\ChargeRefundUpdatedHandler;
+use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
 use HiEvents\Services\Infrastructure\Stripe\StripeClientFactory;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Testing\TestResponse;
 use Mockery;
 use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
@@ -314,6 +322,87 @@ class StripeRefundFlowTest extends TestCase
             ->assertJsonPath('data.refund_status', 'REFUNDED');
         Mail::assertQueued(GroupOrderRefundSummaryMail::class, 1);
         Mail::assertQueued(GroupAttendeeCancelledMail::class, 2);
+    }
+
+    public function test_group_refund_fallbacks_are_submitted_once_for_a_stripe_order(): void
+    {
+        Queue::fake();
+        Event::fake();
+        $this->app->instance(EventStatisticsCancellationService::class, Mockery::mock(EventStatisticsCancellationService::class)->shouldIgnoreMissing());
+        $this->app->instance(EventStatisticsRefundService::class, Mockery::mock(EventStatisticsRefundService::class)->shouldIgnoreMissing());
+        $this->app->instance(DomainEventDispatcherService::class, Mockery::mock(DomainEventDispatcherService::class)->shouldIgnoreMissing());
+        $waitlist = Mockery::mock(FerryWaitlistService::class);
+        $waitlist->shouldReceive('processAvailableSeats')->zeroOrMoreTimes();
+        $this->app->instance(FerryWaitlistService::class, $waitlist);
+
+        $this->insertGroupAttendees();
+        $attendeeIds = DB::table('attendees')->where('order_id', $this->orderId)->orderBy('id')->pluck('id')->all();
+        DB::table('attendees')->whereIn('id', $attendeeIds)->update(['email' => null]);
+        $pierId = DB::table('event_ferry_piers')->insertGetId([
+            'event_id' => $this->eventId,
+            'name' => 'Pier',
+            'colour' => '#123456',
+            'symbol' => 'circle',
+            'sort_order' => 0,
+            'is_tbc' => false,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        $sailingId = DB::table('event_ferry_sailings')->insertGetId([
+            'event_id' => $this->eventId,
+            'direction' => 'OUTBOUND',
+            'departs_at' => now()->addDays(1),
+            'departure_pier_id' => $pierId,
+            'arrival_label' => 'Island',
+            'capacity' => 10,
+            'staff_hold' => 0,
+            'price' => 0,
+            'is_hidden' => false,
+            'min_passengers' => 3,
+            'confirmation_deadline_at' => now()->addHours(2),
+            'confirmation_status' => 'PROVISIONAL',
+            'include_processing_fee_on_refund' => false,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        foreach ($attendeeIds as $attendeeId) {
+            DB::table('attendee_ferry_bookings')->insert([
+                'event_id' => $this->eventId,
+                'order_id' => $this->orderId,
+                'attendee_id' => $attendeeId,
+                'direction' => 'OUTBOUND',
+                'ferry_sailing_id' => $sailingId,
+                'provisional_sailing_id' => $sailingId,
+                'refund_if_not_running' => true,
+                'price' => 0,
+                'status' => 'CONFIRMED',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+
+        app(ProvisionalFerrySailingService::class)->cancel($this->eventId, $sailingId);
+        $tokens = DB::table('ferry_provisional_action_tokens')->where('action', 'REQUEST_REFUND')->orderBy('id')->get();
+        $this->assertCount(2, $tokens);
+        Queue::assertPushed(RefundCancelledProvisionalFerryJob::class, 1);
+        app(ProvisionalFerrySailingService::class)->processAutomaticRefund((int) $tokens[0]->id);
+
+        $refundRequest = DB::table('order_refund_requests')->where('order_id', $this->orderId)->first();
+        $this->assertNotNull($refundRequest);
+        $this->assertSame($attendeeIds, json_decode($refundRequest->payload, true)['affected_attendee_ids']);
+        $this->assertSame(4000, (int) $refundRequest->amount_minor);
+        $this->assertSame([4000], array_map(fn (Refund $refund) => (int) $refund->amount, $this->stripeRefunds->created));
+        $this->assertSame('REFUND_PENDING', DB::table('orders')->where('id', $this->orderId)->value('refund_status'));
+
+        $this->stripeSends('re_1', 'succeeded');
+
+        $this->assertSame(
+            ['CANCELLED', 'CANCELLED'],
+            DB::table('attendees')->whereIn('id', $attendeeIds)->orderBy('id')->pluck('status')->all(),
+        );
+        $this->assertSame(1, DB::table('order_refunds')->where('order_id', $this->orderId)->count());
+        $this->assertEquals(40, (float) DB::table('order_refunds')->where('order_id', $this->orderId)->value('amount'));
+        Mail::assertQueued(ProvisionalFerrySailingMail::class, 1);
     }
 
     public function test_cancellation_refund_with_notification_disabled_sends_no_mail(): void
