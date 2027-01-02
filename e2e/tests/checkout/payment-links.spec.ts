@@ -74,10 +74,24 @@ test.describe('payment links and payment reporting', () => {
       await expect(payerPage.getByText(OFFLINE_PAYMENT_INSTRUCTIONS)).toBeVisible();
       await expect(payerPage.getByTestId('payment-reference')).toContainText(/O-[A-Z0-9]+/);
 
+      await api.updateEventSettings(event.eventId, { offline_payment_reporting_enabled: false });
+      await payerPage.reload();
+      await expect(payerPage.getByTestId('report-offline-payment-button')).toBeHidden();
+      await api.updateEventSettings(event.eventId, { offline_payment_reporting_enabled: true });
+      await payerPage.reload();
       await payerPage.getByLabel('Note for the organizer (optional)').fill('Paid by Acme Ltd, PO 4471');
+      const reportResponse = payerPage.waitForResponse(response =>
+        response.url().includes('/report-offline-payment') && response.request().method() === 'POST'
+      );
       await payerPage.getByTestId('report-offline-payment-button').click();
+      const report = await (await reportResponse).json();
+      expect(report.data).not.toHaveProperty('first_name');
+      expect(report.data).not.toHaveProperty('last_name');
+      expect(report.data).not.toHaveProperty('email');
       await expect(payerPage.getByText("The organizer knows you've paid")).toBeVisible();
       await expect(payerPage.getByText('undefined')).toBeHidden();
+      await payerPage.reload();
+      await expect(payerPage.getByText("The organizer knows you've paid")).toBeVisible();
     } finally {
       await payerContext.close();
     }

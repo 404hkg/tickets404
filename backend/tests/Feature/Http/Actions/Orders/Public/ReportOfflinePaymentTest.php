@@ -4,6 +4,9 @@ namespace Tests\Feature\Http\Actions\Orders\Public;
 
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Mail\Organizer\OfflinePaymentReportedMail;
+use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Domain\Order\OrderOwnerAccessTokenService;
+use HiEvents\Services\Domain\Order\PaymentLink\OrderPaymentLinkTokenService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -63,6 +66,43 @@ class ReportOfflinePaymentTest extends TestCase
 
         $organizerEmail = DB::table('organizers')->where('id', $this->organizerId)->value('email');
         Mail::assertQueued(OfflinePaymentReportedMail::class, fn (OfflinePaymentReportedMail $mail) => $mail->hasTo($organizerEmail));
+    }
+
+    public function test_the_report_response_hides_buyer_details_without_owner_access(): void
+    {
+        $this->postJson($this->url())
+            ->assertOk()
+            ->assertJsonPath('data.owner_access', false)
+            ->assertJsonMissingPath('data.first_name')
+            ->assertJsonMissingPath('data.last_name')
+            ->assertJsonMissingPath('data.email');
+    }
+
+    public function test_the_report_response_includes_buyer_details_with_owner_access(): void
+    {
+        $token = app(OrderOwnerAccessTokenService::class)->tokenFor(
+            app(OrderRepositoryInterface::class)->findById($this->orderId),
+        );
+
+        $this->postJson($this->url().'?owner_access_token='.$token)
+            ->assertOk()
+            ->assertJsonPath('data.owner_access', true)
+            ->assertJsonPath('data.first_name', 'Ray')
+            ->assertJsonPath('data.email', 'buyer@example.test');
+    }
+
+    public function test_the_report_response_hides_buyer_details_from_a_payment_link_payer(): void
+    {
+        DB::table('orders')->where('id', $this->orderId)->update(['payment_link_created_at' => now()]);
+        $order = app(OrderRepositoryInterface::class)->findById($this->orderId);
+        $paymentLink = app(OrderPaymentLinkTokenService::class)->urlFor($order);
+        parse_str(parse_url($paymentLink, PHP_URL_QUERY), $query);
+
+        $this->postJson($this->url().'?session_identifier='.$query['session_identifier'])
+            ->assertOk()
+            ->assertJsonPath('data.owner_access', false)
+            ->assertJsonMissingPath('data.first_name')
+            ->assertJsonMissingPath('data.email');
     }
 
     public function test_the_organizer_email_shows_the_order_and_escapes_the_note(): void

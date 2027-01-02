@@ -755,6 +755,9 @@ export const OrderSummaryAndProducts = () => {
                     event={event}
                     canShare={!isPayer}
                 />}
+                {isPayer && order.status === 'AWAITING_OFFLINE_PAYMENT' && event.settings?.offline_payment_reporting_enabled && (
+                    <ReportOfflinePayment order={order} event={event}/>
+                )}
             </CheckoutContent>
         );
     }
