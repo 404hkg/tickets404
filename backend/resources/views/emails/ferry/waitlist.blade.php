@@ -7,9 +7,13 @@
 
 {{ __(':direction ferry sailing', ['direction' => strtolower($sailing->direction)]) }}
 
-{{ \Illuminate\Support\Carbon::parse($sailing->departs_at, $timezone)->isoFormat('dddd, MMMM D [at] h:mm A z') }}
-
-{{ $sailing->departure_pier_name ?? '' }} @if($sailing->arrival_label) → {{ $sailing->arrival_label }} @endif
+@if($sailing->direction === 'OUTBOUND')
+{{ __('Departing from :pier', ['pier' => $sailing->departure_pier_name]) }}
+{{ __('Departure time') }}: {{ \Illuminate\Support\Carbon::parse($sailing->departs_at, $timezone)->isoFormat('dddd, MMMM D [at] h:mm A z') }}
+@else
+{{ __('Departs island') }}: {{ \Illuminate\Support\Carbon::parse($sailing->departs_at, $timezone)->isoFormat('dddd, MMMM D [at] h:mm A z') }}
+{{ __('To :pier', ['pier' => $sailing->departure_pier_name]) }}
+@endif
 
 @if($type === 'OFFER' || $type === 'REMINDER')
 {{ __('A seat has been held for you for 12 hours. Claim before the deadline above.') }}

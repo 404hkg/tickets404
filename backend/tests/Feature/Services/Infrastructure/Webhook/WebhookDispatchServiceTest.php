@@ -116,6 +116,8 @@ class WebhookDispatchServiceTest extends TestCase
     {
         $this->assertSame($this->orderId, $payload['id']);
         $this->assertSame($this->orderShortId, $payload['short_id']);
+        $this->assertSame(1, $payload['active_attendees_count']);
+        $this->assertCount(1, $payload['attendees']);
         $this->assertEquals(56.1, $payload['total_gross']);
         $this->assertEquals(5.1, $payload['total_tax']);
 
@@ -167,6 +169,18 @@ class WebhookDispatchServiceTest extends TestCase
             'total_gross' => 56.1,
             'taxes_and_fees_rollup' => json_encode(['fees' => [], 'taxes' => [['name' => 'VAT', 'rate' => 10, 'value' => 5.1]]]),
             ...self::ORDER_ITEM_MONEY,
+        ]);
+        DB::table('attendees')->insert([
+            'short_id' => 'att_'.uniqid(),
+            'public_id' => 'ATT_'.uniqid(),
+            'email' => 'ada@example.test',
+            'order_id' => $orderId,
+            'product_id' => $productId,
+            'product_price_id' => $productPriceId,
+            'event_id' => $this->eventId,
+            'status' => 'ACTIVE',
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
 
         return $orderId;

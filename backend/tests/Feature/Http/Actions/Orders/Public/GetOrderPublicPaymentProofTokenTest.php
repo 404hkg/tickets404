@@ -82,6 +82,44 @@ class GetOrderPublicPaymentProofTokenTest extends TestCase
             ->assertJsonMissingPath('data.payment_proof_token');
     }
 
+    public function test_heic_and_heif_payment_proof_uploads_are_accepted_and_downloaded_as_attachments(): void
+    {
+        $token = $this->getJson($this->url().'?session_identifier=owner-session')
+            ->assertOk()
+            ->json('data.payment_proof_token');
+
+        $files = [
+            [
+                'name' => 'receipt.heic',
+                'content' => "\x00\x00\x00\x18ftypheic\x00\x00\x00\x00heic",
+            ],
+            [
+                'name' => 'receipt.heif',
+                'content' => "\x00\x00\x00\x1cftypmif1\x00\x00\x00\x00heifmif1",
+            ],
+        ];
+
+        foreach ($files as $file) {
+            $upload = UploadedFile::fake()->createWithContent($file['name'], $file['content']);
+            $detectedMime = $upload->getMimeType();
+            $this->assertContains($detectedMime, ['image/heic', 'image/heic-sequence', 'image/heif', 'image/heif-sequence']);
+            $extension = str_starts_with($detectedMime, 'image/heic') ? 'heic' : 'heif';
+            $this->post($this->url().'/payment-proof', [
+                'proof_token' => $token,
+                'method' => 'FPS',
+                'file' => $upload,
+            ], ['Accept' => 'application/json'])->assertOk();
+
+            $path = DB::table('orders')->where('id', $this->orderId)->value('payment_proof_path');
+            $this->assertStringEndsWith('.'.$extension, $path);
+
+            $this->get($this->url().'/payment-proof?proof_token='.$token)
+                ->assertOk()
+                ->assertHeader('Content-Type', 'image/'.$extension)
+                ->assertHeader('Content-Disposition', 'attachment');
+        }
+    }
+
     private function url(): string
     {
         return "/public/events/{$this->eventId}/order/{$this->orderShortId}";

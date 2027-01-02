@@ -42,6 +42,7 @@ import {UserGeneratedContent} from "../../../common/UserGeneratedContent";
 import {answersByQuestionId, findDisqualifyingQuestion, indexQuestions} from "../../../../utilites/questionLogic.ts";
 import {useGetCheckoutRequirements} from "../../../../queries/useGetCheckoutRequirements.ts";
 import {CheckoutFerries, ferrySelectionsValid, FerryBackupSelections, FerrySelections, FerryWaitlistSelections} from "./CheckoutFerries.tsx";
+import {missingPendingBackupChoices} from "./ferrySailingSelections.ts";
 import {isGuestProduct} from "../../../../utilites/products.ts";
 import {RefundPolicy} from "../../../common/RefundPolicy";
 
@@ -238,6 +239,9 @@ export const CollectInformation = () => {
         setWillShareRules(false);
     }, [rulesKey, eventId, orderShortId]);
     const ferryValid = !!requirements && ferrySelectionsValid(requirements, ticketIndices, ferrySelections, ferryBackupSelections);
+    const missingFerryBackupChoices = requirements
+        ? missingPendingBackupChoices(requirements, ticketIndices, ferrySelections, ferryBackupSelections)
+        : [];
     const hasFerries = !!requirements && ticketIndices.length > 0
         && (requirements.sailings.OUTBOUND.length > 0 || requirements.sailings.RETURN.length > 0);
     const selectedFerryTotal = ticketIndices.reduce((total, index) => {
@@ -798,8 +802,18 @@ export const CollectInformation = () => {
                                 description={t`Helpful if your group is taking different ferries.`}
                                 checked={individualDetails}
                                 onChange={event => {
-                                    setIndividualDetails(event.currentTarget.checked);
-                                    if (!event.currentTarget.checked) setIndividualEmails(false);
+                                    const checked = event.currentTarget.checked;
+                                    setIndividualDetails(checked);
+                                    if (checked && ticketIndices[0] !== undefined) {
+                                        const firstGuestIndex = ticketIndices[0];
+                                        if (!form.values.products[firstGuestIndex]?.first_name.trim()) {
+                                            form.setFieldValue(`products.${firstGuestIndex}.first_name`, form.values.order.first_name);
+                                        }
+                                        if (!form.values.products[firstGuestIndex]?.last_name.trim()) {
+                                            form.setFieldValue(`products.${firstGuestIndex}.last_name`, form.values.order.last_name);
+                                        }
+                                    }
+                                    if (!checked) setIndividualEmails(false);
                                     form.clearErrors();
                                 }}
                             />
@@ -808,7 +822,18 @@ export const CollectInformation = () => {
                                 description={t`Leave unchecked to send all tickets to your email above.`}
                                 checked={individualEmails}
                                 onChange={event => {
-                                    setIndividualEmails(event.currentTarget.checked);
+                                    const checked = event.currentTarget.checked;
+                                    setIndividualEmails(checked);
+                                    if (checked && ticketIndices[0] !== undefined) {
+                                        const firstGuestIndex = ticketIndices[0];
+                                        const firstGuest = form.values.products[firstGuestIndex];
+                                        if (!firstGuest?.email.trim()) {
+                                            form.setFieldValue(`products.${firstGuestIndex}.email`, form.values.order.email);
+                                        }
+                                        if (!firstGuest?.email_confirmation.trim()) {
+                                            form.setFieldValue(`products.${firstGuestIndex}.email_confirmation`, form.values.order.email);
+                                        }
+                                    }
                                     form.clearErrors();
                                 }}
                             />}
@@ -1128,6 +1153,11 @@ export const CollectInformation = () => {
                 )}
 
                 <div className={classes.checkoutActions}>
+                    {missingFerryBackupChoices.length > 0 && (
+                        <Text c="red" size="sm" role="alert">
+                            {t`Select a backup sailing or refund option for each pending ferry above to continue.`}
+                        </Text>
+                    )}
                     <Button
                         className={classes.continueButton}
                         loading={mutation.isPending}

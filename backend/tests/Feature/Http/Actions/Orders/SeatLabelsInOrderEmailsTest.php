@@ -49,7 +49,9 @@ class SeatLabelsInOrderEmailsTest extends TestCase
     public function test_the_email_sent_when_an_order_is_marked_as_paid_lists_its_seats(): void
     {
         $this->postJson("/events/{$this->eventId}/orders/{$this->orderId}/mark-as-paid", [], $this->authHeaders())
-            ->assertOk();
+            ->assertOk()
+            ->assertJsonPath('data.active_attendees_count', 1)
+            ->assertJsonCount(1, 'data.attendees');
 
         $this->assertSeatsInEmailTo('buyer@example.test');
     }

@@ -5,6 +5,7 @@ namespace HiEvents\Mail\Attendee;
 use Carbon\Carbon;
 use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\Enums\LocationType;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventLocationDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
@@ -43,6 +44,8 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
 
     private ?array $communityRuleReminders = null;
 
+    private ?string $orderUrl = null;
+
     public function __construct(
         private readonly OrderDomainObject $order,
         private readonly AttendeeDomainObject $attendee,
@@ -55,12 +58,14 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
         ?EmailLineupHighlightsDTO $lineup = null,
         ?array $ferryBookings = null,
         ?array $communityRuleReminders = null,
+        ?string $orderUrl = null,
     ) {
         parent::__construct();
         $this->renderedTemplate = $renderedTemplate;
         $this->lineup = $lineup;
         $this->ferryBookings = $ferryBookings;
         $this->communityRuleReminders = $communityRuleReminders;
+        $this->orderUrl = $orderUrl;
     }
 
     public function showsHiEventsPromo(): bool
@@ -115,9 +120,13 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
                 'eventSettings' => $this->eventSettings,
                 'organizer' => $this->organizer,
                 'order' => $this->order,
-                'orderUrl' => null,
+                'orderUrl' => $this->orderUrl,
                 'lineup' => $this->lineup,
                 'communityRuleReminders' => $this->communityRuleReminders ?? [],
+                'addOns' => strcasecmp(
+                    (string) $this->attendee->getEmail(),
+                    (string) $this->order->getEmail(),
+                ) === 0 ? $this->addOns() : [],
                 'tickets' => $tickets
                     ->map(fn (AttendeeDomainObject $attendee) => $this->ticketViewData($attendee))
                     ->all(),
@@ -130,7 +139,11 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
      */
     private function tickets(): Collection
     {
-        return ($this->attendees ?? null) ?? collect([$this->attendee]);
+        return (($this->attendees ?? null) ?? collect([$this->attendee]))
+            ->filter(fn (AttendeeDomainObject $attendee) => $attendee->getProduct()?->getProductType() === ProductType::TICKET->name
+                && ! $attendee->getProduct()?->getIsAddonOnly()
+                && $attendee->getProduct()?->getType() !== 'DONATION')
+            ->values();
     }
 
     private function occurrenceFor(AttendeeDomainObject $attendee): ?EventOccurrenceDomainObject
@@ -170,6 +183,21 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
         }
 
         return $this->ferryBookings[$attendee->getId()] ?? [];
+    }
+
+    private function addOns(): array
+    {
+        return ($this->order->getOrderItems() ?? collect())
+            ->filter(fn ($item) => $item->getProductType() !== ProductType::TICKET->name
+                || $item->getProduct()?->getIsAddonOnly()
+                || $item->getProduct()?->getType() === 'DONATION')
+            ->map(fn ($item) => [
+                'quantity' => $item->getQuantity(),
+                'productName' => $item->getProduct()?->getTitle(),
+            ])
+            ->filter(fn (array $item) => filled($item['productName']))
+            ->values()
+            ->all();
     }
 
     private function startDateFor(?EventOccurrenceDomainObject $occurrence): ?string

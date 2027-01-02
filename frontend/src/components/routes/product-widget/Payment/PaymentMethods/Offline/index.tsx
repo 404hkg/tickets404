@@ -4,33 +4,27 @@ import classes from "./OfflinePaymentMethod.module.scss";
 import {dateToBrowserTz} from "../../../../../../utilites/dates.ts";
 
 export const OfflinePaymentMethod = ({
-    isPayer,
     holdHours,
     paymentDueAt,
     timezone,
 }: {
-    isPayer: boolean;
     holdHours: number;
     paymentDueAt?: string | null;
     timezone: string;
 }) => (
     <Card>
-        <div className={classes.title}>{t`How PayMe / FPS / Bank transfer works`}</div>
+        <div className={classes.title}>{t`How offline payment works`}</div>
         <ol className={classes.steps} data-testid="pay-later-steps">
-            <li>
-                <strong>{t`Place your order to reserve your tickets and ferry seats — don't pay yet.`}</strong>
-            </li>
-            <li>
-                {isPayer
-                    ? t`Payment details appear on the next screen.`
-                    : t`Payment details appear on the next screen and are emailed to you.`}
-            </li>
-            <li>{t`The organizer confirms your order when payment arrives.`}</li>
+            <li>{t`Click Place order.`}</li>
+            <li>{t`Payment instructions appear on the next screen.`}</li>
+            <li>{t`Upload proof of payment.`}</li>
+            <li>{t`Wait for confirmation from the organizer, usually within 1 day.`}</li>
         </ol>
         <p>
             {paymentDueAt
-                ? t`Please complete payment by ${dateToBrowserTz(paymentDueAt, timezone)}. Your tickets and ferry seats will be released automatically if payment is not received in time.`
+                ? t`Please complete payment by ${dateToBrowserTz(paymentDueAt, timezone)}.`
                 : t`Payment is due within ${holdHours} hours after placing your order. The ticket sale deadline may be earlier.`}
         </p>
+        <p>{t`Note: Your ticket is not valid until the organizer confirms your payment. Your tickets and ferry seats will be released automatically if payment is not received in time.`}</p>
     </Card>
 );

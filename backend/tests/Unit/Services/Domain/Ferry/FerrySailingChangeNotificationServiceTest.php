@@ -170,10 +170,11 @@ class FerrySailingChangeNotificationServiceTest extends TestCase
         $return = array_replace($sailing, ['direction' => 'RETURN', 'arrival_label' => '']);
         $html = (new FerrySailingChangedMail($event, null, $sailing, $return))->render();
 
-        $this->assertStringContainsString('Departure pier', $html);
-        $this->assertStringContainsString('Arrival pier', $html);
+        $this->assertStringContainsString('Departing from', $html);
+        $this->assertStringContainsString('Departs island', $html);
+        $this->assertStringContainsString('Central', $html);
         $this->assertStringNotContainsString('Arriving at', $html);
-        $this->assertStringNotContainsString('Departing from', $html);
+        $this->assertStringNotContainsString('Departing from island', $html);
     }
 
     public function test_it_queues_mail_for_distinct_recipients_after_commit(): void
@@ -224,12 +225,10 @@ class FerrySailingChangeNotificationServiceTest extends TestCase
             && $mail->content()->with['changeNote'] === 'Updated timetable'
             && str_contains($mail->render(), 'Old Pier')
             && str_contains($mail->render(), 'New Pier')
-            && str_contains($mail->render(), 'Old arrival')
-            && str_contains($mail->render(), 'New arrival')
-            && str_contains($mail->render(), 'Departure pier')
-            && str_contains($mail->render(), 'Arrival pier')
-            && str_contains($mail->render(), 'Arriving at')
+            && ! str_contains($mail->render(), 'Old arrival')
+            && ! str_contains($mail->render(), 'New arrival')
             && str_contains($mail->render(), 'Departing from')
+            && str_contains($mail->render(), 'Departs island')
             && str_contains($mail->render(), 'Old boat')
             && str_contains($mail->render(), 'New boat')
             && str_contains($mail->render(), 'Updated timetable'));

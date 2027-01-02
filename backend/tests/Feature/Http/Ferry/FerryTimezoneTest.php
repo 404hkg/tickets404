@@ -85,7 +85,13 @@ class FerryTimezoneTest extends TestCase
             type: 'CONFIRMED',
             sailing: DB::table('event_ferry_sailings')->where('id', $saved['id'])->first(),
             updates: [],
+            sailingDetails: [
+                'direction' => 'OUTBOUND',
+                'pier_name' => 'North Pier',
+                'departs_at' => $saved['departs_at'],
+            ],
         ))->render();
+        $this->assertStringContainsString('Departing from North Pier', $email);
         $this->assertStringContainsString('February 27, 2027 at 12:45 PM', $email);
     }
 }

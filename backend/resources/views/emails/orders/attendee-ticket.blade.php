@@ -39,9 +39,13 @@
 
 {{ __('Please find your ticket details below.') }}
 
-@if(count($tickets) === 1 || $orderUrl)
+@if(count($tickets) > 1 && $orderUrl)
+<x-mail::button :url="$orderUrl">
+{{ __('View All Tickets') }}
+</x-mail::button>
+@elseif(count($tickets) === 1)
 <x-mail::button :url="$orderUrl ?? $tickets[0]['ticketUrl']">
-{{ $orderUrl ? __('View Tickets') : __('View Ticket') }}
+{{ __('View Ticket') }}
 </x-mail::button>
 @endif
 
@@ -98,28 +102,30 @@
 @foreach(collect($ferryBookings)->sortBy(fn ($booking) => $booking['direction'] === 'RETURN' ? 1 : 0) as $booking)
 <div style="{{ $booking['direction'] === 'OUTBOUND' ? 'margin-top: 8px; padding: 10px; border-left: 3px solid #4b5563;' : 'margin-top: 8px; padding: 8px 10px; border-left: 1px solid #d1d5db; color: #6b7280; font-size: 13px;' }}">
 <strong>{{ $booking['direction'] === 'OUTBOUND' ? __('Outbound ferry') : __('Return ferry') }}</strong><br>
-<strong style="{{ $booking['direction'] === 'OUTBOUND' ? 'font-size: 18px;' : '' }}">{{ __('Departure time') }}: {{ Carbon::parse($booking['departs_at'])->setTimezone($tz)->format('M j, g:i A') }}</strong><br>
-@if($booking['direction'] === 'RETURN' && filled($booking['arrival_label']))
-{{ __('Departing from') }}: {{ $booking['arrival_label'] }}<br>
+@if($booking['direction'] === 'OUTBOUND')
+<strong style="color: {{ $booking['departure_pier']['colour'] }}">{{ __('Departing from') }}: {{ $booking['departure_pier']['name'] }} {{ ['circle' => '●', 'triangle' => '▲', 'square' => '■', 'diamond' => '◆', 'star' => '★'][$booking['departure_pier']['symbol']] ?? '' }}</strong>@if($booking['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
+<strong style="font-size: 18px;">{{ __('Departure time') }}: {{ Carbon::parse($booking['departs_at'])->setTimezone($tz)->format('M j, g:i A') }}</strong>
+@else
+<strong>{{ __('Departs island') }}: {{ Carbon::parse($booking['departs_at'])->setTimezone($tz)->format('M j, g:i A') }}</strong><br>
+<strong style="color: {{ $booking['departure_pier']['colour'] }}">{{ __('To') }}: {{ $booking['departure_pier']['name'] }} {{ ['circle' => '●', 'triangle' => '▲', 'square' => '■', 'diamond' => '◆', 'star' => '★'][$booking['departure_pier']['symbol']] ?? '' }}</strong>@if($booking['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif
 @endif
-<strong style="color: {{ $booking['departure_pier']['colour'] }}">{{ $booking['direction'] === 'OUTBOUND' ? __('Departing from') : __('Arriving at') }}: {{ $booking['departure_pier']['name'] }} {{ ['circle' => '●', 'triangle' => '▲', 'square' => '■', 'diamond' => '◆', 'star' => '★'][$booking['departure_pier']['symbol']] ?? '' }}</strong>@if($booking['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif
-@if($booking['direction'] === 'OUTBOUND' && filled($booking['arrival_label']))
-<br>{{ __('Arriving at') }}: {{ $booking['arrival_label'] }}
-@endif
-@if($booking['arrives_at'])<br>{{ __('Arrival time') }}: {{ Carbon::parse($booking['arrives_at'])->setTimezone($tz)->format('g:i A') }}@endif
-@if($booking['boat_name'])@if($booking['arrives_at']) · @else<br>@endif{{ $booking['boat_name'] }}@endif<br>
+@if($booking['boat_name'])<br>{{ $booking['boat_name'] }}@endif<br>
 @if(isset($booking['price']) && (float) $booking['price'] > 0)
 {{ Currency::format($booking['price'], $event->getCurrency()) }}<br>
 @endif
 </div>
 @endforeach
-@if(collect($ferryBookings)->contains(fn ($booking) => !empty($booking['arrives_at'])))
-<p>{{ __('Arrival times are estimates only and depend on boarding progress and sea conditions.') }}</p>
-@endif
 </div>
 @endif
 </div>
 @endforeach
+
+@if($addOns !== [])
+<p>{{ __('Thank you for your support!') }}</p>
+@foreach($addOns as $addOn)
+{{ $addOn['quantity'] }} × {{ $addOn['productName'] }}<br>
+@endforeach
+@endif
 
 @if($communityRuleReminders !== [])
 <div style="border-radius: 6px; background-color: #fff7ed; color: #7c2d12; margin: 1.5rem 0; padding: 1rem;">

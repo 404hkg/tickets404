@@ -5,11 +5,13 @@ namespace Tests\Unit\Services\Domain\Email;
 use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\EmailTemplateDomainObject;
 use HiEvents\DomainObjects\Enums\PaymentProviders;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
+use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\Status\OrderPaymentStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Services\Domain\Email\DTO\RenderedEmailTemplateDTO;
@@ -240,6 +242,7 @@ class MailBuilderServiceTest extends TestCase
             ->setFirstName($firstName)
             ->setLastName('Buyer')
             ->setEmail('buyer@example.com')
+            ->setProduct((new ProductDomainObject)->setProductType(ProductType::TICKET->name))
             ->setEventOccurrenceId($occurrence->getId())
             ->setEventOccurrence($occurrence);
     }

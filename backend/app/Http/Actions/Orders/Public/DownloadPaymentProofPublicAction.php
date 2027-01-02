@@ -39,6 +39,8 @@ class DownloadPaymentProofPublicAction extends BaseAction
             'jpg' => 'image/jpeg',
             'png' => 'image/png',
             'webp' => 'image/webp',
+            'heic' => 'image/heic',
+            'heif' => 'image/heif',
             'pdf' => 'application/pdf',
             default => 'application/octet-stream',
         };
@@ -50,7 +52,7 @@ class DownloadPaymentProofPublicAction extends BaseAction
             fclose($stream);
         }, 200, [
             'Content-Type' => $mimeType,
-            'Content-Disposition' => 'inline',
+            'Content-Disposition' => 'attachment',
             'X-Content-Type-Options' => 'nosniff',
             'Content-Security-Policy' => "sandbox; default-src 'none'",
             'Cache-Control' => 'private, no-store',

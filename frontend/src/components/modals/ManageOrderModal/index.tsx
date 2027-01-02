@@ -38,6 +38,7 @@ import {
     SideDrawerStats
 } from "../../common/SideDrawer";
 import {WriteAccess} from "../../common/WriteAccess";
+import {isGuestProduct} from "../../../utilites/products.ts";
 
 interface ManageOrderModalProps {
     orderId: IdParam;
@@ -124,7 +125,7 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
 
     const buyerName = `${order.first_name} ${order.last_name}`;
     const questionAnswers = order.question_answers ?? [];
-    const attendees = order.attendees ?? [];
+    const attendees = (order.attendees ?? []).filter(attendee => isGuestProduct(attendee.product));
     const occurrences = Array.from(
         new Map((order.order_items ?? [])
             .filter(item => item.event_occurrence)

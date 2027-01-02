@@ -12,7 +12,7 @@ class SubmitPaymentProofRequest extends FormRequest
         return [
             'proof_token' => ['required', 'string', 'size:64'],
             'method' => ['required', Rule::in(['FPS', 'PayMe', 'Other'])],
-            'file' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:10240'],
+            'file' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,heic,heif,pdf', 'max:10240'],
             'reference' => ['nullable', 'string', 'max:255'],
             'note' => ['nullable', 'string', 'max:1000'],
         ];

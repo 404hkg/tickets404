@@ -298,11 +298,6 @@ export const orderClientPublic = {
         return response.data;
     },
 
-    reportOfflinePayment: async (eventId: IdParam, orderShortId: IdParam, note: string | null) => {
-        const response = await publicApi.post<GenericDataResponse<Order>>(`events/${eventId}/order/${orderShortId}/report-offline-payment`, {note});
-        return response.data;
-    },
-
     submitPaymentProof: async (eventId: IdParam, orderShortId: IdParam, proofToken: string, payload: FormData) => {
         payload.append('proof_token', proofToken);
         const response = await publicApi.post<GenericDataResponse<Order>>(

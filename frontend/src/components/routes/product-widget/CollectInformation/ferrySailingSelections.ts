@@ -33,6 +33,25 @@ export const ferrySelectionsValid = (
     });
 });
 
+export const missingPendingBackupChoices = (
+    requirements: CheckoutRequirements,
+    indices: number[],
+    selections: FerrySelections,
+    backups: FerryBackupSelections,
+) => directions.flatMap(direction => indices.flatMap(index => {
+    const sailing = requirements.sailings[direction].find(item => item.id === selections[index]?.[direction]);
+    if (!sailing?.is_provisional) return [];
+
+    const backupSelection = backups[index]?.[direction];
+    const backup = typeof backupSelection === "number"
+        ? requirements.sailings[direction].find(item => item.id === backupSelection)
+        : undefined;
+
+    return backupSelection === "REFUND" || backup?.confirmation_status === "CONFIRMED"
+        ? []
+        : [{index, direction, sailingId: sailing.id}];
+}));
+
 export const getSailingIndices = (
     indices: number[],
     selections: FerrySelections,

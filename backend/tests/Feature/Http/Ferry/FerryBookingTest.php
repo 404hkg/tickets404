@@ -332,7 +332,7 @@ class FerryBookingTest extends TestCase
                 && $content['newSailing']['id'] === $target
                 && array_column($content['sailings'], 'sailing_id') === [$target, $return]
                 && str_contains($html, 'New boat')
-                && str_contains($html, 'New island')
+                && ! str_contains($html, 'New island')
                 && str_contains($html, 'Return boat')
                 && str_contains($html, 'Be kind');
         });

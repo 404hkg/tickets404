@@ -34,30 +34,18 @@
 
 <div>
 <p>
-{{ __('Your order is pending payment. Tickets have been issued but will not be valid until payment is received.') }}
-</p>
 @if($order->getPaymentDueAt())
-<p>
-{{ __('Please complete payment by') }} <strong>{{ (new Carbon($order->getPaymentDueAt()))->setTimezone($event->getTimezone())->format('F j, Y H:i T') }}</strong>.
-{{ __('Your tickets and ferry seats will be released automatically if payment is not received in time.') }}
-</p>
+{{ __('Your order is pending payment. Please complete payment by') }} <strong>{{ (new Carbon($order->getPaymentDueAt()))->setTimezone($event->getTimezone())->format('F j, Y H:i T') }}</strong>.
+@else
+{{ __('Your order is pending payment.') }}
 @endif
+<br>{{ __('Your tickets will not be valid until payment is confirmed. Your tickets and ferry seats will be released automatically if payment is not received in time.') }}
+</p>
+</div>
 
-<div style="border-radius: 4px; background-color: #d7e8f8; color: #204e84; margin-bottom: 1.5rem; padding: 1rem;">
-<h2>{{ __('How to pay') }}</h2>
-<p>
-{{ __('Amount due') }}: <b>{{ Currency::format($order->getTotalGross(), $event->getCurrency()) }}</b><br>
-@if($eventSettings->getOfflinePaymentOrderReferenceEnabled())
-{{ __('Payment reference') }}: <b>{{ $order->getPublicId() }}</b><br>
-{{ __('Include this reference with your payment so the organizer can match it to your order.') }}
-@endif
-</p>
-{!! $eventSettings->getOfflinePaymentInstructions() !!}
-@if($eventSettings->getOfflinePaymentHelpNote())
-<p>{{ $eventSettings->getOfflinePaymentHelpNote() }}</p>
-@endif
-</div>
-</div>
+<x-mail::button :url="$orderUrl">
+    {{ __('View Payment Instructions & Upload Proof') }}
+</x-mail::button>
 
 @endif
 
@@ -91,7 +79,7 @@
 {{ __('Arriving at') }}: {{ $booking['arrival_label'] }}<br>
 @endif
 @else
-<strong>{{ __('Drop off at :pier', ['pier' => $booking['departure_pier']['name']]) }}</strong>@if($booking['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
+<strong>{{ __('To') }}: {{ $booking['departure_pier']['name'] }}</strong>@if($booking['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
 <strong>{{ __('Departs island') }}: {{ Carbon::parse($booking['departs_at'])->setTimezone($event->getTimezone())->format('M j, g:i A') }}</strong><br>
 @endif
 @if($booking['boat_name'])
@@ -132,10 +120,20 @@
 @if($order->getSeatLabels())
 - **{{ __('Seats:') }}** {{ implode(', ', $order->getSeatLabels()) }}
 @endif
+@if($order->isOrderCompleted() && $addOns !== [])
+<p>
+{{ __('Thank you for your support!') }}<br>
+@foreach($addOns as $addOn)
+{{ $addOn['quantity'] }} × {{ $addOn['productName'] }}<br>
+@endforeach
+</p>
+@endif
 
+@if(! $order->isOrderAwaitingOfflinePayment())
 <x-mail::button :url="$orderUrl">
     {{ __('View Order Summary & Tickets') }}
 </x-mail::button>
+@endif
 
 {{ __('If you have any questions or need assistance, please contact') }} <a href="mailto:{{ $organizer->getEmail() }}">{{ $organizer->getEmail() }}</a>.
 

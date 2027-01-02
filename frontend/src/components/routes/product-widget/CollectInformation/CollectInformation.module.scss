@@ -88,7 +88,23 @@ $transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 
 .pendingFerrySailingCard {
   border-style: dashed;
-  background: var(--checkout-accent-soft, var(--mantine-color-yellow-0));
+  border-color: var(--checkout-border, var(--mantine-color-gray-5));
+  background: var(--checkout-background, transparent);
+  opacity: 0.72;
+}
+
+.pendingFerrySailingCard:hover,
+.pendingFerrySailingCard:focus-within,
+.pendingFerrySailingCard.selectedFerrySailingCard {
+  border-color: var(--checkout-accent, var(--mantine-color-gray-6));
+  background: var(--checkout-surface, var(--mantine-color-body));
+  opacity: 1;
+}
+
+.pendingFerrySailingBadge {
+  border: 1px solid var(--checkout-border, var(--mantine-color-gray-5));
+  background: var(--checkout-border, var(--mantine-color-gray-1));
+  color: var(--checkout-text-secondary, var(--mantine-color-dimmed));
 }
 
 .ferrySailingLabel {
@@ -125,6 +141,30 @@ $transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 
 .ferrySailingDetails {
   padding-top: 6px;
+}
+
+.ferryPierNote {
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-left: 3px solid #b45309;
+  border-radius: 4px;
+  background: #fffbeb;
+  color: #78350f;
+  line-height: 1.4;
+
+  a {
+    color: #1d4ed8;
+    text-decoration: underline;
+  }
+}
+
+.ferryDescription {
+  color: var(--checkout-text-primary, #111827);
+
+  a {
+    color: #1d4ed8;
+    text-decoration: underline;
+  }
 }
 
 .pendingSailingHelp {

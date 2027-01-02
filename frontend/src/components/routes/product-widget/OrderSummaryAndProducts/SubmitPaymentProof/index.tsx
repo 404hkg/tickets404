@@ -72,8 +72,8 @@ export const SubmitPaymentProof = ({order, helpNote}: Props) => {
                             />
                             <FileInput
                                 label={t`Screenshot or PDF`}
-                                description={t`JPG, PNG, WebP or PDF, up to 10 MB`}
-                                accept="image/jpeg,image/png,image/webp,application/pdf"
+                                description={t`JPG, PNG, WebP, HEIC or PDF, up to 10 MB`}
+                                accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif,application/pdf"
                                 {...form.getInputProps("file")}
                             />
                             <TextInput label={t`Transfer reference (optional)`} {...form.getInputProps("reference")}/>

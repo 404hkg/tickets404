@@ -5,7 +5,13 @@
 @if ($type === 'CONFIRMED')
 {{ __('Your provisional ferry sailing for :event has been confirmed.', ['event' => $event->getTitle()]) }}
 
-{{ __('You are now booked on the sailing departing :departure.', ['departure' => $formatSailingTime($sailing->departs_at)]) }}
+@if($sailingDetails['direction'] === 'OUTBOUND')
+{{ __('Departing from :pier', ['pier' => $sailingDetails['pier_name']]) }}
+{{ __('Departure time') }}: {{ $formatSailingTime($sailingDetails['departs_at']) }}
+@else
+{{ __('Departs island') }}: {{ $formatSailingTime($sailingDetails['departs_at']) }}
+{{ __('To :pier', ['pier' => $sailingDetails['pier_name']]) }}
+@endif
 
 @foreach ($updates as $update)
 @if (isset($update['actionUrls']['KEEP_BACKUP']))
@@ -17,7 +23,13 @@
 
 @foreach ($updates as $update)
 @if ($update['backup'])
-{{ __('Your confirmed backup departs :departure from :pier.', ['departure' => $formatSailingTime($update['backup']?->departs_at), 'pier' => $update['backup']?->pier_name]) }}
+@if($update['backup']->direction === 'OUTBOUND')
+{{ __('Departing from :pier', ['pier' => $update['backup']->pier_name]) }}
+{{ __('Departure time') }}: {{ $formatSailingTime($update['backup']->departs_at) }}
+@else
+{{ __('Departs island') }}: {{ $formatSailingTime($update['backup']->departs_at) }}
+{{ __('To :pier', ['pier' => $update['backup']->pier_name]) }}
+@endif
 @else
 {{ __('You do not have a backup sailing.') }}
 @endif

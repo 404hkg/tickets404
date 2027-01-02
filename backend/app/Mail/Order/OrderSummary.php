@@ -4,6 +4,7 @@ namespace HiEvents\Mail\Order;
 
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\InvoiceDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
@@ -94,11 +95,15 @@ class OrderSummary extends BaseMail implements ContainsEventContent
                 'occurrence' => $this->order->getSingleEventOccurrence(),
                 'lineup' => $this->lineup,
                 'attendees' => ($this->order->getAttendees() ?? collect())
+                    ->filter(fn ($attendee) => $attendee->getProduct()?->getProductType() === ProductType::TICKET->name
+                        && ! $attendee->getProduct()?->getIsAddonOnly()
+                        && $attendee->getProduct()?->getType() !== 'DONATION')
                     ->map(fn ($attendee) => [
                         'attendee' => $attendee,
                         'ferryBookings' => $this->attendeeFerryBookings[$attendee->getId()] ?? [],
                     ])
                     ->all(),
+                'addOns' => $this->addOns(),
                 'communityRuleReminders' => $this->communityRuleReminders ?? [],
                 'orderUrl' => sprintf(
                     Url::getFrontEndUrlFromConfig(
@@ -137,5 +142,20 @@ class OrderSummary extends BaseMail implements ContainsEventContent
                 'invoice.pdf',
             )->withMime('application/pdf'),
         ];
+    }
+
+    private function addOns(): array
+    {
+        return ($this->order->getOrderItems() ?? collect())
+            ->filter(fn ($item) => $item->getProductType() !== ProductType::TICKET->name
+                || $item->getProduct()?->getIsAddonOnly()
+                || $item->getProduct()?->getType() === 'DONATION')
+            ->map(fn ($item) => [
+                'quantity' => $item->getQuantity(),
+                'productName' => $item->getProduct()?->getTitle(),
+            ])
+            ->filter(fn (array $item) => filled($item['productName']))
+            ->values()
+            ->all();
     }
 }

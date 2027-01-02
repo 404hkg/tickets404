@@ -625,7 +625,11 @@ class ProvisionalFerrySailingService
                     ->join('event_ferry_piers', 'event_ferry_piers.id', '=', 'event_ferry_sailings.departure_pier_id')
                     ->where('event_ferry_sailings.event_id', $booking->event_id)
                     ->where('event_ferry_sailings.id', $booking->backup_sailing_id)
-                    ->first(['event_ferry_sailings.departs_at', 'event_ferry_piers.name as pier_name']),
+                    ->first([
+                        'event_ferry_sailings.direction',
+                        'event_ferry_sailings.departs_at',
+                        'event_ferry_piers.name as pier_name',
+                    ]),
                 'actionUrls' => $notice['urls'],
                 'refundDeadline' => $notice['deadline']?->toIso8601String(),
             ];
@@ -634,6 +638,14 @@ class ProvisionalFerrySailingService
             return;
         }
         $event = $this->events->loadRelation(new Relationship(EventSettingDomainObject::class))->findById($eventId);
+        $sailingDetails = DB::table('event_ferry_sailings')
+            ->join('event_ferry_piers', 'event_ferry_piers.id', '=', 'event_ferry_sailings.departure_pier_id')
+            ->where('event_ferry_sailings.id', $provisionalSailing->id)
+            ->first([
+                'event_ferry_sailings.direction',
+                'event_ferry_sailings.departs_at',
+                'event_ferry_piers.name as pier_name',
+            ]);
         foreach ($recipients as $recipient) {
             DB::afterCommit(fn () => Mail::to($recipient['email'])->queue(new ProvisionalFerrySailingMail(
                 event: $event,
@@ -641,6 +653,7 @@ class ProvisionalFerrySailingService
                 type: $type,
                 sailing: $provisionalSailing,
                 updates: $recipient['updates'],
+                sailingDetails: (array) $sailingDetails,
             )));
         }
     }

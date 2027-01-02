@@ -17,7 +17,9 @@ test('shows compact ferry cards, pending details, return wording and direction-s
     expect(response.ok(), await response.text()).toBeTruthy();
     return (await response.json()).data;
   };
-  const north = await create('ferry/piers', {name: 'North Pier', colour: '#123456', symbol: 'circle'});
+  const north = await create('ferry/piers', {
+    name: 'North Pier', colour: '#123456', symbol: 'circle', short_description: 'Use the North Pier entrance.',
+  });
   const south = await create('ferry/piers', {name: 'South Pier', colour: '#123456', symbol: 'triangle'});
   const east = await create('ferry/piers', {name: 'East Pier', colour: '#123456', symbol: 'circle'});
   const home = await create('ferry/piers', {name: 'Home Pier', colour: '#123456', symbol: 'star'});
@@ -31,7 +33,7 @@ test('shows compact ferry cards, pending details, return wording and direction-s
   await create('ferry/sailings', {
     direction: 'OUTBOUND', departure_pier_id: south.id, departs_at: '2035-07-01T12:00:00Z',
     arrives_at: '2035-07-01T13:00:00Z', arrival_label: 'Island', boat_name: 'Pending boat',
-    capacity: 10, staff_hold: 0, price: 12.5, min_passengers: 6,
+    capacity: 10, staff_hold: 0, price: 12.5, min_passengers: 6, description: 'Read details at https://example.com/ferry',
     confirmation_deadline_at: '2035-06-30T10:00:00Z', refund_window_hours: 12,
   });
   await create('ferry/sailings', {
@@ -66,32 +68,48 @@ test('shows compact ferry cards, pending details, return wording and direction-s
   await expect(confirmedCard).not.toContainText('Est. arrival');
   await expect(confirmedCard).not.toContainText('seats remaining');
   await expect(confirmedCard).not.toContainText('Confirmed boat');
+  await expect(confirmedCard).toContainText('Use the North Pier entrance.');
   await expect(pendingCard).toContainText('Pending');
   await expect(pendingCard).toHaveCSS('border-top-style', 'dashed');
+  await expect(pendingCard).toHaveCSS('opacity', '0.72');
   await expect(pendingCard).not.toContainText('Pending minimum passengers');
+  await pendingCard.hover();
+  await expect(pendingCard).toHaveCSS('opacity', '1');
+  await page.mouse.move(0, 0);
+  await expect(pendingCard).toHaveCSS('opacity', '0.72');
 
-  const pendingHelp = page.getByText('How do pending sailings work?', {exact: true});
-  const helpBody = page.getByText(/A pending sailing only runs if it reaches its required passenger minimum/);
+  const pendingHelp = page.getByText('What are “pending” sailings?', {exact: true});
+  const helpBody = page.getByText(/“Pending” sailings will run if enough guests book before/);
   await expect(pendingHelp).toHaveCount(1);
   await expect(helpBody).toBeHidden();
   await pendingHelp.click();
   await expect(helpBody).toBeVisible();
-  await expect(page.getByText('Backup sailing:', {exact: true})).toBeVisible();
-  await expect(page.getByText('Refund rules:', {exact: true})).toBeVisible();
-  await expect(page.getByText(/South Pier.*Up to 12 hours after cancellation/)).toBeVisible();
-  await expect(page.getByText(/East Pier.*Up to 36 hours after cancellation/)).toBeVisible();
-  await expect(page.getByText(/If you already chose 'Refund my ticket if this sailing doesn't happen'/)).toBeVisible();
+  await expect(page.getByText(/If minimum passengers are reached before/)).toBeVisible();
+  await expect(page.getByText('Refund rules', {exact: true})).toBeVisible();
+  await expect(page.getByText(/South Pier.*12 hours/)).toBeVisible();
+  await expect(page.getByText(/East Pier.*36 hours/)).toBeVisible();
+  await expect(page.getByText(/If you already chose “Refund my ticket if this sailing doesn’t happen”/)).toBeVisible();
 
   await confirmed.check();
   await expect(confirmedCard).toContainText('Est. arrival');
   await expect(confirmedCard).toContainText('10 seats remaining');
   await expect(confirmedCard).toContainText('Confirmed boat');
   await pending.check();
+  await expect(pendingCard).toHaveCSS('opacity', '1');
   await expect(confirmedCard).not.toContainText('Est. arrival');
   await expect(pendingCard).toContainText('Est. arrival');
   await expect(pendingCard).toContainText('Pending minimum passengers: 0 of 6 booked so far');
   await expect(pendingCard).toContainText('Confirm by');
   await expect(pendingCard).toContainText('Pending boat');
+  const sailingDetailsLink = pendingCard.getByRole('link', {name: 'https://example.com/ferry'});
+  await expect(sailingDetailsLink).toBeVisible();
+  await expect(sailingDetailsLink).toHaveAttribute('target', '_blank');
+  await expect(sailingDetailsLink).toHaveAttribute('rel', 'noopener noreferrer');
+  const missingBackupWarning = page.getByText('Select a backup sailing or refund option for each pending ferry above to continue.');
+  await expect(missingBackupWarning).toBeVisible();
+  await page.getByRole('combobox', {name: 'If the sailing cancels'}).click();
+  await page.getByRole('option', {name: "Refund my ticket if this sailing doesn't happen"}).click();
+  await expect(missingBackupWarning).toHaveCount(0);
 });
 
 for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
@@ -135,10 +153,14 @@ for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
       if (mode !== 'buyer') {
         await individual.check();
         await expect(individualEmails).not.toBeChecked();
+        await expect(page.getByLabel(/^First Name/).nth(1)).toHaveValue('Ferry');
+        await expect(page.getByLabel(/^Last Name/).nth(1)).toHaveValue('Buyer');
         await expect(page.getByLabel(/^Email Address/)).toHaveCount(1);
         await expect(page.getByLabel(/^Confirm Email Address/)).toHaveCount(1);
         if (mode === 'names') {
           await individualEmails.check();
+          await expect(page.getByLabel(/^Email Address/).nth(1)).toHaveValue(buyerEmail);
+          await expect(page.getByLabel(/^Confirm Email Address/).nth(1)).toHaveValue(buyerEmail);
           await page.getByLabel(/^Email Address/).nth(1).fill(guestEmails[0]);
           await page.getByLabel(/^Confirm Email Address/).nth(1).fill(guestEmails[1]);
           await individualEmails.uncheck();
@@ -146,6 +168,8 @@ for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
         }
         if (mode === 'emails') {
           await individualEmails.check();
+          await expect(page.getByLabel(/^Email Address/).nth(1)).toHaveValue(buyerEmail);
+          await expect(page.getByLabel(/^Confirm Email Address/).nth(1)).toHaveValue(buyerEmail);
           await individual.uncheck();
           await expect(individualEmails).toHaveCount(0);
           await individual.check();

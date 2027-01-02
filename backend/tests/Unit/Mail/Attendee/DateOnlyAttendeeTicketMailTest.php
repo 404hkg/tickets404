@@ -3,11 +3,13 @@
 namespace Tests\Unit\Mail\Attendee;
 
 use HiEvents\DomainObjects\AttendeeDomainObject;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
+use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Mail\Attendee\AttendeeTicketMail;
 use Tests\TestCase;
@@ -46,6 +48,7 @@ class DateOnlyAttendeeTicketMailTest extends TestCase
             ->setShortId('a_first')
             ->setFirstName('Sam')
             ->setLastName('Buyer')
+            ->setProduct((new ProductDomainObject)->setProductType(ProductType::TICKET->name)->setTitle('General Admission'))
             ->setEventOccurrence($occurrence);
         $event = (new EventDomainObject)
             ->setId(10)

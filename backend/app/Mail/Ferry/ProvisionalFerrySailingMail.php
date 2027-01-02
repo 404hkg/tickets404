@@ -20,6 +20,7 @@ class ProvisionalFerrySailingMail extends BaseMail implements ContainsEventConte
         private readonly string $type,
         private readonly object $sailing,
         private readonly array $updates,
+        private readonly array $sailingDetails,
     ) {
         parent::__construct();
     }
@@ -41,6 +42,7 @@ class ProvisionalFerrySailingMail extends BaseMail implements ContainsEventConte
             'type' => $this->type,
             'sailing' => $this->sailing,
             'updates' => $this->updates,
+            'sailingDetails' => $this->sailingDetails,
         ]);
     }
 }
