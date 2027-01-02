@@ -7,6 +7,7 @@ use HiEvents\DomainObjects\EventLocationDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\LocationDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
+use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\DomainObjects\QuestionAndAnswerViewDomainObject;
 use HiEvents\DomainObjects\TaxAndFeesDomainObject;
@@ -151,6 +152,10 @@ class WebhookDispatchService
             ->loadRelation(new Relationship(
                 domainObject: AttendeeDomainObject::class,
                 nested: [
+                    new Relationship(
+                        domainObject: ProductDomainObject::class,
+                        name: 'product',
+                    ),
                     new Relationship(
                         domainObject: QuestionAndAnswerViewDomainObject::class,
                         name: 'question_and_answer_views',

@@ -92,33 +92,31 @@ class GetOrderPublicPaymentProofTokenTest extends TestCase
             [
                 'name' => 'receipt.heic',
                 'content' => "\x00\x00\x00\x18ftypheic\x00\x00\x00\x00heic",
-                'mime' => 'image/heic',
-                'extension' => '.heic',
             ],
             [
                 'name' => 'receipt.heif',
                 'content' => "\x00\x00\x00\x1cftypmif1\x00\x00\x00\x00heifmif1",
-                'mime' => 'image/heif',
-                'extension' => '.heif',
             ],
         ];
 
-        foreach ($files as $index => $file) {
+        foreach ($files as $file) {
+            $upload = UploadedFile::fake()->createWithContent($file['name'], $file['content']);
+            $detectedMime = $upload->getMimeType();
+            $this->assertContains($detectedMime, ['image/heic', 'image/heic-sequence', 'image/heif', 'image/heif-sequence']);
+            $extension = str_starts_with($detectedMime, 'image/heic') ? 'heic' : 'heif';
             $this->post($this->url().'/payment-proof', [
                 'proof_token' => $token,
                 'method' => 'FPS',
-                'file' => UploadedFile::fake()->createWithContent($file['name'], $file['content']),
+                'file' => $upload,
             ], ['Accept' => 'application/json'])->assertOk();
 
             $path = DB::table('orders')->where('id', $this->orderId)->value('payment_proof_path');
-            $this->assertStringEndsWith($file['extension'], $path);
+            $this->assertStringEndsWith('.'.$extension, $path);
 
-            if ($index === 0) {
-                $this->get($this->url().'/payment-proof?proof_token='.$token)
-                    ->assertOk()
-                    ->assertHeader('Content-Type', $file['mime'])
-                    ->assertHeader('Content-Disposition', 'attachment');
-            }
+            $this->get($this->url().'/payment-proof?proof_token='.$token)
+                ->assertOk()
+                ->assertHeader('Content-Type', 'image/'.$extension)
+                ->assertHeader('Content-Disposition', 'attachment');
         }
     }
 

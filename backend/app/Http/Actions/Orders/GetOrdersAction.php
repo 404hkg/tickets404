@@ -8,6 +8,7 @@ use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\InvoiceDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
+use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
@@ -38,7 +39,12 @@ class GetOrdersAction extends BaseAction
                     ),
                 ],
             ))
-            ->loadRelation(AttendeeDomainObject::class)
+            ->loadRelation(new Relationship(
+                domainObject: AttendeeDomainObject::class,
+                nested: [
+                    new Relationship(domainObject: ProductDomainObject::class, name: 'product'),
+                ],
+            ))
             ->loadRelation(InvoiceDomainObject::class)
             ->findByEventId($eventId, $this->getPaginationQueryParams($request));
 

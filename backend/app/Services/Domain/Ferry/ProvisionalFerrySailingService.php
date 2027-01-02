@@ -640,7 +640,7 @@ class ProvisionalFerrySailingService
         $event = $this->events->loadRelation(new Relationship(EventSettingDomainObject::class))->findById($eventId);
         $sailingDetails = DB::table('event_ferry_sailings')
             ->join('event_ferry_piers', 'event_ferry_piers.id', '=', 'event_ferry_sailings.departure_pier_id')
-            ->where('event_ferry_sailings.id', $provisionalSailing->getId())
+            ->where('event_ferry_sailings.id', $provisionalSailing->id)
             ->first([
                 'event_ferry_sailings.direction',
                 'event_ferry_sailings.departs_at',

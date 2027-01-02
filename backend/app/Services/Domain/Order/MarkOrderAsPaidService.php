@@ -12,6 +12,7 @@ use HiEvents\DomainObjects\LocationDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
+use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\DomainObjects\Status\InvoiceStatus;
 use HiEvents\DomainObjects\Status\OrderPaymentStatus;
@@ -118,7 +119,12 @@ class MarkOrderAsPaidService
                         ),
                     ],
                 ))
-                ->loadRelation(AttendeeDomainObject::class)
+                ->loadRelation(new Relationship(
+                    domainObject: AttendeeDomainObject::class,
+                    nested: [
+                        new Relationship(domainObject: ProductDomainObject::class, name: 'product'),
+                    ],
+                ))
                 ->loadRelation(InvoiceDomainObject::class)
                 ->findById($orderId);
 
