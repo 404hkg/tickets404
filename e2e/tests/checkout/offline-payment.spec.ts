@@ -42,7 +42,7 @@ test.describe('offline payment checkout', () => {
     await expect(paymentSteps.locator('li').nth(0)).toHaveText('Click Place order.');
     await expect(paymentSteps.locator('li').nth(1)).toHaveText('Payment instructions appear on the next screen.');
     await expect(paymentSteps.locator('li').nth(2)).toHaveText('Upload proof of payment.');
-    await expect(paymentSteps.locator('li').nth(3)).toHaveText('Wait for confirmation from the organizer, usually within 1 day.');
+    await expect(paymentSteps.locator('li').nth(3)).toHaveText('Wait for confirmation from the organizer. You will be notified by email.');
     await expect(page.getByText(/Note: Your ticket is not valid until the organizer confirms your payment/)).toBeVisible();
     await expect(page.getByText(OFFLINE_PAYMENT_INSTRUCTIONS)).toBeHidden();
     await expect(page.getByText('FPS proxy: 1234567')).toBeHidden();
