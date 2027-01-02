@@ -4,11 +4,13 @@ namespace Tests\Unit\Mail\Attendee;
 
 use Closure;
 use HiEvents\DomainObjects\AttendeeDomainObject;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
+use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Mail\Attendee\AttendeeTicketMail;
 use ReflectionClass;
@@ -28,7 +30,7 @@ class AttendeeTicketMailTest extends TestCase
                     ->setEndDate('2026-09-01 20:00:00'),
             ]));
 
-        $attendee = (new AttendeeDomainObject)->setId(5);
+        $attendee = (new AttendeeDomainObject)->setId(5)->setProduct((new ProductDomainObject)->setProductType(ProductType::TICKET->name));
 
         $organizer = (new OrganizerDomainObject)
             ->setEmail('organizer@example.com')
@@ -54,7 +56,7 @@ class AttendeeTicketMailTest extends TestCase
             ->setTimezone('UTC')
             ->setEventOccurrences(collect());
 
-        $attendee = (new AttendeeDomainObject)->setId(5)->setShortId('a_old');
+        $attendee = (new AttendeeDomainObject)->setId(5)->setShortId('a_old')->setProduct((new ProductDomainObject)->setProductType(ProductType::TICKET->name));
         $occurrence = (new EventOccurrenceDomainObject)
             ->setId(3)
             ->setStartDate('2026-09-01 18:00:00');
@@ -77,6 +79,7 @@ class AttendeeTicketMailTest extends TestCase
         $this->assertCount(1, $tickets);
         $this->assertSame($attendee, $tickets[0]['attendee']);
         $this->assertSame($occurrence, $tickets[0]['occurrence']);
+        $this->assertNull($mail->content()->with['orderUrl']);
         $this->assertSame([['direction' => 'OUTBOUND']], $tickets[0]['ferryBookings']);
 
         Closure::bind(function (): void {
@@ -90,8 +93,9 @@ class AttendeeTicketMailTest extends TestCase
         $event = (new EventDomainObject)
             ->setId(1)
             ->setEventOccurrences(collect());
-        $first = (new AttendeeDomainObject)->setId(5)->setShortId('a_first');
-        $second = (new AttendeeDomainObject)->setId(6)->setShortId('a_second');
+        $product = (new ProductDomainObject)->setProductType(ProductType::TICKET->name);
+        $first = (new AttendeeDomainObject)->setId(5)->setShortId('a_first')->setProduct($product);
+        $second = (new AttendeeDomainObject)->setId(6)->setShortId('a_second')->setProduct($product);
         $mail = new AttendeeTicketMail(
             order: new OrderDomainObject,
             attendee: $first,

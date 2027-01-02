@@ -3,10 +3,10 @@
 namespace Tests\Unit\Mail\Order;
 
 use HiEvents\DomainObjects\AttendeeDomainObject;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
-use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
@@ -41,18 +41,21 @@ class OrderSummaryTest extends TestCase
 
         $this->assertStringNotContainsString('Payment reference', $html);
         $this->assertStringNotContainsString('How to pay', $html);
+        $this->assertStringContainsString('Your order is pending payment.', $html);
+        $this->assertStringNotContainsString('Please complete payment by', $html);
         $this->assertStringContainsString('View Payment Instructions &amp; Upload Proof', $html);
     }
 
     public function test_an_unpaid_offline_order_is_not_called_confirmed_and_shows_the_deadline(): void
     {
-        $mail = $this->mailFor([], OrderStatus::AWAITING_OFFLINE_PAYMENT);
+        $mail = $this->mailFor([], OrderStatus::AWAITING_OFFLINE_PAYMENT, paymentDueAt: '2026-11-01 12:00:00');
         $html = $mail->render();
 
         $this->assertSame('Order placed: payment needed', $mail->envelope()->subject);
         $this->assertStringContainsString('Order placed: payment needed', $html);
         $this->assertStringNotContainsString('Your Order is Confirmed', $html);
         $this->assertStringContainsString('Your order is pending payment. Please complete payment by', $html);
+        $this->assertStringContainsString('November 1, 2026 12:00 UTC', $html);
         $this->assertStringContainsString('Your tickets will not be valid until payment is confirmed.', $html);
         $this->assertStringContainsString('$42.50', $html);
     }
@@ -229,6 +232,7 @@ class OrderSummaryTest extends TestCase
         array $attendeeFerryBookings = [],
         array $communityRuleReminders = [],
         array $orderItems = [],
+        ?string $paymentDueAt = null,
     ): OrderSummary {
         $attendees = collect($attendees)->each(
             fn (AttendeeDomainObject $attendee) => $attendee->setProduct(
@@ -255,6 +259,7 @@ class OrderSummaryTest extends TestCase
             ->setPublicId('ORD-1')
             ->setTotalGross(42.50)
             ->setStatus($status->name)
+            ->setPaymentDueAt($paymentDueAt)
             ->setAttendees($attendees)
             ->setOrderItems(collect([
                 ...array_map(

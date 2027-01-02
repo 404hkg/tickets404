@@ -4,8 +4,8 @@ namespace HiEvents\Mail\Attendee;
 
 use Carbon\Carbon;
 use HiEvents\DomainObjects\AttendeeDomainObject;
-use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\Enums\LocationType;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventLocationDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
@@ -44,6 +44,8 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
 
     private ?array $communityRuleReminders = null;
 
+    private ?string $orderUrl = null;
+
     public function __construct(
         private readonly OrderDomainObject $order,
         private readonly AttendeeDomainObject $attendee,
@@ -56,13 +58,14 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
         ?EmailLineupHighlightsDTO $lineup = null,
         ?array $ferryBookings = null,
         ?array $communityRuleReminders = null,
-        private readonly ?string $orderUrl = null,
+        ?string $orderUrl = null,
     ) {
         parent::__construct();
         $this->renderedTemplate = $renderedTemplate;
         $this->lineup = $lineup;
         $this->ferryBookings = $ferryBookings;
         $this->communityRuleReminders = $communityRuleReminders;
+        $this->orderUrl = $orderUrl;
     }
 
     public function showsHiEventsPromo(): bool

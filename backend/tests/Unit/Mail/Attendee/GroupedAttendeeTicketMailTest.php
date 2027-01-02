@@ -5,12 +5,12 @@ namespace Tests\Unit\Mail\Attendee;
 use DOMDocument;
 use DOMXPath;
 use HiEvents\DomainObjects\AttendeeDomainObject;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
-use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\Status\OrderStatus;
@@ -290,7 +290,8 @@ class GroupedAttendeeTicketMailTest extends TestCase
 
         $this->assertStringContainsString('Central Pier', $html);
         $this->assertStringContainsString('TBC', $html);
-        $this->assertStringContainsString('Island', $html);
+        $this->assertStringNotContainsString('Island', $html);
+        $this->assertStringContainsString('Departs island', $html);
         $this->assertStringContainsString('Sea Star', $html);
         $this->assertStringNotContainsString('Arrival times are estimates only', $html);
         $this->assertStringContainsString('Be kind', $html);

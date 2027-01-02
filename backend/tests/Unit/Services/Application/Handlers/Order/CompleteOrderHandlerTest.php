@@ -713,6 +713,7 @@ class CompleteOrderHandlerTest extends TestCase
         $productPrice = Mockery::mock(ProductPriceDomainObject::class);
         $productPrice->shouldReceive('getId')->andReturn(1);
         $productPrice->shouldReceive('getProductId')->andReturn(1);
+        $productPrice->shouldReceive('getProduct')->andReturnNull();
 
         return $productPrice;
     }
