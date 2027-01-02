@@ -12,6 +12,7 @@ use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Repository\OrderRefundRequestRepository;
 use HiEvents\Resources\Order\OrderResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -20,7 +21,10 @@ class GetOrdersAction extends BaseAction
 {
     private OrderRepositoryInterface $orderRepository;
 
-    public function __construct(OrderRepositoryInterface $orderRepository)
+    public function __construct(
+        OrderRepositoryInterface $orderRepository,
+        private readonly OrderRefundRequestRepository $refundRequests,
+    )
     {
         $this->orderRepository = $orderRepository;
     }
@@ -47,6 +51,16 @@ class GetOrdersAction extends BaseAction
             ))
             ->loadRelation(InvoiceDomainObject::class)
             ->findByEventId($eventId, $this->getPaginationQueryParams($request));
+
+        $orderIds = $orders->getCollection()->map(fn (OrderDomainObject $order) => $order->getId())->all();
+        $pendingAmounts = $this->refundRequests->pendingAmounts($orderIds);
+        $pendingAttendeeIds = $this->refundRequests->pendingAttendeeIds($orderIds);
+        foreach ($orders->getCollection() as $order) {
+            $order->setPendingRefundAmount($pendingAmounts[$order->getId()] ?? null);
+            foreach ($order->getAttendees() ?? [] as $attendee) {
+                $attendee->setPendingRefund(in_array($attendee->getId(), $pendingAttendeeIds, true));
+            }
+        }
 
         return $this->filterableResourceResponse(
             resource: OrderResource::class,

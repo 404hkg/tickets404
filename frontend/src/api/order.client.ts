@@ -144,6 +144,14 @@ export const orderClient = {
         return response.data;
     },
 
+    markAsRefunded: async (eventId: IdParam, orderId: IdParam, note: string | null) => {
+        const response = await api.post<GenericDataResponse<Order>>(
+            `events/${eventId}/orders/${orderId}/mark-refunded`,
+            {note},
+        );
+        return response.data;
+    },
+
     resendConfirmation: async (eventId: IdParam, orderId: IdParam) => {
         const response = await api.post<GenericDataResponse<Order>>('events/' + eventId + '/orders/' + orderId + '/resend_confirmation');
         return response.data;

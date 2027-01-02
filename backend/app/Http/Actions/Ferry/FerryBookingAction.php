@@ -15,6 +15,7 @@ use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
 use HiEvents\Services\Infrastructure\Export\SpreadsheetFormulaEscaper;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 #[RequiresPermission(Permission::EDIT)]
@@ -47,7 +48,7 @@ class FerryBookingAction extends BaseAction
 
         return new StreamedResponse(function () use ($bookings, $sailing, $backups) {
             $handle = fopen('php://output', 'w');
-            fputcsv($handle, ['Attendee Name', 'Email', 'Order Short ID', 'Order Status', 'Booking Status', 'Ticket Name', 'Direction', 'Pier', 'Departure Time', 'Boat Name', 'Booked At', 'Provisional Status', 'Fallback']);
+            fputcsv($handle, ['Attendee Name', 'Email', 'Order Short ID', 'Order Status', 'Booking Status', 'Ticket Name', 'Direction', 'Pier', 'Departure Time', 'Boat Name', 'Booked At', 'Provisional Status', 'Pending Sailing', 'Fallback']);
             foreach ($bookings as $booking) {
                 $booking = [
                     $booking['attendee_name'], $booking['email'], $booking['order_short_id'], $booking['order_status'],
@@ -56,9 +57,18 @@ class FerryBookingAction extends BaseAction
                     match ($booking['provisional_status']) {
                         'OPTED_IN' => __('Opted in (provisional)'),
                         'PENDING_CONFIRMATION' => __('Pending confirmation'),
+                        'CANCELLED_NOT_MET' => __('Pending sailing cancelled'),
                         default => null,
                     },
-                    $this->fallbackLabel($booking, $backups->get($booking['backup_sailing_id'])),
+                    $booking['pending_sailing'] === null ? null : __('Pending sailing: :sailing', [
+                        'sailing' => implode(' · ', array_filter([
+                            $booking['pending_sailing']['pier_name'],
+                            Carbon::parse($booking['pending_sailing']['departs_at'])->format('Y-m-d H:i'),
+                        ])),
+                    ]),
+                    $booking['booking_status'] === 'RELEASED' && $booking['refund_if_not_running']
+                        ? __('Refund fallback selected at checkout')
+                        : $this->fallbackLabel($booking, $backups->get($booking['backup_sailing_id'])),
                 ];
                 $row = array_map(function ($value) {
                     if (is_string($value) && preg_match('/^[\x00-\x20\x7f]*[=+\-@]/', $value)) {
@@ -124,6 +134,15 @@ class FerryBookingAction extends BaseAction
         $result['target_sailing'] = (new FerrySailingResource($result['target_sailing']))->resolve();
 
         return $this->jsonResponse($result, wrapInData: true);
+    }
+
+    #[BodyParameter('backup_sailing_id', description: 'Confirmed backup sailing ID, or null to request a refund if the pending sailing is cancelled.', required: true, type: 'int|null')]
+    public function updateBackupChoice(int $eventId, int $bookingId, Request $request): Response
+    {
+        $this->isActionAuthorized($eventId, EventDomainObject::class);
+        $this->handler->updateBackupChoice($eventId, $bookingId, $request->all());
+
+        return $this->noContentResponse();
     }
 
     private function canSeeOrderReference(): bool

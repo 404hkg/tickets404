@@ -1,4 +1,4 @@
-import {ActionIcon, Anchor, Avatar, Button, Group, Popover, Text, Tooltip} from '@mantine/core';
+import {ActionIcon, Anchor, Avatar, Badge, Button, Group, Popover, Text, Tooltip} from '@mantine/core';
 import {CreateButton} from "../CreateButton";
 import {Attendee, IdParam} from "../../../types.ts";
 import {
@@ -267,26 +267,29 @@ export const AttendeeTable = ({attendees, openCreateModal, compact, occurrenceId
                     cell: (info: CellContext<Attendee, unknown>) => {
                         const attendee = info.row.original;
                         return (
-                            <div className={classes.statusBadge} data-status={attendee.status}>
-                                {attendee.status === 'ACTIVE' && (
-                                    <>
-                                        <IconCheck size={14}/>
-                                        {t`Active`}
-                                    </>
-                                )}
-                                {attendee.status === 'AWAITING_PAYMENT' && (
-                                    <>
-                                        <IconClock size={14}/>
-                                        {t`Awaiting Payment`}
-                                    </>
-                                )}
-                                {attendee.status === 'CANCELLED' && (
-                                    <>
-                                        <IconX size={14}/>
-                                        {t`Cancelled`}
-                                    </>
-                                )}
-                            </div>
+                            <>
+                                <div className={classes.statusBadge} data-status={attendee.status}>
+                                    {attendee.status === 'ACTIVE' && (
+                                        <>
+                                            <IconCheck size={14}/>
+                                            {t`Active`}
+                                        </>
+                                    )}
+                                    {attendee.status === 'AWAITING_PAYMENT' && (
+                                        <>
+                                            <IconClock size={14}/>
+                                            {t`Awaiting Payment`}
+                                        </>
+                                    )}
+                                    {attendee.status === 'CANCELLED' && (
+                                        <>
+                                            <IconX size={14}/>
+                                            {t`Cancelled`}
+                                        </>
+                                    )}
+                                </div>
+                                {attendee.pending_refund && <Badge color="orange" size="xs">{t`Pending refund`}</Badge>}
+                            </>
                         );
                     },
                     meta: {

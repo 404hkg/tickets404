@@ -32,12 +32,18 @@ export const AttendeeStatusBadge = ({attendee, noStyle = false}: AttendeeStatusB
     const status = statusLabels[attendee.status] || attendee.status.replace('_', ' ');
 
     if (noStyle) {
-        return <span style={{color: color}}>{status}</span>;
+        return (
+            <>
+                <span style={{color: color}}>{status}</span>
+                {attendee.pending_refund && <Badge ml="xs" color="orange" size="xs">{t`Pending refund`}</Badge>}
+            </>
+        );
     }
 
     return (
-        <Badge variant={'light'} color={color}>
-            {status}
-        </Badge>
+        <>
+            <Badge variant={'light'} color={color}>{status}</Badge>
+            {attendee.pending_refund && <Badge ml="xs" color="orange" size="xs">{t`Pending refund`}</Badge>}
+        </>
     );
 };

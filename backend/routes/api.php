@@ -303,6 +303,7 @@ use HiEvents\Http\Actions\Orders\GetOrderAction;
 use HiEvents\Http\Actions\Orders\GetOrdersAction;
 use HiEvents\Http\Actions\Orders\MarkOrderAsPaidAction;
 use HiEvents\Http\Actions\Orders\Payment\RefundOrderAction;
+use HiEvents\Http\Actions\Orders\Payment\MarkOrderAsRefundedAction;
 use HiEvents\Http\Actions\Orders\Payment\Stripe\CreatePaymentIntentActionPublic;
 use HiEvents\Http\Actions\Orders\Payment\Stripe\GetPaymentIntentActionPublic;
 use HiEvents\Http\Actions\Orders\Public\AbandonOrderActionPublic;
@@ -729,6 +730,7 @@ $router->middleware(['auth:api,sanctum'])->group(
         $router->get('/events/{event_id}/orders/{order_id}', GetOrderAction::class);
         $router->put('/events/{event_id}/orders/{order_id}', EditOrderAction::class);
         $router->post('/events/{event_id}/orders/{order_id}/refund', RefundOrderAction::class);
+        $router->post('/events/{event_id}/orders/{order_id}/mark-refunded', MarkOrderAsRefundedAction::class);
         $router->post('/events/{event_id}/orders/{order_id}/resend_confirmation', ResendOrderConfirmationAction::class);
         $router->post('/events/{event_id}/orders/{order_id}/cancel', CancelOrderAction::class);
         $router->post('/events/{event_id}/orders/{order_id}/mark-as-paid', MarkOrderAsPaidAction::class);
@@ -825,6 +827,7 @@ $router->middleware(['auth:api,sanctum'])->group(
         $router->get('/events/{event_id}/ferry/sailings/{sailing_id}/bookings/export', [FerryBookingAction::class, 'export']);
         $router->get('/events/{event_id}/ferry/sailings/{sailing_id}/waitlist', [FerryBookingAction::class, 'waitlist']);
         $router->put('/events/{event_id}/ferry/bookings/{booking_id}/move', [FerryBookingAction::class, 'move']);
+        $router->put('/events/{event_id}/ferry/bookings/{booking_id}/backup-choice', [FerryBookingAction::class, 'updateBackupChoice']);
         $router->put('/events/{event_id}/ferry/waitlist/{entry_id}', [FerryBookingAction::class, 'updateWaitlist']);
         $router->post('/events/{event_id}/ferry/sailings', [FerrySailingAction::class, 'create']);
         $router->get('/events/{event_id}/ferry/sailings/{sailing_id}', [FerrySailingAction::class, 'show']);

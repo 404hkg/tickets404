@@ -13,22 +13,6 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:21
-msgid "Place your order to reserve your tickets and ferry seats — don't pay yet."
-msgstr "注文を確定してチケットとフェリーの座席を予約してください。お支払いはまだしないでください。"
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:25
-msgid "Payment details appear on the next screen."
-msgstr "お支払いの詳細は次の画面に表示されます。"
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
-msgid "Payment details appear on the next screen and are emailed to you."
-msgstr "お支払いの詳細は次の画面に表示され、メールでも送信されます。"
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:28
-msgid "The organizer confirms your order when payment arrives."
-msgstr "入金が確認されると、主催者が注文を確認します。"
-
 #: src/components/layouts/Event/index.tsx:264
 #: src/components/layouts/OrganizerLayout/index.tsx:248
 msgid "- Click to Publish"
@@ -42,6 +26,18 @@ msgstr "- クリックして非公開"
 #: src/components/common/NoResultsSplash/index.tsx:14
 msgid "'There\\'s nothing to show yet'"
 msgstr "'表示できる項目はまだありません'"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:169
+msgid "“Pending” sailings will run if enough guests book before {introConfirmByDate}. Reserve your ticket first, then check your email regularly for updates."
+msgstr "「仮予約」の航次は、{introConfirmByDate}までに十分な人数の予約があれば運航します。まずチケットを予約し、その後は定期的にメールで最新情報をご確認ください。"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:180
+msgid "(a) Reserve a backup sailing below: choose from a confirmed sailing. If the pending sailing doesn’t happen, you’ll be moved to this backup by default. If you’d prefer a refund, you can request one within {commonRefundWindow} of the cancellation email."
+msgstr "(a) 下から確定済みの航次を選び、代替便を予約してください。仮予約の航次が運航されない場合、既定でこの代替便に振り替えられます。払い戻しを希望する場合は、キャンセルメール受信後{commonRefundWindow}以内に申請できます。"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:183
+msgid "(b) “Refund my ticket if this sailing doesn’t happen”: for guests who can’t make other sailings. No backup seat will be reserved. Your refund is automatic — no action needed."
+msgstr "(b) 「この航次が運航されない場合はチケットを払い戻す」：ほかの航次を利用できない方向けです。代替席は予約されません。払い戻しは自動で行われるため、手続きは不要です。"
 
 #: src/components/routes/admin/Attribution/index.tsx:208
 msgid "(empty)"
@@ -125,7 +121,7 @@ msgstr "{0}のデフォルト"
 msgid "{0} delivered · {1} opened · {2} clicked · {3} bounced"
 msgstr "配信 {0} · 開封 {1} · クリック {2} · バウンス {3}"
 
-#: src/components/routes/product-widget/Payment/index.tsx:237
+#: src/components/routes/product-widget/Payment/index.tsx:236
 msgid "{0} due after you place your order"
 msgstr "注文後に {0} のお支払いが必要です"
 
@@ -174,7 +170,7 @@ msgstr "{0}のロゴ"
 msgid "{0} must now sign in with {providerName}"
 msgstr "{0}は今後{providerName}でサインインする必要があります"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1061
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1092
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -291,7 +287,7 @@ msgstr "{0}販売済み"
 msgid "{0} standing"
 msgstr "{0}立ち見"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:918
+#: src/components/routes/product-widget/CollectInformation/index.tsx:949
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:93
 msgid "{0} tickets"
 msgstr "{0}枚のチケット"
@@ -434,6 +430,10 @@ msgstr "{eventCount}件のイベント"
 #: src/components/forms/ProductForm/ledgerSummaries.ts:103
 msgid "{first} + {additionalCount} more"
 msgstr "{first} 他{additionalCount}件"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:83
+msgid "{firstRefundWindowHours} hours"
+msgstr "{firstRefundWindowHours}時間"
 
 #: src/ee/seating/components/SeatPicker/SeatListView.tsx:42
 msgid "{free} available"
@@ -584,6 +584,10 @@ msgstr "{outsideDomainCount, plural, other {確認済みドメイン外の#人�
 msgid "{ownActiveCount} of {0} active keys"
 msgstr "有効なキー {ownActiveCount} / {0} 件"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:325
+msgid "{paidOptInCount} of {minPassengers} passengers booked"
+msgstr "{minPassengers}人中{paidOptInCount}人が予約済み"
+
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:158
 msgid "{people}, {slots}"
 msgstr "{people}、{slots}"
@@ -616,11 +620,15 @@ msgstr "{providerName} が応答していません"
 msgid "{radius}px"
 msgstr "{radius}px"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:207
+msgid "{refundWindowHours} hours"
+msgstr "{refundWindowHours}時間"
+
 #: src/ee/box-office/components/layouts/BoxOffice/ProductTile.tsx:59
 msgid "{remaining} left"
 msgstr "残り{remaining}"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:235
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:304
 msgid "{remainingSeats} seats remaining"
 msgstr "残り{remainingSeats}席"
 
@@ -644,7 +652,7 @@ msgstr "割り当て待ち：{seatsToChoose}"
 msgid "{selected} selected"
 msgstr "{selected}件選択中"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:289
+#: src/components/modals/DuplicateEventModal/index.tsx:292
 msgid "{selectedCount} of {totalCount}"
 msgstr "{selectedCount} / {totalCount}"
 
@@ -689,7 +697,7 @@ msgstr "{sold}販売済み · 無制限"
 msgid "{timer} left"
 msgstr "残り{timer}"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:114
+#: src/components/modals/DuplicateEventModal/index.tsx:116
 msgid "{title} (Copy)"
 msgstr "{title}（コピー）"
 
@@ -878,7 +886,7 @@ msgstr "選択する席：1"
 msgid "1 slot"
 msgstr "1 枠"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:917
+#: src/components/routes/product-widget/CollectInformation/index.tsx:948
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:92
 msgid "1 ticket"
 msgstr "1枚のチケット"
@@ -968,7 +976,7 @@ msgstr "URLを設定する場合は、ボタンのラベルが必要です"
 msgid "A button that opens tickets in a pop-up."
 msgstr "チケットをポップアップで開くボタン。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:257
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:256
 msgid "A cancellation notice has been sent to"
 msgstr "キャンセル通知を送信しました："
 
@@ -1015,10 +1023,6 @@ msgstr "詳細を中央に配置した幅の狭いカード。小規模イベン
 #: src/components/routes/welcome/index.tsx:119
 msgid "A new verification code has been sent to your email"
 msgstr "新しい認証コードをメールで送信しました"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:142
-msgid "A pending sailing only runs if it reaches its required passenger minimum by the Confirm by date."
-msgstr "保留中の便は、確認期限までに必要な最低乗客数に達した場合のみ運航されます。"
 
 #: src/components/routes/event/Lineup/ProfileImagesField.tsx:73
 msgid "A profile can have up to {MAX_IMAGES} photos."
@@ -1077,7 +1081,7 @@ msgstr "販売を中止"
 msgid "Abandon this sale? A card payment waiting on the reader is cancelled, and its tickets and seats are released."
 msgstr "この販売を中止しますか？リーダーで待機中のカード決済はキャンセルされ、チケットと座席は解放されます。"
 
-#: src/components/common/OrdersTable/index.tsx:398
+#: src/components/common/OrdersTable/index.tsx:400
 msgid "Abandoned"
 msgstr "中止済み"
 
@@ -1280,7 +1284,7 @@ msgstr "対応が必要です：VAT情報が必要です"
 #: src/components/common/AdminEventsTable/index.tsx:114
 #: src/components/common/AffiliateTable/index.tsx:170
 #: src/components/common/EntityActions/index.tsx:28
-#: src/components/common/OrdersTable/index.tsx:407
+#: src/components/common/OrdersTable/index.tsx:409
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:548
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:555
 #: src/components/common/WaitlistTable/index.tsx:57
@@ -1309,17 +1313,17 @@ msgstr "有効化日"
 
 #: src/components/common/AffiliateTable/index.tsx:132
 #: src/components/common/AttendeeStatusBadge/index.tsx:27
-#: src/components/common/AttendeeTable/index.tsx:274
+#: src/components/common/AttendeeTable/index.tsx:275
 #: src/components/common/CheckInListList/index.tsx:115
 #: src/components/common/CheckInListTable/index.tsx:177
 #: src/components/common/EmailTemplateSettings/EmailTemplateSettingsBase.tsx:280
 #: src/components/forms/AffiliateForm/index.tsx:21
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:19
-#: src/components/modals/ManageOrderModal/index.tsx:158
+#: src/components/modals/ManageOrderModal/index.tsx:179
 #: src/components/modals/ProductPurchasesModal/index.tsx:246
 #: src/components/routes/event/attendees.tsx:30
-#: src/components/routes/event/CommunityRules/index.tsx:91
-#: src/components/routes/event/CommunityRules/index.tsx:191
+#: src/components/routes/event/CommunityRules/index.tsx:107
+#: src/components/routes/event/CommunityRules/index.tsx:236
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:217
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:20
 #: src/components/routes/organizer/Payments/CapabilityList.tsx:57
@@ -1394,11 +1398,15 @@ msgstr "このボックスオフィスの説明を追加"
 msgid "Add a description for this check-in list"
 msgstr "このチェックインリストの説明を追加"
 
+#: src/components/routes/event/CommunityRules/index.tsx:108
+msgid "Add a multiple-choice question"
+msgstr ""
+
 #: src/components/forms/QuestionForm/ConditionFields.tsx:50
 msgid "Add a question with options above this one to show it only for certain answers."
 msgstr "特定の回答のときだけこの質問を表示するには、上に選択肢のある質問を追加してください。"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:276
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:359
 msgid "Add a seat on {pierName} · {departureTime}"
 msgstr "{pierName} · {departureTime} の座席を1つ追加"
 
@@ -1455,11 +1463,11 @@ msgstr "参加者に関するメモを追加します。参加者には表示さ
 msgid "Add any notes about the attendee..."
 msgstr "参加者に関するメモを追加..."
 
-#: src/components/modals/ManageOrderModal/index.tsx:351
+#: src/components/modals/ManageOrderModal/index.tsx:383
 msgid "Add any notes about the order. These will not be visible to the customer."
 msgstr "注文に関するメモを追加します。お客様には表示されません。"
 
-#: src/components/modals/ManageOrderModal/index.tsx:355
+#: src/components/modals/ManageOrderModal/index.tsx:387
 msgid "Add any notes about the order..."
 msgstr "注文に関するメモを追加..."
 
@@ -1486,6 +1494,10 @@ msgstr "購入者情報を追加"
 #: src/ee/box-office/components/modals/AddTerminalReaderModal/index.tsx:42
 msgid "Add card reader"
 msgstr "カードリーダーを追加"
+
+#: src/components/routes/event/CommunityRules/index.tsx:133
+msgid "Add choice"
+msgstr ""
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:151
 msgid "Add connection details for the online event."
@@ -1523,7 +1535,7 @@ msgstr "割引を追加"
 msgid "Add domain"
 msgstr "ドメインを追加"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:854
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:859
 msgid "Add each guest's name and email before the ferry change cutoff, so they receive their own ticket and sailing updates."
 msgstr "フェリーの変更締切までに各ゲストの名前とメールアドレスを追加すると、各自にチケットと運航情報が届きます。"
 
@@ -1551,7 +1563,7 @@ msgstr "場所を追加"
 msgid "Add multiple times if you run several sessions per day."
 msgstr "1日に複数のセッションを開催する場合は、複数の時間を追加してください。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:791
+#: src/components/routes/product-widget/CollectInformation/index.tsx:801
 msgid "Add names for each guest"
 msgstr "各ゲストの名前を追加"
 
@@ -1605,8 +1617,8 @@ msgstr "質問を追加"
 msgid "Add reader"
 msgstr "リーダーを追加"
 
-#: src/components/routes/event/CommunityRules/index.tsx:70
-#: src/components/routes/event/CommunityRules/index.tsx:183
+#: src/components/routes/event/CommunityRules/index.tsx:82
+#: src/components/routes/event/CommunityRules/index.tsx:227
 msgid "Add rule"
 msgstr "ルールを追加"
 
@@ -1762,14 +1774,14 @@ msgstr "新しい商品に自動的に追加されます"
 msgid "Additional Fees"
 msgstr "追加手数料"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:451
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:450
 msgid "Additional Information"
 msgstr "追加情報"
 
 #: src/components/common/LocationsTable/index.tsx:113
 #: src/components/common/OrderDetails/index.tsx:122
 #: src/components/forms/QuestionForm/questionTypes.ts:31
-#: src/components/modals/ManageOrderModal/index.tsx:260
+#: src/components/modals/ManageOrderModal/index.tsx:292
 #: src/components/routes/organizer/Settings/index.tsx:51
 #: src/components/routes/organizer/Settings/Sections/AddressSettings/index.tsx:103
 msgid "Address"
@@ -1781,8 +1793,8 @@ msgstr "住所1行目"
 
 #: src/components/common/LocationPicker/index.tsx:237
 #: src/components/modals/LocationEditModal/index.tsx:144
-#: src/components/routes/product-widget/CollectInformation/index.tsx:841
-#: src/components/routes/product-widget/CollectInformation/index.tsx:842
+#: src/components/routes/product-widget/CollectInformation/index.tsx:872
+#: src/components/routes/product-widget/CollectInformation/index.tsx:873
 msgid "Address Line 1"
 msgstr "住所1行目"
 
@@ -1792,8 +1804,8 @@ msgstr "住所2行目"
 
 #: src/components/common/LocationPicker/index.tsx:242
 #: src/components/modals/LocationEditModal/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:846
-#: src/components/routes/product-widget/CollectInformation/index.tsx:847
+#: src/components/routes/product-widget/CollectInformation/index.tsx:877
+#: src/components/routes/product-widget/CollectInformation/index.tsx:878
 msgid "Address Line 2"
 msgstr "住所2行目"
 
@@ -1872,7 +1884,7 @@ msgid "Affiliate updated successfully"
 msgstr "アフィリエイトを更新しました"
 
 #: src/components/layouts/Event/index.tsx:148
-#: src/components/modals/DuplicateEventModal/index.tsx:132
+#: src/components/modals/DuplicateEventModal/index.tsx:134
 #: src/components/routes/event/Affiliates/index.tsx:67
 msgid "Affiliates"
 msgstr "アフィリエイト"
@@ -1991,7 +2003,7 @@ msgstr "すべての日付"
 #: src/components/common/CheckInListTable/index.tsx:116
 #: src/components/modals/ProductPurchasesModal/index.tsx:276
 #: src/components/routes/event/attendees.tsx:236
-#: src/components/routes/event/orders.tsx:226
+#: src/components/routes/event/orders.tsx:228
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:104
 msgid "All Dates"
 msgstr "すべての日付"
@@ -2135,7 +2147,7 @@ msgstr "この商品が完売した場合に、お客様がキャンセル待ち
 msgid "Allow discounts"
 msgstr "割引を許可"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:160
+#: src/components/routes/event/Ferries/BookingsModal.tsx:191
 msgid "Allow overbooking"
 msgstr "定員超過の予約を許可"
 
@@ -2169,10 +2181,6 @@ msgstr "すでにアカウントをお持ちですか？<0>{0}</0>"
 #: src/components/layouts/CheckIn/tabs/ScanTab.tsx:141
 msgid "Already in"
 msgstr "入場済み"
-
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:48
-msgid "Already paid?"
-msgstr "支払い済みですか？"
 
 #: src/components/modals/RefundOrderModal/index.tsx:211
 msgid "Already Refunded"
@@ -2235,6 +2243,7 @@ msgid "Amount"
 msgstr "金額"
 
 #: src/components/common/OfflinePaymentDetails/index.tsx:47
+#: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:291
 msgid "Amount due"
 msgstr "お支払い金額"
 
@@ -2726,11 +2735,11 @@ msgstr "この主催者プロフィールを公開してもよろしいですか
 msgid "Are you sure you want to remove this entry from the waitlist?"
 msgstr "このエントリーをキャンセル待ちリストから削除してもよろしいですか？"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:685
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:690
 msgid "Are you sure you want to resend the order confirmation to {0}?"
 msgstr "{0}に注文確認メールを再送信してもよろしいですか？"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:660
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:665
 msgid "Are you sure you want to resend the ticket to {0}?"
 msgstr "{0}にチケットを再送信してもよろしいですか？"
 
@@ -2808,18 +2817,18 @@ msgstr "到着桟橋"
 msgid "Arrival time"
 msgstr "到着時刻"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:121
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:142
 msgid "Arrival times are estimates only and depend on boarding progress and sea conditions."
 msgstr "到着時刻は目安であり、乗船の進み具合や海の状況によって変わります。"
 
 #: src/components/common/AttendeeTicket/index.tsx:149
 #: src/components/common/AttendeeTicket/index.tsx:167
-#: src/components/routes/event/Ferries/BookingsModal.tsx:75
-#: src/components/routes/event/Ferries/BookingsModal.tsx:76
+#: src/components/routes/event/Ferries/BookingsModal.tsx:86
+#: src/components/routes/event/Ferries/BookingsModal.tsx:87
 #: src/components/routes/event/Ferries/index.tsx:171
 #: src/components/routes/event/Ferries/index.tsx:346
 #: src/components/routes/event/Ferries/index.tsx:347
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:232
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:295
 msgid "Arriving at"
 msgstr "到着地"
 
@@ -2942,7 +2951,7 @@ msgstr "参加者"
 
 #: src/components/common/AttendeeTicket/index.tsx:102
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:98
-#: src/components/routes/product-widget/CollectInformation/index.tsx:948
+#: src/components/routes/product-widget/CollectInformation/index.tsx:979
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:365
 msgid "Attendee"
 msgstr "参加者"
@@ -3008,7 +3017,7 @@ msgstr "参加者のチケット"
 msgid "Attendee Updated"
 msgstr "参加者が更新されました"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:608
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:613
 msgid "Attendee updated successfully"
 msgstr "参加者を更新しました"
 
@@ -3029,8 +3038,8 @@ msgstr "参加者"
 #: src/components/common/StatBoxes/index.tsx:75
 #: src/components/layouts/Event/index.tsx:152
 #: src/components/modals/ManageOccurrenceModal/index.tsx:179
-#: src/components/modals/ManageOrderModal/index.tsx:158
-#: src/components/modals/ManageOrderModal/index.tsx:434
+#: src/components/modals/ManageOrderModal/index.tsx:179
+#: src/components/modals/ManageOrderModal/index.tsx:500
 #: src/components/routes/admin/Dashboard/index.tsx:367
 #: src/components/routes/admin/Messages/index.tsx:90
 #: src/components/routes/admin/Messages/index.tsx:139
@@ -3149,7 +3158,7 @@ msgid "Awaiting offline payment"
 msgstr "オフライン決済の入金待ち"
 
 #: src/components/routes/event/orders.tsx:33
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:76
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:75
 msgid "Awaiting Offline Payment"
 msgstr "オフライン決済の入金待ち"
 
@@ -3168,14 +3177,14 @@ msgid "Awaiting payment"
 msgstr "支払い待ち"
 
 #: src/components/common/AttendeeStatusBadge/index.tsx:29
-#: src/components/common/AttendeeTable/index.tsx:280
+#: src/components/common/AttendeeTable/index.tsx:281
 #: src/components/common/OrderStatusBadge/index.tsx:10
 #: src/components/routes/event/attendees.tsx:32
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:73
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:72
 msgid "Awaiting Payment"
 msgstr "支払い待ち"
 
-#: src/components/common/OrdersTable/index.tsx:374
+#: src/components/common/OrdersTable/index.tsx:376
 #: src/components/common/OrderStatusBadge/index.tsx:11
 msgid "Awaiting proof"
 msgstr "支払い証明待ち"
@@ -3206,10 +3215,10 @@ msgid "Back to Accounts"
 msgstr "アカウントに戻る"
 
 #: src/components/forms/StripeCheckoutForm/index.tsx:171
-#: src/components/routes/product-widget/CollectInformation/index.tsx:627
-#: src/components/routes/product-widget/CollectInformation/index.tsx:657
-#: src/components/routes/product-widget/CollectInformation/index.tsx:686
-#: src/components/routes/product-widget/CollectInformation/index.tsx:698
+#: src/components/routes/product-widget/CollectInformation/index.tsx:637
+#: src/components/routes/product-widget/CollectInformation/index.tsx:667
+#: src/components/routes/product-widget/CollectInformation/index.tsx:696
+#: src/components/routes/product-widget/CollectInformation/index.tsx:708
 msgid "Back to Event"
 msgstr "イベントに戻る"
 
@@ -3267,11 +3276,15 @@ msgstr "背景"
 msgid "Background Color"
 msgstr "背景色"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:145
-msgid "Backup sailing:"
-msgstr "代替便："
+#: src/components/routes/event/Ferries/BookingsModal.tsx:207
+msgid "Backup choice updated"
+msgstr "予備便の選択を更新しました"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:90
+#: src/components/routes/event/Ferries/BookingsModal.tsx:214
+msgid "Backup sailing"
+msgstr "予備便"
+
+#: src/components/routes/event/Ferries/BookingsModal.tsx:101
 msgid "Backup sailing: {label}"
 msgstr "予備の便: {label}"
 
@@ -3392,8 +3405,8 @@ msgstr "ビリング"
 msgid "Billing"
 msgstr "ランク"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:835
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:340
+#: src/components/routes/product-widget/CollectInformation/index.tsx:866
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:339
 msgid "Billing Address"
 msgstr "請求先住所"
 
@@ -3434,7 +3447,7 @@ msgid "Boat name"
 msgstr "船名"
 
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:146
-#: src/components/routes/event/CommunityRules/index.tsx:85
+#: src/components/routes/event/CommunityRules/index.tsx:101
 msgid "Body"
 msgstr "本文"
 
@@ -3459,7 +3472,7 @@ msgstr "予約済み"
 msgid "Booking limit for this date"
 msgstr "この日付の予約上限"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:144
+#: src/components/routes/event/Ferries/BookingsModal.tsx:175
 msgid "Booking moved"
 msgstr "予約を移動しました"
 
@@ -3467,11 +3480,11 @@ msgstr "予約を移動しました"
 msgid "Booking or service fee"
 msgstr "予約手数料またはサービス料"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:125
+#: src/components/routes/event/Ferries/BookingsModal.tsx:144
 msgid "Booking status"
 msgstr "予約状況"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:252
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:251
 msgid "Bookmark this page to manage your order anytime."
 msgstr "このページをブックマークすると、いつでも注文を管理できます。"
 
@@ -3492,7 +3505,7 @@ msgid "box office"
 msgstr "ボックスオフィス"
 
 #: src/components/common/OrdersTable/index.tsx:220
-#: src/components/modals/ManageOrderModal/index.tsx:196
+#: src/components/modals/ManageOrderModal/index.tsx:224
 #: src/components/routes/admin/FeatureFlags/featureFlagLabels.ts:13
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:157
 #: src/ee/box-office/components/layouts/BoxOffice/StartSession.tsx:106
@@ -3501,13 +3514,13 @@ msgid "Box office"
 msgstr "ボックスオフィス"
 
 #: src/components/layouts/Event/index.tsx:154
-#: src/components/routes/event/orders.tsx:86
+#: src/components/routes/event/orders.tsx:88
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:74
 #: src/ee/box-office/components/routes/event/BoxOffices/index.tsx:50
 msgid "Box Office"
 msgstr "ボックスオフィス"
 
-#: src/components/modals/ManageOrderModal/index.tsx:196
+#: src/components/modals/ManageOrderModal/index.tsx:224
 msgid "Box office · {operatorName}"
 msgstr "ボックスオフィス · {operatorName}"
 
@@ -3559,7 +3572,7 @@ msgstr "ボックスオフィスを更新しました"
 msgid "Branding"
 msgstr "ブランディング"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:173
+#: src/components/modals/DuplicateEventModal/index.tsx:176
 msgid "Branding & emails"
 msgstr "ブランディングとメール"
 
@@ -3706,8 +3719,8 @@ msgstr "続行すると、当社の<0>利用規約</0>および<1>プライバ�
 msgid "By continuing you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgstr "続行すると、<0>利用規約</0>および<1>プライバシーポリシー</1>に同意したものとみなされます。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1146
-#: src/components/routes/product-widget/Payment/index.tsx:243
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1197
+#: src/components/routes/product-widget/Payment/index.tsx:242
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "続行すると、<0>{0}利用規約</0>に同意したことになります"
 
@@ -3812,7 +3825,7 @@ msgstr "認証アプリまたはリカバリーコードを使用できません
 #: src/components/modals/CreatePromoCodeModal/index.tsx:57
 #: src/components/modals/CreateTaxOrFeeModal/index.tsx:53
 #: src/components/modals/CreateWebhookModal/index.tsx:89
-#: src/components/modals/DuplicateEventModal/index.tsx:326
+#: src/components/modals/DuplicateEventModal/index.tsx:329
 #: src/components/modals/EditAffiliateModal/index.tsx:104
 #: src/components/modals/EditCapacityAssignmentModal/index.tsx:70
 #: src/components/modals/EditCheckInListModal/index.tsx:102
@@ -3825,7 +3838,7 @@ msgstr "認証アプリまたはリカバリーコードを使用できません
 #: src/components/modals/InviteUserModal/index.tsx:69
 #: src/components/modals/LocationEditModal/index.tsx:162
 #: src/components/modals/ManageAttendeeModal/index.tsx:208
-#: src/components/modals/ManageOrderModal/index.tsx:310
+#: src/components/modals/ManageOrderModal/index.tsx:342
 #: src/components/modals/PublishEventModal/index.tsx:212
 #: src/components/modals/RefundOrderModal/index.tsx:330
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:80
@@ -3833,9 +3846,10 @@ msgstr "認証アプリまたはリカバリーコードを使用できません
 #: src/components/routes/admin/Announcements/index.tsx:500
 #: src/components/routes/admin/Configurations/index.tsx:269
 #: src/components/routes/admin/DeletionRequests/index.tsx:178
-#: src/components/routes/event/CommunityRules/index.tsx:93
-#: src/components/routes/event/CommunityRules/index.tsx:132
-#: src/components/routes/event/Ferries/BookingsModal.tsx:164
+#: src/components/routes/event/CommunityRules/index.tsx:136
+#: src/components/routes/event/CommunityRules/index.tsx:175
+#: src/components/routes/event/Ferries/BookingsModal.tsx:195
+#: src/components/routes/event/Ferries/BookingsModal.tsx:216
 #: src/components/routes/event/Ferries/index.tsx:71
 #: src/components/routes/event/Ferries/index.tsx:191
 #: src/components/routes/event/Ferries/index.tsx:232
@@ -3955,11 +3969,11 @@ msgstr "キャンセルすると、この注文に関連するすべての参加
 
 #: src/components/common/AttendeeList/index.tsx:74
 #: src/components/common/AttendeeStatusBadge/index.tsx:28
-#: src/components/common/AttendeeTable/index.tsx:286
+#: src/components/common/AttendeeTable/index.tsx:287
 #: src/components/common/AttendeeTicket/index.tsx:93
 #: src/components/common/OrdersTable/index.tsx:265
 #: src/components/common/OrdersTable/index.tsx:279
-#: src/components/common/OrdersTable/index.tsx:392
+#: src/components/common/OrdersTable/index.tsx:394
 #: src/components/common/OrderStatusBadge/index.tsx:9
 #: src/components/common/OrderSummary/index.tsx:27
 #: src/components/common/WaitlistTable/index.tsx:29
@@ -3978,7 +3992,7 @@ msgstr "キャンセルすると、この注文に関連するすべての参加
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:21
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:120
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:433
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:118
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:117
 msgid "Cancelled"
 msgstr "キャンセル済み"
 
@@ -4014,7 +4028,7 @@ msgstr "定員割り当てを作成しました"
 msgid "Capacity Assignment deleted successfully"
 msgstr "定員割り当てを削除しました"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:131
+#: src/components/modals/DuplicateEventModal/index.tsx:133
 msgid "Capacity assignments"
 msgstr "定員割り当て"
 
@@ -4095,7 +4109,7 @@ msgstr "カード決済の返金は、主催者が注文ページから行いま
 msgid "Cash"
 msgstr "現金"
 
-#: src/components/modals/ManageOrderModal/index.tsx:205
+#: src/components/modals/ManageOrderModal/index.tsx:233
 msgid "Cash tendered"
 msgstr "預かり現金"
 
@@ -4131,7 +4145,7 @@ msgid "Chairs"
 msgstr "椅子"
 
 #: src/components/common/LocationPicker/index.tsx:201
-#: src/components/modals/ManageOrderModal/index.tsx:210
+#: src/components/modals/ManageOrderModal/index.tsx:238
 #: src/components/routes/product-widget/Payment/index.tsx:65
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:268
 #: src/ee/seating/components/AttendeeSeatField/index.tsx:64
@@ -4244,8 +4258,8 @@ msgid "Changes from the venue seat map"
 msgstr "会場の座席マップからの変更"
 
 #: src/components/modals/EditUserModal/index.tsx:50
-#: src/components/routes/event/CommunityRules/index.tsx:32
-#: src/components/routes/event/CommunityRules/index.tsx:114
+#: src/components/routes/event/CommunityRules/index.tsx:33
+#: src/components/routes/event/CommunityRules/index.tsx:157
 msgid "Changes saved"
 msgstr "変更を保存しました"
 
@@ -4406,7 +4420,7 @@ msgstr "チェックインリストは有効ではありません"
 msgid "Check-in list not found"
 msgstr "チェックインリストが見つかりません"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:144
+#: src/components/modals/DuplicateEventModal/index.tsx:146
 msgid "Check-in lists"
 msgstr "チェックインリスト"
 
@@ -4435,7 +4449,7 @@ msgstr "チェックイン率"
 msgid "Check-in staff are told the order is unpaid and can mark it as paid at the door. When this is off, guests from unpaid orders can't be checked in."
 msgstr "チェックイン担当者には注文が未払いであることが表示され、入口で支払い済みにできます。オフの場合、未払い注文のゲストはチェックインできません。"
 
-#: src/components/common/AttendeeTable/index.tsx:298
+#: src/components/common/AttendeeTable/index.tsx:301
 #: src/components/common/CheckInStatusModal/index.tsx:36
 #: src/components/common/CheckInStatusModal/index.tsx:140
 msgid "Check-In Status"
@@ -4471,7 +4485,7 @@ msgstr "チェック済み"
 msgid "Checked in"
 msgstr "チェックイン済み"
 
-#: src/components/common/AttendeeTable/index.tsx:313
+#: src/components/common/AttendeeTable/index.tsx:316
 #: src/components/common/CheckInStatusModal/index.tsx:116
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:95
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:40
@@ -4499,7 +4513,7 @@ msgstr "チェックアウト"
 msgid "Checkout · step {stepNumber} of {stepCount}"
 msgstr "チェックアウト · ステップ{stepNumber}/{stepCount}"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:137
+#: src/components/modals/DuplicateEventModal/index.tsx:139
 msgid "Checkout & entry"
 msgstr "チェックアウトと入場"
 
@@ -4521,7 +4535,7 @@ msgstr "チェックアウトのプレビュー"
 msgid "Checkout Settings"
 msgstr "チェックアウト設定"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:175
+#: src/components/modals/DuplicateEventModal/index.tsx:178
 msgid "Checkout, homepage design and SEO"
 msgstr "購入手続き、ホームページのデザイン、SEO"
 
@@ -4532,6 +4546,14 @@ msgstr "中国語（簡体字）"
 #: src/locales.ts:74
 msgid "Chinese (Traditional)"
 msgstr "中国語（繁体字）"
+
+#: src/components/routes/event/CommunityRules/index.tsx:118
+msgid "Choice {0}"
+msgstr ""
+
+#: src/components/routes/event/CommunityRules/index.tsx:76
+msgid "Choices must be different."
+msgstr ""
 
 #: src/ee/box-office/components/layouts/BoxOffice/CartPanel.tsx:171
 msgid "Choose {seatsToChoose} more seats"
@@ -4735,8 +4757,8 @@ msgstr "円形"
 #: src/components/common/CheckoutQuestion/index.tsx:205
 #: src/components/common/LocationPicker/index.tsx:249
 #: src/components/modals/LocationEditModal/index.tsx:148
-#: src/components/routes/product-widget/CollectInformation/index.tsx:855
-#: src/components/routes/product-widget/CollectInformation/index.tsx:856
+#: src/components/routes/product-widget/CollectInformation/index.tsx:886
+#: src/components/routes/product-widget/CollectInformation/index.tsx:887
 msgid "City"
 msgstr "市区町村"
 
@@ -4758,7 +4780,7 @@ msgstr "Tシャツのアドオン付きクラス"
 msgid "Clear"
 msgstr "クリア"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:296
+#: src/components/modals/DuplicateEventModal/index.tsx:299
 msgid "Clear all"
 msgstr "すべて解除"
 
@@ -4782,9 +4804,9 @@ msgstr "クリアすると、日付ごとの上書きが削除されます。影
 msgid "Click Add Elements, then Embed Code, then Embed HTML, and place it on the page."
 msgstr "「Add Elements」、「Embed Code」、「Embed HTML」の順にクリックし、ページに配置します。"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:21
-msgid "Click Place order first — do not transfer money yet."
-msgstr "まず注文を確定してください。まだ送金しないでください。"
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:18
+msgid "Click Place order."
+msgstr "「注文する」をクリックします。"
 
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:61
 msgid "Click seats or drag a box around them, then change their band, mark them accessible or remove them."
@@ -4988,13 +5010,13 @@ msgstr "手数料"
 msgid "Community reminders"
 msgstr "コミュニティへの注意事項"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:147
+#: src/components/modals/DuplicateEventModal/index.tsx:150
 msgid "Community rules"
 msgstr "コミュニティルール"
 
 #: src/components/layouts/Event/index.tsx:164
-#: src/components/routes/event/CommunityRules/index.tsx:174
-#: src/components/routes/event/CommunityRules/index.tsx:180
+#: src/components/routes/event/CommunityRules/index.tsx:218
+#: src/components/routes/event/CommunityRules/index.tsx:224
 msgid "Community Rules"
 msgstr "コミュニティルール"
 
@@ -5037,12 +5059,12 @@ msgstr "会社名"
 msgid "complete"
 msgstr "完了"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1124
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1175
 msgid "Complete Order"
 msgstr "注文を完了"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:637
-#: src/components/routes/product-widget/Payment/index.tsx:233
+#: src/components/routes/product-widget/CollectInformation/index.tsx:647
+#: src/components/routes/product-widget/Payment/index.tsx:232
 msgid "Complete Payment"
 msgstr "お支払いを完了"
 
@@ -5056,15 +5078,15 @@ msgstr "販売を完了"
 msgid "Complete Stripe setup"
 msgstr "Stripeのセットアップを完了"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:732
+#: src/components/routes/product-widget/CollectInformation/index.tsx:742
 msgid "Complete your order to secure your tickets. This offer is time-limited, so don't wait too long."
 msgstr "注文を完了してチケットを確保してください。このオファーは期間限定のため、お早めにお手続きください。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:635
+#: src/components/routes/product-widget/CollectInformation/index.tsx:645
 msgid "Complete your payment to secure your tickets."
 msgstr "お支払いを完了してチケットを確保してください。"
 
-#: src/components/common/OrdersTable/index.tsx:362
+#: src/components/common/OrdersTable/index.tsx:364
 #: src/components/common/OrderStatusBadge/index.tsx:8
 #: src/components/modals/SendMessageModal/index.tsx:435
 #: src/components/routes/admin/DeletionRequests/index.tsx:86
@@ -5159,19 +5181,27 @@ msgstr "確認"
 msgid "Confirm anyway"
 msgstr "それでも確定する"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:243
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:320
+msgid "confirm by {confirmationDeadline}"
+msgstr "{confirmationDeadline}までに確定"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:312
 msgid "Confirm by {confirmationDeadline}"
 msgstr "確認期限 {confirmationDeadline}"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:198
+msgid "Confirm by {confirmByDateTime}"
+msgstr "{confirmByDateTime}までに確定"
 
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:128
 msgid "Confirm comp"
 msgstr "招待を確定"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:780
-#: src/components/routes/product-widget/CollectInformation/index.tsx:781
-#: src/components/routes/product-widget/CollectInformation/index.tsx:781
-#: src/components/routes/product-widget/CollectInformation/index.tsx:996
-#: src/components/routes/product-widget/CollectInformation/index.tsx:997
+#: src/components/routes/product-widget/CollectInformation/index.tsx:790
+#: src/components/routes/product-widget/CollectInformation/index.tsx:791
+#: src/components/routes/product-widget/CollectInformation/index.tsx:791
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1027
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1028
 msgid "Confirm Email Address"
 msgstr "メールアドレスを確認"
 
@@ -5233,27 +5263,23 @@ msgstr "確認コード"
 msgid "Confirmation email sent! Please check your inbox."
 msgstr "確認メールを送信しました！受信トレイをご確認ください。"
 
-#: src/components/routes/event/CommunityRules/index.tsx:43
-#: src/components/routes/event/CommunityRules/index.tsx:90
-#: src/components/routes/event/CommunityRules/index.tsx:190
+#: src/components/routes/event/CommunityRules/index.tsx:44
+#: src/components/routes/event/CommunityRules/index.tsx:106
+#: src/components/routes/event/CommunityRules/index.tsx:235
 msgid "Confirmation phrase"
 msgstr "確認フレーズ"
 
-#: src/components/routes/event/CommunityRules/index.tsx:39
+#: src/components/routes/event/CommunityRules/index.tsx:40
 msgid "Confirmation phrase mode"
 msgstr "確認フレーズのモード"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:247
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:246
 msgid "Confirmation sent to"
 msgstr "確認メールの送信先："
 
 #: src/components/routes/event/Ferries/BookingsModal.tsx:22
 msgid "Confirmed"
 msgstr "確認済み"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:292
-msgid "Confirmed backup sailing"
-msgstr "確定済みの代替便"
 
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:36
 msgid "Confirming email address..."
@@ -5433,7 +5459,7 @@ msgstr "チェックアウトに進む"
 msgid "Continue to Checkout"
 msgstr "チェックアウトに進む"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1123
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1174
 msgid "Continue to community rules"
 msgstr "コミュニティルールへ進む"
 
@@ -5455,7 +5481,7 @@ msgstr "次のステップに進む"
 msgid "Continue to payment"
 msgstr "お支払いに進む"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1124
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1175
 msgid "Continue to Payment"
 msgstr "お支払いに進む"
 
@@ -5505,10 +5531,10 @@ msgstr "Cookie設定"
 #: src/components/common/WidgetEditor/InstallPanel.tsx:52
 #: src/components/modals/CheckInListSuccessModal/index.tsx:42
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:75
-#: src/components/modals/ManageOrderModal/index.tsx:277
+#: src/components/modals/ManageOrderModal/index.tsx:309
 #: src/components/modals/ShareModal/index.tsx:255
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:364
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:534
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:539
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:70
 #: src/components/routes/settings/ApiKeys/CodeSnippet.tsx:20
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:188
@@ -5517,7 +5543,7 @@ msgstr "Cookie設定"
 msgid "Copied"
 msgstr "コピーしました"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:958
+#: src/components/routes/product-widget/CollectInformation/index.tsx:989
 msgid "Copied from above"
 msgstr "上からコピーしました"
 
@@ -5542,10 +5568,10 @@ msgstr "ChatGPT、Claude、Cursor、またはサイトビルダーのAIアシス
 #: src/components/common/OfflinePaymentDetails/index.tsx:31
 #: src/components/modals/CheckInListSuccessModal/index.tsx:42
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:75
-#: src/components/modals/ManageOrderModal/index.tsx:277
-#: src/components/modals/ManageOrderModal/index.tsx:283
+#: src/components/modals/ManageOrderModal/index.tsx:309
+#: src/components/modals/ManageOrderModal/index.tsx:315
 #: src/components/modals/ShareModal/index.tsx:255
-#: src/components/routes/event/CommunityRules/index.tsx:133
+#: src/components/routes/event/CommunityRules/index.tsx:176
 #: src/components/routes/event/Ferries/index.tsx:233
 #: src/components/routes/settings/ApiKeys/CodeSnippet.tsx:20
 #: src/ee/box-office/components/modals/BoxOfficePinModal/index.tsx:51
@@ -5604,7 +5630,7 @@ msgstr "コマンドをコピー"
 msgid "Copy customer link"
 msgstr "お客様向けリンクをコピー"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:822
+#: src/components/routes/product-widget/CollectInformation/index.tsx:853
 msgid "Copy details to first attendee"
 msgstr "詳細を最初の参加者にコピー"
 
@@ -5621,12 +5647,12 @@ msgstr "フェリーの時刻表をコピー"
 msgid "Copy for AI agent"
 msgstr "AIエージェント用にコピー"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:534
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:539
 msgid "Copy FPS details"
 msgstr "FPS情報をコピー"
 
-#: src/components/routes/event/CommunityRules/index.tsx:108
-#: src/components/routes/event/CommunityRules/index.tsx:182
+#: src/components/routes/event/CommunityRules/index.tsx:151
+#: src/components/routes/event/CommunityRules/index.tsx:226
 #: src/components/routes/event/Ferries/index.tsx:308
 msgid "Copy from event"
 msgstr "イベントからコピー"
@@ -5724,13 +5750,18 @@ msgstr "APIキーをコピーしてください"
 msgid "Copy your Okta domain, the client ID and the client secret into the fields below."
 msgstr "Oktaドメイン、クライアントID、クライアントシークレットを以下の欄にコピーしてください。"
 
-#: src/components/routes/event/CommunityRules/index.tsx:120
+#: src/components/routes/event/CommunityRules/index.tsx:163
 msgid "Copying replaces all community rules and settings in this event."
 msgstr "コピーすると、このイベントのすべてのコミュニティルールと設定が置き換えられます。"
 
 #: src/components/common/WidgetEditor/AppearancePanel.tsx:102
 msgid "Corner radius"
 msgstr "角の丸み"
+
+#: src/components/routes/event/CommunityRules/index.tsx:111
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1124
+msgid "Correct answer"
+msgstr ""
 
 #: src/components/routes/event/Lineup/QuickAddPerson.tsx:78
 msgid "Could not add to the lineup. Please try again."
@@ -5784,11 +5815,11 @@ msgstr "進行表をエクスポートできませんでした。もう一度お
 msgid "Could not join this ferry waitlist. Please try again."
 msgstr "このフェリーのキャンセル待ちに登録できませんでした。もう一度お試しください。"
 
-#: src/components/routes/event/CommunityRules/index.tsx:175
+#: src/components/routes/event/CommunityRules/index.tsx:219
 msgid "Could not load community rules. Please try again."
 msgstr "コミュニティルールを読み込めませんでした。もう一度お試しください。"
 
-#: src/components/routes/event/CommunityRules/index.tsx:121
+#: src/components/routes/event/CommunityRules/index.tsx:164
 #: src/components/routes/event/Ferries/index.tsx:222
 msgid "Could not load events. Please try again."
 msgstr "イベントを読み込めませんでした。もう一度お試しください。"
@@ -5801,13 +5832,17 @@ msgstr "フェリー情報を読み込めませんでした。もう一度お試
 msgid "Could not load ferry sailings. Please try again."
 msgstr "フェリー便を読み込めませんでした。もう一度お試しください。"
 
-#: src/components/modals/ManageOrderModal/index.tsx:142
+#: src/components/modals/ManageOrderModal/index.tsx:163
 msgid "Could not load payment proof"
 msgstr "支払い証明を読み込めませんでした"
 
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:28
 msgid "Could not load the waitlist. Please try again."
 msgstr "キャンセル待ちを読み込めませんでした。もう一度お試しください。"
+
+#: src/components/modals/ManageOrderModal/index.tsx:78
+msgid "Could not mark order as refunded"
+msgstr "注文を返金済みとしてマークできませんでした"
 
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleCalendar.tsx:114
 msgid "Could not move this slot. Please try again."
@@ -5817,7 +5852,7 @@ msgstr "この枠を移動できませんでした。もう一度お試しくだ
 msgid "Could not prepare the bulk update."
 msgstr "一括更新を準備できませんでした。"
 
-#: src/components/modals/ManageOrderModal/index.tsx:67
+#: src/components/modals/ManageOrderModal/index.tsx:68
 msgid "Could not reject payment proof"
 msgstr "支払い証明を却下できませんでした"
 
@@ -5849,7 +5884,7 @@ msgstr "キャンセル待ちの登録を削除できませんでした。"
 msgid "Could not reorder piers. Please try again."
 msgstr "桟橋の順序を変更できませんでした。もう一度お試しください。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:745
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:750
 msgid "Could not request an access link. Please try again later."
 msgstr "アクセスリンクをリクエストできませんでした。後でもう一度お試しください。"
 
@@ -5889,6 +5924,10 @@ msgstr "支払い証明を送信できませんでした。もう一度お試し
 #: src/components/routes/event/Lineup/LineupPreview.tsx:72
 msgid "Could not update {name}"
 msgstr "{name} を更新できませんでした"
+
+#: src/components/routes/event/Ferries/BookingsModal.tsx:210
+msgid "Could not update backup choice"
+msgstr "予備便の選択を更新できませんでした"
 
 #: src/hooks/useImageUploads.ts:43
 msgid "Could not upload {fileName}"
@@ -5943,7 +5982,7 @@ msgstr "確認メールを送信できませんでした。もう一度お試し
 #: src/components/common/CheckoutQuestion/index.tsx:217
 #: src/components/common/LocationPicker/index.tsx:268
 #: src/components/modals/LocationEditModal/index.tsx:157
-#: src/components/routes/product-widget/CollectInformation/index.tsx:875
+#: src/components/routes/product-widget/CollectInformation/index.tsx:906
 msgid "Country"
 msgstr "国"
 
@@ -5956,7 +5995,7 @@ msgstr "件数には、今後のすべての日付が含まれます。各参加
 msgid "Cover"
 msgstr "カバー"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:176
+#: src/components/modals/DuplicateEventModal/index.tsx:179
 msgid "Cover image"
 msgstr "カバー画像"
 
@@ -6254,6 +6293,7 @@ msgid "Create your own event"
 msgstr "自分のイベントを作成"
 
 #: src/components/common/LocationsTable/index.tsx:114
+#: src/components/modals/ManageOrderModal/index.tsx:275
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:169
 #: src/components/routes/admin/Messages/index.tsx:169
 #: src/components/routes/admin/Messages/index.tsx:310
@@ -6261,10 +6301,6 @@ msgstr "自分のイベントを作成"
 #: src/components/routes/settings/ApiKeys/index.tsx:175
 msgid "Created"
 msgstr "作成済み"
-
-#: src/components/modals/ManageOrderModal/index.tsx:247
-msgid "Created {0}"
-msgstr "作成日 {0}"
 
 #: src/components/routes/event/OccurrencesTab/index.tsx:603
 msgid "Creating {0} dates. This may take a moment."
@@ -6367,7 +6403,7 @@ msgstr "カスタムホームページセクション"
 msgid "Custom Maps URL"
 msgstr "カスタムマップURL"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:178
+#: src/components/modals/DuplicateEventModal/index.tsx:181
 msgid "Custom order and ticket emails for this event"
 msgstr "このイベント用のカスタム注文メールとチケットメール"
 
@@ -6608,7 +6644,7 @@ msgstr "日付"
 msgid "Dates"
 msgstr "日付"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:153
+#: src/components/modals/DuplicateEventModal/index.tsx:156
 msgid "Dates & lineup"
 msgstr "日程とラインナップ"
 
@@ -6889,7 +6925,7 @@ msgstr "プロフィールを削除"
 msgid "Delete profile everywhere"
 msgstr "プロフィールをすべての場所から削除"
 
-#: src/components/routes/event/CommunityRules/index.tsx:197
+#: src/components/routes/event/CommunityRules/index.tsx:242
 msgid "Delete rule"
 msgstr "ルールを削除"
 
@@ -6937,7 +6973,7 @@ msgstr "この質問とそのフォローアップの質問を削除しますか
 msgid "Delete this question? This cannot be undone."
 msgstr "この質問を削除しますか？この操作は元に戻せません。"
 
-#: src/components/routes/event/CommunityRules/index.tsx:197
+#: src/components/routes/event/CommunityRules/index.tsx:242
 msgid "Delete this rule?"
 msgstr "このルールを削除しますか？"
 
@@ -6990,16 +7026,16 @@ msgstr "配信済み"
 
 #: src/components/common/AttendeeTicket/index.tsx:147
 #: src/components/common/AttendeeTicket/index.tsx:149
-#: src/components/routes/event/Ferries/BookingsModal.tsx:74
-#: src/components/routes/event/Ferries/BookingsModal.tsx:75
+#: src/components/routes/event/Ferries/BookingsModal.tsx:85
+#: src/components/routes/event/Ferries/BookingsModal.tsx:86
 #: src/components/routes/event/Ferries/index.tsx:171
 #: src/components/routes/event/Ferries/index.tsx:345
 #: src/components/routes/event/Ferries/index.tsx:346
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:231
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:294
 msgid "Departing from"
 msgstr "出発地"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:215
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:271
 msgid "departs island"
 msgstr "島を出発"
 
@@ -7023,7 +7059,7 @@ msgstr "奥行き"
 #: src/components/forms/QuestionForm/index.tsx:123
 #: src/components/forms/TaxAndFeeForm/index.tsx:106
 #: src/components/modals/CreateEventModal/index.tsx:351
-#: src/components/modals/DuplicateEventModal/index.tsx:269
+#: src/components/modals/DuplicateEventModal/index.tsx:272
 #: src/components/routes/admin/SpamEvents/index.tsx:317
 #: src/components/routes/event/Ferries/index.tsx:185
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
@@ -7060,10 +7096,10 @@ msgstr "デスクトップ"
 #: src/components/modals/EditUserModal/index.tsx:85
 #: src/components/modals/InviteUserModal/index.tsx:52
 #: src/components/modals/ManageAttendeeModal/index.tsx:266
-#: src/components/modals/ManageOrderModal/index.tsx:369
+#: src/components/modals/ManageOrderModal/index.tsx:401
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:103
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:417
-#: src/components/routes/product-widget/CollectInformation/index.tsx:716
+#: src/components/routes/product-widget/CollectInformation/index.tsx:726
 #: src/components/routes/product-widget/SelectProducts/index.tsx:578
 msgid "Details"
 msgstr "詳細"
@@ -7110,7 +7146,7 @@ msgstr "食事の制限"
 msgid "Different location"
 msgstr "別の場所"
 
-#: src/components/routes/event/CommunityRules/index.tsx:41
+#: src/components/routes/event/CommunityRules/index.tsx:42
 msgid "Different phrase per rule"
 msgstr "ルールごとに異なるフレーズ"
 
@@ -7320,7 +7356,7 @@ msgid "Download a template with your current lineup"
 msgstr "現在のラインナップ入りのテンプレートをダウンロード"
 
 #: src/components/common/DownloadCsvButton/index.tsx:48
-#: src/components/routes/event/Ferries/BookingsModal.tsx:115
+#: src/components/routes/event/Ferries/BookingsModal.tsx:134
 msgid "Download CSV"
 msgstr "CSVをダウンロード"
 
@@ -7331,6 +7367,10 @@ msgstr "請求書をダウンロード"
 #: src/components/layouts/Checkout/index.tsx:450
 msgid "Download Invoice"
 msgstr "請求書をダウンロード"
+
+#: src/components/modals/ManageOrderModal/index.tsx:448
+msgid "Download payment proof"
+msgstr "支払い証明をダウンロード"
 
 #: src/components/modals/ShareModal/index.tsx:228
 msgid "Download QR Code"
@@ -7456,8 +7496,8 @@ msgstr "日付を複製"
 msgid "Duplicate event"
 msgstr "イベントを複製"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:230
-#: src/components/modals/DuplicateEventModal/index.tsx:328
+#: src/components/modals/DuplicateEventModal/index.tsx:233
+#: src/components/modals/DuplicateEventModal/index.tsx:331
 msgid "Duplicate Event"
 msgstr "イベントを複製"
 
@@ -7523,10 +7563,6 @@ msgstr "例：新機能：キャンセル待ち"
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:158
 msgid "e.g. Opening remarks, Lunch, Doors open"
 msgstr "例：開会の挨拶、ランチ、開場"
-
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:69
-msgid "e.g. Paid by Acme Ltd, PO 4471"
-msgstr "例: Acme株式会社が支払い、発注番号 4471"
 
 #: src/ee/box-office/components/layouts/BoxOffice/StartSession.tsx:139
 msgid "e.g. Sam"
@@ -7602,7 +7638,7 @@ msgstr "早割"
 #: src/components/routes/admin/Announcements/index.tsx:211
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:57
 #: src/components/routes/event/Questions/QuestionRow.tsx:165
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:286
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:285
 #: src/components/routes/settings/TaxesAndFees/index.tsx:73
 #: src/components/routes/settings/Team/MemberRow.tsx:177
 #: src/ee/box-office/components/layouts/BoxOffice/CartPanel.tsx:147
@@ -7643,13 +7679,18 @@ msgstr "お知らせを編集"
 msgid "Edit Answer"
 msgstr "回答を編集"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:149
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:148
 msgid "Edit Attendee"
 msgstr "参加者を編集"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:47
 msgid "Edit Attendee Details"
 msgstr "参加者の詳細を編集"
+
+#: src/components/routes/event/Ferries/BookingsModal.tsx:165
+#: src/components/routes/event/Ferries/BookingsModal.tsx:213
+msgid "Edit backup choice"
+msgstr "予備便の選択を編集"
 
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:210
 #: src/ee/box-office/components/modals/EditBoxOfficeModal/index.tsx:75
@@ -7688,7 +7729,7 @@ msgstr "設定を編集"
 msgid "Edit Date"
 msgstr "日付を編集"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:281
+#: src/components/modals/DuplicateEventModal/index.tsx:284
 msgid "Edit description"
 msgstr "説明を編集"
 
@@ -7762,8 +7803,8 @@ msgstr "プロモーションコードを編集"
 msgid "Edit Question"
 msgstr "質問を編集"
 
-#: src/components/routes/event/CommunityRules/index.tsx:70
-#: src/components/routes/event/CommunityRules/index.tsx:196
+#: src/components/routes/event/CommunityRules/index.tsx:82
+#: src/components/routes/event/CommunityRules/index.tsx:241
 msgid "Edit rule"
 msgstr "ルールを編集"
 
@@ -7850,18 +7891,18 @@ msgstr "対象のチェックインリスト"
 #: src/components/modals/InviteUserModal/index.tsx:61
 #: src/components/modals/JoinWaitlistModal/index.tsx:190
 #: src/components/modals/ManageAttendeeModal/index.tsx:174
-#: src/components/modals/ManageOrderModal/index.tsx:178
+#: src/components/modals/ManageOrderModal/index.tsx:206
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:165
 #: src/components/routes/admin/EmailDelivery/index.tsx:95
 #: src/components/routes/auth/ForgotPassword/index.tsx:69
 #: src/components/routes/auth/Login/index.tsx:187
 #: src/components/routes/auth/Register/index.tsx:153
-#: src/components/routes/event/Ferries/BookingsModal.tsx:123
+#: src/components/routes/event/Ferries/BookingsModal.tsx:142
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:36
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:99
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:70
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:70
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:303
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:302
 #: src/components/routes/settings/Profile/index.tsx:215
 #: src/ee/box-office/components/layouts/BoxOffice/BuyerSheet.tsx:89
 #: src/ee/sso/components/SingleSignOn/TestSignIn.tsx:127
@@ -7882,16 +7923,16 @@ msgstr "メールとテンプレート"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:228
 #: src/components/modals/ManageAttendeeModal/index.tsx:232
-#: src/components/modals/ManageOrderModal/index.tsx:343
+#: src/components/modals/ManageOrderModal/index.tsx:375
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:270
 msgid "Email address"
 msgstr "メールアドレス"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:771
-#: src/components/routes/product-widget/CollectInformation/index.tsx:772
-#: src/components/routes/product-widget/CollectInformation/index.tsx:772
-#: src/components/routes/product-widget/CollectInformation/index.tsx:986
-#: src/components/routes/product-widget/CollectInformation/index.tsx:987
+#: src/components/routes/product-widget/CollectInformation/index.tsx:781
+#: src/components/routes/product-widget/CollectInformation/index.tsx:782
+#: src/components/routes/product-widget/CollectInformation/index.tsx:782
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1017
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1018
 msgid "Email Address"
 msgstr "メールアドレス"
 
@@ -7900,8 +7941,8 @@ msgstr "メールアドレス"
 msgid "Email address copied to clipboard"
 msgstr "メールアドレスをクリップボードにコピーしました"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:152
-#: src/components/routes/product-widget/CollectInformation/index.tsx:160
+#: src/components/routes/product-widget/CollectInformation/index.tsx:156
+#: src/components/routes/product-widget/CollectInformation/index.tsx:164
 msgid "Email addresses do not match"
 msgstr "メールアドレスが一致しません"
 
@@ -7950,7 +7991,7 @@ msgstr "メールで送信"
 msgid "Email me a link to set a password"
 msgstr "パスワード設定用のリンクをメールで送信"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:749
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:754
 msgid "Email me a secure order link"
 msgstr "安全な注文リンクをメールで送信"
 
@@ -7983,7 +8024,7 @@ msgstr "メールを保存しました"
 msgid "Email saved and sending"
 msgstr "メールを保存し、送信を開始しました"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:178
+#: src/components/modals/DuplicateEventModal/index.tsx:181
 msgid "Email templates"
 msgstr "メールテンプレート"
 
@@ -8050,7 +8091,7 @@ msgstr "参加者のセルフサービスを有効にする"
 msgid "Enable attendee self-service by default"
 msgstr "参加者のセルフサービスをデフォルトで有効にする"
 
-#: src/components/routes/event/CommunityRules/index.tsx:38
+#: src/components/routes/event/CommunityRules/index.tsx:39
 msgid "Enable community rules"
 msgstr "コミュニティルールを有効にする"
 
@@ -8094,7 +8135,7 @@ msgid "End can be after midnight. Separate several people with a semicolon."
 msgstr "終了時刻は深夜0時を過ぎても構いません。複数人はセミコロンで区切ってください。"
 
 #: src/components/common/AdminEventsTable/index.tsx:109
-#: src/components/modals/DuplicateEventModal/index.tsx:260
+#: src/components/modals/DuplicateEventModal/index.tsx:263
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:453
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:159
 msgid "End Date"
@@ -8105,7 +8146,7 @@ msgid "End date and time"
 msgstr "終了日時"
 
 #: src/components/modals/CreateEventModal/index.tsx:130
-#: src/components/modals/DuplicateEventModal/index.tsx:94
+#: src/components/modals/DuplicateEventModal/index.tsx:96
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:112
 #: src/components/routes/welcome/index.tsx:253
 msgid "End date must be after start date"
@@ -8156,6 +8197,10 @@ msgstr "翌日に終了"
 #: src/locales.ts:58
 msgid "English"
 msgstr "英語"
+
+#: src/components/routes/event/CommunityRules/index.tsx:75
+msgid "Enter 2 to 4 choices."
+msgstr ""
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:132
 msgid "Enter a capacity value or choose unlimited."
@@ -8404,7 +8449,7 @@ msgstr "Escキーで閉じる"
 msgid "Essential"
 msgstr "必須"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:229
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:292
 msgid "Est. arrival {arrivalDateLabel}{arrivalTime}"
 msgstr "到着予定 {arrivalDateLabel}{arrivalTime}"
 
@@ -8486,7 +8531,7 @@ msgstr "イベントダッシュボード"
 #: src/components/routes/event/TicketDesigner/index.tsx:165
 #: src/components/routes/my-tickets/index.tsx:318
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:29
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:370
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:369
 msgid "Event Date"
 msgstr "イベント日"
 
@@ -8513,11 +8558,11 @@ msgstr "イベントを削除しました"
 
 #: src/components/routes/event/Settings/index.tsx:52
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:99
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:828
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:833
 msgid "Event Details"
 msgstr "イベントの詳細"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:219
+#: src/components/modals/DuplicateEventModal/index.tsx:222
 msgid "Event duplicated"
 msgstr "イベントを複製しました"
 
@@ -8849,7 +8894,7 @@ msgstr "有効期限"
 #: src/components/routes/event/Affiliates/index.tsx:97
 #: src/components/routes/event/attendees.tsx:263
 #: src/components/routes/event/Lineup/index.tsx:140
-#: src/components/routes/event/orders.tsx:250
+#: src/components/routes/event/orders.tsx:252
 msgid "Export"
 msgstr "エクスポート"
 
@@ -8861,7 +8906,7 @@ msgstr "回答をエクスポート"
 msgid "Export CSV"
 msgstr "CSVをエクスポート"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:111
+#: src/components/routes/event/Ferries/BookingsModal.tsx:130
 #: src/mutations/useExportAnswers.ts:39
 msgid "Export failed. Please try again."
 msgstr "エクスポートに失敗しました。もう一度お試しください。"
@@ -8890,7 +8935,7 @@ msgstr "参加者をエクスポート中"
 msgid "Exporting complete. Downloading file..."
 msgstr "エクスポートが完了しました。ファイルをダウンロード中..."
 
-#: src/components/routes/event/orders.tsx:165
+#: src/components/routes/event/orders.tsx:167
 msgid "Exporting Orders"
 msgstr "注文をエクスポート中"
 
@@ -9065,7 +9110,7 @@ msgstr "アフィリエイトのエクスポートに失敗しました"
 msgid "Failed to export attendees"
 msgstr "参加者のエクスポートに失敗しました"
 
-#: src/components/routes/event/orders.tsx:174
+#: src/components/routes/event/orders.tsx:176
 msgid "Failed to export orders"
 msgstr "注文のエクスポートに失敗しました"
 
@@ -9125,11 +9170,11 @@ msgstr "日付の再開に失敗しました"
 msgid "Failed to reorder questions"
 msgstr "質問の並び替えに失敗しました"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:701
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:706
 msgid "Failed to resend order confirmation"
 msgstr "注文確認メールの再送信に失敗しました"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:677
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:682
 msgid "Failed to resend ticket"
 msgstr "チケットの再送信に失敗しました"
 
@@ -9214,7 +9259,7 @@ msgstr "アフィリエイトの更新に失敗しました"
 msgid "Failed to update answer."
 msgstr "回答の更新に失敗しました。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:617
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:622
 msgid "Failed to update attendee"
 msgstr "参加者の更新に失敗しました"
 
@@ -9238,7 +9283,7 @@ msgstr "フィーチャーフラグの更新に失敗しました"
 msgid "Failed to update messaging tier"
 msgstr "メッセージ送信ティアの更新に失敗しました"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:652
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:657
 msgid "Failed to update order"
 msgstr "注文の更新に失敗しました"
 
@@ -9337,7 +9382,7 @@ msgid "Fee updated"
 msgstr "手数料を更新しました"
 
 #: src/components/common/InlineOrderSummary/index.tsx:172
-#: src/components/common/OrdersTable/index.tsx:298
+#: src/components/common/OrdersTable/index.tsx:300
 #: src/components/forms/ProductForm/index.tsx:497
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:54
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:111
@@ -9358,12 +9403,12 @@ msgstr "フェリー"
 msgid "Ferry assignments updated"
 msgstr "フェリーの割り当てを更新しました"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:101
+#: src/components/routes/event/Ferries/BookingsModal.tsx:120
 #: src/components/routes/event/Ferries/index.tsx:367
 msgid "Ferry bookings"
 msgstr "フェリー予約"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:167
+#: src/components/modals/DuplicateEventModal/index.tsx:170
 msgid "Ferry sailings"
 msgstr "フェリーの運航便"
 
@@ -9374,7 +9419,7 @@ msgstr "フェリーの時刻表をコピーしました"
 #: src/components/common/InlineOrderSummary/index.tsx:140
 #: src/components/common/OrderSummary/index.tsx:58
 #: src/components/forms/StripeCheckoutForm/index.tsx:200
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:119
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:140
 #: src/components/routes/product-widget/Payment/index.tsx:65
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:80
 msgid "Ferry selections"
@@ -9402,7 +9447,7 @@ msgstr "席数を減らす"
 msgid "File is too large. Maximum size is 5MB."
 msgstr "ファイルが大きすぎます。最大サイズは5MBです。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:814
+#: src/components/routes/product-widget/CollectInformation/index.tsx:845
 msgid "Fill in your details above first"
 msgstr "先に上記のご自身の情報を入力してください"
 
@@ -9435,7 +9480,7 @@ msgstr "役割で絞り込む"
 msgid "Filter by sign-in method"
 msgstr "サインイン方法で絞り込む"
 
-#: src/components/routes/event/orders.tsx:236
+#: src/components/routes/event/orders.tsx:238
 msgid "Filter Orders"
 msgstr "注文を絞り込む"
 
@@ -9506,11 +9551,11 @@ msgstr "最初の請求書番号"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:214
 #: src/components/modals/ManageAttendeeModal/index.tsx:226
-#: src/components/modals/ManageOrderModal/index.tsx:330
+#: src/components/modals/ManageOrderModal/index.tsx:362
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:34
-#: src/components/routes/product-widget/CollectInformation/index.tsx:754
-#: src/components/routes/product-widget/CollectInformation/index.tsx:754
-#: src/components/routes/product-widget/CollectInformation/index.tsx:969
+#: src/components/routes/product-widget/CollectInformation/index.tsx:764
+#: src/components/routes/product-widget/CollectInformation/index.tsx:764
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1000
 #: src/components/routes/settings/Profile/index.tsx:199
 #: src/components/routes/settings/Profile/index.tsx:200
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:182
@@ -9523,8 +9568,8 @@ msgstr "名"
 #: src/components/modals/JoinWaitlistModal/index.tsx:180
 #: src/components/routes/auth/AcceptInvitation/index.tsx:226
 #: src/components/routes/auth/Register/index.tsx:139
-#: src/components/routes/product-widget/CollectInformation/index.tsx:753
-#: src/components/routes/product-widget/CollectInformation/index.tsx:968
+#: src/components/routes/product-widget/CollectInformation/index.tsx:763
+#: src/components/routes/product-widget/CollectInformation/index.tsx:999
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:55
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:55
 msgid "First Name"
@@ -9688,7 +9733,7 @@ msgid "FPS ID"
 msgstr "FPS ID"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:277
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:530
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:535
 msgid "FPS proxy"
 msgstr "FPSプロキシ"
 
@@ -9696,7 +9741,7 @@ msgstr "FPSプロキシ"
 msgid "FPS proxy type"
 msgstr "FPSプロキシタイプ"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:133
+#: src/components/modals/DuplicateEventModal/index.tsx:135
 msgid "FPS/PayMe QR codes, payment instructions, and invoice details"
 msgstr "FPS/PayMeのQRコード、支払い案内、請求書情報"
 
@@ -9937,7 +9982,7 @@ msgstr "イベントの準備をしましょう"
 #: src/components/routes/event/Ferries/index.tsx:333
 #: src/components/routes/my-tickets/index.tsx:114
 #: src/components/routes/my-tickets/index.tsx:227
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:128
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:156
 #: src/components/routes/product-widget/OrderSummaryAndProducts/FerryAssignments/index.tsx:67
 msgid "Getting back"
 msgstr "帰り"
@@ -9946,7 +9991,7 @@ msgstr "帰り"
 #: src/components/routes/event/Ferries/index.tsx:333
 #: src/components/routes/my-tickets/index.tsx:113
 #: src/components/routes/my-tickets/index.tsx:227
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:128
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:156
 #: src/components/routes/product-widget/OrderSummaryAndProducts/FerryAssignments/index.tsx:67
 msgid "Getting there"
 msgstr "行き"
@@ -9968,7 +10013,7 @@ msgstr "全員に時間を設定"
 msgid "Give the embed enough height for the widget, or set Checkout opens in to New tab."
 msgstr "埋め込みにウィジェットが収まる高さを設定するか、「チェックアウトの開き方」を「新しいタブ」に設定してください。"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:89
+#: src/components/modals/DuplicateEventModal/index.tsx:91
 msgid "Give the new event a name"
 msgstr "新しいイベントの名前を入力してください"
 
@@ -10006,7 +10051,7 @@ msgstr "プロフィールに戻る"
 msgid "Go back to the app you were connecting and start again."
 msgstr "接続しようとしていたアプリに戻って、最初からやり直してください。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:674
+#: src/components/routes/product-widget/CollectInformation/index.tsx:684
 msgid "Go to Event Page"
 msgstr "イベントページへ"
 
@@ -10099,8 +10144,8 @@ msgstr "総売上"
 msgid "Group by stage or room"
 msgstr "ステージまたは部屋ごとにグループ化"
 
-#: src/components/routes/event/CommunityRules/index.tsx:87
-#: src/components/routes/event/CommunityRules/index.tsx:192
+#: src/components/routes/event/CommunityRules/index.tsx:103
+#: src/components/routes/event/CommunityRules/index.tsx:237
 msgid "Group only"
 msgstr "グループのみ"
 
@@ -10108,8 +10153,8 @@ msgstr "グループのみ"
 msgid "Group preference"
 msgstr "グループの希望"
 
-#: src/components/routes/event/CommunityRules/index.tsx:89
-#: src/components/routes/event/CommunityRules/index.tsx:189
+#: src/components/routes/event/CommunityRules/index.tsx:105
+#: src/components/routes/event/CommunityRules/index.tsx:234
 msgid "Group rules only require clicking I agree."
 msgstr "グループルールでは「同意する」をクリックするだけです。"
 
@@ -10118,12 +10163,12 @@ msgid "Groups"
 msgstr "グループ"
 
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:341
-#: src/components/routes/product-widget/CollectInformation/index.tsx:207
+#: src/components/routes/product-widget/CollectInformation/index.tsx:211
 msgid "Guest"
 msgstr "ゲスト"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:175
-#: src/components/routes/product-widget/CollectInformation/index.tsx:210
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:225
+#: src/components/routes/product-widget/CollectInformation/index.tsx:214
 msgid "Guest {guestNumber}"
 msgstr "ゲスト {guestNumber}"
 
@@ -10131,7 +10176,7 @@ msgstr "ゲスト {guestNumber}"
 msgid "Guest Management"
 msgstr "ゲスト管理"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:839
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:844
 msgid "Guests"
 msgstr "ゲスト"
 
@@ -10210,7 +10255,7 @@ msgstr "hello@awesome-events.com"
 msgid "Help us improve by telling us why you're leaving"
 msgstr "退会の理由をお聞かせください。サービス改善の参考にさせていただきます"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:792
+#: src/components/routes/product-widget/CollectInformation/index.tsx:802
 msgid "Helpful if your group is taking different ferries."
 msgstr "グループが別々のフェリーに乗る場合に便利です。"
 
@@ -10341,7 +10386,7 @@ msgstr "詳細オプションを非表示"
 msgid "Hide all prices"
 msgstr "すべての価格を非表示"
 
-#: src/components/common/AttendeeList/index.tsx:87
+#: src/components/common/AttendeeList/index.tsx:88
 msgid "Hide Answers"
 msgstr "回答を非表示"
 
@@ -10471,7 +10516,7 @@ msgid "Homepage Designer"
 msgstr "ホームページデザイナー"
 
 #: src/components/modals/ManageAttendeeModal/index.tsx:227
-#: src/components/modals/ManageOrderModal/index.tsx:331
+#: src/components/modals/ManageOrderModal/index.tsx:363
 msgid "Homer"
 msgstr "Homer"
 
@@ -10521,10 +10566,6 @@ msgstr "定員の仕組み"
 msgid "How did you hear about us?"
 msgstr "どこで私たちを知りましたか？"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:138
-msgid "How do pending sailings work?"
-msgstr "保留中の便とは？"
-
 #: src/components/forms/PromoCodeForm/index.tsx:117
 msgid "How is the discount applied?"
 msgstr "割引はどのように適用されますか？"
@@ -10554,11 +10595,11 @@ msgstr "このコードは何回使用できますか？"
 msgid "How many?"
 msgstr "何件ですか？"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:18
-msgid "How PayMe / FPS / Bank transfer works"
-msgstr "PayMe / FPS / 銀行振込の仕組み"
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:16
+msgid "How offline payment works"
+msgstr "オフライン決済の流れ"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:465
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:464
 msgid "How to pay"
 msgstr "お支払い方法"
 
@@ -10602,7 +10643,7 @@ msgstr "データ管理者としての責任を理解しました"
 msgid "I acknowledge the refund policy"
 msgstr "返金ポリシーに同意します"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1066
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1097
 msgid "I agree"
 msgstr "同意する"
 
@@ -10630,17 +10671,13 @@ msgstr "リカバリーコードを安全な場所に保存しました"
 msgid "I understand"
 msgstr "理解しました"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1087
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1133
 msgid "I will"
 msgstr "共有します"
 
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:209
 msgid "I've added it, continue"
 msgstr "追加しました。続行"
-
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:81
-msgid "I've made the payment"
-msgstr "支払いを完了しました"
 
 #: src/components/routes/settings/ApiKeys/index.tsx:227
 msgid "If a key leaks, revoke it straight away and create a new one."
@@ -10649,10 +10686,6 @@ msgstr "キーが漏洩した場合は、すぐに無効化して新しいキー
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1318
 msgid "If a new tab did not open automatically, please click the button below to continue to checkout."
 msgstr "新しいタブが自動的に開かない場合は、下のボタンをクリックしてチェックアウトに進んでください。"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:150
-msgid "If a pending sailing does not run and you cannot take an alternative sailing, check the refund deadline in your notice. If you already chose 'Refund my ticket if this sailing doesn't happen' at checkout, no action is needed."
-msgstr "保留中の運航が実施されず、代替便を利用できない場合は、お知らせの返金期限をご確認ください。チェックアウト時に「この運航が実施されない場合はチケットを返金する」をすでに選択している場合は、操作は必要ありません。"
 
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:185
 msgid "If blank, the address will be used to generate a Google Maps link"
@@ -10666,13 +10699,25 @@ msgstr "チェックすると、このカテゴリーは一般には非表示に
 msgid "If enabled, the organizer will receive an email notification when a new order is placed"
 msgstr "有効にすると、新しい注文が入ったときに主催者にメール通知が届きます"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:339
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:426
 msgid "If fewer seats open than your group needs, single-seat offers may go to later waitlist entries."
 msgstr "グループに必要な席数より少ない空席が出た場合、後から登録した方に1席ずつ案内されることがあります。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:744
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:176
+msgid "If minimum passengers are NOT reached before {headingConfirmByDate}:"
+msgstr "{headingConfirmByDate}までに最低乗客数に達しなかった場合："
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:172
+msgid "If minimum passengers are reached before {headingConfirmByDate}:"
+msgstr "{headingConfirmByDate}までに最低乗客数に達した場合："
+
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:749
 msgid "If the order is eligible, an access link will be sent to the buyer email address."
 msgstr "注文が対象の場合、購入者のメールアドレスにアクセスリンクを送信します。"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:375
+msgid "If the sailing cancels"
+msgstr "航次がキャンセルされた場合"
 
 #: src/components/common/WidgetEditor/installGuides.ts:42
 msgid "If the widget doesn't appear, a security plugin may be removing scripts. Allow scripts from this site in its settings."
@@ -10681,10 +10726,6 @@ msgstr "ウィジェットが表示されない場合、セキュリティプラ
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:174
 msgid "If you cancel within 30 days, access comes back, but your events stay unpublished until you publish them again."
 msgstr "30日以内にキャンセルするとアクセスは復元されますが、イベントは再度公開するまで非公開のままになります。"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:146
-msgid "If you choose a pending sailing, you can select a confirmed backup sailing or choose a refund if the sailing does not run."
-msgstr "保留中の便を選ぶ場合は、確定済みの代替便を選択するか、運航されない場合の返金を選択できます。"
 
 #: src/components/routes/settings/Profile/index.tsx:179
 msgid "If you did not request this change, please immediately change your password."
@@ -10859,7 +10900,7 @@ msgstr "主催者が注文と照合できるよう、お支払いの際にこの
 
 #: src/components/common/AttendeeTicket/index.tsx:169
 #: src/components/routes/event/Ferries/index.tsx:365
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:225
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:281
 #: src/components/routes/settings/Billing/index.tsx:143
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:110
 msgid "Included"
@@ -10947,7 +10988,7 @@ msgstr "案内"
 
 #: src/components/layouts/Event/index.tsx:167
 #: src/components/layouts/OrganizerLayout/index.tsx:130
-#: src/components/modals/DuplicateEventModal/index.tsx:182
+#: src/components/modals/DuplicateEventModal/index.tsx:185
 msgid "Integrations"
 msgstr "連携"
 
@@ -11083,7 +11124,7 @@ msgstr "案内の上に表示されるので、各入金を注文と照合でき
 msgid "Italian"
 msgstr "イタリア語"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:948
+#: src/components/routes/product-widget/CollectInformation/index.tsx:979
 msgid "Item"
 msgstr "項目"
 
@@ -11092,7 +11133,7 @@ msgid "item(s)"
 msgstr "件"
 
 #: src/components/common/OrdersTable/index.tsx:256
-#: src/components/modals/ManageOrderModal/index.tsx:153
+#: src/components/modals/ManageOrderModal/index.tsx:174
 msgid "Items"
 msgstr "項目"
 
@@ -11148,7 +11189,7 @@ msgstr "{0} に参加"
 msgid "Join from anywhere"
 msgstr "どこからでも参加"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:312
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:399
 msgid "Join the waitlist for {sailingDate}"
 msgstr "{sailingDate}のキャンセル待ちに登録"
 
@@ -11174,8 +11215,8 @@ msgid "Joined the ferry waitlist"
 msgstr "フェリーのキャンセル待ちに登録しました"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/SubmitPaymentProof/index.tsx:75
-msgid "JPG, PNG, WebP or PDF, up to 10 MB"
-msgstr "JPG、PNG、WebP、PDF（最大10 MB）"
+msgid "JPG, PNG, WebP, HEIC or PDF, up to 10 MB"
+msgstr "JPG、PNG、WebP、HEICまたはPDF、最大10 MB"
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:84
 msgid "July"
@@ -11220,7 +11261,7 @@ msgstr "編集を続ける"
 msgid "Keep it short — banners show a single line. {0}/200"
 msgstr "短くしてください — バナーは1行で表示されます。{0}/200"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:889
+#: src/components/routes/product-widget/CollectInformation/index.tsx:920
 msgid "Keep me updated on news and events from {0}"
 msgstr "{0}のニュースやイベント情報を受け取る"
 
@@ -11370,7 +11411,7 @@ msgstr "最終アクティブ"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:221
 #: src/components/modals/ManageAttendeeModal/index.tsx:228
-#: src/components/modals/ManageOrderModal/index.tsx:336
+#: src/components/modals/ManageOrderModal/index.tsx:368
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:35
 #: src/components/routes/settings/Profile/index.tsx:206
 #: src/components/routes/settings/Profile/index.tsx:207
@@ -11384,11 +11425,11 @@ msgstr "姓"
 #: src/components/modals/JoinWaitlistModal/index.tsx:185
 #: src/components/routes/auth/AcceptInvitation/index.tsx:232
 #: src/components/routes/auth/Register/index.tsx:145
-#: src/components/routes/product-widget/CollectInformation/index.tsx:760
-#: src/components/routes/product-widget/CollectInformation/index.tsx:761
-#: src/components/routes/product-widget/CollectInformation/index.tsx:761
-#: src/components/routes/product-widget/CollectInformation/index.tsx:975
-#: src/components/routes/product-widget/CollectInformation/index.tsx:976
+#: src/components/routes/product-widget/CollectInformation/index.tsx:770
+#: src/components/routes/product-widget/CollectInformation/index.tsx:771
+#: src/components/routes/product-widget/CollectInformation/index.tsx:771
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1006
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1007
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:62
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:62
 msgid "Last Name"
@@ -11458,7 +11499,7 @@ msgstr "空欄の場合は、デフォルトの\"請求書\"という語が使�
 msgid "Leave both empty to show everything that's on sale."
 msgstr "両方を空欄にすると、販売中のものがすべて表示されます。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1138
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1189
 msgid "Leave checkout"
 msgstr "チェックアウトを終了"
 
@@ -11490,7 +11531,7 @@ msgstr "オンのままにすると、イベントのすべてのチケットが
 msgid "Leave on to sell every ticket and product on the event. Turn off to pick specific ones."
 msgstr "オンのままにすると、イベントのすべてのチケットと商品が販売されます。オフにすると、特定のものを選択できます。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:802
+#: src/components/routes/product-widget/CollectInformation/index.tsx:822
 msgid "Leave unchecked to send all tickets to your email above."
 msgstr "すべてのチケットを上記のメールアドレスに送る場合は、チェックを外したままにしてください。"
 
@@ -11638,7 +11679,7 @@ msgstr "チケット割り当てにより制限"
 msgid "Lineup"
 msgstr "ラインナップ"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:162
+#: src/components/modals/DuplicateEventModal/index.tsx:165
 msgid "Lineup & schedule"
 msgstr "ラインナップとスケジュール"
 
@@ -11791,9 +11832,9 @@ msgstr "Webhookを読み込み中"
 
 #: src/components/common/OrganizerReportTable/index.tsx:259
 #: src/components/common/ReportTable/index.tsx:213
-#: src/components/routes/event/CommunityRules/index.tsx:125
-#: src/components/routes/event/CommunityRules/index.tsx:176
-#: src/components/routes/event/Ferries/BookingsModal.tsx:117
+#: src/components/routes/event/CommunityRules/index.tsx:168
+#: src/components/routes/event/CommunityRules/index.tsx:220
+#: src/components/routes/event/Ferries/BookingsModal.tsx:136
 #: src/components/routes/event/Ferries/index.tsx:224
 #: src/components/routes/event/Ferries/index.tsx:312
 #: src/components/routes/event/Ferries/index.tsx:336
@@ -11822,7 +11863,7 @@ msgstr "{service} からコンテンツを読み込みます"
 #: src/components/routes/event/Settings/index.tsx:64
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:150
 #: src/components/routes/my-tickets/index.tsx:329
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:383
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:382
 #: src/components/widget/WidgetSections/index.tsx:109
 #: src/utilites/homepageSections.ts:27
 msgid "Location"
@@ -12041,7 +12082,11 @@ msgstr "乗船者名簿をロック済み"
 msgid "Manual offer"
 msgstr "手動オファー"
 
-#: src/components/common/AttendeeTable/index.tsx:372
+#: src/components/modals/ManageOrderModal/index.tsx:409
+msgid "Manual refund"
+msgstr "手動返金"
+
+#: src/components/common/AttendeeTable/index.tsx:375
 msgid "Manually add an Attendee"
 msgstr "参加者を手動で追加"
 
@@ -12067,9 +12112,17 @@ msgstr "3月"
 msgid "Mark as paid"
 msgstr "支払い済みにする"
 
+#: src/components/modals/ManageOrderModal/index.tsx:426
+msgid "Mark as refunded"
+msgstr "返金済みとしてマーク"
+
 #: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:184
 msgid "Mark as validated (admin override)"
 msgstr "検証済みにする（管理者による上書き）"
+
+#: src/components/routes/event/CommunityRules/index.tsx:117
+msgid "Mark choice {0} as correct"
+msgstr ""
 
 #: src/components/modals/MessageRecipientsModal/index.tsx:21
 msgid "Marked as spam"
@@ -12234,9 +12287,9 @@ msgstr "メッセージ送信ティア"
 msgid "Messaging tier updated successfully"
 msgstr "メッセージ送信ティアを更新しました"
 
-#: src/components/modals/ManageOrderModal/index.tsx:237
-msgid "Method: {0}"
-msgstr "方法：{0}"
+#: src/components/modals/ManageOrderModal/index.tsx:265
+msgid "Method"
+msgstr "方法"
 
 #: src/ee/seating/components/lib/templates.ts:154
 msgid "Mezzanine"
@@ -12262,10 +12315,6 @@ msgstr "最低有料乗客数"
 msgid "Minimum passengers must be between 0 and capacity"
 msgstr "最低乗客数は0以上、定員以下にしてください"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:141
-msgid "Minimum passengers:"
-msgstr "最低乗客数："
-
 #: src/components/forms/ProductForm/index.tsx:532
 msgid "Minimum Per Order"
 msgstr "1注文あたりの最小数"
@@ -12274,7 +12323,7 @@ msgstr "1注文あたりの最小数"
 msgid "Minimum Price"
 msgstr "最低価格"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:240
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:309
 msgid "Minimum reached ({paidOptInCount} of {minPassengers}) — awaiting confirmation"
 msgstr "最低人数に到達（{minPassengers}人中{paidOptInCount}人）— 確認待ち"
 
@@ -12433,9 +12482,9 @@ msgstr "すべてのイベントと主催者ページを下書きに戻し、メ
 msgid "Move attendee"
 msgstr "参加者を移動"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:135
-#: src/components/routes/event/Ferries/BookingsModal.tsx:150
-#: src/components/routes/event/Ferries/BookingsModal.tsx:165
+#: src/components/routes/event/Ferries/BookingsModal.tsx:160
+#: src/components/routes/event/Ferries/BookingsModal.tsx:181
+#: src/components/routes/event/Ferries/BookingsModal.tsx:196
 msgid "Move booking"
 msgstr "予約を移動"
 
@@ -12445,7 +12494,7 @@ msgstr "移動をキャンセルしました。{label}は元の位置に戻り�
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:202
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:603
-#: src/components/routes/event/CommunityRules/index.tsx:195
+#: src/components/routes/event/CommunityRules/index.tsx:240
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:143
 msgid "Move down"
 msgstr "下に移動"
@@ -12476,7 +12525,7 @@ msgstr "エリアに移動"
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:195
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:595
-#: src/components/routes/event/CommunityRules/index.tsx:194
+#: src/components/routes/event/CommunityRules/index.tsx:239
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:140
 msgid "Move up"
 msgstr "上に移動"
@@ -12541,15 +12590,15 @@ msgstr "マイチケット"
 #: src/components/forms/ProductCategoryForm/index.tsx:16
 #: src/components/forms/ProductForm/index.tsx:203
 #: src/components/forms/TaxAndFeeForm/index.tsx:62
-#: src/components/modals/DuplicateEventModal/index.tsx:240
+#: src/components/modals/DuplicateEventModal/index.tsx:243
 #: src/components/routes/admin/Configurations/index.tsx:224
-#: src/components/routes/event/Ferries/BookingsModal.tsx:123
+#: src/components/routes/event/Ferries/BookingsModal.tsx:142
 #: src/components/routes/event/Ferries/index.tsx:61
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:279
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:71
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:108
 #: src/components/routes/organizer/People/index.tsx:119
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:281
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:280
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:226
 #: src/components/routes/settings/Profile/index.tsx:195
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:91
@@ -12596,6 +12645,18 @@ msgstr "名前、メールアドレス、請求先住所は常に収集されま
 msgid "Navigate to Attendee"
 msgstr "参加者へ移動"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:319
+msgid "Need {remainingPassengers} more passengers to run"
+msgstr "運航にはあと{remainingPassengers}人必要です"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:318
+msgid "Need 1 more passenger to run"
+msgstr "運航にはあと1人必要です"
+
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:486
+msgid "Need help? Contact organizer:"
+msgstr "お困りですか？主催者にお問い合わせください："
+
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:455
 msgid "Need to switch Stripe accounts? Disconnect this one."
 msgstr "Stripeアカウントを切り替えますか？このアカウントの接続を解除してください。"
@@ -12604,7 +12665,7 @@ msgstr "Stripeアカウントを切り替えますか？このアカウントの
 msgid "Needs a title or at least one person"
 msgstr "タイトルまたは1人以上の出演者が必要です"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:316
+#: src/components/modals/DuplicateEventModal/index.tsx:319
 msgid "Needs products"
 msgstr "商品が必要です"
 
@@ -12727,9 +12788,9 @@ msgstr "新しい合計"
 msgid "New widget"
 msgstr "新しいウィジェット"
 
-#: src/components/routes/event/CommunityRules/index.tsx:129
+#: src/components/routes/event/CommunityRules/index.tsx:172
 #: src/components/routes/event/Ferries/index.tsx:228
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1082
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1128
 #: src/ee/seating/components/SeatPicker/index.tsx:124
 msgid "Next"
 msgstr "次へ"
@@ -12766,11 +12827,11 @@ msgstr "次：{nextFormatted}"
 msgid "Next: how to pay"
 msgstr "次へ: お支払い方法"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:718
+#: src/components/routes/product-widget/CollectInformation/index.tsx:728
 msgid "Next: payment"
 msgstr "次：お支払い"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:719
+#: src/components/routes/product-widget/CollectInformation/index.tsx:729
 #: src/components/routes/product-widget/Payment/index.tsx:152
 msgid "Next: review your order"
 msgstr "次：注文内容の確認"
@@ -12844,7 +12905,7 @@ msgstr "この注文の参加者が見つかりません。"
 msgid "No attendees to show"
 msgstr "表示する参加者がいません"
 
-#: src/components/common/AttendeeTable/index.tsx:360
+#: src/components/common/AttendeeTable/index.tsx:363
 msgid "No Attendees to show"
 msgstr "表示する参加者がいません"
 
@@ -12856,9 +12917,9 @@ msgstr "この日付の参加者はまだいません。"
 msgid "No attribution data found"
 msgstr "アトリビューションデータが見つかりません"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:307
-msgid "No backup seat will be reserved. For guests who cannot make any earlier or other sailing."
-msgstr "代替便の座席は確保されません。早い便や他の便に乗れない方向けです。"
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:394
+msgid "No backup seat will be reserved. For guests who can't make other sailings."
+msgstr "代替席は予約されません。ほかの航次を利用できない方向けです。"
 
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:301
 msgid "No Box Offices"
@@ -13005,7 +13066,7 @@ msgstr "メールなし"
 #: src/components/common/OrderDetails/index.tsx:39
 #: src/components/common/OrdersTable/index.tsx:139
 #: src/components/modals/ManageAttendeeModal/index.tsx:177
-#: src/components/modals/ManageOrderModal/index.tsx:181
+#: src/components/modals/ManageOrderModal/index.tsx:209
 msgid "No email provided"
 msgstr "メールアドレスが提供されていません"
 
@@ -13174,7 +13235,7 @@ msgstr "注文への質問はまだありません"
 msgid "No orders found"
 msgstr "注文が見つかりません"
 
-#: src/components/common/OrdersTable/index.tsx:428
+#: src/components/common/OrdersTable/index.tsx:430
 msgid "No orders to show"
 msgstr "表示する注文がありません"
 
@@ -13212,7 +13273,7 @@ msgid "No payment methods are currently available. Please contact the event orga
 msgstr "現在利用できる決済方法がありません。イベント主催者にお問い合わせください。"
 
 #: src/components/common/OrderStatusBadge/index.tsx:15
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:72
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:71
 msgid "No Payment Required"
 msgstr "お支払いは不要です"
 
@@ -13308,11 +13369,11 @@ msgid "No results"
 msgstr "結果なし"
 
 #: src/components/routes/admin/Announcements/AnnouncementTargetPicker.tsx:62
-#: src/components/routes/event/Ferries/BookingsModal.tsx:119
+#: src/components/routes/event/Ferries/BookingsModal.tsx:138
 msgid "No results found"
 msgstr "結果が見つかりません"
 
-#: src/components/routes/event/CommunityRules/index.tsx:186
+#: src/components/routes/event/CommunityRules/index.tsx:230
 msgid "No rules yet."
 msgstr "ルールはまだありません。"
 
@@ -13508,7 +13569,7 @@ msgstr "利用できません: 閲覧のみのアクセス権です。"
 msgid "Not checked in"
 msgstr "未チェックイン"
 
-#: src/components/common/AttendeeTable/index.tsx:318
+#: src/components/common/AttendeeTable/index.tsx:321
 #: src/components/common/CheckInStatusModal/index.tsx:116
 msgid "Not Checked In"
 msgstr "未チェックイン"
@@ -13574,6 +13635,10 @@ msgstr "どのイベントにも未登録"
 msgid "Not on sale yet"
 msgstr "まだ販売していません"
 
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1124
+msgid "Not quite. Please try again."
+msgstr ""
+
 #: src/components/routes/event/Lineup/PeopleRail.tsx:174
 msgid "Not scheduled"
 msgstr "未スケジュール"
@@ -13620,29 +13685,29 @@ msgstr "まだ販売開始前です"
 msgid "Not you?"
 msgstr "別のユーザーですか？"
 
-#: src/components/modals/ManageOrderModal/index.tsx:382
+#: src/components/modals/ManageOrderModal/index.tsx:254
+#: src/components/modals/ManageOrderModal/index.tsx:267
+msgid "Note"
+msgstr "メモ"
+
+#: src/components/modals/ManageOrderModal/index.tsx:441
 #: src/components/routes/product-widget/OrderSummaryAndProducts/SubmitPaymentProof/index.tsx:80
 msgid "Note (optional)"
 msgstr "メモ（任意）"
-
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:68
-msgid "Note for the organizer (optional)"
-msgstr "主催者へのメモ(任意)"
 
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:299
 msgid "Note shown to buyers"
 msgstr "購入者に表示されるメモ"
 
-#: src/components/modals/ManageOrderModal/index.tsx:226
-#: src/components/modals/ManageOrderModal/index.tsx:239
-msgid "Note: {0}"
-msgstr "メモ: {0}"
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:28
+msgid "Note: Your ticket is not valid until the organizer confirms your payment. Your tickets and ferry seats will be released automatically if payment is not received in time."
+msgstr "注意：主催者が入金を確認するまで、チケットは有効ではありません。期限までに入金が確認できない場合、チケットとフェリーの座席は自動的に解放されます。"
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:238
 #: src/components/modals/ManageAttendeeModal/index.tsx:249
 #: src/components/modals/ManageAttendeeModal/index.tsx:271
-#: src/components/modals/ManageOrderModal/index.tsx:350
-#: src/components/modals/ManageOrderModal/index.tsx:428
+#: src/components/modals/ManageOrderModal/index.tsx:382
+#: src/components/modals/ManageOrderModal/index.tsx:494
 #: src/components/routes/event/Lineup/RunSheetPrint.tsx:141
 msgid "Notes"
 msgstr "メモ"
@@ -13688,7 +13753,7 @@ msgid "Notify booked guests"
 msgstr "予約済みのゲストに通知"
 
 #: src/components/routes/my-tickets/index.tsx:241
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:334
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:421
 msgid "Notify me if any single seat becomes available"
 msgstr "1席でも空きが出たら通知する"
 
@@ -13728,7 +13793,7 @@ msgstr "数字"
 #: src/components/common/OrderDetails/index.tsx:57
 #: src/components/forms/CheckInListForm/index.tsx:131
 #: src/components/modals/CreateAttendeeModal/index.tsx:258
-#: src/components/modals/ManageOrderModal/index.tsx:184
+#: src/components/modals/ManageOrderModal/index.tsx:212
 #: src/components/modals/SendMessageModal/index.tsx:363
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:122
 msgid "Occurrence"
@@ -13749,7 +13814,7 @@ msgid "Occurrence Summary"
 msgstr "開催回の概要"
 
 #: src/components/common/OrderDetails/index.tsx:57
-#: src/components/modals/ManageOrderModal/index.tsx:184
+#: src/components/modals/ManageOrderModal/index.tsx:212
 msgid "Occurrences"
 msgstr "開催回"
 
@@ -13820,7 +13885,7 @@ msgstr "オファー済み"
 msgid "Offers expire after {timeoutHours} hours."
 msgstr "オファーは{timeoutHours}時間後に失効します。"
 
-#: src/components/common/OrdersTable/index.tsx:334
+#: src/components/common/OrdersTable/index.tsx:336
 #: src/components/layouts/CheckIn/index.tsx:191
 #: src/components/layouts/CheckIn/index.tsx:193
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:196
@@ -13945,10 +14010,6 @@ msgstr "イベントを作成すると、ここに表示されます。"
 msgid "Once you start collecting data, you'll see it here."
 msgstr "データの収集を開始すると、ここに表示されます。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:64
-msgid "Once you've sent the payment, let the organizer know so they can look out for it. Your order stays unpaid until they confirm it."
-msgstr "支払いを送金したら、主催者が確認できるように知らせてください。主催者が確認するまで、注文は未払いのままです。"
-
 #: src/components/routes/event/HomepageDesigner/LayoutPicker/index.tsx:25
 msgid "One column, top to bottom"
 msgstr "上から下への1カラム"
@@ -13963,7 +14024,7 @@ msgstr "1日程"
 msgid "One last step"
 msgstr "あと一歩です"
 
-#: src/components/routes/event/CommunityRules/index.tsx:40
+#: src/components/routes/event/CommunityRules/index.tsx:41
 msgid "One phrase for all rules"
 msgstr "すべてのルールに同じフレーズ"
 
@@ -14067,7 +14128,7 @@ msgid "Only members who can manage payments can change these instructions."
 msgstr "この案内を変更できるのは、支払いを管理できるメンバーのみです。"
 
 #: src/components/routes/my-tickets/index.tsx:242
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:335
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:422
 msgid "Only notify me when enough seats are available for the whole group"
 msgstr "グループ全員分の席が空いた場合のみ通知する"
 
@@ -14201,7 +14262,7 @@ msgstr "ホームページデザイナーを開く"
 msgid "Open occurrence"
 msgstr "開催回を開く"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:552
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:557
 msgid "Open PayMe"
 msgstr "PayMeを開く"
 
@@ -14242,7 +14303,7 @@ msgstr "開封"
 msgid "Opens event page"
 msgstr "イベントページを開く"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:131
+#: src/components/routes/event/Ferries/BookingsModal.tsx:152
 msgid "Opted in (provisional)"
 msgstr "参加希望（仮）"
 
@@ -14321,7 +14382,7 @@ msgstr "注文"
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:261
 #: src/components/modals/ManageAttendeeModal/index.tsx:159
-#: src/components/routes/event/Ferries/BookingsModal.tsx:124
+#: src/components/routes/event/Ferries/BookingsModal.tsx:143
 #: src/components/routes/event/Ferries/WaitlistModal.tsx:36
 #: src/components/routes/my-tickets/index.tsx:309
 msgid "Order"
@@ -14339,7 +14400,7 @@ msgstr "注文とチケット"
 msgid "Order #"
 msgstr "注文番号"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:142
+#: src/components/modals/DuplicateEventModal/index.tsx:144
 msgid "Order and attendee questions"
 msgstr "注文と参加者の質問"
 
@@ -14352,8 +14413,8 @@ msgid "Order answers"
 msgstr "注文への回答"
 
 #: src/components/modals/CancelOrderModal/index.tsx:47
-#: src/components/routes/product-widget/CollectInformation/index.tsx:654
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:424
+#: src/components/routes/product-widget/CollectInformation/index.tsx:664
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:423
 msgid "Order cancelled"
 msgstr "注文がキャンセルされました"
 
@@ -14362,8 +14423,8 @@ msgid "Order Cancelled"
 msgstr "注文がキャンセルされました"
 
 #: src/components/layouts/Checkout/index.tsx:376
-#: src/components/routes/product-widget/CollectInformation/index.tsx:644
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:434
+#: src/components/routes/product-widget/CollectInformation/index.tsx:654
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:433
 msgid "Order complete"
 msgstr "注文が完了しました"
 
@@ -14372,7 +14433,7 @@ msgstr "注文が完了しました"
 msgid "Order Confirmation"
 msgstr "注文確認"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:695
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:700
 msgid "Order confirmation resent successfully"
 msgstr "注文確認メールを再送信しました"
 
@@ -14380,7 +14441,7 @@ msgstr "注文確認メールを再送信しました"
 msgid "Order Created"
 msgstr "注文が作成されました"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:320
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:319
 msgid "Order Date"
 msgstr "注文日"
 
@@ -14389,7 +14450,7 @@ msgid "Order details"
 msgstr "注文の詳細"
 
 #: src/components/common/OrdersTable/index.tsx:193
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:814
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:819
 msgid "Order Details"
 msgstr "注文の詳細"
 
@@ -14422,11 +14483,15 @@ msgstr "注文を支払い済みにしました"
 msgid "Order Marked as Paid"
 msgstr "注文を支払い済みにしました"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:669
+#: src/components/modals/ManageOrderModal/index.tsx:74
+msgid "Order marked as refunded"
+msgstr "注文を返金済みとしてマークしました"
+
+#: src/components/routes/product-widget/CollectInformation/index.tsx:679
 msgid "Order not found"
 msgstr "注文が見つかりません"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:712
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:717
 msgid "Order Not Found"
 msgstr "注文が見つかりません"
 
@@ -14446,11 +14511,11 @@ msgstr "特定の商品を持つ注文者"
 msgid "Order owners with products"
 msgstr "商品を持つ注文者"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:203
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:202
 msgid "Order placed, payment pending"
 msgstr "注文完了、支払い待ち"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:142
+#: src/components/modals/DuplicateEventModal/index.tsx:144
 msgid "Order questions only. Attendee questions need products."
 msgstr "注文の質問のみ。参加者の質問には商品が必要です。"
 
@@ -14458,7 +14523,7 @@ msgstr "注文の質問のみ。参加者の質問には商品が必要です。
 msgid "Order Ref"
 msgstr "注文参照"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:297
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:296
 msgid "Order Reference"
 msgstr "注文参照番号"
 
@@ -14466,11 +14531,11 @@ msgstr "注文参照番号"
 msgid "Order Refunded"
 msgstr "注文が返金されました"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:124
+#: src/components/routes/event/Ferries/BookingsModal.tsx:143
 msgid "Order status"
 msgstr "注文状況"
 
-#: src/components/routes/event/orders.tsx:74
+#: src/components/routes/event/orders.tsx:76
 msgid "Order Status"
 msgstr "注文ステータス"
 
@@ -14479,7 +14544,7 @@ msgid "Order statuses"
 msgstr "注文ステータス"
 
 #: src/components/common/InlineOrderSummary/index.tsx:66
-#: src/components/modals/ManageOrderModal/index.tsx:422
+#: src/components/modals/ManageOrderModal/index.tsx:488
 msgid "Order Summary"
 msgstr "注文概要"
 
@@ -14499,16 +14564,16 @@ msgstr "注文合計"
 msgid "Order Updated"
 msgstr "注文が更新されました"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:634
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:639
 msgid "Order updated successfully"
 msgstr "注文を更新しました"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:624
+#: src/components/routes/product-widget/CollectInformation/index.tsx:634
 msgid "Order was cancelled"
 msgstr "注文はキャンセルされました"
 
 #: src/components/routes/event/OccurrencesTab/index.tsx:451
-#: src/components/routes/event/orders.tsx:241
+#: src/components/routes/event/orders.tsx:243
 msgid "orders"
 msgstr "注文"
 
@@ -14524,7 +14589,7 @@ msgstr "注文"
 #: src/components/routes/admin/Dashboard/index.tsx:331
 #: src/components/routes/admin/Orders/index.tsx:44
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:62
-#: src/components/routes/event/orders.tsx:198
+#: src/components/routes/event/orders.tsx:200
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:78
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:121
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:147
@@ -14545,7 +14610,7 @@ msgstr "注文（24時間）"
 msgid "Orders expire after this many hours, unless the ticket sale ends sooner."
 msgstr "チケット販売が先に終了しない限り、注文はこの時間数の経過後に期限切れになります。"
 
-#: src/components/routes/event/orders.tsx:169
+#: src/components/routes/event/orders.tsx:171
 msgid "Orders Exported"
 msgstr "注文をエクスポートしました"
 
@@ -14579,7 +14644,7 @@ msgstr "組織名"
 #: src/components/routes/admin/SpamEvents/index.tsx:166
 #: src/components/routes/admin/SpamEvents/index.tsx:327
 #: src/components/routes/events/Dashboard/index.tsx:198
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:402
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:401
 #: src/components/widget/WidgetSections/index.tsx:135
 #: src/utilites/homepageSections.ts:29
 msgid "Organizer"
@@ -14665,7 +14730,7 @@ msgstr "主催者（すべてのイベントを含む）"
 msgid "Organizers and events"
 msgstr "主催者とイベント"
 
-#: src/components/common/OrdersTable/index.tsx:339
+#: src/components/common/OrdersTable/index.tsx:341
 #: src/components/routes/admin/EmailDelivery/index.tsx:31
 #: src/components/routes/event/Questions/questionTemplates.ts:17
 #: src/components/routes/event/Questions/questionTemplates.ts:55
@@ -14788,7 +14853,7 @@ msgstr "ページ数：{pageCount}"
 msgid "paid"
 msgstr "支払い済み"
 
-#: src/components/common/OrdersTable/index.tsx:362
+#: src/components/common/OrdersTable/index.tsx:364
 #: src/components/common/OrderStatusBadge/index.tsx:39
 #: src/components/forms/ProductForm/index.tsx:295
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:439
@@ -14836,19 +14901,16 @@ msgstr "段落"
 msgid "Partial refund"
 msgstr "一部返金"
 
+#: src/components/common/OrdersTable/index.tsx:305
 #: src/components/modals/ProductPurchasesModal/index.tsx:63
 msgid "Partially refunded"
 msgstr "一部返金済み"
 
 #: src/components/common/OrderStatusBadge/index.tsx:18
-#: src/components/routes/event/orders.tsx:38
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:87
+#: src/components/routes/event/orders.tsx:40
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:86
 msgid "Partially Refunded"
 msgstr "一部返金済み"
-
-#: src/components/common/OrdersTable/index.tsx:303
-msgid "Partially refunded: {0}"
-msgstr "一部返金済み：{0}"
 
 #: src/components/common/PlatformFeesSettings/index.tsx:194
 msgid "Pass fee to buyer"
@@ -14892,7 +14954,7 @@ msgstr "パスワードが一致しません"
 msgid "Past"
 msgstr "過去"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:158
+#: src/components/modals/DuplicateEventModal/index.tsx:161
 msgid "Past and cancelled dates are skipped. Sales start at zero."
 msgstr "過去およびキャンセル済みの日程はスキップされます。販売数はゼロから始まります。"
 
@@ -14966,11 +15028,12 @@ msgstr "patrick@acme.com"
 msgid "Paused"
 msgstr "一時停止中"
 
-#: src/components/routes/product-widget/Payment/index.tsx:231
+#: src/components/routes/product-widget/Payment/index.tsx:230
 msgid "Pay"
 msgstr "支払う"
 
 #: src/components/layouts/Checkout/index.tsx:392
+#: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:291
 msgid "Pay by"
 msgstr "支払期限"
 
@@ -14982,7 +15045,7 @@ msgstr "支払期限 {0}"
 msgid "Pay for this order"
 msgstr "この注文を支払う"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:237
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:236
 msgid "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
 msgstr "以下の手順に従って支払ってください。{registrantName}さんには注文の詳細がメールで送信されており、支払いが届き次第、主催者が注文を確定します。"
 
@@ -14990,11 +15053,11 @@ msgstr "以下の手順に従って支払ってください。{registrantName}�
 msgid "Pay what you want"
 msgstr "任意の金額で支払い"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:487
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:492
 msgid "Pay with FPS"
 msgstr "FPSで支払う"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:545
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:550
 msgid "Pay with PayMe"
 msgstr "PayMeで支払う"
 
@@ -15027,7 +15090,7 @@ msgstr "PayMeの手順"
 msgid "PayMe PayLink URL"
 msgstr "PayMe PayLink URL"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:547
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:552
 msgid "PayMe QR code"
 msgstr "PayMe QRコード"
 
@@ -15035,13 +15098,13 @@ msgstr "PayMe QRコード"
 msgid "PayMe QR image URL"
 msgstr "PayMe QR画像のURL"
 
-#: src/components/common/OrdersTable/index.tsx:314
+#: src/components/common/OrdersTable/index.tsx:316
 #: src/components/common/ProgressStepper/index.tsx:19
 #: src/components/routes/product-widget/Payment/index.tsx:152
 msgid "Payment"
 msgstr "お支払い"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:133
+#: src/components/modals/DuplicateEventModal/index.tsx:135
 msgid "Payment & invoicing"
 msgstr "支払いと請求"
 
@@ -15053,7 +15116,7 @@ msgstr "お支払いと請求書"
 msgid "Payment & Invoicing Settings"
 msgstr "お支払いと請求書の設定"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:200
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:199
 msgid "Payment complete"
 msgstr "支払い完了"
 
@@ -15061,7 +15124,7 @@ msgstr "支払い完了"
 msgid "Payment Date"
 msgstr "支払日"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:481
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:480
 msgid "Payment deadline"
 msgstr "支払い期限"
 
@@ -15078,7 +15141,7 @@ msgid "Payment failed"
 msgstr "支払いに失敗しました"
 
 #: src/components/common/OrderStatusBadge/index.tsx:16
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:74
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:73
 msgid "Payment Failed"
 msgstr "お支払いに失敗しました"
 
@@ -15086,11 +15149,15 @@ msgstr "お支払いに失敗しました"
 msgid "Payment hold duration"
 msgstr "支払い保留期間"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:34
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:19
+msgid "Payment instructions appear on the next screen."
+msgstr "次の画面に支払い手順が表示されます。"
+
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
 msgid "Payment is due within {holdHours} hours after placing your order. The ticket sale deadline may be earlier."
 msgstr "注文後{holdHours}時間以内にお支払いください。チケット販売の期限がそれより早い場合があります。"
 
-#: src/components/modals/ManageOrderModal/index.tsx:244
+#: src/components/modals/ManageOrderModal/index.tsx:272
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:57
 msgid "Payment link"
 msgstr "支払いリンク"
@@ -15099,7 +15166,7 @@ msgstr "支払いリンク"
 msgid "Payment link created"
 msgstr "支払いリンクを作成しました"
 
-#: src/components/modals/ManageOrderModal/index.tsx:377
+#: src/components/modals/ManageOrderModal/index.tsx:436
 #: src/components/routes/product-widget/OrderSummaryAndProducts/SubmitPaymentProof/index.tsx:65
 #: src/components/routes/product-widget/Payment/index.tsx:170
 msgid "Payment method"
@@ -15121,9 +15188,9 @@ msgstr "お支払いが完了していません"
 msgid "Payment processing"
 msgstr "支払い処理中"
 
-#: src/components/modals/ManageOrderModal/index.tsx:374
-#: src/components/modals/ManageOrderModal/index.tsx:392
-#: src/components/modals/ManageOrderModal/index.tsx:393
+#: src/components/modals/ManageOrderModal/index.tsx:433
+#: src/components/modals/ManageOrderModal/index.tsx:458
+#: src/components/modals/ManageOrderModal/index.tsx:459
 msgid "Payment proof"
 msgstr "支払い証明"
 
@@ -15131,12 +15198,12 @@ msgstr "支払い証明"
 msgid "Payment proof help note (optional)"
 msgstr "支払い証明の補足（任意）"
 
-#: src/components/modals/ManageOrderModal/index.tsx:62
+#: src/components/modals/ManageOrderModal/index.tsx:63
 msgid "Payment proof rejected. The buyer has been emailed a new payment deadline."
 msgstr "支払い証明が却下されました。購入者に新しい支払い期限をメールで通知しました。"
 
-#: src/components/modals/ManageOrderModal/index.tsx:231
-#: src/components/modals/ManageOrderModal/index.tsx:385
+#: src/components/modals/ManageOrderModal/index.tsx:259
+#: src/components/modals/ManageOrderModal/index.tsx:444
 msgid "Payment proof submitted"
 msgstr "支払い証明を送信しました"
 
@@ -15149,7 +15216,7 @@ msgid "Payment proof submitted for organizer review"
 msgstr "主催者の確認用に支払い証明を送信しました"
 
 #: src/components/common/OrderDetails/index.tsx:102
-#: src/components/modals/ManageOrderModal/index.tsx:201
+#: src/components/modals/ManageOrderModal/index.tsx:229
 msgid "Payment provider"
 msgstr "決済プロバイダー"
 
@@ -15158,7 +15225,7 @@ msgid "Payment received"
 msgstr "お支払いを受領しました"
 
 #: src/components/common/OrderStatusBadge/index.tsx:14
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:75
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:74
 msgid "Payment Received"
 msgstr "お支払いを受領しました"
 
@@ -15166,12 +15233,12 @@ msgstr "お支払いを受領しました"
 msgid "Payment reference"
 msgstr "支払い参照番号"
 
-#: src/components/common/OrdersTable/index.tsx:380
+#: src/components/common/OrdersTable/index.tsx:382
 #: src/components/common/OrderStatusBadge/index.tsx:12
 msgid "Payment reported"
 msgstr "支払い報告済み"
 
-#: src/components/modals/ManageOrderModal/index.tsx:220
+#: src/components/modals/ManageOrderModal/index.tsx:248
 msgid "Payment reported by buyer"
 msgstr "購入者が支払いを報告"
 
@@ -15183,7 +15250,7 @@ msgstr "支払い依頼"
 msgid "Payment request: {0}"
 msgstr "支払い依頼：{0}"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:333
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:332
 msgid "Payment Status"
 msgstr "支払いステータス"
 
@@ -15208,12 +15275,12 @@ msgstr "入金"
 #: src/components/routes/admin/DeletionRequests/index.tsx:85
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:445
 #: src/components/routes/organizer/Payments/CapabilityList.tsx:60
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:220
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:276
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:23
 msgid "Pending"
 msgstr "保留中"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:131
+#: src/components/routes/event/Ferries/BookingsModal.tsx:153
 msgid "Pending confirmation"
 msgstr "確認待ち"
 
@@ -15229,9 +15296,17 @@ msgstr "保留中の招待"
 msgid "Pending invites"
 msgstr "保留中の招待"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:237
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:306
 msgid "Pending minimum passengers: {paidOptInCount} of {minPassengers} booked so far"
 msgstr "最低乗客数に未到達：現在{minPassengers}人中{paidOptInCount}人が予約"
+
+#: src/components/common/AttendeeList/index.tsx:75
+#: src/components/common/AttendeeStatusBadge/index.tsx:38
+#: src/components/common/AttendeeStatusBadge/index.tsx:46
+#: src/components/common/AttendeeTable/index.tsx:291
+#: src/components/modals/ManageOrderModal/index.tsx:288
+msgid "Pending refund"
+msgstr "返金待ち"
 
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:115
 msgid "Pending review"
@@ -15246,6 +15321,15 @@ msgstr "レビュー待ち"
 #: src/components/common/EventStatusBadge/index.tsx:31
 msgid "PENDING REVIEW"
 msgstr "レビュー待ち"
+
+#: src/components/routes/event/Ferries/BookingsModal.tsx:150
+#: src/components/routes/event/Ferries/BookingsModal.tsx:155
+msgid "Pending sailing"
+msgstr "運航確認待ちの便"
+
+#: src/components/routes/event/Ferries/BookingsModal.tsx:153
+msgid "Pending sailing cancelled"
+msgstr "運航確認待ちの便はキャンセルされました"
 
 #: src/components/layouts/OrganizerLayout/index.tsx:127
 #: src/components/routes/organizer/People/index.tsx:80
@@ -15362,7 +15446,7 @@ msgstr "取引金額に対する割合"
 msgid "Performance"
 msgstr "パフォーマンス"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:163
+#: src/components/modals/DuplicateEventModal/index.tsx:166
 msgid "Performers, spaces and time slots"
 msgstr "出演者、スペース、タイムスロット"
 
@@ -15498,7 +15582,7 @@ msgstr "ウィジェットを特定の日付に固定するか、訪問者に選
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/components/routes/product-widget/Payment/index.tsx:228
+#: src/components/routes/product-widget/Payment/index.tsx:227
 msgid "Place order"
 msgstr "注文する"
 
@@ -15507,7 +15591,7 @@ msgid "Place tables"
 msgstr "テーブルを配置"
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:269
-#: src/components/modals/ManageOrderModal/index.tsx:166
+#: src/components/modals/ManageOrderModal/index.tsx:187
 msgid "Placed"
 msgstr "注文日時"
 
@@ -15577,8 +15661,11 @@ msgstr "メールアドレスを確認するため、メールをご確認くだ
 msgid "Please check your ticket for the updated time. Your tickets are still valid — no action is needed unless the new times don't work for you. Reply to this email if you have any questions."
 msgstr "更新された時間については、チケットをご確認ください。チケットは引き続き有効です。新しい時間が都合に合わない場合を除き、対応は不要です。ご不明な点がございましたら、このメールにご返信ください。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:482
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:33
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:25
+msgid "Please complete payment by {0}."
+msgstr "{0}までにお支払いを完了してください。"
+
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:481
 msgid "Please complete payment by {0}. Your tickets and ferry seats will be released automatically if payment is not received in time."
 msgstr "{0}までにお支払いください。期限までに支払いが確認できない場合、チケットとフェリーの座席は自動的に解放されます。"
 
@@ -15662,7 +15749,7 @@ msgstr "商品を1つ以上選択してください"
 
 #: src/components/routes/event/Affiliates/index.tsx:56
 #: src/components/routes/event/attendees.tsx:170
-#: src/components/routes/event/orders.tsx:175
+#: src/components/routes/event/orders.tsx:177
 msgid "Please try again."
 msgstr "もう一度お試しください。"
 
@@ -15683,7 +15770,7 @@ msgstr "参加者のエクスポートを準備しています。しばらくお
 msgid "Please wait while we prepare your invoice..."
 msgstr "請求書を準備しています。しばらくお待ちください..."
 
-#: src/components/routes/event/orders.tsx:166
+#: src/components/routes/event/orders.tsx:168
 msgid "Please wait while we prepare your orders for export..."
 msgstr "注文のエクスポートを準備しています。しばらくお待ちください..."
 
@@ -15779,7 +15866,11 @@ msgstr "チェックアウトのプレビュー対象"
 msgid "Preview Event page"
 msgstr "イベントページをプレビュー"
 
-#: src/components/modals/ManageOrderModal/index.tsx:388
+#: src/components/modals/ManageOrderModal/index.tsx:453
+msgid "Preview isn't supported in this browser. Download the file to view it."
+msgstr "このブラウザーではプレビューできません。ファイルをダウンロードしてご確認ください。"
+
+#: src/components/modals/ManageOrderModal/index.tsx:449
 msgid "Preview uploaded proof"
 msgstr "アップロードした証明をプレビュー"
 
@@ -15787,7 +15878,7 @@ msgstr "アップロードした証明をプレビュー"
 msgid "Preview with sample data"
 msgstr "サンプルデータでプレビュー"
 
-#: src/components/routes/event/CommunityRules/index.tsx:128
+#: src/components/routes/event/CommunityRules/index.tsx:171
 #: src/components/routes/event/Ferries/index.tsx:227
 msgid "Previous"
 msgstr "前へ"
@@ -15858,7 +15949,7 @@ msgstr "料金"
 msgid "Print"
 msgstr "印刷"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:848
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:853
 msgid "Print All Tickets"
 msgstr "すべてのチケットを印刷"
 
@@ -15874,7 +15965,7 @@ msgstr "印刷プレビュー"
 msgid "Print preview uses your last saved design"
 msgstr "印刷プレビューには、最後に保存したデザインが使用されます"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:136
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:135
 msgid "Print Ticket"
 msgstr "チケットを印刷"
 
@@ -15917,7 +16008,7 @@ msgstr "決済手数料（差し引き）"
 msgid "Processing fee may apply to credit card payment."
 msgstr "クレジットカード決済には手数料がかかる場合があります。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:443
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:442
 msgid "Processing order"
 msgstr "注文を処理中"
 
@@ -15928,7 +16019,7 @@ msgstr "注文を処理中"
 #: src/components/forms/ProductForm/index.tsx:234
 #: src/components/modals/ManageAttendeeModal/index.tsx:237
 #: src/components/modals/OfferWaitlistModal/index.tsx:167
-#: src/components/routes/event/orders.tsx:68
+#: src/components/routes/event/orders.tsx:70
 msgid "Product"
 msgstr "商品"
 
@@ -15999,7 +16090,7 @@ msgid "Product(s)"
 msgstr "商品"
 
 #: src/components/common/PromoCodeTable/index.tsx:75
-#: src/components/modals/DuplicateEventModal/index.tsx:129
+#: src/components/modals/DuplicateEventModal/index.tsx:131
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:421
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:58
 msgid "Products"
@@ -16057,7 +16148,7 @@ msgstr "プロモーションコード{promo_code}を適用しました"
 #: src/components/common/OrderDetails/index.tsx:112
 #: src/components/common/WidgetEditor/ContentFields.tsx:139
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:107
-#: src/components/modals/ManageOrderModal/index.tsx:252
+#: src/components/modals/ManageOrderModal/index.tsx:280
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1233
 msgid "Promo code"
 msgstr "プロモーションコード"
@@ -16087,7 +16178,7 @@ msgid "promo codes"
 msgstr "プロモーションコード"
 
 #: src/components/layouts/AuthLayout/AuthShell.tsx:17
-#: src/components/modals/DuplicateEventModal/index.tsx:130
+#: src/components/modals/DuplicateEventModal/index.tsx:132
 msgid "Promo codes"
 msgstr "プロモーションコード"
 
@@ -16113,7 +16204,7 @@ msgstr "プロモーション限定"
 msgid "Promotional emails may result in account suspension"
 msgstr "プロモーションメールはアカウント停止の原因になる場合があります"
 
-#: src/components/common/OrdersTable/index.tsx:386
+#: src/components/common/OrdersTable/index.tsx:388
 msgid "Proof submitted"
 msgstr "証明を送信しました"
 
@@ -16216,6 +16307,7 @@ msgstr "この日付の数量"
 
 #: src/components/forms/QuestionForm/index.tsx:88
 #: src/components/forms/QuestionForm/index.tsx:92
+#: src/components/routes/event/CommunityRules/index.tsx:110
 msgid "Question"
 msgstr "質問"
 
@@ -16253,12 +16345,12 @@ msgid "Question updated"
 msgstr "質問を更新しました"
 
 #: src/components/layouts/EventHomepage/Sections/FaqSection.tsx:17
-#: src/components/modals/DuplicateEventModal/index.tsx:141
+#: src/components/modals/DuplicateEventModal/index.tsx:143
 msgid "Questions"
 msgstr "質問"
 
 #: src/components/modals/ManageAttendeeModal/index.tsx:283
-#: src/components/modals/ManageOrderModal/index.tsx:445
+#: src/components/modals/ManageOrderModal/index.tsx:511
 msgid "Questions & Answers"
 msgstr "質問と回答"
 
@@ -16292,10 +16384,10 @@ msgstr "チェックアウトは速くなりますが、すべてのチケット
 msgid "Rate"
 msgstr "レート"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:615
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:650
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:675
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:699
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:620
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:655
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:680
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:704
 msgid "Rate limit exceeded. Please try again later."
 msgstr "レート制限を超えました。しばらくしてからもう一度お試しください。"
 
@@ -16509,14 +16601,11 @@ msgstr "Stripeにリダイレクト中..."
 msgid "Redo"
 msgstr "やり直す"
 
-#: src/components/modals/ManageOrderModal/index.tsx:216
+#: src/components/modals/ManageOrderModal/index.tsx:244
+#: src/components/modals/ManageOrderModal/index.tsx:266
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:140
 msgid "Reference"
 msgstr "参照"
-
-#: src/components/modals/ManageOrderModal/index.tsx:238
-msgid "Reference: {0}"
-msgstr "参照番号：{0}"
 
 #: src/components/routes/admin/Attribution/index.tsx:88
 msgid "Referral Accounts"
@@ -16550,26 +16639,33 @@ msgstr "返金額"
 msgid "Refund excluding processing fee"
 msgstr "決済手数料を除く返金額"
 
-#: src/components/common/OrdersTable/index.tsx:305
+#: src/components/common/OrdersTable/index.tsx:307
 #: src/components/modals/ProductPurchasesModal/index.tsx:67
+#: src/components/routes/event/orders.tsx:38
 msgid "Refund failed"
 msgstr "返金に失敗しました"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:85
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:84
 msgid "Refund Failed"
 msgstr "返金に失敗しました"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:133
+#: src/components/routes/event/Ferries/BookingsModal.tsx:104
+#: src/components/routes/event/Ferries/BookingsModal.tsx:157
 msgid "Refund fallback selected at checkout"
 msgstr "購入時に代替手段として返金を選択"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:92
+#: src/components/routes/event/Ferries/BookingsModal.tsx:106
 msgid "Refund if cancelled"
 msgstr "欠航の場合は返金"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:296
+#: src/components/routes/event/Ferries/BookingsModal.tsx:79
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:380
 msgid "Refund my ticket if this sailing doesn't happen"
 msgstr "この便が運航されない場合はチケットを返金する"
+
+#: src/components/modals/ManageOrderModal/index.tsx:416
+msgid "Refund note or reference (optional)"
+msgstr "返金メモまたは参照番号（任意）"
 
 #: src/components/modals/RefundOrderModal/index.tsx:243
 #: src/hooks/useOrderActions.tsx:137
@@ -16580,17 +16676,20 @@ msgstr "注文を返金"
 msgid "Refund Order {0}"
 msgstr "注文{0}を返金"
 
-#: src/components/common/OrdersTable/index.tsx:304
+#: src/components/common/OrdersTable/index.tsx:306
+#: src/components/modals/ManageOrderModal/index.tsx:411
 #: src/components/modals/ProductPurchasesModal/index.tsx:65
+#: src/components/routes/event/orders.tsx:37
 msgid "Refund pending"
 msgstr "返金保留中"
 
 #: src/components/common/OrderStatusBadge/index.tsx:19
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:84
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:83
 msgid "Refund Pending"
 msgstr "返金保留中"
 
 #: src/components/common/RefundPolicy/index.tsx:15
+#: src/components/modals/DuplicateEventModal/index.tsx:147
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:79
 msgid "Refund policy"
 msgstr "返金ポリシー"
@@ -16603,12 +16702,12 @@ msgstr "返金を記録しました。"
 msgid "Refund request window override in hours"
 msgstr "返金申請期限の個別設定（時間）"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:149
-msgid "Refund rules:"
-msgstr "返金規定："
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:185
+msgid "Refund rules"
+msgstr "払い戻し規則"
 
-#: src/components/routes/event/orders.tsx:80
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:326
+#: src/components/routes/event/orders.tsx:82
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:325
 msgid "Refund Status"
 msgstr "返金ステータス"
 
@@ -16624,27 +16723,28 @@ msgstr "返金申請期限を保存しました"
 msgid "Refund, cancel with a refund, and mark orders as paid."
 msgstr "返金、返金付きキャンセル、注文の支払い済みマーク。"
 
+#: src/components/common/OrdersTable/index.tsx:304
 #: src/components/common/OrderStatusBadge/index.tsx:17
 #: src/components/common/OrderSummary/index.tsx:105
 #: src/components/common/StatBoxes/index.tsx:89
 #: src/components/modals/ProductPurchasesModal/index.tsx:61
 #: src/components/modals/ProductPurchasesModal/index.tsx:248
-#: src/components/routes/event/orders.tsx:37
+#: src/components/routes/event/orders.tsx:39
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:436
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:86
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:85
 #: src/ee/box-office/components/modals/BoxOfficeStatsModal/index.tsx:37
 #: src/ee/box-office/components/modals/BoxOfficeStatsModal/index.tsx:104
 msgid "Refunded"
 msgstr "返金済み"
 
-#: src/components/common/OrdersTable/index.tsx:302
-msgid "Refunded: {0}"
-msgstr "返金済み：{0}"
-
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:79
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:42
 msgid "Refunds"
 msgstr "返金"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:187
+msgid "Refunds are only available if your pending sailing is cancelled. If you can’t take an alternative sailing, you must request a refund within {commonRefundWindow} of the cancellation email. If you already chose “Refund my ticket if this sailing doesn’t happen” at checkout, no action is needed."
+msgstr "仮予約の航次がキャンセルされた場合に限り、払い戻しを受けられます。代替の航次を利用できない場合は、キャンセルメール受信後{commonRefundWindow}以内に払い戻しを申請してください。チェックアウト時にすでに「この航次が運航されない場合はチケットを払い戻す」を選択している場合、手続きは不要です。"
 
 #: src/components/routes/auth/Register/index.tsx:188
 msgid "Register"
@@ -16659,11 +16759,11 @@ msgstr "登録時の質問"
 msgid "Reject all"
 msgstr "すべて拒否"
 
-#: src/components/modals/ManageOrderModal/index.tsx:413
+#: src/components/modals/ManageOrderModal/index.tsx:479
 msgid "Reject proof and request re-upload"
 msgstr "証明を却下して再アップロードを依頼"
 
-#: src/components/modals/ManageOrderModal/index.tsx:402
+#: src/components/modals/ManageOrderModal/index.tsx:468
 msgid "Rejection reason (optional)"
 msgstr "却下理由（任意）"
 
@@ -16697,8 +16797,9 @@ msgstr "残り"
 msgid "Remaining amount excluding processing fee"
 msgstr "決済手数料を除く残額"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:78
-#: src/components/routes/event/Ferries/BookingsModal.tsx:159
+#: src/components/routes/event/Ferries/BookingsModal.tsx:76
+#: src/components/routes/event/Ferries/BookingsModal.tsx:89
+#: src/components/routes/event/Ferries/BookingsModal.tsx:190
 msgid "Remaining seats"
 msgstr "残席数"
 
@@ -16758,7 +16859,7 @@ msgstr "{name} をこのイベントのラインナップから外しますか�
 msgid "Remove {profileName} from this event's lineup? Their profile stays saved for other events."
 msgstr "{profileName} をこのイベントのラインナップから外しますか？プロフィールは他のイベント用に保存されたままです。"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:266
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:349
 msgid "Remove a seat from {pierName} · {departureTime}"
 msgstr "{pierName} · {departureTime} の座席を1つ減らす"
 
@@ -16773,6 +16874,10 @@ msgstr "すべて削除"
 #: src/ee/box-office/components/routes/organizer/Payments/TerminalReaders/index.tsx:102
 msgid "Remove card reader"
 msgstr "カードリーダーを削除"
+
+#: src/components/routes/event/CommunityRules/index.tsx:121
+msgid "Remove choice {0}"
+msgstr ""
 
 #: src/components/modals/CreateEventModal/index.tsx:365
 msgid "Remove description"
@@ -17010,11 +17115,12 @@ msgid "Require two-factor authentication"
 msgstr "二要素認証を必須にする"
 
 #: src/components/forms/QuestionForm/index.tsx:265
-#: src/components/routes/event/CommunityRules/index.tsx:26
-#: src/components/routes/event/CommunityRules/index.tsx:63
-#: src/components/routes/event/CommunityRules/index.tsx:64
-#: src/components/routes/event/CommunityRules/index.tsx:65
-#: src/components/routes/event/CommunityRules/index.tsx:66
+#: src/components/routes/event/CommunityRules/index.tsx:27
+#: src/components/routes/event/CommunityRules/index.tsx:68
+#: src/components/routes/event/CommunityRules/index.tsx:69
+#: src/components/routes/event/CommunityRules/index.tsx:70
+#: src/components/routes/event/CommunityRules/index.tsx:71
+#: src/components/routes/event/CommunityRules/index.tsx:72
 #: src/components/routes/event/Ferries/index.tsx:110
 #: src/components/routes/event/Questions/QuestionRow.tsx:127
 #: src/ee/sso/components/SingleSignOn/index.tsx:69
@@ -17043,7 +17149,7 @@ msgstr "再送信"
 msgid "Resend code"
 msgstr "コードを再送信"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:308
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:307
 msgid "Resend Confirmation"
 msgstr "確認メールを再送信"
 
@@ -17080,7 +17186,7 @@ msgstr "{displayName}に招待を再送信"
 msgid "Resend order email"
 msgstr "注文メールを再送信"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:159
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:158
 msgid "Resend Ticket"
 msgstr "チケットを再送信"
 
@@ -17088,11 +17194,15 @@ msgstr "チケットを再送信"
 msgid "Resend ticket email"
 msgstr "チケットメールを再送信"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:162
+#: src/components/routes/event/Ferries/BookingsModal.tsx:193
 msgid "Resend updated email to guest"
 msgstr "更新されたメールをゲストに再送信"
 
-#: src/components/common/OrdersTable/index.tsx:368
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:391
+msgid "Reserve a backup seat on a confirmed sailing. If the pending sailing doesn't happen, you'll take the backup sailing."
+msgstr "確定済みの航次で代替席を予約します。仮予約の航次が運航されない場合、代替便をご利用いただけます。"
+
+#: src/components/common/OrdersTable/index.tsx:370
 #: src/components/routes/event/Ferries/BookingsModal.tsx:21
 msgid "Reserved"
 msgstr "予約済み"
@@ -17382,16 +17492,16 @@ msgstr "行を修正"
 msgid "Rows to show"
 msgstr "表示する行"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:148
+#: src/components/modals/DuplicateEventModal/index.tsx:151
 msgid "Rules guests must confirm before checkout"
 msgstr "購入手続きの完了前に参加者が確認する必要のあるルール"
 
-#: src/components/routes/event/CommunityRules/index.tsx:78
+#: src/components/routes/event/CommunityRules/index.tsx:94
 #: src/ee/seating/components/routes/event/Seating/SeatingRulesCard.tsx:32
 msgid "Rules saved"
 msgstr "ルールを保存しました"
 
-#: src/components/routes/event/CommunityRules/index.tsx:45
+#: src/components/routes/event/CommunityRules/index.tsx:46
 msgid "Rules version: {rulesVersion}"
 msgstr "ルールのバージョン: {rulesVersion}"
 
@@ -17539,7 +17649,7 @@ msgstr "売上サマリー"
 msgid "Sales summary for {0}"
 msgstr "{0}の売上サマリー"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:132
+#: src/components/modals/DuplicateEventModal/index.tsx:134
 msgid "Sales totals start at zero"
 msgstr "売上合計はゼロから始まります"
 
@@ -17567,11 +17677,11 @@ msgstr "イベントと同じ"
 msgid "Same as the event"
 msgstr "イベントと同じ"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:123
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:144
 msgid "Same boats for everyone in my group"
 msgstr "グループ全員が同じ船を利用"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:184
+#: src/components/modals/DuplicateEventModal/index.tsx:187
 msgid "Same endpoints and signing secrets"
 msgstr "同じエンドポイントと署名シークレット"
 
@@ -17597,7 +17707,7 @@ msgstr "土曜日"
 #: src/components/common/PlatformFeesSettings/index.tsx:252
 #: src/components/common/QuestionAndAnswerList/index.tsx:119
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:215
-#: src/components/routes/event/CommunityRules/index.tsx:94
+#: src/components/routes/event/CommunityRules/index.tsx:137
 #: src/components/routes/event/Ferries/index.tsx:72
 #: src/components/routes/event/Ferries/index.tsx:192
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:98
@@ -17632,9 +17742,13 @@ msgstr "{0}の接続を保存"
 msgid "Save {saving}% vs monthly"
 msgstr "月払いより{saving}%お得"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:526
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:531
 msgid "Save / download QR image"
 msgstr "QR画像を保存 / ダウンロード"
+
+#: src/components/routes/event/Ferries/BookingsModal.tsx:217
+msgid "Save backup choice"
+msgstr "予備便の選択を保存"
 
 #: src/components/routes/event/Ferries/index.tsx:303
 msgid "Save change cutoff"
@@ -17660,7 +17774,7 @@ msgstr "変更を保存"
 #: src/components/modals/EditWebhookModal/index.tsx:88
 #: src/components/modals/LocationEditModal/index.tsx:164
 #: src/components/modals/ManageAttendeeModal/index.tsx:211
-#: src/components/modals/ManageOrderModal/index.tsx:313
+#: src/components/modals/ManageOrderModal/index.tsx:345
 #: src/components/routes/admin/Announcements/index.tsx:506
 #: src/components/routes/admin/Configurations/index.tsx:274
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:564
@@ -17697,7 +17811,7 @@ msgstr "ルールを保存"
 msgid "Save schedule"
 msgstr "スケジュールを保存"
 
-#: src/components/routes/event/CommunityRules/index.tsx:46
+#: src/components/routes/event/CommunityRules/index.tsx:47
 msgid "Save settings"
 msgstr "設定を保存"
 
@@ -17894,7 +18008,7 @@ msgstr "スクリーンショットまたはPDF"
 #: src/components/layouts/CheckIn/index.tsx:77
 #: src/components/modals/CreateEventModal/ChipSelect.tsx:128
 #: src/components/modals/CreateEventModal/ChipSelect.tsx:129
-#: src/components/routes/event/Ferries/BookingsModal.tsx:104
+#: src/components/routes/event/Ferries/BookingsModal.tsx:123
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/ScanTab.tsx:42
 msgid "Search"
 msgstr "検索"
@@ -17962,7 +18076,7 @@ msgid "Search by name, email, or account..."
 msgstr "名前、メールアドレス、アカウントで検索..."
 
 #: src/components/modals/ProductPurchasesModal/index.tsx:259
-#: src/components/routes/event/orders.tsx:202
+#: src/components/routes/event/orders.tsx:204
 msgid "Search by name, email, or order #..."
 msgstr "名前、メールアドレス、注文番号で検索..."
 
@@ -18002,7 +18116,7 @@ msgstr "日付を検索…"
 msgid "Search engine"
 msgstr "検索エンジン"
 
-#: src/components/routes/event/CommunityRules/index.tsx:122
+#: src/components/routes/event/CommunityRules/index.tsx:165
 #: src/components/routes/event/Ferries/index.tsx:223
 msgid "Search events"
 msgstr "イベントを検索"
@@ -18259,6 +18373,14 @@ msgstr "既読"
 msgid "Select {0}"
 msgstr "{0}を選択"
 
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1158
+msgid "Select a backup sailing or refund option for each pending ferry above to continue."
+msgstr "続行するには、上記の仮予約中の各フェリーについて、代替便または払い戻しを選択してください。"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:377
+msgid "Select a backup sailing or refund option to continue."
+msgstr "続行するには、代替便または払い戻しを選択してください。"
+
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:116
 msgid "Select a category"
 msgstr "カテゴリーを選択"
@@ -18271,7 +18393,7 @@ msgstr "日付を選択"
 msgid "Select a full sailing"
 msgstr "満席の便を選択"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:293
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:376
 msgid "Select a guaranteed backup"
 msgstr "保証された代替便を選択"
 
@@ -18287,7 +18409,7 @@ msgstr "ティアを選択"
 msgid "Select Account"
 msgstr "アカウントを選択"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:296
+#: src/components/modals/DuplicateEventModal/index.tsx:299
 #: src/components/routes/event/OccurrencesTab/GroupedOccurrenceTable/index.tsx:129
 msgid "Select all"
 msgstr "すべて選択"
@@ -18296,7 +18418,7 @@ msgstr "すべて選択"
 msgid "Select all on {0}"
 msgstr "{0}のすべてを選択"
 
-#: src/components/routes/event/CommunityRules/index.tsx:125
+#: src/components/routes/event/CommunityRules/index.tsx:168
 #: src/components/routes/event/Ferries/index.tsx:224
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
 msgid "Select an event"
@@ -18382,6 +18504,10 @@ msgstr "商品を選択..."
 #: src/components/routes/welcome/index.tsx:426
 msgid "Select start time"
 msgstr "開始時刻を選択"
+
+#: src/components/routes/event/CommunityRules/index.tsx:78
+msgid "Select the correct answer."
+msgstr ""
 
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:246
 msgid "Select the messaging tier for this account. This controls message limits and link permissions."
@@ -18592,7 +18718,7 @@ msgstr "経理部門など、支払いをする人にこのリンクを送って
 msgid "Send this link to whoever is paying, such as your finance team. They'll see the amount due, the payment reference and how to pay. Your tickets aren't shown to them."
 msgstr "経理部門など、支払いをする人にこのリンクを送ってください。支払い金額、支払い参照番号、支払い方法が表示されます。あなたのチケットは表示されません。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:801
+#: src/components/routes/product-widget/CollectInformation/index.tsx:821
 msgid "Send tickets to each guest's own email"
 msgstr "各ゲストのメールアドレスにチケットを送信"
 
@@ -18819,7 +18945,7 @@ msgstr "設定を更新しました"
 #: src/components/layouts/OrganizerLayout/index.tsx:119
 #: src/components/layouts/SettingsLayout/index.tsx:83
 #: src/components/layouts/SettingsLayout/index.tsx:90
-#: src/components/modals/DuplicateEventModal/index.tsx:175
+#: src/components/modals/DuplicateEventModal/index.tsx:178
 msgid "Settings"
 msgstr "設定"
 
@@ -18922,7 +19048,7 @@ msgstr "短い回答"
 msgid "Short description"
 msgstr "短い説明"
 
-#: src/components/routes/event/CommunityRules/index.tsx:86
+#: src/components/routes/event/CommunityRules/index.tsx:102
 msgid "Short reminder"
 msgstr "短いリマインダー"
 
@@ -19306,7 +19432,7 @@ msgid "Simple and widely used, with optional cloud sync"
 msgstr "シンプルで広く使われており、クラウド同期も選べます"
 
 #: src/components/modals/ManageAttendeeModal/index.tsx:229
-#: src/components/modals/ManageOrderModal/index.tsx:337
+#: src/components/modals/ManageOrderModal/index.tsx:369
 msgid "Simpson"
 msgstr "Simpson"
 
@@ -19412,7 +19538,7 @@ msgstr "ソフトバウンス"
 msgid "Sold"
 msgstr "販売済み"
 
-#: src/components/routes/event/orders.tsx:91
+#: src/components/routes/event/orders.tsx:93
 msgid "Sold by"
 msgstr "販売元"
 
@@ -19462,7 +19588,7 @@ msgstr "販売済みの座席"
 msgid "Sold to {0}"
 msgstr "{0}に販売"
 
-#: src/components/modals/ManageOrderModal/index.tsx:195
+#: src/components/modals/ManageOrderModal/index.tsx:223
 msgid "Sold via"
 msgstr "販売経路"
 
@@ -19518,9 +19644,9 @@ msgstr "「Zapier」や「ウェブサイト同期」など、どこで使用し
 #: src/components/modals/RefundOrderModal/index.tsx:131
 #: src/components/modals/RefundOrderModal/index.tsx:136
 #: src/components/routes/auth/AcceptInvitation/index.tsx:61
-#: src/components/routes/product-widget/CollectInformation/index.tsx:358
-#: src/components/routes/product-widget/CollectInformation/index.tsx:683
-#: src/components/routes/product-widget/CollectInformation/index.tsx:695
+#: src/components/routes/product-widget/CollectInformation/index.tsx:367
+#: src/components/routes/product-widget/CollectInformation/index.tsx:693
+#: src/components/routes/product-widget/CollectInformation/index.tsx:705
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:75
 msgid "Something went wrong"
 msgstr "問題が発生しました"
@@ -19558,11 +19684,11 @@ msgstr "問題が発生しました。しばらくしてからもう一度お試
 #: src/components/routes/auth/AcceptInvitation/index.tsx:107
 #: src/components/routes/auth/Login/index.tsx:132
 #: src/components/routes/auth/Register/index.tsx:81
-#: src/components/routes/event/CommunityRules/index.tsx:117
-#: src/components/routes/event/CommunityRules/index.tsx:156
-#: src/components/routes/event/CommunityRules/index.tsx:169
-#: src/components/routes/event/CommunityRules/index.tsx:198
-#: src/components/routes/event/Ferries/BookingsModal.tsx:147
+#: src/components/routes/event/CommunityRules/index.tsx:160
+#: src/components/routes/event/CommunityRules/index.tsx:199
+#: src/components/routes/event/CommunityRules/index.tsx:213
+#: src/components/routes/event/CommunityRules/index.tsx:243
+#: src/components/routes/event/Ferries/BookingsModal.tsx:178
 #: src/components/routes/my-tickets/index.tsx:72
 #: src/components/routes/my-tickets/index.tsx:403
 #: src/components/routes/oauth/Connect/index.tsx:65
@@ -19611,7 +19737,7 @@ msgstr "音響卓、スポンサー席…"
 msgid "Source"
 msgstr "ソース"
 
-#: src/components/routes/event/CommunityRules/index.tsx:125
+#: src/components/routes/event/CommunityRules/index.tsx:168
 #: src/components/routes/event/Ferries/index.tsx:224
 msgid "Source event"
 msgstr "コピー元イベント"
@@ -19837,7 +19963,7 @@ msgid "Start date"
 msgstr "開始日"
 
 #: src/components/common/AdminEventsTable/index.tsx:98
-#: src/components/modals/DuplicateEventModal/index.tsx:255
+#: src/components/modals/DuplicateEventModal/index.tsx:258
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:448
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:154
 msgid "Start Date"
@@ -19920,8 +20046,8 @@ msgstr "明日開始"
 #: src/components/common/CheckoutQuestion/index.tsx:208
 #: src/components/common/LocationPicker/index.tsx:254
 #: src/components/modals/LocationEditModal/index.tsx:149
-#: src/components/routes/product-widget/CollectInformation/index.tsx:861
-#: src/components/routes/product-widget/CollectInformation/index.tsx:862
+#: src/components/routes/product-widget/CollectInformation/index.tsx:892
+#: src/components/routes/product-widget/CollectInformation/index.tsx:893
 msgid "State or Region"
 msgstr "都道府県・地域"
 
@@ -19943,7 +20069,7 @@ msgstr "統計"
 #: src/components/common/AttendeeTable/index.tsx:265
 #: src/components/common/CheckInListTable/index.tsx:167
 #: src/components/common/OrderDetails/index.tsx:73
-#: src/components/common/OrdersTable/index.tsx:348
+#: src/components/common/OrdersTable/index.tsx:350
 #: src/components/common/OrganizerWebhookTable/index.tsx:244
 #: src/components/common/ProductsTable/index.tsx:100
 #: src/components/common/WaitlistTable/index.tsx:208
@@ -19952,7 +20078,7 @@ msgstr "統計"
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:56
 #: src/components/forms/WebhookForm/index.tsx:164
 #: src/components/modals/ManageAttendeeModal/index.tsx:151
-#: src/components/modals/ManageOrderModal/index.tsx:162
+#: src/components/modals/ManageOrderModal/index.tsx:183
 #: src/components/routes/admin/Announcements/index.tsx:159
 #: src/components/routes/admin/Announcements/index.tsx:469
 #: src/components/routes/admin/DeletionRequests/index.tsx:122
@@ -20043,7 +20169,7 @@ msgstr "ストーリー"
 msgid "Straight rows, central aisle."
 msgstr "まっすぐな列と中央の通路。"
 
-#: src/components/common/OrdersTable/index.tsx:329
+#: src/components/common/OrdersTable/index.tsx:331
 #: src/components/routes/admin/Dashboard/index.tsx:397
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:133
 msgid "Stripe"
@@ -20252,7 +20378,7 @@ msgstr "場所を更新しました"
 msgid "Successfully Updated Misc Settings"
 msgstr "その他の設定を更新しました"
 
-#: src/components/modals/ManageOrderModal/index.tsx:112
+#: src/components/modals/ManageOrderModal/index.tsx:123
 msgid "Successfully updated order"
 msgstr "注文を更新しました"
 
@@ -20311,8 +20437,8 @@ msgstr "Webhookを更新しました"
 
 #: src/components/common/ProgressStepper/index.tsx:20
 #: src/components/common/ProgressStepper/index.tsx:24
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:734
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:765
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:739
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:773
 msgid "Summary"
 msgstr "サマリー"
 
@@ -20450,7 +20576,7 @@ msgstr "{readerLabel}にタップ、挿入、またはスワイプしてくだ�
 msgid "Target accounts"
 msgstr "対象アカウント"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:151
+#: src/components/routes/event/Ferries/BookingsModal.tsx:182
 #: src/components/routes/my-tickets/index.tsx:157
 msgid "Target sailing"
 msgstr "移動先の便"
@@ -20464,7 +20590,7 @@ msgid "Targeting attendees across {0} selected sessions."
 msgstr "選択した{0}件のセッションにわたる参加者を対象にしています。"
 
 #: src/components/common/AdminOrdersTable/index.tsx:84
-#: src/components/common/OrdersTable/index.tsx:297
+#: src/components/common/OrdersTable/index.tsx:299
 #: src/components/forms/TaxAndFeeForm/index.tsx:21
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:89
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:114
@@ -20531,7 +20657,7 @@ msgstr "税金と手数料"
 #: src/components/common/AttendeeTicket/index.tsx:160
 #: src/components/routes/event/Ferries/index.tsx:316
 #: src/components/routes/event/Ferries/index.tsx:346
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:219
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:275
 msgid "TBC"
 msgstr "未定"
 
@@ -20606,7 +20732,7 @@ msgstr "テンプレート"
 msgid "Tenant ID"
 msgstr "テナントID"
 
-#: src/components/modals/ManageOrderModal/index.tsx:198
+#: src/components/modals/ManageOrderModal/index.tsx:226
 msgid "Tender"
 msgstr "お預かり"
 
@@ -20639,7 +20765,7 @@ msgstr "テキスト"
 msgid "Thank you for attending!"
 msgstr "ご参加ありがとうございました！"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:232
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:231
 msgid "Thank you. {registrantName}'s order is confirmed and their confirmation has been emailed to"
 msgstr "ありがとうございます。{registrantName}さんの注文は確定し、確認メールが次のアドレスに送信されました："
 
@@ -20709,7 +20835,7 @@ msgstr "キューがジョブを処理するとすぐに、アカウントは削
 msgid "The account will be permanently deleted."
 msgstr "アカウントは完全に削除されます。"
 
-#: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:289
+#: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:290
 msgid "The amount due is {amount}. Please pay by {0}, after which the places are released. Once you pay, the confirmation is emailed to {1}."
 msgstr "お支払い金額は{amount}です。{0}までにお支払いください。期限を過ぎると席は解放されます。支払いが完了すると、確認メールが{1}に送信されます。"
 
@@ -20844,7 +20970,7 @@ msgstr "クリックしたリンクは無効です。"
 msgid "The maximum number of products for {0}is {1}"
 msgstr "{0}の商品の最大数は{1}です"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:247
+#: src/components/modals/DuplicateEventModal/index.tsx:250
 msgid "The new event keeps this event's repeat schedule. You can change its dates after duplicating."
 msgstr "新しいイベントはこのイベントの繰り返しスケジュールを引き継ぎます。日程は複製後に変更できます。"
 
@@ -20863,14 +20989,6 @@ msgstr "期限内に支払いがなかったため、席は解放されました
 #: src/components/modals/CancelOrderModal/index.tsx:83
 msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
 msgstr "注文は返金済みとしてマークされます。お客様への返金は、ご自身で行う必要があります。"
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:29
-msgid "The organizer confirms your order once your payment arrives."
-msgstr "入金が確認されると、主催者が注文を確定します。"
-
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:54
-msgid "The organizer knows you've paid"
-msgstr "主催者はあなたの支払いを把握しています"
 
 #: src/components/layouts/PublicOrganizer/OrganizerNotFound/index.tsx:9
 #: src/components/layouts/PublicOrganizer/OrganizerNotFound/index.tsx:11
@@ -20924,6 +21042,18 @@ msgstr "会場の収容人数は20人です。早割は1日あたり5枚、ス�
 #: src/ee/seating/components/routes/event/Seating/SeatingRulesCard.tsx:33
 msgid "The rules could not be saved"
 msgstr "ルールを保存できませんでした"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:177
+msgid "The sailing will be cancelled. You can either take another ferry or get a refund:"
+msgstr "この航次はキャンセルされます。別のフェリーを利用するか、払い戻しを受けられます："
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:84
+msgid "the sailing-specific window below"
+msgstr "下記の航次ごとの期間"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:86
+msgid "the sailing's confirm-by date"
+msgstr "航次の確定期限"
 
 #: src/ee/box-office/components/modals/BoxOfficeStatsModal/index.tsx:85
 msgid "The sales summary could not be loaded"
@@ -21057,6 +21187,10 @@ msgstr "劇場"
 msgid "Theatre with sections"
 msgstr "セクション付きの劇場"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:85
+msgid "their confirm-by dates"
+msgstr "各航次の確定期限"
+
 #: src/components/routes/event/HomepageDesigner/index.tsx:197
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:193
 msgid "Theme & Colors"
@@ -21177,7 +21311,7 @@ msgstr "この回答は長すぎます。保存する前に短くしてくださ
 
 #: src/components/common/CheckoutQuestion/index.tsx:285
 #: src/components/forms/QuestionForm/index.tsx:44
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1131
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1182
 msgid "This answer means you can't register for this event."
 msgstr "この回答では、このイベントに登録できません。"
 
@@ -21487,23 +21621,23 @@ msgstr "この注文はすでに支払い済みです。"
 msgid "This order has already been refunded."
 msgstr "この注文はすでに返金されています。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:425
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:424
 msgid "This order has been cancelled."
 msgstr "この注文はキャンセルされました。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:612
+#: src/components/routes/product-widget/CollectInformation/index.tsx:622
 msgid "This order has expired. Please start again."
 msgstr "この注文は期限切れです。最初からやり直してください。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:444
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:443
 msgid "This order is being processed."
 msgstr "この注文は処理中です。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:435
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:434
 msgid "This order is complete."
 msgstr "この注文は完了しています。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:737
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:742
 msgid "This order link does not include owner access. Request a fresh secure link sent to the buyer email address to view guest details or manage the order."
 msgstr "この注文リンクには所有者アクセスが含まれていません。ゲストの詳細を確認または注文を管理するには、購入者のメールアドレスに新しい安全なリンクをリクエストしてください。"
 
@@ -21511,11 +21645,11 @@ msgstr "この注文リンクには所有者アクセスが含まれていませ
 msgid "This order page is no longer available."
 msgstr "この注文ページは利用できなくなりました。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:625
+#: src/components/routes/product-widget/CollectInformation/index.tsx:635
 msgid "This order was abandoned. You can start a new order anytime."
 msgstr "この注文は中止されました。いつでも新しい注文を開始できます。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:655
+#: src/components/routes/product-widget/CollectInformation/index.tsx:665
 msgid "This order was cancelled. You can start a new order anytime."
 msgstr "この注文はキャンセルされました。いつでも新しい注文を開始できます。"
 
@@ -21682,7 +21816,7 @@ msgstr "チケット"
 #: src/components/modals/CreateAttendeeModal/index.tsx:247
 #: src/components/modals/ManageAttendeeModal/index.tsx:147
 #: src/components/modals/ManageAttendeeModal/index.tsx:277
-#: src/components/routes/event/Ferries/BookingsModal.tsx:125
+#: src/components/routes/event/Ferries/BookingsModal.tsx:144
 msgid "Ticket"
 msgstr "チケット"
 
@@ -21724,7 +21858,7 @@ msgstr "チケット保有者"
 msgid "Ticket ID"
 msgstr "チケットID"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:177
+#: src/components/modals/DuplicateEventModal/index.tsx:180
 msgid "Ticket logo"
 msgstr "チケットロゴ"
 
@@ -21744,7 +21878,7 @@ msgstr "チケットプレビュー："
 msgid "Ticket price"
 msgstr "チケット価格"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:671
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:676
 msgid "Ticket resent successfully"
 msgstr "チケットを再送信しました"
 
@@ -21792,7 +21926,7 @@ msgstr "チケット"
 msgid "Tickets & Products"
 msgstr "チケットと商品"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:127
+#: src/components/modals/DuplicateEventModal/index.tsx:129
 msgid "Tickets & sales"
 msgstr "チケットと販売"
 
@@ -21845,7 +21979,7 @@ msgstr "販売済みチケット"
 msgid "tickets sold all time"
 msgstr "累計販売チケット"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:129
+#: src/components/modals/DuplicateEventModal/index.tsx:131
 msgid "Tickets, prices, taxes & fees, add-ons and seat map"
 msgstr "チケット、価格、税金と手数料、アドオン、座席表"
 
@@ -21902,11 +22036,11 @@ msgstr "時間枠を更新しました"
 msgid "Time slots"
 msgstr "時間枠"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:163
+#: src/components/modals/DuplicateEventModal/index.tsx:166
 msgid "Time slots move with the new start date"
 msgstr "時間枠は新しい開始日に合わせて移動します"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:168
+#: src/components/modals/DuplicateEventModal/index.tsx:171
 msgid "Time slots move with the new start date; bookings and waitlists start empty"
 msgstr "時間枠は新しい開始日に合わせて移動し、予約とキャンセル待ちリストは空の状態で開始されます"
 
@@ -21946,7 +22080,7 @@ msgstr "タイムテーブル"
 #: src/components/routes/auth/AcceptInvitation/index.tsx:243
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:178
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:146
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:397
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:396
 #: src/components/routes/settings/Account/index.tsx:96
 #: src/components/routes/settings/Profile/index.tsx:239
 msgid "Timezone"
@@ -21958,7 +22092,7 @@ msgstr "ページの背後にあるぼかしたカバー画像に色味を加え
 
 #: src/components/routes/admin/Announcements/index.tsx:157
 #: src/components/routes/admin/Announcements/index.tsx:381
-#: src/components/routes/event/CommunityRules/index.tsx:84
+#: src/components/routes/event/CommunityRules/index.tsx:100
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:156
 msgid "Title"
 msgstr "タイトル"
@@ -21977,7 +22111,7 @@ msgid "to"
 msgstr "〜"
 
 #: src/components/routes/event/messages.tsx:96
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:209
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:265
 msgid "To"
 msgstr "終了"
 
@@ -22048,16 +22182,16 @@ msgstr "合計"
 #: src/components/common/InlineOrderSummary/index.tsx:233
 #: src/components/common/OrderSummary/index.tsx:117
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:99
-#: src/components/modals/ManageOrderModal/index.tsx:149
+#: src/components/modals/ManageOrderModal/index.tsx:170
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:359
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:116
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:114
 msgid "Total"
 msgstr "合計"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:135
-msgid "Total assigned: {0} / {ticketCount}"
-msgstr "割り当て合計: {0} / {ticketCount}"
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:163
+msgid "Total assigned: {assignedCount} / {ticketCount}"
+msgstr "割り当て済み合計：{assignedCount} / {ticketCount}"
 
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:35
 msgid "Total Attendees"
@@ -22109,7 +22243,7 @@ msgid "Total refund"
 msgstr "返金総額"
 
 #: src/components/common/OrderDetails/index.tsx:91
-#: src/components/modals/ManageOrderModal/index.tsx:256
+#: src/components/modals/ManageOrderModal/index.tsx:284
 msgid "Total refunded"
 msgstr "返金合計"
 
@@ -22148,7 +22282,7 @@ msgstr "独自のアナリティクスで売上を計測"
 msgid "Tracking & Analytics"
 msgstr "トラッキングと分析"
 
-#: src/components/modals/ManageOrderModal/index.tsx:379
+#: src/components/modals/ManageOrderModal/index.tsx:438
 #: src/components/routes/product-widget/OrderSummaryAndProducts/SubmitPaymentProof/index.tsx:79
 msgid "Transfer reference (optional)"
 msgstr "振込参照番号（任意）"
@@ -22373,8 +22507,8 @@ msgstr "確認のためアカウント名を入力してください"
 msgid "Type the code your authenticator app shows for {0}."
 msgstr "{0}について、認証アプリに表示されているコードを入力してください。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1077
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1093
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1108
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1139
 msgid "Type the confirmation phrase: {0}"
 msgstr "確認フレーズを入力してください：{0}"
 
@@ -22565,7 +22699,8 @@ msgstr "不明な参加者"
 msgid "Unknown device"
 msgstr "不明なデバイス"
 
-#: src/components/routes/event/Ferries/BookingsModal.tsx:75
+#: src/components/routes/event/Ferries/BookingsModal.tsx:76
+#: src/components/routes/event/Ferries/BookingsModal.tsx:86
 #: src/components/routes/event/Ferries/index.tsx:346
 msgid "Unknown pier"
 msgstr "不明な桟橋"
@@ -22614,7 +22749,7 @@ msgid "Unnamed venue"
 msgstr "名称未設定の会場"
 
 #: src/components/common/AttendeeTicket/index.tsx:93
-#: src/components/modals/ManageOrderModal/index.tsx:199
+#: src/components/modals/ManageOrderModal/index.tsx:227
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/OrdersTab.tsx:26
 msgid "Unpaid"
 msgstr "未払い"
@@ -22694,10 +22829,6 @@ msgstr "未信頼"
 msgid "Unverified"
 msgstr "未確認"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:157
-msgid "Up to {hours} hours after cancellation; the deadline may be earlier."
-msgstr "{hours}時間以内（キャンセル後）。期限はそれより早い場合があります。"
-
 #: src/components/forms/ProductForm/ledgerSummaries.ts:118
 msgid "Up to {max} per order"
 msgstr "1注文あたり最大{max}まで"
@@ -22719,7 +22850,7 @@ msgstr "最大 40 枚、400 × 300px 以上。最初の写真が最も大きく�
 msgid "Upcoming"
 msgstr "今後"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:157
+#: src/components/modals/DuplicateEventModal/index.tsx:160
 #: src/components/routes/product-widget/OccurrenceSelector/index.tsx:244
 msgid "Upcoming dates"
 msgstr "今後の日付"
@@ -22826,6 +22957,10 @@ msgstr "画像をアップロード"
 msgid "Upload PayMe QR image"
 msgstr "PayMe QR画像をアップロード"
 
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:20
+msgid "Upload proof of payment."
+msgstr "支払い証明をアップロードします。"
+
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/sectionEmptyState.ts:84
 msgid "Upload some photos below."
 msgstr "下に写真をアップロードしてください。"
@@ -22860,7 +22995,7 @@ msgstr "URLは必須です"
 msgid "URL must start with http:// or https://"
 msgstr "URLはhttp://またはhttps://で始めてください"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:130
+#: src/components/modals/DuplicateEventModal/index.tsx:132
 msgid "Usage counts start at zero"
 msgstr "使用回数はゼロから始まります"
 
@@ -23196,7 +23331,7 @@ msgstr "確認してオンにする"
 msgid "Verify Email"
 msgstr "メールアドレスを確認"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:735
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:740
 msgid "Verify order ownership"
 msgstr "注文の所有者を確認"
 
@@ -23281,7 +23416,7 @@ msgstr "過去のイベントをすべて見る"
 msgid "View and download reports across all your events. Only completed orders are included."
 msgstr "すべてのイベントのレポートを表示・ダウンロードします。完了した注文のみが含まれます。"
 
-#: src/components/common/AttendeeList/index.tsx:87
+#: src/components/common/AttendeeList/index.tsx:88
 msgid "View Answers"
 msgstr "回答を表示"
 
@@ -23289,7 +23424,7 @@ msgstr "回答を表示"
 msgid "View attendee"
 msgstr "参加者を表示"
 
-#: src/components/common/AttendeeList/index.tsx:106
+#: src/components/common/AttendeeList/index.tsx:107
 msgid "View Attendee Details"
 msgstr "参加者の詳細を表示"
 
@@ -23360,11 +23495,11 @@ msgid "View Order"
 msgstr "注文を表示"
 
 #: src/components/forms/StripeCheckoutForm/index.tsx:159
-#: src/components/routes/product-widget/CollectInformation/index.tsx:647
+#: src/components/routes/product-widget/CollectInformation/index.tsx:657
 msgid "View Order Details"
 msgstr "注文の詳細を表示"
 
-#: src/components/routes/event/orders.tsx:197
+#: src/components/routes/event/orders.tsx:199
 msgid "View order details, issue refunds, and resend confirmations."
 msgstr "注文の詳細を確認し、返金や確認メールの再送信を行います。"
 
@@ -23391,7 +23526,7 @@ msgstr "販売を表示"
 
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:59
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:72
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:128
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:127
 msgid "View Ticket"
 msgstr "チケットを表示"
 
@@ -23460,6 +23595,10 @@ msgstr "この販売を取り消しますか？チケットはキャンセルさ
 msgid "Voided"
 msgstr "取り消し済み"
 
+#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:21
+msgid "Wait for confirmation from the organizer. You will be notified by email."
+msgstr "主催者の確認をお待ちください。メールでお知らせします。"
+
 #: src/components/common/WaitlistStats/index.tsx:12
 #: src/components/common/WaitlistTable/index.tsx:26
 #: src/components/modals/OfferWaitlistModal/index.tsx:168
@@ -23468,7 +23607,7 @@ msgstr "取り消し済み"
 msgid "Waiting"
 msgstr "待機中"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:634
+#: src/components/routes/product-widget/CollectInformation/index.tsx:644
 msgid "Waiting for payment"
 msgstr "お支払い待ち"
 
@@ -23512,7 +23651,7 @@ msgstr "キャンセル待ちの登録を削除しました"
 msgid "Waitlist hold"
 msgstr "キャンセル待ち用の仮確保"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:669
+#: src/components/routes/product-widget/CollectInformation/index.tsx:679
 msgid "Waitlist offer expired"
 msgstr "キャンセル待ちのオファーが失効しました"
 
@@ -23573,7 +23712,7 @@ msgstr "現在、座席を見つけられませんでした。もう一度お試
 msgid "We couldn't find that many seats together. Try fewer seats or pick them on the map."
 msgstr "その数の座席をまとめて見つけられませんでした。座席数を減らすか、マップ上で選択してください。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:713
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:718
 msgid "We couldn't find the order you're looking for. The link may have expired or the order details may have changed."
 msgstr "お探しの注文が見つかりませんでした。リンクの有効期限が切れたか、注文の詳細が変更された可能性があります。"
 
@@ -23581,7 +23720,7 @@ msgstr "お探しの注文が見つかりませんでした。リンクの有効
 msgid "We couldn't find the ticket you're looking for. The link may have expired or the ticket details may have changed."
 msgstr "お探しのチケットが見つかりませんでした。リンクの有効期限が切れたか、チケットの詳細が変更された可能性があります。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:672
+#: src/components/routes/product-widget/CollectInformation/index.tsx:682
 msgid "We couldn't find this order. It may have been removed."
 msgstr "この注文が見つかりませんでした。削除された可能性があります。"
 
@@ -23594,7 +23733,7 @@ msgid "We couldn't load the check-in lists. Please try again."
 msgstr "チェックインリストを読み込めませんでした。もう一度お試しください。"
 
 #: src/components/common/ErrorLoadingMessage/index.tsx:13
-#: src/components/routes/event/Ferries/BookingsModal.tsx:118
+#: src/components/routes/event/Ferries/BookingsModal.tsx:137
 msgid "We couldn't load the data. Please try again."
 msgstr "データを読み込めませんでした。もう一度お試しください。"
 
@@ -23635,10 +23774,6 @@ msgstr "クリップボードを読み取れませんでした。代わりに Ct
 msgid "We couldn't reorder the categories. Please try again."
 msgstr "カテゴリーを並び替えできませんでした。もう一度お試しください。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:41
-msgid "We couldn't send your message. Please try again."
-msgstr "メッセージを送信できませんでした。もう一度お試しください。"
-
 #: src/components/routes/sso/Callback/SsoErrorState.tsx:154
 msgid "We couldn't sign you in"
 msgstr "サインインできませんでした"
@@ -23647,8 +23782,8 @@ msgstr "サインインできませんでした"
 msgid "We couldn't sign you in with {providerName}"
 msgstr "{providerName} でサインインできませんでした"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:684
-#: src/components/routes/product-widget/CollectInformation/index.tsx:696
+#: src/components/routes/product-widget/CollectInformation/index.tsx:694
+#: src/components/routes/product-widget/CollectInformation/index.tsx:706
 msgid "We hit a snag loading this page. Please try again."
 msgstr "このページの読み込み中に問題が発生しました。もう一度お試しください。"
 
@@ -23710,7 +23845,7 @@ msgstr "{productDisplayName}に空きが出た場合は、メールでお知ら�
 msgid "We'll open a message composer with a pre-filled template after saving. You review and send it — nothing is sent automatically."
 msgstr "保存後に、入力済みのテンプレート付きのメッセージ作成画面が開きます。内容を確認して送信してください。自動では何も送信されません。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:746
+#: src/components/routes/product-widget/CollectInformation/index.tsx:756
 msgid "We'll send your tickets to this email"
 msgstr "チケットはこのメールアドレスに送信されます"
 
@@ -23772,7 +23907,7 @@ msgstr "Webhookは通知を送信します"
 
 #: src/components/layouts/Event/index.tsx:169
 #: src/components/layouts/OrganizerLayout/index.tsx:131
-#: src/components/modals/DuplicateEventModal/index.tsx:184
+#: src/components/modals/DuplicateEventModal/index.tsx:187
 #: src/components/routes/event/Webhooks/index.tsx:67
 #: src/components/routes/organizer/Webhooks/index.tsx:66
 msgid "Webhooks"
@@ -23843,6 +23978,10 @@ msgstr "ウェルネス"
 msgid "What"
 msgstr "内容"
 
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:166
+msgid "What are “pending” sailings?"
+msgstr "「仮予約」の航次とは？"
+
 #: src/components/forms/ProductForm/index.tsx:345
 msgid "What are Tiered Products?"
 msgstr "ティア制商品とは？"
@@ -23867,7 +24006,7 @@ msgstr "この定員はどの商品に適用しますか？"
 msgid "What should people expect?"
 msgstr "参加者に何を期待してもらいますか？"
 
-#: src/components/modals/DuplicateEventModal/index.tsx:287
+#: src/components/modals/DuplicateEventModal/index.tsx:290
 msgid "What to copy"
 msgstr "コピーする項目"
 
@@ -24227,7 +24366,7 @@ msgstr "ヨガクラス"
 msgid "You"
 msgstr "あなた"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1084
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1130
 msgid "You agree for yourself, and you are responsible for sharing these rules with everyone in your group."
 msgstr "ご自身の分に同意し、グループの全員にこれらのルールを共有する責任があります。"
 
@@ -24459,10 +24598,6 @@ msgstr "現在パスワードなしでサインインしています。予備の
 msgid "You signed in as {0}. Use the account the invitation was sent to."
 msgstr "{0} としてサインインしています。招待が送信されたアカウントを使用してください。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:56
-msgid "You told them on {0}. They'll confirm the order once the payment arrives, and a confirmation email will be sent to {1}."
-msgstr "{0}に主催者へ知らせました。支払いが届き次第、主催者が注文を確定し、確認メールが{1}に送信されます。"
-
 #: src/components/routes/auth/Login/RecoveryCodeNotice.tsx:28
 msgid "You used a recovery code. You have {remaining} recovery codes left."
 msgstr "リカバリーコードを使用しました。残りのリカバリーコードは{remaining}個です。"
@@ -24479,7 +24614,11 @@ msgstr "今後 {0} でサインインできなくなります。あなたのア�
 msgid "You won't receive any more of these emails. Emails about your orders and account will still be sent."
 msgstr "今後これらのメールは届きません。注文やアカウントに関するメールは引き続き送信されます。"
 
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:323
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:173
+msgid "You’ll be notified by email and moved to that sailing automatically."
+msgstr "メールで通知され、その航次に自動的に振り替えられます。"
+
+#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:410
 msgid "You’ll be notified by email if a seat opens up. Once notified, you’ll have 12 hours to claim it."
 msgstr "空席が出たらメールでお知らせします。通知後、12時間以内に席を確保してください。"
 
@@ -24519,7 +24658,7 @@ msgstr "キャンセル待ちの順番は{0}番です。"
 msgid "You're changing session times"
 msgstr "セッション時間を変更しています"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:200
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:199
 msgid "You're going to {0}!"
 msgstr "{0}に参加します！"
 
@@ -24563,7 +24702,7 @@ msgstr "招待されています"
 msgid "You've been invited to join a team. Open the invitation email we sent you to finish joining. If the link has expired, ask the person who invited you to send a new one."
 msgstr "チームに招待されています。お送りした招待メールを開いて参加を完了してください。リンクの有効期限が切れている場合は、招待した人に再送を依頼してください。"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:729
+#: src/components/routes/product-widget/CollectInformation/index.tsx:739
 msgid "You've been offered a spot!"
 msgstr "枠が提供されました！"
 
@@ -24627,7 +24766,7 @@ msgstr "アートワークをポスターとして表示"
 msgid "Your attendees have been exported successfully."
 msgstr "参加者を正常にエクスポートしました。"
 
-#: src/components/common/AttendeeTable/index.tsx:365
+#: src/components/common/AttendeeTable/index.tsx:368
 msgid "Your attendees will appear here once they have registered for your event. You can also manually add attendees."
 msgstr "イベントに登録した参加者がここに表示されます。参加者を手動で追加することもできます。"
 
@@ -24659,7 +24798,7 @@ msgstr "現在のリカバリーコードは、すぐに使用できなくなり
 msgid "Your details"
 msgstr "お客様の情報"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:743
+#: src/components/routes/product-widget/CollectInformation/index.tsx:753
 msgid "Your Details"
 msgstr "お客様情報"
 
@@ -24760,11 +24899,11 @@ msgstr "新しいパスワードは8文字以上にしてください。"
 msgid "Your new recovery codes"
 msgstr "新しいリカバリーコード"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:786
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:794
 msgid "Your order details have been updated. A confirmation email has been sent to the new email address."
 msgstr "注文の詳細を更新しました。確認メールが新しいメールアドレスに送信されました。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:201
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:200
 msgid "Your order has been cancelled"
 msgstr "注文はキャンセルされました"
 
@@ -24772,15 +24911,15 @@ msgstr "注文はキャンセルされました"
 msgid "Your order has been cancelled."
 msgstr "注文はキャンセルされました。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:203
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:202
 msgid "Your order is awaiting payment"
 msgstr "注文は支払い待ちです"
 
-#: src/components/routes/event/orders.tsx:170
+#: src/components/routes/event/orders.tsx:172
 msgid "Your orders have been exported successfully."
 msgstr "注文を正常にエクスポートしました。"
 
-#: src/components/common/OrdersTable/index.tsx:431
+#: src/components/common/OrdersTable/index.tsx:433
 msgid "Your orders will appear here once they start rolling in."
 msgstr "注文が入り始めると、ここに表示されます。"
 
@@ -24827,14 +24966,6 @@ msgstr "パスワード"
 msgid "Your password was reset. Sign in with your new password."
 msgstr "パスワードがリセットされました。新しいパスワードでサインインしてください。"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:27
-msgid "Your PayMe / FPS QR code, payment reference, and exact amount appear immediately on the next screen (and are emailed to you)."
-msgstr "PayMe / FPSのQRコード、支払い参照番号、正確な金額は次の画面にすぐ表示され、メールでも送信されます。"
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:26
-msgid "Your PayMe / FPS QR code, payment reference, and exact amount appear immediately on the next screen."
-msgstr "PayMe / FPSのQRコード、支払い参照番号、正確な金額は次の画面にすぐ表示されます。"
-
 #: src/components/forms/StripeCheckoutForm/index.tsx:126
 msgid "Your payment is processing."
 msgstr "お支払いを処理中です。"
@@ -24872,7 +25003,7 @@ msgstr "支払いを待つ間、席は最大{0}確保されます。期限内に
 msgid "Your places are held until {0}. Whoever has the link can pay, or you can still pay yourself below."
 msgstr "席は{0}まで確保されています。リンクを持っている人が支払うか、下からご自身で支払うこともできます。"
 
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:242
+#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:241
 msgid "Your places are reserved. The organizer will confirm your order once your payment arrives."
 msgstr "席は確保されています。支払いが届き次第、主催者が注文を確定します。"
 
@@ -24937,11 +25068,7 @@ msgstr "チケット対象："
 msgid "Your ticket is still valid — no action is needed unless the new time doesn't work for you. Please reply to this email if you have any questions."
 msgstr "チケットは引き続き有効です。新しい時間が都合に合わない場合を除き、対応は不要です。ご不明な点がございましたら、このメールにご返信ください。"
 
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:22
-msgid "Your tickets and ferry seats are held, marked as unpaid."
-msgstr "チケットとフェリーの座席は確保され、未払いとして表示されます。"
-
-#: src/components/routes/product-widget/CollectInformation/index.tsx:645
+#: src/components/routes/product-widget/CollectInformation/index.tsx:655
 msgid "Your tickets have been confirmed."
 msgstr "チケットが確定しました。"
 
@@ -24961,7 +25088,7 @@ msgstr "VAT番号は検証待ちです"
 msgid "Your VAT number will be validated when you save"
 msgstr "VAT番号は、保存時に検証されます"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:671
+#: src/components/routes/product-widget/CollectInformation/index.tsx:681
 msgid "Your waitlist offer has expired and we were unable to complete your order. Please rejoin the waitlist to be notified when more spots become available."
 msgstr "キャンセル待ちのオファーの有効期限が切れたため、注文を完了できませんでした。空きが出たときに通知を受け取るには、もう一度キャンセル待ちに登録してください。"
 
@@ -24974,7 +25101,7 @@ msgstr "your-website.com"
 msgid "YouTube"
 msgstr "YouTube"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:869
+#: src/components/routes/product-widget/CollectInformation/index.tsx:900
 msgid "ZIP / Postal Code"
 msgstr "郵便番号"
 
@@ -24984,7 +25111,7 @@ msgstr "郵便番号"
 msgid "Zip or Postal Code"
 msgstr "郵便番号"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:870
+#: src/components/routes/product-widget/CollectInformation/index.tsx:901
 msgid "ZIP or Postal Code"
 msgstr "郵便番号"
 
@@ -24997,143 +25124,3 @@ msgstr "拡大"
 #: src/ee/seating/components/SeatMapZoomControls/index.tsx:20
 msgid "Zoom out"
 msgstr "縮小"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:169
-msgid "“Pending” sailings will run if enough guests book before {introConfirmByDate}. Reserve your ticket first, then check your email regularly for updates."
-msgstr "「仮予約」の航次は、{introConfirmByDate}までに十分な人数の予約があれば運航します。まずチケットを予約し、その後は定期的にメールで最新情報をご確認ください。"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:180
-msgid "(a) Reserve a backup sailing below: choose from a confirmed sailing. If the pending sailing doesn’t happen, you’ll be moved to this backup by default. If you’d prefer a refund, you can request one within {commonRefundWindow} of the cancellation email."
-msgstr "(a) 下から確定済みの航次を選び、代替便を予約してください。仮予約の航次が運航されない場合、既定でこの代替便に振り替えられます。払い戻しを希望する場合は、キャンセルメール受信後{commonRefundWindow}以内に申請できます。"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:183
-msgid "(b) “Refund my ticket if this sailing doesn’t happen”: for guests who can’t make other sailings. No backup seat will be reserved. Your refund is automatic — no action needed."
-msgstr "(b) 「この航次が運航されない場合はチケットを払い戻す」：ほかの航次を利用できない方向けです。代替席は予約されません。払い戻しは自動で行われるため、手続きは不要です。"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:83
-msgid "{firstRefundWindowHours} hours"
-msgstr "{firstRefundWindowHours}時間"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:327
-msgid "{paidOptInCount} of {minPassengers} passengers booked"
-msgstr "{minPassengers}人中{paidOptInCount}人が予約済み"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:207
-msgid "{refundWindowHours} hours"
-msgstr "{refundWindowHours}時間"
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:18
-msgid "Click Place order."
-msgstr "「注文する」をクリックします。"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:322
-msgid "confirm by {confirmationDeadline}"
-msgstr "{confirmationDeadline}までに確定"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:198
-msgid "Confirm by {confirmByDateTime}"
-msgstr "{confirmByDateTime}までに確定"
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:16
-msgid "How offline payment works"
-msgstr "オフライン決済の流れ"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:176
-msgid "If minimum passengers are NOT reached before {headingConfirmByDate}:"
-msgstr "{headingConfirmByDate}までに最低乗客数に達しなかった場合："
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:172
-msgid "If minimum passengers are reached before {headingConfirmByDate}:"
-msgstr "{headingConfirmByDate}までに最低乗客数に達した場合："
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:377
-msgid "If the sailing cancels"
-msgstr "航次がキャンセルされた場合"
-
-#: src/components/routes/product-widget/OrderSummaryAndProducts/SubmitPaymentProof/index.tsx:75
-msgid "JPG, PNG, WebP, HEIC or PDF, up to 10 MB"
-msgstr "JPG、PNG、WebP、HEICまたはPDF、最大10 MB"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:321
-msgid "Need {remainingPassengers} more passengers to run"
-msgstr "運航にはあと{remainingPassengers}人必要です"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:320
-msgid "Need 1 more passenger to run"
-msgstr "運航にはあと1人必要です"
-
-#: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:486
-msgid "Need help? Contact organizer:"
-msgstr "お困りですか？主催者にお問い合わせください："
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:396
-msgid "No backup seat will be reserved. For guests who can't make other sailings."
-msgstr "代替席は予約されません。ほかの航次を利用できない方向けです。"
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:28
-msgid "Note: Your ticket is not valid until the organizer confirms your payment. Your tickets and ferry seats will be released automatically if payment is not received in time."
-msgstr "注意：主催者が入金を確認するまで、チケットは有効ではありません。期限までに入金が確認できない場合、チケットとフェリーの座席は自動的に解放されます。"
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:19
-msgid "Payment instructions appear on the next screen."
-msgstr "次の画面に支払い手順が表示されます。"
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:25
-msgid "Please complete payment by {0}."
-msgstr "{0}までにお支払いを完了してください。"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:185
-msgid "Refund rules"
-msgstr "払い戻し規則"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:187
-msgid "Refunds are only available if your pending sailing is cancelled. If you can’t take an alternative sailing, you must request a refund within {commonRefundWindow} of the cancellation email. If you already chose “Refund my ticket if this sailing doesn’t happen” at checkout, no action is needed."
-msgstr "仮予約の航次がキャンセルされた場合に限り、払い戻しを受けられます。代替の航次を利用できない場合は、キャンセルメール受信後{commonRefundWindow}以内に払い戻しを申請してください。チェックアウト時にすでに「この航次が運航されない場合はチケットを払い戻す」を選択している場合、手続きは不要です。"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:393
-msgid "Reserve a backup seat on a confirmed sailing. If the pending sailing doesn't happen, you'll take the backup sailing."
-msgstr "確定済みの航次で代替席を予約します。仮予約の航次が運航されない場合、代替便をご利用いただけます。"
-
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1158
-msgid "Select a backup sailing or refund option for each pending ferry above to continue."
-msgstr "続行するには、上記の仮予約中の各フェリーについて、代替便または払い戻しを選択してください。"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:379
-msgid "Select a backup sailing or refund option to continue."
-msgstr "続行するには、代替便または払い戻しを選択してください。"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:177
-msgid "The sailing will be cancelled. You can either take another ferry or get a refund:"
-msgstr "この航次はキャンセルされます。別のフェリーを利用するか、払い戻しを受けられます："
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:84
-msgid "the sailing-specific window below"
-msgstr "下記の航次ごとの期間"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:86
-msgid "the sailing's confirm-by date"
-msgstr "航次の確定期限"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:85
-msgid "their confirm-by dates"
-msgstr "各航次の確定期限"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:163
-msgid "Total assigned: {assignedCount} / {ticketCount}"
-msgstr "割り当て済み合計：{assignedCount} / {ticketCount}"
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:20
-msgid "Upload proof of payment."
-msgstr "支払い証明をアップロードします。"
-
-#: src/components/routes/product-widget/Payment/PaymentMethods/Offline/index.tsx:21
-msgid "Wait for confirmation from the organizer, usually within 1 day."
-msgstr "通常1日以内に主催者からの確認をお待ちください。"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:166
-msgid "What are “pending” sailings?"
-msgstr "「仮予約」の航次とは？"
-
-#: src/components/routes/product-widget/CollectInformation/CheckoutFerries.tsx:173
-msgid "You’ll be notified by email and moved to that sailing automatically."
-msgstr "メールで通知され、その航次に自動的に振り替えられます。"

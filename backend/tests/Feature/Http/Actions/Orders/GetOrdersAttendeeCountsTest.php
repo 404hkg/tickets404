@@ -29,8 +29,8 @@ class GetOrdersAttendeeCountsTest extends TestCase
         $ticketPriceId = $this->insertPrice($ticketProductId, null);
         $generalProductId = $this->insertProduct(ProductType::GENERAL->name);
         $generalPriceId = $this->insertPrice($generalProductId, null);
-        $addonProductId = $this->insertProduct();
-        DB::table('products')->where('id', $addonProductId)->update(['is_addon_only' => true]);
+        $addonProductId = $this->insertProduct(ProductType::GENERAL->name);
+        DB::table('products')->where('id', $addonProductId)->update(['title' => 'Fuel for the soundsystem']);
         $addonPriceId = $this->insertPrice($addonProductId, null);
 
         $orderId = $this->insertOrder(OrderStatus::COMPLETED->name);
@@ -47,7 +47,14 @@ class GetOrdersAttendeeCountsTest extends TestCase
             4,
             ProductType::GENERAL->name,
         );
-        $this->insertOrderItem($orderId, $addonProductId, $addonPriceId, $occurrenceOne, 1);
+        $addonItemId = $this->insertOrderItem(
+            $orderId,
+            $addonProductId,
+            $addonPriceId,
+            $occurrenceOne,
+            1,
+            ProductType::GENERAL->name,
+        );
 
         $this->insertAttendee($orderId, $ticketProductId, $ticketPriceId, $occurrenceOne);
         $this->insertAttendee($orderId, $ticketProductId, $ticketPriceId, $occurrenceOne);
@@ -77,8 +84,12 @@ class GetOrdersAttendeeCountsTest extends TestCase
             'Authorization' => 'Bearer '.$token,
         ])->assertOk()->json('data');
         $this->assertNotContains($generalProductId, array_column($attendees, 'product_id'));
+        $this->assertNotContains($addonProductId, array_column($attendees, 'product_id'));
 
         $items = collect($order['order_items'])->keyBy('id');
+        $this->assertSame('Fuel for the soundsystem', $items[$addonItemId]['item_name']);
+        $this->assertSame(1, $items[$addonItemId]['quantity']);
+        $this->assertSame(1, $items[$addonItemId]['active_item_count']);
         $this->assertSame(2, $items[$firstItemId]['active_attendees_count']);
         $this->assertSame(0, $items[$firstItemId]['cancelled_attendees_count']);
         $this->assertSame(2, $items[$firstItemId]['active_item_count']);

@@ -63,4 +63,17 @@ class FerryBookingHandler
             ];
         });
     }
+
+    public function updateBackupChoice(int $eventId, int $bookingId, array $input): void
+    {
+        $data = Validator::make($input, [
+            'backup_sailing_id' => ['present', 'nullable', 'integer', 'min:1'],
+        ])->validate();
+
+        $this->bookings->updateBackupChoice(
+            $eventId,
+            $bookingId,
+            isset($data['backup_sailing_id']) ? (int) $data['backup_sailing_id'] : null,
+        );
+    }
 }

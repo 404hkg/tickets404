@@ -558,7 +558,7 @@ class ProvisionalFerrySailingService
         foreach ($refundTokens as $refundToken) {
             $groupBooking = $bookings->get($refundToken->booking_id);
             abort_if($groupBooking === null || (int) $groupBooking->attendee_id !== (int) $refundToken->attendee_id
-                || $groupBooking->order_id !== $booking->order_id
+                || (int) $groupBooking->order_id !== (int) $booking->order_id
                 || $groupBooking->status !== 'COMPLETED'
                 || ! in_array($groupBooking->payment_status, ['PAYMENT_RECEIVED', 'NO_PAYMENT_REQUIRED'], true), 409);
         }

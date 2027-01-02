@@ -42,6 +42,7 @@ class OrderResource extends BaseResource
                 'total_fee' => $this->getTotalFee(),
                 'refund_processing_fee' => $this->when($this->refundProcessingFee !== null, $this->refundProcessingFee),
                 'total_refunded' => $this->getTotalRefunded(),
+                'pending_refund_amount' => $this->getPendingRefundAmount(),
                 'taxes_and_fees_rollup' => $this->getTaxesAndFeesRollup(),
             ]),
             /** @var 'RESERVED'|'CANCELLED'|'COMPLETED'|'AWAITING_OFFLINE_PAYMENT'|'ABANDONED' */

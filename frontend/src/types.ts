@@ -1344,6 +1344,7 @@ export interface Attendee {
     product_price_id: number;
     order_id: number;
     status: 'ACTIVE' | 'CANCELLED' | 'AWAITING_PAYMENT';
+    pending_refund?: boolean;
     first_name: string;
     last_name: string;
     email: string | null;
@@ -1497,6 +1498,7 @@ export interface Order {
     total_gross: number;
     total_gross_after_refund: number;
     total_refunded: number;
+    pending_refund_amount?: number | null;
     is_expired: boolean;
     order_items?: OrderItem[];
     attendees?: Attendee[];

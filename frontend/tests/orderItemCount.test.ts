@@ -16,3 +16,11 @@ test("sums distributed duplicate ticket rows alongside non-ticket quantities", (
     ];
     assert.equal(items.reduce((sum, item) => sum + getOrderItemCount(item), 0), 4);
 });
+
+test("counts one ticket and one add-on in the order drawer", () => {
+    const items = [
+        {quantity: 1, product_type: 'TICKET', active_item_count: 1},
+        {quantity: 1, product_type: 'GENERAL', active_item_count: 0},
+    ];
+    assert.equal(items.reduce((sum, item) => sum + getOrderItemCount(item), 0), 2);
+});
