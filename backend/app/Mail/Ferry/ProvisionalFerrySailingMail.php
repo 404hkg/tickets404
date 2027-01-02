@@ -29,9 +29,11 @@ class ProvisionalFerrySailingMail extends BaseMail implements ContainsEventConte
     {
         return new Envelope(
             replyTo: $this->eventSettings?->getSupportEmail(),
-            subject: $this->type === 'CONFIRMED'
-                ? __('Your provisional ferry sailing is confirmed for :event', ['event' => $this->event->getTitle()])
-                : __('A provisional ferry sailing will not run for :event', ['event' => $this->event->getTitle()]),
+            subject: match ($this->type) {
+                'CONFIRMED' => __('Your provisional ferry sailing is confirmed for :event', ['event' => $this->event->getTitle()]),
+                'REFUND_SUBMITTED' => __(':event - Ticket cancellation and refund due to ferry cancellation', ['event' => $this->event->getTitle()]),
+                default => __('A provisional ferry sailing will not run for :event', ['event' => $this->event->getTitle()]),
+            },
         );
     }
 

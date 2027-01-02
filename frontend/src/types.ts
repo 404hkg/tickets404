@@ -1537,7 +1537,7 @@ export interface Order {
     payment_proof_reference?: string | null;
     payment_proof_note?: string | null;
     payment_proof_rejected_reason?: string | null;
-    payment_proof_file_type?: 'jpg' | 'png' | 'webp' | 'heic' | 'heif' | 'pdf' | null;
+    payment_proof_file_type?: 'jpg' | 'jpeg' | 'png' | 'webp' | 'heic' | 'heif' | 'pdf' | null;
     payment_proof_url?: string | null;
     fps_qr_payload?: string | null;
 }
@@ -1554,6 +1554,7 @@ export interface OrderItem {
     id: number;
     product_id: number;
     product_price_id: number;
+    product_type?: ProductType;
     item_name: string;
     total_before_additions: number;
     total_before_discount?: number;

@@ -18,7 +18,7 @@ export const OfflinePaymentMethod = ({
             <li>{t`Click Place order.`}</li>
             <li>{t`Payment instructions appear on the next screen.`}</li>
             <li>{t`Upload proof of payment.`}</li>
-            <li>{t`Wait for confirmation from the organizer, usually within 1 day.`}</li>
+            <li>{t`Wait for confirmation from the organizer. You will be notified by email.`}</li>
         </ol>
         <p>
             {paymentDueAt

@@ -36,6 +36,8 @@ class OrderItemResource extends BaseResource
             ]),
             'quantity' => $this->getQuantity(),
             'product_id' => $this->getProductId(),
+            /** @var 'TICKET'|'GENERAL' */
+            'product_type' => $this->getProductType(),
             'event_occurrence_id' => $this->getEventOccurrenceId(),
             'band_key' => $this->getBandKey(),
             'item_name' => $this->getItemName(),

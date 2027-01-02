@@ -113,6 +113,12 @@
 @if(isset($booking['price']) && (float) $booking['price'] > 0)
 {{ Currency::format($booking['price'], $event->getCurrency()) }}<br>
 @endif
+@foreach([$booking['departure_pier']['short_description'] ?? null, $booking['description'] ?? null] as $ferryNote)
+@if($ferryNote)
+@php $ferryNoteParts = preg_split('/(https?:\/\/[^\s<]+)/i', $ferryNote, -1, PREG_SPLIT_DELIM_CAPTURE); @endphp
+<span style="font-size: 13px; color: #4b5563;">@foreach($ferryNoteParts as $ferryNotePart)@if(preg_match('/^https?:\/\//i', $ferryNotePart))<a href="{{ $ferryNotePart }}" target="_blank" rel="noopener noreferrer">{{ $ferryNotePart }}</a>@else{{ $ferryNotePart }}@endif @endforeach</span><br>
+@endif
+@endforeach
 </div>
 @endforeach
 </div>

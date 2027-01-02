@@ -60,6 +60,7 @@ class GetOrdersAttendeeCountsTest extends TestCase
         $this->insertAttendee($orderId, $ticketProductId, $ticketPriceId, $occurrenceThree);
         $this->insertAttendee($orderId, $ticketProductId, $ticketPriceId, $occurrenceFour, deleted: true);
         $this->insertAttendee($orderId, $addonProductId, $addonPriceId, $occurrenceOne);
+        $this->insertAttendee($orderId, $generalProductId, $generalPriceId, $occurrenceOne);
 
         $token = JWTAuth::claims(['account_id' => $this->accountId])->fromUser(User::findOrFail($this->userId));
 
@@ -72,6 +73,10 @@ class GetOrdersAttendeeCountsTest extends TestCase
         $this->assertSame(5, $order['active_attendees_count']);
         $this->assertSame(3, $order['cancelled_attendees_count']);
         $this->assertNotContains($addonProductId, array_column($order['attendees'], 'product_id'));
+        $attendees = $this->getJson("/events/{$this->eventId}/attendees", [
+            'Authorization' => 'Bearer '.$token,
+        ])->assertOk()->json('data');
+        $this->assertNotContains($generalProductId, array_column($attendees, 'product_id'));
 
         $items = collect($order['order_items'])->keyBy('id');
         $this->assertSame(2, $items[$firstItemId]['active_attendees_count']);

@@ -87,6 +87,8 @@ class AttendeeRepository extends BaseRepository implements AttendeeRepositoryInt
 
         $this->model = $this->model->select('attendees.*')
             ->join('orders', 'orders.id', '=', 'attendees.order_id')
+            ->join('products', 'products.id', '=', 'attendees.product_id')
+            ->where('products.product_type', 'TICKET')
             ->whereIn('orders.status', [OrderStatus::COMPLETED->name, OrderStatus::CANCELLED->name, OrderStatus::AWAITING_OFFLINE_PAYMENT->name]);
 
         if ($params->filter_fields && $params->filter_fields->isNotEmpty()) {

@@ -51,6 +51,7 @@ class FerryTicketDetailsService
                 'event_ferry_sailings.arrives_at',
                 'event_ferry_sailings.arrival_label',
                 'event_ferry_sailings.boat_name',
+                'event_ferry_sailings.description',
                 'event_ferry_piers.name as pier_name',
                 'event_ferry_piers.symbol as pier_symbol',
                 'event_ferry_piers.colour as pier_colour',
@@ -74,6 +75,7 @@ class FerryTicketDetailsService
                 'arrives_at' => $booking->arrives_at === null ? null : $this->formatDate($booking->arrives_at, $timezone),
                 'arrival_label' => $booking->arrival_label,
                 'boat_name' => $booking->boat_name,
+                'description' => $booking->description,
             ])->values()->all())
             ->all();
     }

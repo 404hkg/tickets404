@@ -135,10 +135,20 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
     const canViewFinancials = access.can('VIEW_FINANCIALS');
 
     const showPaymentProof = async () => {
+        if (!order) return;
         setProofPreviewLoading(true);
         try {
             const blob = await orderClient.downloadPaymentProof(eventId!, orderId);
-            setProofPreviewUrl(URL.createObjectURL(blob));
+            const url = URL.createObjectURL(blob);
+            if (['heic', 'heif'].includes(order.payment_proof_file_type?.toLowerCase() ?? '')) {
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `payment-proof.${order.payment_proof_file_type}`;
+                link.click();
+                window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+            } else {
+                setProofPreviewUrl(url);
+            }
         } catch {
             showError(t`Could not load payment proof`);
         } finally {
@@ -386,9 +396,16 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
                                         {t`Payment proof submitted`}: {formatDateWithLocale(order.payment_proof_submitted_at, 'fullDateTime', event.timezone)}
                                     </Text>
                                     <Button loading={proofPreviewLoading} onClick={showPaymentProof} variant="default">
-                                        {t`Preview uploaded proof`}
+                                        {['heic', 'heif'].includes(order.payment_proof_file_type?.toLowerCase() ?? '')
+                                            ? t`Download payment proof`
+                                            : t`Preview uploaded proof`}
                                     </Button>
-                                    {proofPreviewUrl && (
+                                    {['heic', 'heif'].includes(order.payment_proof_file_type?.toLowerCase() ?? '') && (
+                                        <Text size="sm" c="dimmed">
+                                            {t`Preview isn't supported in this browser. Download the file to view it.`}
+                                        </Text>
+                                    )}
+                                    {proofPreviewUrl && !['heic', 'heif'].includes(order.payment_proof_file_type?.toLowerCase() ?? '') && (
                                         order.payment_proof_file_type === 'pdf'
                                             ? <iframe title={t`Payment proof`} src={proofPreviewUrl} sandbox="" width="100%" height="480"/>
                                             : <img src={proofPreviewUrl} alt={t`Payment proof`} style={{maxWidth: "100%"}}/>

@@ -19,9 +19,14 @@
 @endif
 @endforeach
 @else
+@foreach ($updates as $update)
+@if ($type === 'REFUND_SUBMITTED' && ! $update['backup'])
+{{ __('Your chosen sailing (:pier, departing :departure) did not reach the minimum passengers required to run. Since you did not select a backup sailing, your ticket will be cancelled and a refund request has been submitted. For offline payments, the organizer will handle the refund.', ['pier' => $sailingDetails['pier_name'], 'departure' => $formatSailingTime($sailingDetails['departs_at'])]) }}
+
+{{ __('We are sorry you could not be part of this year’s festival and sincerely hope you can join us next year.') }}
+@else
 {{ __('The provisional ferry sailing for :event will not run because it did not reach its passenger minimum.', ['event' => $event->getTitle()]) }}
 
-@foreach ($updates as $update)
 @if ($update['backup'])
 @if($update['backup']->direction === 'OUTBOUND')
 {{ __('Departing from :pier', ['pier' => $update['backup']->pier_name]) }}
@@ -32,6 +37,7 @@
 @endif
 @else
 {{ __('You do not have a backup sailing.') }}
+@endif
 @endif
 
 @if ($type === 'REFUND_SUBMITTED')
@@ -50,6 +56,7 @@
 [{{ __('Request a refund') }}]({{ $update['actionUrls']['REQUEST_REFUND'] }})
 
 {{ __('The refund request deadline is :deadline.', ['deadline' => \Illuminate\Support\Carbon::parse($update['refundDeadline'])->setTimezone($event->getTimezone())->isoFormat($dateFormat)]) }}
+@endif
 @endif
 @endforeach
 @endif

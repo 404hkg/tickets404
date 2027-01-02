@@ -14,13 +14,29 @@ class ProvisionalManualRefundAlertMail extends BaseMail implements ContainsEvent
 {
     use ProvidesEventContent;
 
+    public ?string $buyerName = null;
+
+    public ?string $buyerEmail = null;
+
+    public ?string $orderNumber = null;
+
+    public ?string $orderUrl = null;
+
     public function __construct(
         private readonly EventDomainObject $event,
         private readonly ?EventSettingDomainObject $eventSettings,
         private readonly string $amount,
         private readonly string $currency,
+        ?string $buyerName = null,
+        ?string $buyerEmail = null,
+        ?string $orderNumber = null,
+        ?string $orderUrl = null,
     ) {
         parent::__construct();
+        $this->buyerName = $buyerName;
+        $this->buyerEmail = $buyerEmail;
+        $this->orderNumber = $orderNumber;
+        $this->orderUrl = $orderUrl;
     }
 
     public function envelope(): Envelope
@@ -37,6 +53,10 @@ class ProvisionalManualRefundAlertMail extends BaseMail implements ContainsEvent
             'event' => $this->event,
             'amount' => $this->amount,
             'currency' => $this->currency,
+            'buyerName' => $this->buyerName,
+            'buyerEmail' => $this->buyerEmail,
+            'orderNumber' => $this->orderNumber,
+            'orderUrl' => $this->orderUrl,
         ]);
     }
 }

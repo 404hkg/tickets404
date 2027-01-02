@@ -37,6 +37,7 @@ class DownloadPaymentProofPublicAction extends BaseAction
         $extension = strtolower(pathinfo($order->getPaymentProofPath(), PATHINFO_EXTENSION));
         $mimeType = match ($extension) {
             'jpg' => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
             'png' => 'image/png',
             'webp' => 'image/webp',
             'heic' => 'image/heic',
@@ -52,7 +53,7 @@ class DownloadPaymentProofPublicAction extends BaseAction
             fclose($stream);
         }, 200, [
             'Content-Type' => $mimeType,
-            'Content-Disposition' => 'attachment',
+            'Content-Disposition' => in_array($extension, ['heic', 'heif'], true) ? 'attachment' : 'inline',
             'X-Content-Type-Options' => 'nosniff',
             'Content-Security-Policy' => "sandbox; default-src 'none'",
             'Cache-Control' => 'private, no-store',
