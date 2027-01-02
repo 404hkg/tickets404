@@ -6,9 +6,11 @@ use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
+use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Mail\Order\OrderSummary;
 use Tests\TestCase;
@@ -33,15 +35,16 @@ class OrderSummaryTest extends TestCase
         $this->assertStringNotContainsString('October 1, 2026', $html);
     }
 
-    public function test_an_unpaid_offline_order_shows_the_order_reference_as_the_payment_reference(): void
+    public function test_an_unpaid_offline_order_links_to_payment_instructions_without_inline_details(): void
     {
         $html = $this->mailFor([], OrderStatus::AWAITING_OFFLINE_PAYMENT, orderReferenceEnabled: true)->render();
 
-        $this->assertStringContainsString('Payment reference', $html);
-        $this->assertStringContainsString('Include this reference with your payment', $html);
+        $this->assertStringNotContainsString('Payment reference', $html);
+        $this->assertStringNotContainsString('How to pay', $html);
+        $this->assertStringContainsString('View Payment Instructions &amp; Upload Proof', $html);
     }
 
-    public function test_an_unpaid_offline_order_is_not_called_confirmed_and_shows_the_amount_due(): void
+    public function test_an_unpaid_offline_order_is_not_called_confirmed_and_shows_the_deadline(): void
     {
         $mail = $this->mailFor([], OrderStatus::AWAITING_OFFLINE_PAYMENT);
         $html = $mail->render();
@@ -49,7 +52,8 @@ class OrderSummaryTest extends TestCase
         $this->assertSame('Order placed: payment needed', $mail->envelope()->subject);
         $this->assertStringContainsString('Order placed: payment needed', $html);
         $this->assertStringNotContainsString('Your Order is Confirmed', $html);
-        $this->assertStringContainsString('Amount due', $html);
+        $this->assertStringContainsString('Your order is pending payment. Please complete payment by', $html);
+        $this->assertStringContainsString('Your tickets will not be valid until payment is confirmed.', $html);
         $this->assertStringContainsString('$42.50', $html);
     }
 
@@ -68,7 +72,7 @@ class OrderSummaryTest extends TestCase
     {
         $html = $this->mailFor([], OrderStatus::AWAITING_OFFLINE_PAYMENT, orderReferenceEnabled: false)->render();
 
-        $this->assertStringContainsString('How to pay', $html);
+        $this->assertStringNotContainsString('How to pay', $html);
         $this->assertStringNotContainsString('Payment reference', $html);
     }
 
@@ -126,7 +130,7 @@ class OrderSummaryTest extends TestCase
         $this->assertStringContainsString('Departure time: Nov 5, 10:00 AM', $html);
         $this->assertStringNotContainsString('Arrival time:', $html);
         $this->assertStringNotContainsString('Arrival times are estimates only', $html);
-        $this->assertStringContainsString('Drop off at Island Pier', $html);
+        $this->assertStringContainsString('To: Island Pier', $html);
         $this->assertStringContainsString('Departs island: Nov 5, 4:00 PM', $html);
         $this->assertStringNotContainsString('Departing from: Island', $html);
         $this->assertStringNotContainsString('Arriving at: Island Pier', $html);
@@ -184,7 +188,7 @@ class OrderSummaryTest extends TestCase
             'boat_name' => null,
         ]]])->render();
 
-        $this->assertStringContainsString('Drop off at Central Pier', $html);
+        $this->assertStringContainsString('To: Central Pier', $html);
         $this->assertStringContainsString('Departs island: Nov 5, 10:00 AM', $html);
         $this->assertStringNotContainsString('Departing from', $html);
         $this->assertStringNotContainsString('· ·', $html);
@@ -198,6 +202,14 @@ class OrderSummaryTest extends TestCase
         array $attendeeFerryBookings = [],
         array $communityRuleReminders = [],
     ): OrderSummary {
+        $attendees = collect($attendees)->each(
+            fn (AttendeeDomainObject $attendee) => $attendee->setProduct(
+                (new ProductDomainObject)
+                    ->setProductType(ProductType::TICKET->name)
+                    ->setTitle('General Admission')
+            )
+        );
+
         $event = (new EventDomainObject)
             ->setId(10)
             ->setTitle('Jazz Nights')
@@ -215,7 +227,7 @@ class OrderSummaryTest extends TestCase
             ->setPublicId('ORD-1')
             ->setTotalGross(42.50)
             ->setStatus($status->name)
-            ->setAttendees(collect($attendees))
+            ->setAttendees($attendees)
             ->setOrderItems(collect(array_map(
                 fn (EventOccurrenceDomainObject $occurrence) => (new OrderItemDomainObject)->setEventOccurrence($occurrence),
                 $orderOccurrences,

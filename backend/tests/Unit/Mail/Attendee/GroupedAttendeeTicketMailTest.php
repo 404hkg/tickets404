@@ -124,6 +124,29 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertNull($mail->content()->with['orderUrl']);
     }
 
+    public function test_buyer_group_mail_shows_view_all_tickets_before_ticket_cards(): void
+    {
+        $attendees = collect([
+            $this->attendee(101, 'a_first', $this->firstDate),
+            $this->attendee(102, 'a_second', $this->secondDate),
+        ]);
+        $mail = new AttendeeTicketMail(
+            order: $this->order,
+            attendee: $attendees->first(),
+            event: $this->event,
+            eventSettings: $this->settings,
+            organizer: $this->organizer,
+            attendees: $attendees,
+            orderUrl: 'https://example.com/order',
+        );
+        $html = $mail->render();
+
+        $this->assertSame(1, substr_count($html, 'View All Tickets'));
+        $this->assertStringContainsString('https://example.com/order', $html);
+        $this->assertStringNotContainsString('View Ticket', $html);
+        $this->assertLessThan(strpos($html, 'General Admission'), strpos($html, 'View All Tickets'));
+    }
+
     public function test_grouped_mail_uses_plural_subject(): void
     {
         $mail = $this->mail(collect([
@@ -223,7 +246,7 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertStringContainsString('TBC', $html);
         $this->assertStringContainsString('Island', $html);
         $this->assertStringContainsString('Sea Star', $html);
-        $this->assertSame(1, substr_count($html, 'Arrival times are estimates only and depend on boarding progress and sea conditions.'));
+        $this->assertStringNotContainsString('Arrival times are estimates only', $html);
         $this->assertStringContainsString('Be kind', $html);
         $this->assertSame(1, substr_count($html, 'border: 1px solid #e5e7eb'));
         $this->assertSame(1, substr_count($html, 'border-top: 1px solid #e5e7eb'));
@@ -272,12 +295,12 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertLessThan(strpos($html, 'Return ferry'), strpos($html, 'Outbound ferry'));
         $this->assertStringContainsString('Nov 5, 10:00 AM', $html);
         $this->assertStringContainsString('Nov 6, 12:00 PM', $html);
-        $this->assertStringContainsString('Arrival time: 11:00 AM', $html);
+        $this->assertStringNotContainsString('Arrival time:', $html);
         $this->assertStringContainsString('Departing from: Central Pier', $html);
-        $this->assertStringContainsString('Arriving at: Central Pier', $html);
+        $this->assertStringContainsString('To: Central Pier', $html);
         $this->assertStringContainsString('font-size: 18px;', $html);
         $this->assertStringContainsString('font-size: 13px;', $html);
-        $this->assertSame(1, substr_count($html, 'Arrival times are estimates only and depend on boarding progress and sea conditions.'));
+        $this->assertStringNotContainsString('Arrival times are estimates only', $html);
     }
 
     public function test_date_only_mail_uses_event_timezone_without_time(): void
@@ -336,7 +359,7 @@ class GroupedAttendeeTicketMailTest extends TestCase
         );
         $html = $mail->render();
 
-        $this->assertStringContainsString('Arriving at: Central Pier', $html);
+        $this->assertStringContainsString('To: Central Pier', $html);
         $this->assertStringNotContainsString('Departing from', $html);
         $this->assertStringNotContainsString('· ·', $html);
         $this->assertStringNotContainsString('Arrival times are estimates only', $html);

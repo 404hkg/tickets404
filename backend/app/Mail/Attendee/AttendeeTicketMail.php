@@ -120,7 +120,10 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
                 'orderUrl' => $this->orderUrl,
                 'lineup' => $this->lineup,
                 'communityRuleReminders' => $this->communityRuleReminders ?? [],
-                'addOns' => $this->addOns(),
+                'addOns' => strcasecmp(
+                    (string) $this->attendee->getEmail(),
+                    (string) $this->order->getEmail(),
+                ) === 0 ? $this->addOns() : [],
                 'tickets' => $tickets
                     ->map(fn (AttendeeDomainObject $attendee) => $this->ticketViewData($attendee))
                     ->all(),

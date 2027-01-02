@@ -79,7 +79,7 @@
 {{ __('Arriving at') }}: {{ $booking['arrival_label'] }}<br>
 @endif
 @else
-<strong>{{ __('Drop off at :pier', ['pier' => $booking['departure_pier']['name']]) }}</strong>@if($booking['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
+<strong>{{ __('To') }}: {{ $booking['departure_pier']['name'] }}</strong>@if($booking['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
 <strong>{{ __('Departs island') }}: {{ Carbon::parse($booking['departs_at'])->setTimezone($event->getTimezone())->format('M j, g:i A') }}</strong><br>
 @endif
 @if($booking['boat_name'])
@@ -119,6 +119,14 @@
 - **{{ __('Total Amount:') }}** {{ Currency::format($order->getTotalGross(), $event->getCurrency()) }}
 @if($order->getSeatLabels())
 - **{{ __('Seats:') }}** {{ implode(', ', $order->getSeatLabels()) }}
+@endif
+@if($order->isOrderCompleted() && $addOns !== [])
+<p>
+{{ __('Thank you for your support!') }}<br>
+@foreach($addOns as $addOn)
+{{ $addOn['quantity'] }} × {{ $addOn['productName'] }}<br>
+@endforeach
+</p>
 @endif
 
 @if(! $order->isOrderAwaitingOfflinePayment())

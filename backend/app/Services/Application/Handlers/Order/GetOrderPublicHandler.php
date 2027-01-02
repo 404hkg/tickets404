@@ -65,7 +65,11 @@ class GetOrderPublicHandler
 
         if (
             $order->isOrderAwaitingOfflinePayment()
-            && $this->checkoutAccessService->resolve($order) === OrderCheckoutAccess::OWNER
+            && in_array(
+                $this->checkoutAccessService->resolve($order),
+                [OrderCheckoutAccess::OWNER, OrderCheckoutAccess::PAYMENT_LINK],
+                true,
+            )
         ) {
             $order->setPaymentProofUploadToken($this->paymentProofTokenService->tokenFor($order));
         }

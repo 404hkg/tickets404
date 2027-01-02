@@ -20,7 +20,7 @@
 **{{ __('Departure time') }}:** {{ $formatDateTime($oldSailing['departs_at']) }}<br>
 @else
 **{{ __('Departs island') }}:** {{ $formatDateTime($oldSailing['departs_at']) }}<br>
-**{{ __('To') }}:** {{ $oldSailing['arrival_label'] ?: $oldSailing['departure_pier']['name'] }}<br>
+**{{ __('To') }}:** {{ $oldSailing['departure_pier']['name'] }}<br>
 @endif
 **{{ __('Boat name') }}:** {{ $oldSailing['boat_name'] ?: __('Not set') }}
 
@@ -30,7 +30,7 @@
 **{{ __('Departure time') }}:** {{ $formatDateTime($newSailing['departs_at']) }}<br>
 @else
 **{{ __('Departs island') }}:** {{ $formatDateTime($newSailing['departs_at']) }}<br>
-**{{ __('To') }}:** {{ $newSailing['arrival_label'] ?: $newSailing['departure_pier']['name'] }}<br>
+**{{ __('To') }}:** {{ $newSailing['departure_pier']['name'] }}<br>
 @endif
 **{{ __('Boat name') }}:** {{ $newSailing['boat_name'] ?: __('Not set') }}
 
@@ -48,7 +48,7 @@
 **{{ __('Departure time') }}:** {{ $formatDateTime($sailing['departs_at']) }}<br>
 @else
 **{{ __('Departs island') }}:** {{ $formatDateTime($sailing['departs_at']) }}<br>
-**{{ __('To') }}:** {{ $sailing['arrival_label'] ?: $sailing['departure_pier']['name'] }}<br>
+**{{ __('To') }}:** {{ $sailing['departure_pier']['name'] }}<br>
 @endif
 @if($sailing['boat_name'])
 **{{ __('Boat name') }}:** {{ $sailing['boat_name'] }}<br>

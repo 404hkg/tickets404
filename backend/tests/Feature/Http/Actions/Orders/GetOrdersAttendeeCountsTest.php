@@ -7,6 +7,7 @@ use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
 use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 use Tests\Feature\Support\InsertsRecurringEventRows;
 use Tests\TestCase;
@@ -28,6 +29,9 @@ class GetOrdersAttendeeCountsTest extends TestCase
         $ticketPriceId = $this->insertPrice($ticketProductId, null);
         $generalProductId = $this->insertProduct(ProductType::GENERAL->name);
         $generalPriceId = $this->insertPrice($generalProductId, null);
+        $addonProductId = $this->insertProduct();
+        DB::table('products')->where('id', $addonProductId)->update(['is_addon_only' => true]);
+        $addonPriceId = $this->insertPrice($addonProductId, null);
 
         $orderId = $this->insertOrder(OrderStatus::COMPLETED->name);
         $firstItemId = $this->insertOrderItem($orderId, $ticketProductId, $ticketPriceId, $occurrenceOne, 2);
@@ -43,6 +47,7 @@ class GetOrdersAttendeeCountsTest extends TestCase
             4,
             ProductType::GENERAL->name,
         );
+        $this->insertOrderItem($orderId, $addonProductId, $addonPriceId, $occurrenceOne, 1);
 
         $this->insertAttendee($orderId, $ticketProductId, $ticketPriceId, $occurrenceOne);
         $this->insertAttendee($orderId, $ticketProductId, $ticketPriceId, $occurrenceOne);
@@ -54,6 +59,7 @@ class GetOrdersAttendeeCountsTest extends TestCase
         $this->insertAttendee($orderId, $ticketProductId, $ticketPriceId, $occurrenceTwo, AttendeeStatus::CANCELLED->name);
         $this->insertAttendee($orderId, $ticketProductId, $ticketPriceId, $occurrenceThree);
         $this->insertAttendee($orderId, $ticketProductId, $ticketPriceId, $occurrenceFour, deleted: true);
+        $this->insertAttendee($orderId, $addonProductId, $addonPriceId, $occurrenceOne);
 
         $token = JWTAuth::claims(['account_id' => $this->accountId])->fromUser(User::findOrFail($this->userId));
 
@@ -65,6 +71,7 @@ class GetOrdersAttendeeCountsTest extends TestCase
 
         $this->assertSame(5, $order['active_attendees_count']);
         $this->assertSame(3, $order['cancelled_attendees_count']);
+        $this->assertNotContains($addonProductId, array_column($order['attendees'], 'product_id'));
 
         $items = collect($order['order_items'])->keyBy('id');
         $this->assertSame(2, $items[$firstItemId]['active_attendees_count']);

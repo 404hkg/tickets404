@@ -107,7 +107,7 @@
 <strong style="font-size: 18px;">{{ __('Departure time') }}: {{ Carbon::parse($booking['departs_at'])->setTimezone($tz)->format('M j, g:i A') }}</strong>
 @else
 <strong>{{ __('Departs island') }}: {{ Carbon::parse($booking['departs_at'])->setTimezone($tz)->format('M j, g:i A') }}</strong><br>
-<strong style="color: {{ $booking['departure_pier']['colour'] }}">{{ __('To') }}: {{ $booking['arrival_label'] ?: $booking['departure_pier']['name'] }}</strong>@if($booking['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif
+<strong style="color: {{ $booking['departure_pier']['colour'] }}">{{ __('To') }}: {{ $booking['departure_pier']['name'] }} {{ ['circle' => '●', 'triangle' => '▲', 'square' => '■', 'diamond' => '◆', 'star' => '★'][$booking['departure_pier']['symbol']] ?? '' }}</strong>@if($booking['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif
 @endif
 @if($booking['boat_name'])<br>{{ $booking['boat_name'] }}@endif<br>
 @if(isset($booking['price']) && (float) $booking['price'] > 0)

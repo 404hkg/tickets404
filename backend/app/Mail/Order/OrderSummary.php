@@ -103,6 +103,7 @@ class OrderSummary extends BaseMail implements ContainsEventContent
                         'ferryBookings' => $this->attendeeFerryBookings[$attendee->getId()] ?? [],
                     ])
                     ->all(),
+                'addOns' => $this->addOns(),
                 'communityRuleReminders' => $this->communityRuleReminders ?? [],
                 'orderUrl' => sprintf(
                     Url::getFrontEndUrlFromConfig(
@@ -141,5 +142,20 @@ class OrderSummary extends BaseMail implements ContainsEventContent
                 'invoice.pdf',
             )->withMime('application/pdf'),
         ];
+    }
+
+    private function addOns(): array
+    {
+        return ($this->order->getOrderItems() ?? collect())
+            ->filter(fn ($item) => $item->getProductType() !== ProductType::TICKET->name
+                || $item->getProduct()?->getIsAddonOnly()
+                || $item->getProduct()?->getType() === 'DONATION')
+            ->map(fn ($item) => [
+                'quantity' => $item->getQuantity(),
+                'productName' => $item->getProduct()?->getTitle(),
+            ])
+            ->filter(fn (array $item) => filled($item['productName']))
+            ->values()
+            ->all();
     }
 }

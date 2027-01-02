@@ -481,6 +481,12 @@ const OfflinePaymentInstructions = ({event, order, canShare}: { event: Event; or
                         {t`Please complete payment by ${dateToBrowserTz(order.payment_due_at, event.timezone)}. Your tickets and ferry seats will be released automatically if payment is not received in time.`}
                     </Alert>
                 )}
+                {event.settings?.support_email && (
+                    <Text size="sm" c="dimmed" mt="sm">
+                        {t`Need help? Contact organizer:`}{' '}
+                        <a href={`mailto:${event.settings.support_email}`}>{event.settings.support_email}</a>
+                    </Text>
+                )}
                 {order.fps_qr_payload && (
                     <Paper withBorder p="md" mt="md" radius="md">
                         <Text fw={600} mb="sm">{t`Pay with FPS`}</Text>
@@ -754,6 +760,9 @@ export const OrderSummaryAndProducts = () => {
                     event={event}
                     canShare={!isPayer}
                 />}
+                {order?.status === 'AWAITING_OFFLINE_PAYMENT' && (
+                    <SubmitPaymentProof order={order} helpNote={event.settings?.offline_payment_help_note}/>
+                )}
             </CheckoutContent>
         );
     }
@@ -805,12 +814,6 @@ export const OrderSummaryAndProducts = () => {
 
                 {order.status === 'AWAITING_OFFLINE_PAYMENT' && (
                     <SubmitPaymentProof order={order} helpNote={event.settings?.offline_payment_help_note}/>
-                )}
-                {order.status === 'AWAITING_OFFLINE_PAYMENT' && event.settings?.support_email && (
-                    <Text size="sm" c="dimmed" mt="sm">
-                        {t`Need help? Contact organizer:`}{' '}
-                        <a href={`mailto:${event.settings.support_email}`}>{event.settings.support_email}</a>
-                    </Text>
                 )}
 
                 <h1 className={classes.heading}>{t`Order Details`}</h1>

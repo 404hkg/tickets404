@@ -12,7 +12,7 @@
 {{ __('Departure time') }}: {{ \Illuminate\Support\Carbon::parse($sailing->departs_at, $timezone)->isoFormat('dddd, MMMM D [at] h:mm A z') }}
 @else
 {{ __('Departs island') }}: {{ \Illuminate\Support\Carbon::parse($sailing->departs_at, $timezone)->isoFormat('dddd, MMMM D [at] h:mm A z') }}
-{{ __('To :pier', ['pier' => $sailing->arrival_label ?: $sailing->departure_pier_name]) }}
+{{ __('To :pier', ['pier' => $sailing->departure_pier_name]) }}
 @endif
 
 @if($type === 'OFFER' || $type === 'REMINDER')

@@ -5,6 +5,7 @@ import {useState} from "react";
 import {CheckoutRequirements, FerryDirection} from "../../../../api/order.client.ts";
 import {formatDateWithLocale, isSameDayInTimezone} from "../../../../utilites/dates.ts";
 import {formatCurrency} from "../../../../utilites/currency.ts";
+import {splitHttpLinks} from "../../../../utilites/splitHttpLinks.ts";
 import {getFerrySailingCardPresentation} from "./ferrySailingCardUtils.ts";
 import {
     FerryBackupSelection,
@@ -175,13 +176,20 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                     <Text size="sm">
                         {t`Refunds are only available if your pending sailing is cancelled. If you can’t take an alternative sailing, you must request a refund within ${commonRefundWindow} of the cancellation email. If you already chose “Refund my ticket if this sailing doesn’t happen” at checkout, no action is needed.`}
                     </Text>
+                    {!uniformConfirmByDate && allPendingSailings.map(sailing => {
+                        if (!sailing.confirmation_deadline_at) {
+                            return null;
+                        }
+
+                        return <Text size="sm" key={`confirm-by-${sailing.id}-${sailing.direction}`}>
+                            <strong>{sailing.departure_pier.name} · </strong>
+                            {t`Confirm by ${formatDateWithLocale(sailing.confirmation_deadline_at, 'shortDateTime', timezone)}`}
+                        </Text>;
+                    })}
                     {!uniformRefundWindow && allPendingSailings.filter(sailing => sailing.refund_window_hours != null).map(sailing => (
                         <Text size="sm" key={`${sailing.id}-${sailing.direction}`}>
                             <strong>{sailing.departure_pier.name} · {formatDateWithLocale(sailing.departs_at, 'shortDateTime', timezone)}:</strong>{' '}
                             {t`${sailing.refund_window_hours} hours`}
-                            {!uniformConfirmByDate && sailing.confirmation_deadline_at && (
-                                <> · {t`Confirm by ${formatDateWithLocale(sailing.confirmation_deadline_at, 'shortDateTime', timezone)}`}</>
-                            )}
                         </Text>
                     ))}
                 </div>
@@ -219,6 +227,7 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                 const pierName = sailing.departure_pier.name;
                 const paidOptInCount = sailing.paid_opt_in_count;
                 const minPassengers = sailing.min_passengers;
+                const remainingPassengers = minPassengers == null ? null : Math.max(0, minPassengers - paidOptInCount);
                 const confirmationDeadline = sailing.confirmation_deadline_at
                     ? formatDateWithLocale(sailing.confirmation_deadline_at, 'shortDate', timezone)
                     : null;
@@ -253,6 +262,15 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                         </div>
                         <Text size="xs" c="dimmed" className={classes.ferrySailingDate}>{departureDate}</Text>
                     </div>
+                    {sailing.departure_pier.short_description && (
+                        <Text size="sm" className={classes.ferryPierNote}>
+                            {splitHttpLinks(sailing.departure_pier.short_description).map((part, index) =>
+                                part.url
+                                    ? <a key={index} href={part.url} target="_blank" rel="noopener noreferrer">{part.text}</a>
+                                    : part.text
+                            )}
+                        </Text>
+                    )}
                     {presentation.showPrice && <Text size="sm" c="dimmed">
                         {sailing.price > 0 ? formatCurrency(sailing.price, currency) : t`Included`}
                     </Text>}
@@ -263,7 +281,13 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                         {direction === 'RETURN' && sailing.arrival_label && <Text size="sm" c="dimmed">{t`Departing from`}: {sailing.arrival_label}</Text>}
                         {direction === 'OUTBOUND' && sailing.arrival_label && <Text size="sm" c="dimmed">{t`Arriving at`}: {sailing.arrival_label}</Text>}
                         {sailing.boat_name && <Text size="sm" c="dimmed">{sailing.boat_name}</Text>}
-                        {sailing.description && <Text size="sm" c="dimmed">{sailing.description}</Text>}
+                        {sailing.description && <Text size="sm" className={classes.ferryDescription}>
+                            {splitHttpLinks(sailing.description).map((part, index) =>
+                                part.url
+                                    ? <a key={index} href={part.url} target="_blank" rel="noopener noreferrer">{part.text}</a>
+                                    : part.text
+                            )}
+                        </Text>}
                         {!sailing.is_provisional && <Text size="sm" c="dimmed">{t`${remainingSeats} seats remaining`}</Text>}
                         {presentation.pendingPassengerStatus === 'below-minimum' && minPassengers != null && <Text size="sm" c="dimmed">
                             {t`Pending minimum passengers: ${paidOptInCount} of ${minPassengers} booked so far`}
@@ -275,13 +299,11 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                             {t`Confirm by ${confirmationDeadline}`}
                         </Text>}
                     </Stack>}
-                    {sailing.is_provisional && !presentation.expanded && minPassengers != null && <>
+                    {sailing.is_provisional && !presentation.expanded && remainingPassengers != null && <>
                         <Text size="xs" c="dimmed" mt={4}>
-                            {paidOptInCount >= minPassengers
-                                ? t`Minimum reached — awaiting confirmation`
-                                : paidOptInCount + 1 === minPassengers
-                                    ? t`Need 1 more passenger to run`
-                                    : t`Need ${minPassengers - paidOptInCount} more passengers to run`}
+                            {remainingPassengers === 1
+                                ? t`Need 1 more passenger to run`
+                                : t`Need ${remainingPassengers} more passengers to run`}
                             {!uniformConfirmByDate && confirmationDeadline && ` · ${t`confirm by ${confirmationDeadline}`}`}
                         </Text>
                         <progress

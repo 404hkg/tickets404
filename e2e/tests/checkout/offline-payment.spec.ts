@@ -21,6 +21,7 @@ test.describe('offline payment checkout', () => {
       payme_instructions: 'Include your order reference.',
       payme_paylink_url: 'https://payme.hsbc/example',
       offline_payment_help_note: 'Contact the organizer for payment help.',
+      support_email: 'support@example.com',
     });
     const buyerEmail = uniqueEmail('offlinebuyer');
     const buyer = { firstName: 'Offline', lastName: 'Buyer', email: buyerEmail };
@@ -36,17 +37,13 @@ test.describe('offline payment checkout', () => {
     await expect(page.getByRole('link', { name: 'Change: Ferry selections' })).toBeHidden();
     const paymentSteps = page.getByTestId('pay-later-steps');
     await expect(paymentSteps).toBeVisible();
-    await expect(page.getByText('How PayMe / FPS / Bank transfer works')).toBeVisible();
-    await expect(paymentSteps.locator('li')).toHaveCount(3);
-    await expect(paymentSteps.locator('li').nth(0)).toHaveText(
-      "Place your order to reserve your tickets and ferry seats — don't pay yet.",
-    );
-    await expect(paymentSteps.locator('li').nth(1)).toHaveText(
-      'Payment details appear on the next screen and are emailed to you.',
-    );
-    await expect(paymentSteps.locator('li').nth(2)).toHaveText(
-      'The organizer confirms your order when payment arrives.',
-    );
+    await expect(page.getByText('How offline payment works')).toBeVisible();
+    await expect(paymentSteps.locator('li')).toHaveCount(4);
+    await expect(paymentSteps.locator('li').nth(0)).toHaveText('Click Place order.');
+    await expect(paymentSteps.locator('li').nth(1)).toHaveText('Payment instructions appear on the next screen.');
+    await expect(paymentSteps.locator('li').nth(2)).toHaveText('Upload proof of payment.');
+    await expect(paymentSteps.locator('li').nth(3)).toHaveText('Wait for confirmation from the organizer, usually within 1 day.');
+    await expect(page.getByText(/Note: Your ticket is not valid until the organizer confirms your payment/)).toBeVisible();
     await expect(page.getByText(OFFLINE_PAYMENT_INSTRUCTIONS)).toBeHidden();
     await expect(page.getByText('FPS proxy: 1234567')).toBeHidden();
     await expect(page.getByText('Example Payee')).toBeHidden();
@@ -62,7 +59,9 @@ test.describe('offline payment checkout', () => {
     await checkout.chooseOfflinePayment();
 
     await expect(page.getByText('Your order is awaiting payment')).toBeVisible();
+    await expect(page.getByRole('heading', {name: 'Already paid?'})).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'How to pay' })).toBeVisible();
+    await expect(page.getByRole('link', {name: 'support@example.com'})).toHaveAttribute('href', 'mailto:support@example.com');
     await expect(page.getByTestId('payment-amount-due')).toBeVisible();
     await expect(page.getByTestId('payment-reference')).toBeVisible();
     await expect(page.getByText(OFFLINE_PAYMENT_INSTRUCTIONS)).toBeVisible();
@@ -84,6 +83,7 @@ test.describe('offline payment checkout', () => {
     });
     await page.getByRole('button', { name: 'Submit payment proof' }).click();
     await expect(page.getByText('Payment proof submitted — pending organizer review.')).toBeVisible();
+    await expect(page.getByText("The organizer knows you've paid")).toHaveCount(0);
 
     const emailsBeforePayment = (await mailpit.search(buyerEmail)).length;
     const orderShortId = page.url().match(/\/checkout\/\d+\/([^/?]+)\/summary/)![1];
