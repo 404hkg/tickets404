@@ -286,7 +286,9 @@ export const PaymentRequestNotice = ({order, event}: { order: Order; event: Even
                     {name ? t`${name} has asked you to pay for their order` : t`You've been asked to pay for this order`}
                 </div>
                 <div className={classes.noticeText} suppressHydrationWarning>
-                    {t`The amount due is ${amount}. Please pay by ${payByLabel(order, event)}, after which the places are released. Once you pay, the confirmation is emailed to ${order.email}.`}
+                    {order.email
+                        ? t`The amount due is ${amount}. Please pay by ${payByLabel(order, event)}, after which the places are released. Once you pay, the confirmation is emailed to ${order.email}.`
+                        : <>{t`Amount due`}: {amount}. {t`Pay by`}: {payByLabel(order, event)}</>}
                 </div>
             </div>
         </div>

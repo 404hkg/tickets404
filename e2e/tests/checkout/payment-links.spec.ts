@@ -58,7 +58,10 @@ test.describe('payment links and payment reporting', () => {
       const payerPage = await payerContext.newPage();
       await payerPage.goto(paymentLink);
 
-      await expect(payerPage.getByText('Ray Registrant has asked you to pay for their order')).toBeVisible();
+      await expect(payerPage.getByText("You've been asked to pay for this order")).toBeVisible();
+      await expect(payerPage.getByText('Ray Registrant')).toBeHidden();
+      await expect(payerPage.getByText(buyerEmail)).toBeHidden();
+      await expect(payerPage.getByText('undefined')).toBeHidden();
       await expect(payerPage.getByText('Payment request')).toBeVisible();
       await expect(payerPage.getByRole('heading', { name: 'Pay for this order' })).toBeVisible();
       await expect(payerPage.getByTestId('open-payment-link-modal')).toBeHidden();
@@ -74,6 +77,7 @@ test.describe('payment links and payment reporting', () => {
       await payerPage.getByLabel('Note for the organizer (optional)').fill('Paid by Acme Ltd, PO 4471');
       await payerPage.getByTestId('report-offline-payment-button').click();
       await expect(payerPage.getByText("The organizer knows you've paid")).toBeVisible();
+      await expect(payerPage.getByText('undefined')).toBeHidden();
     } finally {
       await payerContext.close();
     }
@@ -143,7 +147,7 @@ test.describe('payment links and payment reporting', () => {
     const event = await createLiveEventWithPaidTicket(api, account.organizerId);
     const order = await createAwaitingOfflineOrder(api, publicApi, event, { buyerEmail: uniqueEmail('reporter') });
 
-    await page.goto(`/checkout/${event.eventId}/${order.orderShortId}/summary`);
+    await page.goto(`/checkout/${event.eventId}/${order.orderShortId}/summary?session_identifier=${order.sessionId}`);
     await expect(page.getByText('Your order is awaiting payment')).toBeVisible();
     const placedOrder = (await api.listOrders(event.eventId)).find((candidate) => candidate.short_id === order.orderShortId);
     const reference = page.getByTestId('payment-reference');
@@ -178,7 +182,7 @@ test.describe('payment links and payment reporting', () => {
       payment_links_enabled: false,
     });
 
-    await page.goto(`/checkout/${event.eventId}/${order.orderShortId}/summary`);
+    await page.goto(`/checkout/${event.eventId}/${order.orderShortId}/summary?session_identifier=${order.sessionId}`);
     await expect(page.getByText(OFFLINE_PAYMENT_INSTRUCTIONS)).toBeVisible();
     await expect(page.getByTestId('payment-reference')).toBeHidden();
     await expect(page.getByTestId('share-payment-details-button')).toBeHidden();

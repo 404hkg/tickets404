@@ -15,7 +15,7 @@ const seatedOrderWithSeatChange = async (api: ApiClient, publicApi: APIRequestCo
 };
 
 const openOrderSummary = async (page: Page, eventId: number, order: SeededOrder) => {
-  await page.goto(`/checkout/${eventId}/${order.orderShortId}/summary`);
+  await page.goto(`/checkout/${eventId}/${order.orderShortId}/summary?session_identifier=${order.sessionId}`);
   await expect(page.getByText(SEAT_LINE)).toBeVisible();
 };
 

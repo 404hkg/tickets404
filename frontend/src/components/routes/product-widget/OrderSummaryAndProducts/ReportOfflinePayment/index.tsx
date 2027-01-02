@@ -53,7 +53,9 @@ export const ReportOfflinePayment = ({order, event}: { order: Order; event: Even
                         <div>
                             <div className={classes.reportedTitle}>{t`The organizer knows you've paid`}</div>
                             <div className={classes.reportedText} suppressHydrationWarning>
-                                {t`You told them on ${dateToBrowserTz(order.offline_payment_reported_at, event.timezone)}. They'll confirm the order once the payment arrives, and a confirmation email will be sent to ${order.email}.`}
+                                {order.email
+                                    ? t`You told them on ${dateToBrowserTz(order.offline_payment_reported_at, event.timezone)}. They'll confirm the order once the payment arrives, and a confirmation email will be sent to ${order.email}.`
+                                    : t`The organizer confirms your order once your payment arrives.`}
                             </div>
                         </div>
                     </div>

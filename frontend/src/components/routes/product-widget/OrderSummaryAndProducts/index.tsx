@@ -227,12 +227,12 @@ const WelcomeHeader = ({order, event, allowSelfEdit, isPayer}: {
                 </div>
             )}
             <div className={classes.welcomeMessage}>{message}</div>
-            {isPayer && isCompleted && (
+            {isPayer && isCompleted && registrantName && order.email && (
                 <div className={classes.confirmationText}>
                     {t`Thank you. ${registrantName}'s order is confirmed and their confirmation has been emailed to`} <strong>{order.email}</strong>
                 </div>
             )}
-            {isPayer && isAwaitingPayment && (
+            {isPayer && isAwaitingPayment && registrantName && (
                 <div className={classes.confirmationText}>
                     {t`Pay using the instructions below. ${registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives.`}
                 </div>
@@ -732,7 +732,7 @@ export const OrderSummaryAndProducts = () => {
         return (
             <CheckoutContent>
                 <CheckoutStepTitle title={t`Summary`}/>
-                <Alert color="blue" title={t`Verify order ownership`} mb="lg">
+                {isPayer ? <WelcomeHeader order={order} event={event} allowSelfEdit={false} isPayer/> : <Alert color="blue" title={t`Verify order ownership`} mb="lg">
                     <Text size="sm" mb="md">
                         {t`This order link does not include owner access. Request a fresh secure link sent to the buyer email address to view guest details or manage the order.`}
                     </Text>
@@ -748,7 +748,7 @@ export const OrderSummaryAndProducts = () => {
                     >
                         {t`Email me a secure order link`}
                     </Button>
-                </Alert>
+                </Alert>}
                 <InlineOrderSummary event={event} order={order} showBuyerProtection={false} defaultExpanded={false}/>
                 {order?.status === 'AWAITING_OFFLINE_PAYMENT' && <OfflinePaymentInstructions
                     order={order}
