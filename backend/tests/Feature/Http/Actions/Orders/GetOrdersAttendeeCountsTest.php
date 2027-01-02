@@ -55,6 +55,7 @@ class GetOrdersAttendeeCountsTest extends TestCase
             1,
             ProductType::GENERAL->name,
         );
+        DB::table('order_items')->where('id', $addonItemId)->update(['item_name' => 'Fuel for the soundsystem']);
 
         $this->insertAttendee($orderId, $ticketProductId, $ticketPriceId, $occurrenceOne);
         $this->insertAttendee($orderId, $ticketProductId, $ticketPriceId, $occurrenceOne);
