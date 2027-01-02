@@ -57,6 +57,5 @@
 
 {{ __('The refund request deadline is :deadline.', ['deadline' => \Illuminate\Support\Carbon::parse($update['refundDeadline'])->setTimezone($event->getTimezone())->isoFormat($dateFormat)]) }}
 @endif
-@endif
 @endforeach
 @endif

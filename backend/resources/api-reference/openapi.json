@@ -38338,6 +38338,13 @@
           "product_id": {
             "type": "integer"
           },
+          "product_type": {
+            "type": "string",
+            "enum": [
+              "TICKET",
+              "GENERAL"
+            ]
+          },
           "event_occurrence_id": {
             "type": [
               "integer",
@@ -38372,6 +38379,7 @@
           "order_id",
           "quantity",
           "product_id",
+          "product_type",
           "event_occurrence_id",
           "band_key",
           "item_name"
