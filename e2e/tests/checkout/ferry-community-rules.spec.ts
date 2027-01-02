@@ -70,17 +70,17 @@ test('shows compact ferry cards, pending details, return wording and direction-s
   await expect(pendingCard).toHaveCSS('border-top-style', 'dashed');
   await expect(pendingCard).not.toContainText('Pending minimum passengers');
 
-  const pendingHelp = page.getByText('How do pending sailings work?', {exact: true});
-  const helpBody = page.getByText(/A pending sailing only runs if it reaches its required passenger minimum/);
+  const pendingHelp = page.getByText('What are “pending” sailings?', {exact: true});
+  const helpBody = page.getByText(/“Pending” sailings will run if enough guests book before/);
   await expect(pendingHelp).toHaveCount(1);
   await expect(helpBody).toBeHidden();
   await pendingHelp.click();
   await expect(helpBody).toBeVisible();
-  await expect(page.getByText('Backup sailing:', {exact: true})).toBeVisible();
-  await expect(page.getByText('Refund rules:', {exact: true})).toBeVisible();
-  await expect(page.getByText(/South Pier.*Up to 12 hours after cancellation/)).toBeVisible();
-  await expect(page.getByText(/East Pier.*Up to 36 hours after cancellation/)).toBeVisible();
-  await expect(page.getByText(/If you already chose 'Refund my ticket if this sailing doesn't happen'/)).toBeVisible();
+  await expect(page.getByText(/If minimum passengers are reached before/)).toBeVisible();
+  await expect(page.getByText('Refund rules', {exact: true})).toBeVisible();
+  await expect(page.getByText(/South Pier.*12 hours/)).toBeVisible();
+  await expect(page.getByText(/East Pier.*36 hours/)).toBeVisible();
+  await expect(page.getByText(/If you already chose “Refund my ticket if this sailing doesn’t happen”/)).toBeVisible();
 
   await confirmed.check();
   await expect(confirmedCard).toContainText('Est. arrival');
@@ -92,6 +92,11 @@ test('shows compact ferry cards, pending details, return wording and direction-s
   await expect(pendingCard).toContainText('Pending minimum passengers: 0 of 6 booked so far');
   await expect(pendingCard).toContainText('Confirm by');
   await expect(pendingCard).toContainText('Pending boat');
+  const missingBackupWarning = page.getByText('Select a backup sailing or refund option for each pending ferry above to continue.');
+  await expect(missingBackupWarning).toBeVisible();
+  await page.getByRole('combobox', {name: 'If the sailing cancels'}).click();
+  await page.getByRole('option', {name: "Refund my ticket if this sailing doesn't happen"}).click();
+  await expect(missingBackupWarning).toHaveCount(0);
 });
 
 for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
@@ -135,10 +140,14 @@ for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
       if (mode !== 'buyer') {
         await individual.check();
         await expect(individualEmails).not.toBeChecked();
+        await expect(page.getByLabel(/^First Name/).nth(1)).toHaveValue('Ferry');
+        await expect(page.getByLabel(/^Last Name/).nth(1)).toHaveValue('Buyer');
         await expect(page.getByLabel(/^Email Address/)).toHaveCount(1);
         await expect(page.getByLabel(/^Confirm Email Address/)).toHaveCount(1);
         if (mode === 'names') {
           await individualEmails.check();
+          await expect(page.getByLabel(/^Email Address/).nth(1)).toHaveValue(buyerEmail);
+          await expect(page.getByLabel(/^Confirm Email Address/).nth(1)).toHaveValue(buyerEmail);
           await page.getByLabel(/^Email Address/).nth(1).fill(guestEmails[0]);
           await page.getByLabel(/^Confirm Email Address/).nth(1).fill(guestEmails[1]);
           await individualEmails.uncheck();
@@ -146,6 +155,8 @@ for (const collection of ['PER_TICKET', 'PER_ORDER'] as const) {
         }
         if (mode === 'emails') {
           await individualEmails.check();
+          await expect(page.getByLabel(/^Email Address/).nth(1)).toHaveValue(buyerEmail);
+          await expect(page.getByLabel(/^Confirm Email Address/).nth(1)).toHaveValue(buyerEmail);
           await individual.uncheck();
           await expect(individualEmails).toHaveCount(0);
           await individual.check();

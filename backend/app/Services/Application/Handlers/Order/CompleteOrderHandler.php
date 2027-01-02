@@ -228,8 +228,13 @@ class CompleteOrderHandler
                 fn (ProductPriceDomainObject $productPrice) => $productPrice->getId() === $attendee->product_price_id)
                 ->getProductId();
             $productType = $this->getProductTypeFromPriceId($attendee->product_price_id, $order->getOrderItems());
+            $product = $productsPrices->first(
+                fn (ProductPriceDomainObject $productPrice) => $productPrice->getId() === $attendee->product_price_id
+            )?->getProduct();
 
-            if ($productType !== ProductType::TICKET->name) {
+            if ($productType !== ProductType::TICKET->name
+                || $product?->getIsAddonOnly()
+                || $product?->getType() === 'DONATION') {
                 $createdProductData->push(new CreatedProductDataDTO(
                     productRequestData: $attendee,
                     shortId: null,
@@ -584,7 +589,7 @@ class CompleteOrderHandler
         $orderItems = $order->getOrderItems() ?? collect();
 
         $orderTicketCountsByPriceId = $orderItems
-            ->filter(fn (OrderItemDomainObject $orderItem) => $orderItem->getProductType() === ProductType::TICKET->name)
+            ->filter(fn (OrderItemDomainObject $orderItem) => $this->isGuestOrderItem($orderItem))
             ->groupBy(fn (OrderItemDomainObject $orderItem) => $orderItem->getProductPriceId())
             ->map(fn (Collection $items) => $items->sum(fn (OrderItemDomainObject $item) => $item->getQuantity()));
 
@@ -593,7 +598,10 @@ class CompleteOrderHandler
                 fn (CompleteOrderProductDataDTO $attendee) => $this->getProductTypeFromPriceId(
                     $attendee->product_price_id,
                     $orderItems
-                ) === ProductType::TICKET->name)
+                ) === ProductType::TICKET->name
+                    && $this->isGuestOrderItem($orderItems->first(
+                        fn (OrderItemDomainObject $item) => $item->getProductPriceId() === $attendee->product_price_id
+                    )))
             ->countBy(fn (CompleteOrderProductDataDTO $attendee) => $attendee->product_price_id);
 
         foreach ($orderTicketCountsByPriceId as $priceId => $expectedCount) {
@@ -609,5 +617,14 @@ class CompleteOrderHandler
     {
         return $orderItems->first(fn (OrderItemDomainObject $orderItem) => $orderItem->getProductPriceId() === $priceId)
             ->getProductType();
+    }
+
+    private function isGuestOrderItem(OrderItemDomainObject $orderItem): bool
+    {
+        $product = $orderItem->getProduct();
+
+        return $orderItem->getProductType() === ProductType::TICKET->name
+            && ! $product?->getIsAddonOnly()
+            && $product?->getType() !== 'DONATION';
     }
 }

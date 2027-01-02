@@ -4,6 +4,7 @@ namespace HiEvents\Mail\Order;
 
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\InvoiceDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
@@ -94,6 +95,9 @@ class OrderSummary extends BaseMail implements ContainsEventContent
                 'occurrence' => $this->order->getSingleEventOccurrence(),
                 'lineup' => $this->lineup,
                 'attendees' => ($this->order->getAttendees() ?? collect())
+                    ->filter(fn ($attendee) => $attendee->getProduct()?->getProductType() === ProductType::TICKET->name
+                        && ! $attendee->getProduct()?->getIsAddonOnly()
+                        && $attendee->getProduct()?->getType() !== 'DONATION')
                     ->map(fn ($attendee) => [
                         'attendee' => $attendee,
                         'ferryBookings' => $this->attendeeFerryBookings[$attendee->getId()] ?? [],

@@ -79,6 +79,8 @@ class SubmitPaymentProofPublicHandler
                 'image/jpeg' => 'jpg',
                 'image/png' => 'png',
                 'image/webp' => 'webp',
+                'image/heic', 'image/heic-sequence' => 'heic',
+                'image/heif', 'image/heif-sequence' => 'heif',
                 'application/pdf' => 'pdf',
                 default => throw new ResourceConflictException(__('Unsupported payment proof file type')),
             };

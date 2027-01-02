@@ -1537,7 +1537,7 @@ export interface Order {
     payment_proof_reference?: string | null;
     payment_proof_note?: string | null;
     payment_proof_rejected_reason?: string | null;
-    payment_proof_file_type?: 'jpg' | 'png' | 'webp' | 'pdf' | null;
+    payment_proof_file_type?: 'jpg' | 'png' | 'webp' | 'heic' | 'heif' | 'pdf' | null;
     payment_proof_url?: string | null;
     fps_qr_payload?: string | null;
 }

@@ -13,6 +13,7 @@ import {
     FerryWaitlistSelections,
     getAssignedCount,
     getSailingIndices,
+    missingPendingBackupChoices,
     setSailingCount,
 } from "./ferrySailingSelections.ts";
 import classes from "./CollectInformation.module.scss";
@@ -63,6 +64,22 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
     const splitBoats = !sameBoats && indices.length > 1;
     const leadIndex = indices[0];
     const ticketCount = indices.length;
+    const missingBackupChoices = missingPendingBackupChoices(requirements, indices, selections, backups);
+    const allPendingSailings = directions.flatMap(pendingDirection =>
+        requirements.sailings[pendingDirection].filter(sailing => sailing.is_provisional)
+    );
+    const confirmByDates = allPendingSailings.map(sailing =>
+        sailing.confirmation_deadline_at
+            ? formatDateWithLocale(sailing.confirmation_deadline_at, 'shortDate', timezone)
+            : null
+    );
+    const uniformConfirmByDate = new Set(confirmByDates).size <= 1;
+    const commonConfirmByDate = uniformConfirmByDate ? confirmByDates[0] : null;
+    const refundWindows = allPendingSailings.map(sailing => sailing.refund_window_hours);
+    const uniformRefundWindow = new Set(refundWindows).size <= 1;
+    const commonRefundWindow = uniformRefundWindow && refundWindows[0] != null
+        ? t`${refundWindows[0]} hours`
+        : t`the sailing-specific window below`;
 
     const select = (direction: FerryDirection, id: number) => {
         const next = {...selections};
@@ -135,28 +152,38 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                 {t`Total assigned: ${getAssignedCount(requirements, indices, selections, direction)} / ${ticketCount}`}
             </Text>}
             {requirements.sailings[direction].some(sailing => sailing.is_provisional) && <details className={classes.pendingSailingHelp}>
-                <summary>{t`How do pending sailings work?`}</summary>
+                <summary>{t`What are “pending” sailings?`}</summary>
                 <div className={classes.pendingSailingHelpDetails}>
                     <Text size="sm">
-                        <strong>{t`Minimum passengers:`}</strong>{' '}
-                        {t`A pending sailing only runs if it reaches its required passenger minimum by the Confirm by date.`}
+                        {t`“Pending” sailings will run if enough guests book before ${commonConfirmByDate ?? t`their confirm-by dates`}. Reserve your ticket first, then check your email regularly for updates.`}
                     </Text>
                     <Text size="sm">
-                        <strong>{t`Backup sailing:`}</strong>{' '}
-                        {t`If you choose a pending sailing, you can select a confirmed backup sailing or choose a refund if the sailing does not run.`}
+                        <strong>{t`If minimum passengers are reached before ${commonConfirmByDate ?? t`the sailing's confirm-by date`}:`}</strong>{' '}
+                        {t`You’ll be notified by email and moved to that sailing automatically.`}
                     </Text>
                     <Text size="sm">
-                        <strong>{t`Refund rules:`}</strong>{' '}
-                        {t`If a pending sailing does not run and you cannot take an alternative sailing, check the refund deadline in your notice. If you already chose 'Refund my ticket if this sailing doesn't happen' at checkout, no action is needed.`}
+                        <strong>{t`If minimum passengers are NOT reached before ${commonConfirmByDate ?? t`the sailing's confirm-by date`}:`}</strong>{' '}
+                        {t`The sailing will be cancelled. You can either take another ferry or get a refund:`}
                     </Text>
-                    {requirements.sailings[direction].filter(sailing => sailing.is_provisional && sailing.refund_window_hours != null).map(sailing => {
-                        const hours = sailing.refund_window_hours;
-                        const date = formatDateWithLocale(sailing.departs_at, 'shortDateTime', timezone);
-                        return <Text size="sm" key={sailing.id}>
-                            <strong>{sailing.departure_pier.name} · {date}:</strong>{' '}
-                            {t`Up to ${hours} hours after cancellation; the deadline may be earlier.`}
-                        </Text>;
-                    })}
+                    <Text size="sm">
+                        {t`(a) Reserve a backup sailing below: choose from a confirmed sailing. If the pending sailing doesn’t happen, you’ll be moved to this backup by default. If you’d prefer a refund, you can request one within ${commonRefundWindow} of the cancellation email.`}
+                    </Text>
+                    <Text size="sm">
+                        {t`(b) “Refund my ticket if this sailing doesn’t happen”: for guests who can’t make other sailings. No backup seat will be reserved. Your refund is automatic — no action needed.`}
+                    </Text>
+                    <Text size="sm"><strong>{t`Refund rules`}</strong></Text>
+                    <Text size="sm">
+                        {t`Refunds are only available if your pending sailing is cancelled. If you can’t take an alternative sailing, you must request a refund within ${commonRefundWindow} of the cancellation email. If you already chose “Refund my ticket if this sailing doesn’t happen” at checkout, no action is needed.`}
+                    </Text>
+                    {!uniformRefundWindow && allPendingSailings.filter(sailing => sailing.refund_window_hours != null).map(sailing => (
+                        <Text size="sm" key={`${sailing.id}-${sailing.direction}`}>
+                            <strong>{sailing.departure_pier.name} · {formatDateWithLocale(sailing.departs_at, 'shortDateTime', timezone)}:</strong>{' '}
+                            {t`${sailing.refund_window_hours} hours`}
+                            {!uniformConfirmByDate && sailing.confirmation_deadline_at && (
+                                <> · {t`Confirm by ${formatDateWithLocale(sailing.confirmation_deadline_at, 'shortDateTime', timezone)}`}</>
+                            )}
+                        </Text>
+                    ))}
                 </div>
             </details>}
             {requirements.sailings[direction].map(sailing => {
@@ -193,8 +220,13 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                 const paidOptInCount = sailing.paid_opt_in_count;
                 const minPassengers = sailing.min_passengers;
                 const confirmationDeadline = sailing.confirmation_deadline_at
-                    ? formatDateWithLocale(sailing.confirmation_deadline_at, 'shortDateTime', timezone)
+                    ? formatDateWithLocale(sailing.confirmation_deadline_at, 'shortDate', timezone)
                     : null;
+                const incompleteBackup = missingBackupChoices.some(choice =>
+                    choice.sailingId === sailing.id && (
+                        splitBoats ? sailingIndices.includes(choice.index) : indices.includes(choice.index)
+                    )
+                );
                 const backupOptions = requirements.sailings[direction]
                     .filter(item => item.id !== sailing.id && item.confirmation_status === "CONFIRMED")
                     .map(item => ({
@@ -232,7 +264,7 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                         {direction === 'OUTBOUND' && sailing.arrival_label && <Text size="sm" c="dimmed">{t`Arriving at`}: {sailing.arrival_label}</Text>}
                         {sailing.boat_name && <Text size="sm" c="dimmed">{sailing.boat_name}</Text>}
                         {sailing.description && <Text size="sm" c="dimmed">{sailing.description}</Text>}
-                        <Text size="sm" c="dimmed">{t`${remainingSeats} seats remaining`}</Text>
+                        {!sailing.is_provisional && <Text size="sm" c="dimmed">{t`${remainingSeats} seats remaining`}</Text>}
                         {presentation.pendingPassengerStatus === 'below-minimum' && minPassengers != null && <Text size="sm" c="dimmed">
                             {t`Pending minimum passengers: ${paidOptInCount} of ${minPassengers} booked so far`}
                         </Text>}
@@ -243,6 +275,22 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                             {t`Confirm by ${confirmationDeadline}`}
                         </Text>}
                     </Stack>}
+                    {sailing.is_provisional && !presentation.expanded && minPassengers != null && <>
+                        <Text size="xs" c="dimmed" mt={4}>
+                            {paidOptInCount >= minPassengers
+                                ? t`Minimum reached — awaiting confirmation`
+                                : paidOptInCount + 1 === minPassengers
+                                    ? t`Need 1 more passenger to run`
+                                    : t`Need ${minPassengers - paidOptInCount} more passengers to run`}
+                            {!uniformConfirmByDate && confirmationDeadline && ` · ${t`confirm by ${confirmationDeadline}`}`}
+                        </Text>
+                        <progress
+                            value={Math.min(paidOptInCount, minPassengers)}
+                            max={minPassengers}
+                            aria-label={t`${paidOptInCount} of ${minPassengers} passengers booked`}
+                            style={{width: '100%'}}
+                        />
+                    </>}
                 </div>;
                 return <Card
                     key={sailing.id}
@@ -289,8 +337,9 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                     {selected && sailing.is_provisional && <>
                         <Select
                             mt="sm"
-                            label={t`Confirmed backup sailing`}
+                            label={t`If the sailing cancels`}
                             placeholder={t`Select a guaranteed backup`}
+                            error={incompleteBackup ? t`Select a backup sailing or refund option to continue.` : undefined}
                             data={[
                                 ...backupOptions,
                                 {value: "REFUND", label: t`Refund my ticket if this sailing doesn't happen`},
@@ -303,8 +352,11 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                             )}
                             searchable
                         />
+                        {typeof backupSelection === 'number' && <Text size="xs" c="dimmed" mt={4}>
+                            {t`Reserve a backup seat on a confirmed sailing. If the pending sailing doesn't happen, you'll take the backup sailing.`}
+                        </Text>}
                         {backupSelection === "REFUND" && <Text size="xs" c="dimmed" mt={4}>
-                            {t`No backup seat will be reserved. For guests who cannot make any earlier or other sailing.`}
+                            {t`No backup seat will be reserved. For guests who can't make other sailings.`}
                         </Text>}
                     </>}
                     {full && <Stack mt="sm" gap="xs">

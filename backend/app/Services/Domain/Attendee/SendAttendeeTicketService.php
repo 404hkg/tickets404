@@ -3,6 +3,7 @@
 namespace HiEvents\Services\Domain\Attendee;
 
 use HiEvents\DomainObjects\AttendeeDomainObject;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
@@ -25,7 +26,7 @@ class SendAttendeeTicketService
         EventSettingDomainObject $eventSettings,
         OrganizerDomainObject $organizer,
     ): void {
-        if ($attendee->getEmail() === null) {
+        if ($attendee->getEmail() === null || ! $this->isGuestAttendee($attendee)) {
             return;
         }
 
@@ -54,6 +55,9 @@ class SendAttendeeTicketService
         EventSettingDomainObject $eventSettings,
         OrganizerDomainObject $organizer,
     ): void {
+        $attendees = $attendees
+            ->filter(fn (AttendeeDomainObject $attendee) => $this->isGuestAttendee($attendee))
+            ->values();
         $recipient = $attendees->first();
         if ($recipient?->getEmail() === null) {
             return;
@@ -73,5 +77,14 @@ class SendAttendeeTicketService
                 ->locale($recipient->getLocale())
                 ->send($mail);
         }
+    }
+
+    private function isGuestAttendee(AttendeeDomainObject $attendee): bool
+    {
+        $product = $attendee->getProduct();
+
+        return $product?->getProductType() === ProductType::TICKET->name
+            && ! $product->getIsAddonOnly()
+            && $product->getType() !== 'DONATION';
     }
 }

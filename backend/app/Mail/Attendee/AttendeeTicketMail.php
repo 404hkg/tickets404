@@ -4,6 +4,7 @@ namespace HiEvents\Mail\Attendee;
 
 use Carbon\Carbon;
 use HiEvents\DomainObjects\AttendeeDomainObject;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\Enums\LocationType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventLocationDomainObject;
@@ -55,6 +56,7 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
         ?EmailLineupHighlightsDTO $lineup = null,
         ?array $ferryBookings = null,
         ?array $communityRuleReminders = null,
+        private readonly ?string $orderUrl = null,
     ) {
         parent::__construct();
         $this->renderedTemplate = $renderedTemplate;
@@ -115,9 +117,10 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
                 'eventSettings' => $this->eventSettings,
                 'organizer' => $this->organizer,
                 'order' => $this->order,
-                'orderUrl' => null,
+                'orderUrl' => $this->orderUrl,
                 'lineup' => $this->lineup,
                 'communityRuleReminders' => $this->communityRuleReminders ?? [],
+                'addOns' => $this->addOns(),
                 'tickets' => $tickets
                     ->map(fn (AttendeeDomainObject $attendee) => $this->ticketViewData($attendee))
                     ->all(),
@@ -170,6 +173,21 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
         }
 
         return $this->ferryBookings[$attendee->getId()] ?? [];
+    }
+
+    private function addOns(): array
+    {
+        return ($this->order->getOrderItems() ?? collect())
+            ->filter(fn ($item) => $item->getProductType() !== ProductType::TICKET->name
+                || $item->getProduct()?->getIsAddonOnly()
+                || $item->getProduct()?->getType() === 'DONATION')
+            ->map(fn ($item) => [
+                'quantity' => $item->getQuantity(),
+                'productName' => $item->getProduct()?->getTitle(),
+            ])
+            ->filter(fn (array $item) => filled($item['productName']))
+            ->values()
+            ->all();
     }
 
     private function startDateFor(?EventOccurrenceDomainObject $occurrence): ?string

@@ -5,6 +5,7 @@ namespace HiEvents\Resources\Order;
 use HiEvents\DomainObjects\Enums\Permission;
 use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\OrderDomainObject;
+use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\Helper\Url;
 use HiEvents\Resources\Attendee\AttendeeResource;
@@ -21,7 +22,10 @@ class OrderResource extends BaseResource
 {
     public function toArray(Request $request): array
     {
-        $attendeeCounts = $this->attendeeCounts();
+        $attendees = $this->getAttendees()?->filter(
+            fn (AttendeeDomainObject $attendee) => $this->isGuestAttendee($attendee)
+        );
+        $attendeeCounts = $this->attendeeCounts($attendees);
         $this->setOrderItemAttendeeCounts($attendeeCounts);
 
         return [
@@ -100,8 +104,8 @@ class OrderResource extends BaseResource
             ),
             /** @var array<int, AttendeeResource>|null */
             'attendees' => $this->when(
-                ! is_null($this->getAttendees()),
-                fn () => AttendeeResource::collection($this->getAttendees())
+                ! is_null($attendees),
+                fn () => AttendeeResource::collection($attendees)
             ),
             'question_answers' => $this->when(
                 ! is_null($this->getQuestionAndAnswerViews()),
@@ -117,9 +121,8 @@ class OrderResource extends BaseResource
     /**
      * @return array{active: int, cancelled: int, by_item: array<string, array{active?: int, cancelled?: int}>}|null
      */
-    private function attendeeCounts(): ?array
+    private function attendeeCounts(?\Illuminate\Support\Collection $attendees): ?array
     {
-        $attendees = $this->getAttendees();
         if ($attendees === null) {
             return null;
         }
@@ -155,6 +158,16 @@ class OrderResource extends BaseResource
         }
 
         return $counts;
+    }
+
+    private function isGuestAttendee(AttendeeDomainObject $attendee): bool
+    {
+        $product = $attendee->getProduct();
+
+        return $product !== null
+            && $product->getProductType() === ProductType::TICKET->name
+            && ! $product->getIsAddonOnly()
+            && $product->getType() !== 'DONATION';
     }
 
     private function setOrderItemAttendeeCounts(?array $attendeeCounts): void

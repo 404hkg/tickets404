@@ -5,6 +5,7 @@ namespace HiEvents\Services\Domain\Email;
 use Carbon\Carbon;
 use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\EmailTemplateDomainObject;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\Enums\EmailTemplateType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
@@ -13,6 +14,7 @@ use HiEvents\DomainObjects\InvoiceDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\Helper\DateHelper;
+use HiEvents\Helper\Url;
 use HiEvents\Mail\Attendee\AttendeeTicketMail;
 use HiEvents\Mail\Occurrence\OccurrenceCancellationMail;
 use HiEvents\Mail\Order\OrderSummary;
@@ -21,6 +23,8 @@ use HiEvents\Services\Domain\Ferry\FerryTicketDetailsService;
 use HiEvents\Services\Domain\Lineup\DTO\EmailLineupHighlightsDTO;
 use HiEvents\Services\Domain\Lineup\EmailLineupHighlightsService;
 use HiEvents\Services\Domain\Order\OfflinePaymentInstructionsRenderService;
+use HiEvents\Services\Domain\Order\OrderOwnerAccessTokenService;
+use HiEvents\Services\Domain\Order\OrderPaymentProofTokenService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Traits\Localizable;
 
@@ -71,6 +75,7 @@ class MailBuilderService
         OrganizerDomainObject $organizer,
     ): array {
         $attendees = $attendees
+            ->filter(fn (AttendeeDomainObject $attendee) => $this->isGuestAttendee($attendee))
             ->sortBy([
                 fn (AttendeeDomainObject $a, AttendeeDomainObject $b) => $a->getEventOccurrence()?->getStartDate() <=> $b->getEventOccurrence()?->getStartDate(),
                 fn (AttendeeDomainObject $a, AttendeeDomainObject $b) => $a->getId() <=> $b->getId(),
@@ -80,6 +85,10 @@ class MailBuilderService
         $template = $this->getAttendeeTicketTemplate($event, $organizer);
         $ferryBookings = $this->ferryBookings($event, $attendees);
         $communityRuleReminders = $this->communityRuleReminders($event);
+
+        if ($attendees->isEmpty()) {
+            return [];
+        }
 
         if ($template !== null || $attendees->count() === 1) {
             return $attendees
@@ -97,6 +106,11 @@ class MailBuilderService
                 ->all();
         }
 
+        $isBuyerEmail = strcasecmp(
+            (string) $attendees->first()->getEmail(),
+            (string) $order->getEmail(),
+        ) === 0;
+
         return [
             new AttendeeTicketMail(
                 order: $order,
@@ -106,6 +120,7 @@ class MailBuilderService
                 organizer: $organizer,
                 occurrence: $attendees->first()->getEventOccurrence(),
                 attendees: $attendees,
+                orderUrl: $isBuyerEmail ? $this->orderSummaryUrl($order, $event) : null,
                 ferryBookings: $ferryBookings,
                 communityRuleReminders: $communityRuleReminders,
                 lineup: $this->lineupHighlights(
@@ -116,6 +131,32 @@ class MailBuilderService
                 ),
             ),
         ];
+    }
+
+    private function isGuestAttendee(AttendeeDomainObject $attendee): bool
+    {
+        $product = $attendee->getProduct();
+
+        return $product?->getProductType() === ProductType::TICKET->name
+            && ! $product->getIsAddonOnly()
+            && $product->getType() !== 'DONATION';
+    }
+
+    private function orderSummaryUrl(OrderDomainObject $order, EventDomainObject $event): string
+    {
+        return sprintf(
+            Url::getFrontEndUrlFromConfig(
+                Url::ORDER_SUMMARY,
+                array_filter([
+                    'proof_token' => $order->isOrderAwaitingOfflinePayment()
+                        ? app(OrderPaymentProofTokenService::class)->tokenFor($order)
+                        : null,
+                    'owner_access_token' => app(OrderOwnerAccessTokenService::class)->tokenFor($order),
+                ]),
+            ),
+            $event->getId(),
+            $order->getShortId(),
+        );
     }
 
     public function buildOrderSummaryMail(

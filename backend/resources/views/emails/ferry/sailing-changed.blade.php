@@ -15,27 +15,23 @@
 {{ __('The details of a ferry sailing for :event have changed.', ['event' => $event->getTitle()]) }}
 
 ## {{ __('Previous details') }}
-@if($oldSailing['direction'] === 'RETURN' && filled($oldSailing['arrival_label']))
-**{{ __('Departing from') }}:** {{ $oldSailing['arrival_label'] }}<br>
-@endif
-**{{ $oldSailing['direction'] === 'OUTBOUND' ? __('Departure pier') : __('Arrival pier') }}:** {{ $oldSailing['departure_pier']['name'] }}@if($oldSailing['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
-@if($oldSailing['direction'] === 'OUTBOUND' && filled($oldSailing['arrival_label']))
-**{{ __('Arriving at') }}:** {{ $oldSailing['arrival_label'] }}<br>
-@endif
+@if($oldSailing['direction'] === 'OUTBOUND')
+**{{ __('Departing from') }}:** {{ $oldSailing['departure_pier']['name'] }}@if($oldSailing['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
 **{{ __('Departure time') }}:** {{ $formatDateTime($oldSailing['departs_at']) }}<br>
-**{{ __('Arrival time') }}:** {{ $formatDateTime($oldSailing['arrives_at']) }}<br>
+@else
+**{{ __('Departs island') }}:** {{ $formatDateTime($oldSailing['departs_at']) }}<br>
+**{{ __('To') }}:** {{ $oldSailing['arrival_label'] ?: $oldSailing['departure_pier']['name'] }}<br>
+@endif
 **{{ __('Boat name') }}:** {{ $oldSailing['boat_name'] ?: __('Not set') }}
 
 ## {{ __('Updated details') }}
-@if($newSailing['direction'] === 'RETURN' && filled($newSailing['arrival_label']))
-**{{ __('Departing from') }}:** {{ $newSailing['arrival_label'] }}<br>
-@endif
-**{{ $newSailing['direction'] === 'OUTBOUND' ? __('Departure pier') : __('Arrival pier') }}:** {{ $newSailing['departure_pier']['name'] }}@if($newSailing['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
-@if($newSailing['direction'] === 'OUTBOUND' && filled($newSailing['arrival_label']))
-**{{ __('Arriving at') }}:** {{ $newSailing['arrival_label'] }}<br>
-@endif
+@if($newSailing['direction'] === 'OUTBOUND')
+**{{ __('Departing from') }}:** {{ $newSailing['departure_pier']['name'] }}@if($newSailing['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
 **{{ __('Departure time') }}:** {{ $formatDateTime($newSailing['departs_at']) }}<br>
-**{{ __('Arrival time') }}:** {{ $formatDateTime($newSailing['arrives_at']) }}<br>
+@else
+**{{ __('Departs island') }}:** {{ $formatDateTime($newSailing['departs_at']) }}<br>
+**{{ __('To') }}:** {{ $newSailing['arrival_label'] ?: $newSailing['departure_pier']['name'] }}<br>
+@endif
 **{{ __('Boat name') }}:** {{ $newSailing['boat_name'] ?: __('Not set') }}
 
 @if($changeNote)
@@ -47,16 +43,12 @@
 ## {{ __('Ferry sailings') }}
 @foreach($sailings as $sailing)
 **{{ $sailing['direction'] === 'OUTBOUND' ? __('Outbound ferry') : __('Return ferry') }}:**<br>
-@if($sailing['direction'] === 'RETURN' && filled($sailing['arrival_label']))
-**{{ __('Departing from') }}:** {{ $sailing['arrival_label'] }}<br>
-@endif
-**{{ $sailing['direction'] === 'OUTBOUND' ? __('Departure pier') : __('Arrival pier') }}:** {{ $sailing['departure_pier']['name'] }}@if($sailing['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
-@if($sailing['direction'] === 'OUTBOUND' && filled($sailing['arrival_label']))
-**{{ __('Arriving at') }}:** {{ $sailing['arrival_label'] }}<br>
-@endif
+@if($sailing['direction'] === 'OUTBOUND')
+**{{ __('Departing from') }}:** {{ $sailing['departure_pier']['name'] }}@if($sailing['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
 **{{ __('Departure time') }}:** {{ $formatDateTime($sailing['departs_at']) }}<br>
-@if($sailing['arrives_at'])
-**{{ __('Arrival time') }}:** {{ $formatDateTime($sailing['arrives_at']) }}<br>
+@else
+**{{ __('Departs island') }}:** {{ $formatDateTime($sailing['departs_at']) }}<br>
+**{{ __('To') }}:** {{ $sailing['arrival_label'] ?: $sailing['departure_pier']['name'] }}<br>
 @endif
 @if($sailing['boat_name'])
 **{{ __('Boat name') }}:** {{ $sailing['boat_name'] }}<br>
