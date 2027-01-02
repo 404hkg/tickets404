@@ -9,6 +9,8 @@ use HiEvents\Http\ResponseCodes;
 use HiEvents\Mail\Attendee\AttendeeTicketMail;
 use HiEvents\Models\AccountConfiguration;
 use HiEvents\Models\User;
+use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Domain\Order\OrderOwnerAccessTokenService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -207,6 +209,11 @@ class SeatOperationsTest extends TestCase
         $attendee = $this->createSeatedAttendee(self::SEAT)->json('data');
         $orderShortId = DB::table('orders')->where('id', $attendee['order_id'])->value('short_id');
         $url = "/public/events/{$this->eventId}/order/$orderShortId/attendees/{$attendee['short_id']}/seat";
+        $this->putJson($url, ['seat_uid' => self::OTHER_PREMIUM_SEAT])->assertForbidden();
+        $this->assertDatabaseHas('attendees', ['id' => $attendee['id'], 'seat_uid' => self::SEAT]);
+        $url .= '?owner_access_token='.app(OrderOwnerAccessTokenService::class)->tokenFor(
+            app(OrderRepositoryInterface::class)->findById($attendee['order_id']),
+        );
         $this->block(['e2.0.11']);
 
         $this->putJson($url, ['seat_uid' => self::OTHER_PREMIUM_SEAT])->assertStatus(ResponseCodes::HTTP_UNPROCESSABLE_ENTITY);
@@ -228,6 +235,9 @@ class SeatOperationsTest extends TestCase
         $attendee = $this->createSeatedAttendee(self::SEAT)->json('data');
         $orderShortId = DB::table('orders')->where('id', $attendee['order_id'])->value('short_id');
         $url = "/public/events/{$this->eventId}/order/$orderShortId/attendees/{$attendee['short_id']}/seat";
+        $url .= '?owner_access_token='.app(OrderOwnerAccessTokenService::class)->tokenFor(
+            app(OrderRepositoryInterface::class)->findById($attendee['order_id']),
+        );
         $this->updateEventSeatMap($this->eventSeatMapId, ['allow_seat_change' => true]);
 
         DB::table('event_occurrences')->where('id', $this->occurrenceId)->update([
@@ -246,6 +256,9 @@ class SeatOperationsTest extends TestCase
         $attendee = $this->createSeatedAttendee(self::SEAT)->json('data');
         $orderShortId = DB::table('orders')->where('id', $attendee['order_id'])->value('short_id');
         $url = "/public/events/{$this->eventId}/order/$orderShortId/attendees/{$attendee['short_id']}/seat";
+        $url .= '?owner_access_token='.app(OrderOwnerAccessTokenService::class)->tokenFor(
+            app(OrderRepositoryInterface::class)->findById($attendee['order_id']),
+        );
         $this->updateEventSeatMap($this->eventSeatMapId, ['allow_seat_change' => true]);
 
         $this->checkIn($attendee['id']);

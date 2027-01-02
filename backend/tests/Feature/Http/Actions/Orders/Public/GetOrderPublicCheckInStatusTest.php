@@ -3,6 +3,8 @@
 namespace Tests\Feature\Http\Actions\Orders\Public;
 
 use HiEvents\DomainObjects\Status\OrderStatus;
+use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Domain\Order\OrderOwnerAccessTokenService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Tests\Feature\Support\InsertsRecurringEventRows;
@@ -19,6 +21,8 @@ class GetOrderPublicCheckInStatusTest extends TestCase
 
     private string $orderShortId;
 
+    private string $ownerAccessToken;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -32,6 +36,9 @@ class GetOrderPublicCheckInStatusTest extends TestCase
 
         $orderId = $this->sellTickets($this->productId, $priceId, $occurrenceId, 1, OrderStatus::COMPLETED->name);
         $this->orderShortId = DB::table('orders')->where('id', $orderId)->value('short_id');
+        $this->ownerAccessToken = app(OrderOwnerAccessTokenService::class)->tokenFor(
+            app(OrderRepositoryInterface::class)->findById($orderId),
+        );
         $this->attendeeId = DB::table('attendees')->where('order_id', $orderId)->value('id');
     }
 
@@ -39,11 +46,18 @@ class GetOrderPublicCheckInStatusTest extends TestCase
     {
         $this->getJson("/public/events/{$this->eventId}/order/{$this->orderShortId}")
             ->assertOk()
+            ->assertJsonPath('data.owner_access', false)
+            ->assertJsonMissingPath('data.attendees');
+
+        $url = "/public/events/{$this->eventId}/order/{$this->orderShortId}?owner_access_token={$this->ownerAccessToken}";
+        $this->getJson($url)
+            ->assertOk()
+            ->assertJsonPath('data.owner_access', true)
             ->assertJsonPath('data.attendees.0.is_checked_in', false);
 
         $this->checkIn($this->attendeeId);
 
-        $this->getJson("/public/events/{$this->eventId}/order/{$this->orderShortId}")
+        $this->getJson($url)
             ->assertOk()
             ->assertJsonPath('data.attendees.0.is_checked_in', true);
     }

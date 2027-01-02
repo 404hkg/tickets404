@@ -12,6 +12,8 @@ use HiEvents\Enterprise\Seating\Services\Domain\SeatSelectionValidationService;
 use HiEvents\Http\ResponseCodes;
 use HiEvents\Models\AccountConfiguration;
 use HiEvents\Models\User;
+use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Domain\Order\OrderOwnerAccessTokenService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -117,9 +119,12 @@ class CompanionSeatRuleEnforcementTest extends TestCase
         $this->updateEventSeatMap($this->eventSeatMapId, ['allow_seat_change' => true]);
         $attendee = $this->createManualAttendee(self::STANDARD_SEAT)->json('data');
         $orderShortId = DB::table('orders')->where('id', $attendee['order_id'])->value('short_id');
+        $token = app(OrderOwnerAccessTokenService::class)->tokenFor(
+            app(OrderRepositoryInterface::class)->findById($attendee['order_id']),
+        );
 
         $this->putJson(
-            "/public/events/{$this->eventId}/order/$orderShortId/attendees/{$attendee['short_id']}/seat",
+            "/public/events/{$this->eventId}/order/$orderShortId/attendees/{$attendee['short_id']}/seat?owner_access_token=$token",
             ['seat_uid' => self::COMPANION_SEAT],
         )
             ->assertStatus(ResponseCodes::HTTP_UNPROCESSABLE_ENTITY)
