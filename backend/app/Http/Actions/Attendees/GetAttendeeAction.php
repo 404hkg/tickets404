@@ -26,8 +26,7 @@ class GetAttendeeAction extends BaseAction
     public function __construct(
         AttendeeRepositoryInterface $attendeeRepository,
         private readonly OrderRefundRequestRepository $refundRequests,
-    )
-    {
+    ) {
         $this->attendeeRepository = $attendeeRepository;
     }
 

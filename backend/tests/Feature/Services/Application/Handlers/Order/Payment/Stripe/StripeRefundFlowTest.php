@@ -6,9 +6,10 @@ use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\Status\OrderPaymentStatus;
 use HiEvents\DomainObjects\Status\OrderRefundStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
+use HiEvents\Jobs\Ferry\RefundCancelledProvisionalFerryJob;
+use HiEvents\Mail\Ferry\ProvisionalFerrySailingMail;
 use HiEvents\Mail\Order\GroupAttendeeCancelledMail;
 use HiEvents\Mail\Order\GroupOrderRefundSummaryMail;
-use HiEvents\Mail\Ferry\ProvisionalFerrySailingMail;
 use HiEvents\Mail\Order\OrderRefunded;
 use HiEvents\Models\User;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
@@ -383,7 +384,7 @@ class StripeRefundFlowTest extends TestCase
         app(ProvisionalFerrySailingService::class)->cancel($this->eventId, $sailingId);
         $tokens = DB::table('ferry_provisional_action_tokens')->where('action', 'REQUEST_REFUND')->orderBy('id')->get();
         $this->assertCount(2, $tokens);
-        Queue::assertPushed(\HiEvents\Jobs\Ferry\RefundCancelledProvisionalFerryJob::class, 1);
+        Queue::assertPushed(RefundCancelledProvisionalFerryJob::class, 1);
         app(ProvisionalFerrySailingService::class)->processAutomaticRefund((int) $tokens[0]->id);
 
         $refundRequest = DB::table('order_refund_requests')->where('order_id', $this->orderId)->first();

@@ -27,8 +27,7 @@ class GetOrderAction extends BaseAction
         OrderRepositoryInterface $orderRepository,
         private readonly RefundProcessingFeeService $refundProcessingFeeService,
         private readonly OrderRefundRequestRepository $refundRequests,
-    )
-    {
+    ) {
         $this->orderRepository = $orderRepository;
     }
 

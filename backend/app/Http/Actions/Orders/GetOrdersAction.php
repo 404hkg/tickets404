@@ -24,8 +24,7 @@ class GetOrdersAction extends BaseAction
     public function __construct(
         OrderRepositoryInterface $orderRepository,
         private readonly OrderRefundRequestRepository $refundRequests,
-    )
-    {
+    ) {
         $this->orderRepository = $orderRepository;
     }
 

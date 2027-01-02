@@ -2,10 +2,10 @@
 
 namespace HiEvents\Resources\Order;
 
+use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\Enums\Permission;
 use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\OrderDomainObject;
-use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\Helper\Url;
 use HiEvents\Resources\Attendee\AttendeeResource;
@@ -14,6 +14,7 @@ use HiEvents\Resources\Order\Invoice\InvoiceResource;
 use HiEvents\Resources\Question\QuestionAnswerViewResource;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 /**
  * @mixin OrderDomainObject
@@ -122,7 +123,7 @@ class OrderResource extends BaseResource
     /**
      * @return array{active: int, cancelled: int, by_item: array<string, array{active?: int, cancelled?: int}>}|null
      */
-    private function attendeeCounts(?\Illuminate\Support\Collection $attendees): ?array
+    private function attendeeCounts(?Collection $attendees): ?array
     {
         if ($attendees === null) {
             return null;

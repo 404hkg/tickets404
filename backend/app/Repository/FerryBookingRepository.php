@@ -2,8 +2,8 @@
 
 namespace HiEvents\Repository;
 
-use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
 use HiEvents\Services\Domain\Ferry\FerryDeparture;
+use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -186,10 +186,10 @@ class FerryBookingRepository
                             'pier_name' => $row->assigned_pier_name,
                             'departs_at' => $row->assigned_departs_at,
                         ] : null),
-                'can_edit_backup_choice' => (int) $row->provisional_sailing_id !== 0
+                'can_edit_backup_choice' => boolval((int) $row->provisional_sailing_id !== 0
                     && $row->pending_confirmation_status === 'PROVISIONAL'
                     && $row->confirmation_deadline_at !== null
-                    && now()->lessThan($row->confirmation_deadline_at),
+                    && now()->lessThan($row->confirmation_deadline_at)),
             ]);
     }
 

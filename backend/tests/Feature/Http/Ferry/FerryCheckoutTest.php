@@ -8,25 +8,26 @@ use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Exceptions\RefundNotPossibleException;
 use HiEvents\Jobs\Ferry\RefundCancelledProvisionalFerryJob;
-use HiEvents\Mail\Ferry\ProvisionalManualRefundAlertMail;
 use HiEvents\Mail\Ferry\FerryWaitlistMail;
 use HiEvents\Mail\Ferry\ProvisionalFerrySailingMail;
+use HiEvents\Mail\Ferry\ProvisionalManualRefundAlertMail;
 use HiEvents\Repository\FerryBookingRepository;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Application\Handlers\Ferry\FerryBookingHandler;
 use HiEvents\Services\Application\Handlers\Ferry\FerryHandler;
 use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderProductDataDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\CreatedProductDataDTO;
 use HiEvents\Services\Application\Handlers\Order\GroupRefundOrderHandler;
+use HiEvents\Services\Domain\EventStatistics\EventStatisticsCancellationService;
+use HiEvents\Services\Domain\EventStatistics\EventStatisticsRefundService;
 use HiEvents\Services\Domain\Ferry\FerryCheckoutService;
 use HiEvents\Services\Domain\Ferry\FerryService;
 use HiEvents\Services\Domain\Ferry\FerryTicketDetailsService;
 use HiEvents\Services\Domain\Ferry\FerryWaitlistService;
 use HiEvents\Services\Domain\Ferry\ProvisionalFerrySailingService;
-use HiEvents\Services\Domain\EventStatistics\EventStatisticsCancellationService;
-use HiEvents\Services\Domain\EventStatistics\EventStatisticsRefundService;
-use HiEvents\Services\Domain\Order\OrderCancelService;
 use HiEvents\Services\Domain\Order\MarkOfflineOrderRefundedService;
+use HiEvents\Services\Domain\Order\OrderCancelService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -36,9 +37,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
-use Mockery;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Mockery;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\Feature\Support\InsertsRecurringEventRows;
 use Tests\TestCase;
@@ -227,7 +228,7 @@ class FerryCheckoutTest extends TestCase
         $newBackupId = $this->createSailing(capacity: 2);
         $this->saveRequirements(['OUTBOUND' => $this->sailingId], backups: ['OUTBOUND' => $backupId]);
         $bookingId = (int) DB::table('attendee_ferry_bookings')->where('attendee_id', $this->attendeeId)->value('id');
-        $handler = app(\HiEvents\Services\Application\Handlers\Ferry\FerryBookingHandler::class);
+        $handler = app(FerryBookingHandler::class);
 
         $handler->updateBackupChoice($this->eventId, $bookingId, ['backup_sailing_id' => $newBackupId]);
         $this->assertDatabaseHas('attendee_ferry_bookings', [
@@ -297,7 +298,7 @@ class FerryCheckoutTest extends TestCase
         $this->assertTrue($staffBooking['refund_if_not_running']);
         $this->assertSame('RELEASED', $staffBooking['booking_status']);
 
-        $refunds = \Mockery::mock(GroupRefundOrderHandler::class);
+        $refunds = Mockery::mock(GroupRefundOrderHandler::class);
         $refunds->shouldReceive('handle')->once()->withArgs(fn ($eventId, $orderId, $input) => $eventId === $this->eventId && $orderId === $this->orderId
             && $input['notify_buyer'] === false && $input['amount'] === '10.00')->andReturn($this->order());
         $this->app->instance(GroupRefundOrderHandler::class, $refunds);
@@ -494,7 +495,7 @@ class FerryCheckoutTest extends TestCase
         DB::table('order_items')->where('order_id', $this->orderId)->update(['total_gross' => 10]);
         app(ProvisionalFerrySailingService::class)->cancel($this->eventId, $this->sailingId);
         $token = DB::table('ferry_provisional_action_tokens')->where('action', 'REQUEST_REFUND')->first();
-        $refunds = \Mockery::mock(GroupRefundOrderHandler::class);
+        $refunds = Mockery::mock(GroupRefundOrderHandler::class);
         $refunds->shouldReceive('handle')->once()->andThrow(new RefundNotPossibleException('Refund failed'));
         $this->app->instance(GroupRefundOrderHandler::class, $refunds);
         $job = new RefundCancelledProvisionalFerryJob((int) $token->id);
@@ -538,7 +539,7 @@ class FerryCheckoutTest extends TestCase
         app(ProvisionalFerrySailingService::class)->cancel($this->eventId, $this->sailingId);
         $token = DB::table('ferry_provisional_action_tokens')->where('action', 'REQUEST_REFUND')->first();
         DB::table('ferry_provisional_action_tokens')->where('id', $token->id)->update(['refund_deadline_at' => now()->subSecond()]);
-        $refunds = \Mockery::mock(GroupRefundOrderHandler::class);
+        $refunds = Mockery::mock(GroupRefundOrderHandler::class);
         $refunds->shouldNotReceive('handle');
         $this->app->instance(GroupRefundOrderHandler::class, $refunds);
         $this->expectException(HttpException::class);
