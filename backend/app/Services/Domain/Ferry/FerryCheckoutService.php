@@ -99,7 +99,7 @@ class FerryCheckoutService
                     ->where('is_active', true)
                     ->orderBy('sort_order')
                     ->orderBy('id')
-                    ->get(['id', 'title', 'body', 'short_reminder', 'is_group_only', 'sort_order', 'confirmation_phrase'])
+                    ->get(['id', 'title', 'body', 'short_reminder', 'is_group_only', 'sort_order', 'confirmation_phrase', 'quiz_question', 'quiz_options', 'quiz_correct_answer'])
                     ->map(fn ($rule) => [
                         'id' => (int) $rule->id,
                         'title' => $rule->title,
@@ -107,6 +107,9 @@ class FerryCheckoutService
                         'short_reminder' => $rule->short_reminder,
                         'is_group_only' => filter_var($rule->is_group_only, FILTER_VALIDATE_BOOLEAN),
                         'confirmation_phrase' => filter_var($rule->is_group_only, FILTER_VALIDATE_BOOLEAN) ? null : $rule->confirmation_phrase,
+                        'quiz_question' => $rule->quiz_question,
+                        'quiz_options' => $this->decodeQuizOptions($rule->quiz_options),
+                        'quiz_correct_answer' => $rule->quiz_correct_answer === null ? null : (int) $rule->quiz_correct_answer,
                         'sort_order' => (int) $rule->sort_order,
                     ])
                     ->all(),
@@ -558,12 +561,18 @@ class FerryCheckoutService
             ? array_values(array_unique(json_decode((string) $agreement->agreed_rule_ids, true) ?? []))
             : [];
         $rulePhrases = $agreement ? json_decode((string) ($agreement->rule_confirmation_phrases ?? ''), true) : null;
+        $quizAnswers = $agreement ? json_decode((string) ($agreement->quiz_answers ?? ''), true) : null;
 
         if (
             ! $agreement
             || (int) $agreement->rules_version !== (int) $settings->rules_version
             || ! $this->agreementVerifier->matches(
-                $settings, $rules, $agreedRuleIds, $agreement->confirmation_phrase, is_array($rulePhrases) ? $rulePhrases : [],
+                $settings,
+                $rules,
+                $agreedRuleIds,
+                $agreement->confirmation_phrase,
+                is_array($rulePhrases) ? $rulePhrases : [],
+                is_array($quizAnswers) ? $quizAnswers : [],
             )
         ) {
             throw ValidationException::withMessages([
@@ -652,10 +661,45 @@ class FerryCheckoutService
         $ruleIds = array_values(array_unique(array_map('intval', $input['agreed_rule_ids'] ?? [])));
         $rules = $this->applicableRules($order->getEventId(), $attendeeCount);
         $submittedPhrases = $input['rule_confirmation_phrases'] ?? [];
+        $submittedQuizAnswers = $input['quiz_answers'] ?? [];
+        if (! is_array($submittedQuizAnswers)) {
+            $submittedQuizAnswers = [];
+        }
+        $quizAnswers = [];
+
+        foreach ($rules as $rule) {
+            $options = $this->decodeQuizOptions($rule->quiz_options);
+            if ($options === null) {
+                continue;
+            }
+            $ruleId = (int) $rule->id;
+            if (! array_key_exists($ruleId, $submittedQuizAnswers) || ! is_numeric($submittedQuizAnswers[$ruleId])) {
+                throw ValidationException::withMessages([
+                    'community_rules.quiz_answers.'.$ruleId => __('Please answer this question.'),
+                ]);
+            }
+            $answer = filter_var($submittedQuizAnswers[$ruleId], FILTER_VALIDATE_INT);
+            if ($answer === false || $answer < 0 || ! array_key_exists($answer, $options) || $answer !== (int) $rule->quiz_correct_answer) {
+                throw ValidationException::withMessages([
+                    'community_rules.quiz_answers.'.$ruleId => __('Please select the correct answer.'),
+                ]);
+            }
+            $quizAnswers[$ruleId] = $answer;
+            $ruleIds[] = $ruleId;
+        }
+
+        foreach (array_keys($submittedQuizAnswers) as $ruleId) {
+            if (! $rules->contains(fn ($rule) => (int) $rule->id === (int) $ruleId && $this->decodeQuizOptions($rule->quiz_options) !== null)) {
+                throw ValidationException::withMessages([
+                    'community_rules.quiz_answers' => __('Some selected answers do not match the current rules.'),
+                ]);
+            }
+        }
 
         if (($settings->phrase_mode ?? 'SINGLE') === 'PER_RULE') {
             foreach ($rules as $rule) {
-                if (! filter_var($rule->is_group_only, FILTER_VALIDATE_BOOLEAN)
+                if ($this->decodeQuizOptions($rule->quiz_options) === null
+                    && ! filter_var($rule->is_group_only, FILTER_VALIDATE_BOOLEAN)
                     && is_string($rule->confirmation_phrase)
                     && trim($rule->confirmation_phrase) !== '') {
                     $ruleIds[] = (int) $rule->id;
@@ -664,7 +708,7 @@ class FerryCheckoutService
             $ruleIds = array_values(array_unique($ruleIds));
         }
 
-        if (! $this->agreementVerifier->matches($settings, $rules, $ruleIds, $phrase, $submittedPhrases)) {
+        if (! $this->agreementVerifier->matches($settings, $rules, $ruleIds, $phrase, $submittedPhrases, $quizAnswers)) {
             throw ValidationException::withMessages([
                 'community_rules' => __('Please acknowledge all required community rules and enter the confirmation phrase.'),
             ]);
@@ -673,7 +717,8 @@ class FerryCheckoutService
         $rulePhrases = [];
         if (($settings->phrase_mode ?? 'SINGLE') === 'PER_RULE') {
             foreach ($rules as $rule) {
-                if (! filter_var($rule->is_group_only, FILTER_VALIDATE_BOOLEAN)
+                if ($this->decodeQuizOptions($rule->quiz_options) === null
+                    && ! filter_var($rule->is_group_only, FILTER_VALIDATE_BOOLEAN)
                     && is_string($rule->confirmation_phrase)
                     && trim($rule->confirmation_phrase) !== ''
                     && isset($submittedPhrases[$rule->id])) {
@@ -691,6 +736,7 @@ class FerryCheckoutService
                 'rule_confirmation_phrases' => ($settings->phrase_mode ?? 'SINGLE') === 'PER_RULE'
                     ? json_encode((object) $rulePhrases)
                     : null,
+                'quiz_answers' => $quizAnswers === [] ? null : json_encode((object) $quizAnswers),
                 'is_group_order' => $attendeeCount >= 2,
                 'agreed_rule_ids' => json_encode($ruleIds),
                 'accepted_at' => now(),
@@ -711,7 +757,16 @@ class FerryCheckoutService
             ->when($attendeeCount < 2, fn ($query) => $query->where('is_group_only', false))
             ->orderBy('sort_order')
             ->orderBy('id')
-            ->get(['id', 'is_group_only', 'confirmation_phrase']);
+            ->get(['id', 'is_group_only', 'confirmation_phrase', 'quiz_question', 'quiz_options', 'quiz_correct_answer']);
+    }
+
+    private function decodeQuizOptions(mixed $options): ?array
+    {
+        if (is_string($options)) {
+            $options = json_decode($options, true);
+        }
+
+        return is_array($options) && count($options) >= 2 ? $options : null;
     }
 
     private function visibleSailings(int $eventId, ?string $direction = null): Collection

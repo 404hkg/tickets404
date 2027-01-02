@@ -36,6 +36,15 @@ class CommunityRulesHandler
         if (isset($input['confirmation_phrase']) && is_string($input['confirmation_phrase'])) {
             $input['confirmation_phrase'] = trim($input['confirmation_phrase']);
         }
+        if (isset($input['quiz_question']) && is_string($input['quiz_question'])) {
+            $input['quiz_question'] = trim($input['quiz_question']);
+        }
+        if (isset($input['quiz_options']) && is_array($input['quiz_options'])) {
+            $input['quiz_options'] = array_map(
+                fn ($option) => is_string($option) ? trim($option) : $option,
+                $input['quiz_options'],
+            );
+        }
         $data = Validator::make($input, [
             'title' => ['required', 'string', 'max:120'],
             'body' => ['required', 'string'],
@@ -44,13 +53,36 @@ class CommunityRulesHandler
             'is_active' => ['sometimes', 'boolean'],
             'sort_order' => ['sometimes', 'integer', 'min:0'],
             'confirmation_phrase' => ['sometimes', 'nullable', 'string', 'max:120'],
+            'quiz_question' => ['sometimes', 'nullable', 'string', 'max:500'],
+            'quiz_options' => ['sometimes', 'nullable', 'array', 'min:2', 'max:4'],
+            'quiz_options.*' => ['required', 'string', 'max:120'],
+            'quiz_correct_answer' => ['sometimes', 'nullable', 'integer', 'min:0', 'max:3'],
         ])->validate();
+        if (array_key_exists('quiz_correct_answer', $data) && $data['quiz_correct_answer'] !== null) {
+            $data['quiz_correct_answer'] = (int) $data['quiz_correct_answer'];
+        }
+        $this->validateQuizOptions($data);
         $data['body'] = $this->purifier->purify($data['body']);
         if (trim(html_entity_decode(strip_tags($data['body']), ENT_QUOTES | ENT_HTML5, 'UTF-8'), " \t\n\r\0\x0B\xC2\xA0") === '') {
             throw ValidationException::withMessages(['body' => __('validation.required', ['attribute' => 'body'])]);
         }
 
         return $this->service->saveRule($eventId, $data, $ruleId);
+    }
+
+    private function validateQuizOptions(array $data): void
+    {
+        $options = $data['quiz_options'] ?? null;
+        if (! is_array($options)) {
+            return;
+        }
+
+        $normalized = array_map(fn (string $option) => mb_strtolower($option), $options);
+        if (count(array_unique($normalized)) !== count($normalized)) {
+            throw ValidationException::withMessages([
+                'quiz_options' => __('Community rule quiz options must be unique.'),
+            ]);
+        }
     }
 
     public function deleteRule(int $eventId, int $ruleId): void

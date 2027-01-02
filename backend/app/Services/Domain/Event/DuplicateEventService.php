@@ -460,6 +460,9 @@ class DuplicateEventService
                 'sort_order' => $rule->sort_order,
                 'version' => $rule->version,
                 'confirmation_phrase' => $rule->confirmation_phrase,
+                'quiz_question' => $rule->quiz_question,
+                'quiz_options' => $rule->quiz_options,
+                'quiz_correct_answer' => $rule->quiz_correct_answer,
                 'created_at' => $now,
                 'updated_at' => $now,
             ]));

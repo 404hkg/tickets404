@@ -79,26 +79,31 @@
 @if($attendees !== [])
 @foreach($attendees as $attendeeTicket)
 @if($attendeeTicket['ferryBookings'] !== [])
-<p>
-<strong>{{ trim($attendeeTicket['attendee']->getFirstName().' '.$attendeeTicket['attendee']->getLastName()) }}</strong><br>
+<div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 16px; margin: 16px 0; line-height: 1.6;">
+<strong>{{ trim($attendeeTicket['attendee']->getFirstName().' '.$attendeeTicket['attendee']->getLastName()) }}</strong>
 @foreach($attendeeTicket['ferryBookings'] as $booking)
-<strong>{{ $booking['direction'] === 'OUTBOUND' ? __('Outbound ferry') : __('Return ferry') }}:</strong>
+<div style="margin-top: 8px; padding: 10px; border-left: 3px solid #4b5563;">
+<strong>{{ $booking['direction'] === 'OUTBOUND' ? __('Outbound ferry') : __('Return ferry') }}</strong><br>
+<strong>{{ __('Departure time') }}: {{ Carbon::parse($booking['departs_at'])->setTimezone($event->getTimezone())->format('M j, g:i A') }}</strong><br>
 @if($booking['direction'] === 'RETURN' && filled($booking['arrival_label']))
-{{ __('Departing from') }}: {{ $booking['arrival_label'] }} ·
+{{ __('Departing from') }}: {{ $booking['arrival_label'] }}<br>
 @endif
-{{ $booking['direction'] === 'OUTBOUND' ? __('Departing from') : __('Arriving at') }}: {{ $booking['departure_pier']['name'] }}@if($booking['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif
+<strong>{{ $booking['direction'] === 'OUTBOUND' ? __('Departing from') : __('Arriving at') }}: {{ $booking['departure_pier']['name'] }}</strong>@if($booking['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
 @if($booking['direction'] === 'OUTBOUND' && filled($booking['arrival_label']))
-· {{ __('Arriving at') }}: {{ $booking['arrival_label'] }}
+{{ __('Arriving at') }}: {{ $booking['arrival_label'] }}<br>
 @endif
-·
-{{ Carbon::parse($booking['departs_at'])->setTimezone($event->getTimezone())->format('M j, g:i A') }}
-@if($booking['arrives_at']) ({{ Carbon::parse($booking['arrives_at'])->setTimezone($event->getTimezone())->format('g:i A') }})@endif
-@if($booking['boat_name']) · {{ $booking['boat_name'] }}@endif<br>
-@if(isset($booking['price']))
+@if($booking['arrives_at'])
+{{ __('Arrival time') }}: {{ Carbon::parse($booking['arrives_at'])->setTimezone($event->getTimezone())->format('g:i A') }}<br>
+@endif
+@if($booking['boat_name'])
+{{ $booking['boat_name'] }}<br>
+@endif
+@if(isset($booking['price']) && (float) $booking['price'] > 0)
 {{ Currency::format($booking['price'], $event->getCurrency()) }}<br>
 @endif
+</div>
 @endforeach
-</p>
+</div>
 @endif
 @endforeach
 @if(collect($attendees)->contains(fn ($attendeeTicket) => collect($attendeeTicket['ferryBookings'])->contains(fn ($booking) => !empty($booking['arrives_at']))))

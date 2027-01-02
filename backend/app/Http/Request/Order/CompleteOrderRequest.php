@@ -50,6 +50,8 @@ class CompleteOrderRequest extends BaseRequest
                 'community_rules.confirmation_phrase' => ['nullable', 'string', 'max:120'],
                 'community_rules.rule_confirmation_phrases' => ['nullable', 'array'],
                 'community_rules.rule_confirmation_phrases.*' => ['string', 'max:120'],
+                'community_rules.quiz_answers' => ['nullable', 'array'],
+                'community_rules.quiz_answers.*' => ['integer', 'min:0', 'max:3'],
             ];
         }
 

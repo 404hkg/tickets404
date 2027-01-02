@@ -392,6 +392,9 @@ class DuplicateEventServiceTest extends TestCase
             'sort_order' => 4,
             'version' => 3,
             'confirmation_phrase' => 'I will pack out',
+            'quiz_question' => 'Where should rubbish go?',
+            'quiz_options' => json_encode(['In the bin', 'On the path']),
+            'quiz_correct_answer' => 0,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
@@ -513,6 +516,9 @@ class DuplicateEventServiceTest extends TestCase
         $this->assertSame('Leave no trace', $newRule->title);
         $this->assertFalse((bool) $newRule->is_active);
         $this->assertSame('I will pack out', $newRule->confirmation_phrase);
+        $this->assertSame('Where should rubbish go?', $newRule->quiz_question);
+        $this->assertSame(['In the bin', 'On the path'], json_decode($newRule->quiz_options, true));
+        $this->assertSame(0, (int) $newRule->quiz_correct_answer);
         $this->assertSame(0, DB::table('attendee_ferry_bookings')->where('event_id', $newEvent->getId())->count());
         $this->assertSame(0, DB::table('ferry_waitlist_entries')->where('event_id', $newEvent->getId())->count());
         $this->assertSame(0, DB::table('order_community_rule_agreements')->where('event_id', $newEvent->getId())->count());

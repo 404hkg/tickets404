@@ -97,6 +97,55 @@ class OrderSummaryTest extends TestCase
         $this->assertStringNotContainsString('Arrival times are estimates only', $html);
     }
 
+    public function test_order_summary_formats_free_ferry_sailings_without_showing_prices(): void
+    {
+        $attendee = (new AttendeeDomainObject)->setId(90)->setFirstName('Alice')->setLastName('Guest');
+        $html = $this->mailFor([], attendees: [$attendee], attendeeFerryBookings: [90 => [
+            [
+                'direction' => 'OUTBOUND',
+                'departure_pier' => ['name' => 'Central Pier', 'is_tbc' => false],
+                'departs_at' => '2026-11-05T10:00:00+00:00',
+                'arrives_at' => '2026-11-05T11:00:00+00:00',
+                'arrival_label' => 'Island',
+                'boat_name' => 'Sea Star',
+                'price' => 0,
+            ],
+            [
+                'direction' => 'RETURN',
+                'departure_pier' => ['name' => 'Island Pier', 'is_tbc' => false],
+                'departs_at' => '2026-11-05T16:00:00+00:00',
+                'arrives_at' => null,
+                'arrival_label' => 'Island',
+                'boat_name' => null,
+                'price' => 0,
+            ],
+        ]])->render();
+
+        $this->assertStringContainsString('Outbound ferry', $html);
+        $this->assertStringContainsString('Return ferry', $html);
+        $this->assertStringContainsString('Departure time: Nov 5, 10:00 AM', $html);
+        $this->assertStringContainsString('Arrival time: 11:00 AM', $html);
+        $this->assertStringContainsString('Sea Star', $html);
+        $this->assertStringNotContainsString('$0.00', $html);
+        $this->assertStringNotContainsString('· ·', $html);
+    }
+
+    public function test_order_summary_shows_a_ferry_price_when_the_sailing_is_paid(): void
+    {
+        $attendee = (new AttendeeDomainObject)->setId(90)->setFirstName('Alice')->setLastName('Guest');
+        $html = $this->mailFor([], attendees: [$attendee], attendeeFerryBookings: [90 => [[
+            'direction' => 'OUTBOUND',
+            'departure_pier' => ['name' => 'Central Pier', 'is_tbc' => false],
+            'departs_at' => '2026-11-05T10:00:00+00:00',
+            'arrives_at' => null,
+            'arrival_label' => 'Island',
+            'boat_name' => null,
+            'price' => 8,
+        ]]])->render();
+
+        $this->assertStringContainsString('$8.00', $html);
+    }
+
     public function test_order_summary_shows_arrival_estimate_remark_once(): void
     {
         $attendees = [

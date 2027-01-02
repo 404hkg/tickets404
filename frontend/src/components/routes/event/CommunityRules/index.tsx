@@ -1,5 +1,5 @@
 import {t} from "@lingui/macro";
-import {ActionIcon, Alert, Button, Checkbox, Group, Select, Stack, Switch, Table, Text, Textarea, TextInput, Title} from "@mantine/core";
+import {ActionIcon, Alert, Button, Checkbox, Group, Radio, Select, Stack, Switch, Table, Text, Textarea, TextInput, Title} from "@mantine/core";
 import {useForm} from "@mantine/form";
 import {IconArrowDown, IconArrowUp, IconPencil, IconTrash} from "@tabler/icons-react";
 import {useState} from "react";
@@ -15,6 +15,7 @@ import {Modal, ModalFooter} from "../../../common/Modal";
 import {PageBody} from "../../../common/PageBody";
 import {PageTitle} from "../../../common/PageTitle";
 import {RequirePermission, WriteAccess} from "../../../common/WriteAccess";
+import classes from "./CommunityRules.module.scss";
 
 type Actions = ReturnType<typeof useCommunityRules>;
 
@@ -58,22 +59,37 @@ function RuleModal({rule, settings, actions, onClose}: {rule: CommunityRule | nu
             confirmation_phrase: rule?.confirmation_phrase ?? "",
             is_group_only: rule?.is_group_only ?? false,
             is_active: rule?.is_active ?? true,
+            has_quiz: !!rule?.quiz_question,
+            quiz_question: rule?.quiz_question ?? "",
+            quiz_options: rule?.quiz_options ?? ["", ""],
+            quiz_correct_answer: rule?.quiz_correct_answer ?? null as number | null,
         },
         validate: {
             title: value => value.trim() ? null : t`Required`,
             body: value => value.trim() ? null : t`Required`,
             short_reminder: value => value.trim() ? null : t`Required`,
-            confirmation_phrase: (value, values) => !values.is_active || values.is_group_only || settings.phrase_mode !== "PER_RULE" || value.trim() ? null : t`Required`,
+            confirmation_phrase: (value, values) => !values.is_active || values.is_group_only || values.has_quiz || settings.phrase_mode !== "PER_RULE" || value.trim() ? null : t`Required`,
+            quiz_question: (value, values) => !values.has_quiz || value.trim() ? null : t`Required`,
+            quiz_options: (value, values) => {
+                if (!values.has_quiz) return null;
+                if (value.length < 2 || value.length > 4 || value.some(option => !option.trim())) return t`Enter 2 to 4 choices.`;
+                return new Set(value.map(option => option.trim().toLowerCase())).size === value.length ? null : t`Choices must be different.`;
+            },
+            quiz_correct_answer: (value, values) => !values.has_quiz || (value !== null && value >= 0 && value < values.quiz_options.length) ? null : t`Select the correct answer.`,
         },
     });
 
     return <Modal opened onClose={onClose} heading={rule ? t`Edit rule` : t`Add rule`} size="md">
         <form onSubmit={form.onSubmit(async values => {
             try {
+                const {has_quiz, quiz_question, quiz_options, quiz_correct_answer, ...ruleValues} = values;
                 await actions.saveRule.mutateAsync({
                     id: rule?.id,
-                    rule: {...values, title: values.title.trim(), body: values.body.trim(), short_reminder: values.short_reminder.trim(),
-                        confirmation_phrase: values.is_group_only ? null : values.confirmation_phrase.trim() || null},
+                    rule: {...ruleValues, title: values.title.trim(), body: values.body.trim(), short_reminder: values.short_reminder.trim(),
+                        confirmation_phrase: values.is_group_only ? null : values.confirmation_phrase.trim() || null,
+                        quiz_question: has_quiz ? quiz_question.trim() : null,
+                        quiz_options: has_quiz ? quiz_options.map(option => option.trim()) : null,
+                        quiz_correct_answer: has_quiz ? quiz_correct_answer : null},
                 });
                 showSuccess(t`Rules saved`);
                 onClose();
@@ -85,10 +101,37 @@ function RuleModal({rule, settings, actions, onClose}: {rule: CommunityRule | nu
             <Textarea label={t`Body`} required {...form.getInputProps("body")}/>
             <TextInput label={t`Short reminder`} required maxLength={160} {...form.getInputProps("short_reminder")}/>
             <Checkbox label={t`Group only`} {...form.getInputProps("is_group_only", {type: "checkbox"})}/>
-            {form.values.is_group_only
+            {form.values.is_group_only && !form.values.has_quiz
                 ? <Text size="sm">{t`Group rules only require clicking I agree.`}</Text>
-                : <TextInput label={t`Confirmation phrase`} required={form.values.is_active && settings.phrase_mode === "PER_RULE"} maxLength={120} {...form.getInputProps("confirmation_phrase")}/>}
+                : !form.values.is_group_only && <TextInput label={t`Confirmation phrase`} required={form.values.is_active && !form.values.has_quiz && settings.phrase_mode === "PER_RULE"} maxLength={120} {...form.getInputProps("confirmation_phrase")}/>}
             <Checkbox label={t`Active`} {...form.getInputProps("is_active", {type: "checkbox"})}/>
+            <Switch label={t`Add a multiple-choice question`} {...form.getInputProps("has_quiz", {type: "checkbox"})}/>
+            {form.values.has_quiz && <Stack gap="sm">
+                <TextInput label={t`Question`} required maxLength={500} {...form.getInputProps("quiz_question")}/>
+                <Radio.Group label={t`Correct answer`} required
+                    value={form.values.quiz_correct_answer === null ? "" : String(form.values.quiz_correct_answer)}
+                    onChange={value => form.setFieldValue("quiz_correct_answer", Number(value))}
+                    error={form.errors.quiz_correct_answer}>
+                    <Stack gap="xs">
+                        {form.values.quiz_options.map((_, index) => <Group key={index} align="center" wrap="nowrap" className={classes.choiceRow}>
+                            <Radio value={String(index)} aria-label={t`Mark choice ${index + 1} as correct`}/>
+                            <TextInput label={t`Choice ${index + 1}`} required maxLength={120} style={{flex: 1}}
+                                {...form.getInputProps(`quiz_options.${index}`)}/>
+                            {form.values.quiz_options.length > 2 && <ActionIcon type="button" variant="subtle" color="red"
+                                aria-label={t`Remove choice ${index + 1}`} onClick={() => {
+                                    form.removeListItem("quiz_options", index);
+                                    const correct = form.values.quiz_correct_answer;
+                                    if (correct !== null && correct >= index) {
+                                        form.setFieldValue("quiz_correct_answer", correct === index ? null : correct - 1);
+                                    }
+                                }}><IconTrash size={18}/></ActionIcon>}
+                        </Group>)}
+                    </Stack>
+                </Radio.Group>
+                {form.errors.quiz_options && <Text c="red" size="sm">{form.errors.quiz_options}</Text>}
+                {form.values.quiz_options.length < 4 && <Group><Button type="button" variant="default"
+                    onClick={() => form.insertListItem("quiz_options", "")}>{t`Add choice`}</Button></Group>}
+            </Stack>}
             <ModalFooter>
                 <Button variant="default" onClick={onClose}>{t`Cancel`}</Button>
                 <Button type="submit" loading={actions.saveRule.isPending}>{t`Save`}</Button>
@@ -162,6 +205,7 @@ function CommunityRulesContent() {
             title: rule.title, body: rule.body, short_reminder: rule.short_reminder,
             confirmation_phrase: field === "is_group_only" && checked ? null : rule.confirmation_phrase ?? null,
             is_active: rule.is_active, is_group_only: rule.is_group_only, [field]: checked,
+            quiz_question: rule.quiz_question, quiz_options: rule.quiz_options, quiz_correct_answer: rule.quiz_correct_answer,
         };
         try {
             await actions.saveRule.mutateAsync({id: rule.id, rule: input});
@@ -186,7 +230,8 @@ function CommunityRulesContent() {
             {rules.length === 0 ? <Text>{t`No rules yet.`}</Text> : <Table><Table.Tbody>{rules.map((rule, index) =>
                 <Table.Tr key={rule.id}>
                     <Table.Td><Text fw={600}>{rule.title}</Text><Text size="sm">{rule.body}</Text><Text size="sm">{rule.short_reminder}</Text>
-                        {rule.is_group_only ? <Text size="sm">{t`Group rules only require clicking I agree.`}</Text>
+                        {rule.quiz_question ? <Text size="sm">{rule.quiz_question}</Text>
+                            : rule.is_group_only ? <Text size="sm">{t`Group rules only require clicking I agree.`}</Text>
                             : rule.confirmation_phrase && <Text size="sm">{t`Confirmation phrase`}: {rule.confirmation_phrase}</Text>}</Table.Td>
                     <Table.Td><WriteAccess><Switch label={t`Active`} checked={rule.is_active} disabled={busy} onChange={event => toggleRule(rule, "is_active", event.currentTarget.checked)}/></WriteAccess></Table.Td>
                     <Table.Td><WriteAccess><Switch label={t`Group only`} checked={rule.is_group_only} disabled={busy} onChange={event => toggleRule(rule, "is_group_only", event.currentTarget.checked)}/></WriteAccess></Table.Td>

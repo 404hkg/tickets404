@@ -90,6 +90,52 @@ class CommunityRulesEndpointsTest extends TestCase
         $this->getJson($base, $headers)->assertJsonPath('data.rules.0.is_active', false);
     }
 
+    public function test_rule_quiz_is_validated_and_preserved_when_an_update_omits_quiz_fields(): void
+    {
+        [$owner, $accountId] = $this->createAccountOwner();
+        $organizer = $this->createOrganizer($accountId, 'Organizer');
+        $event = $this->createEvent($accountId, $organizer, 'Event');
+        $headers = $this->headersFor($owner, $accountId);
+        $base = "/events/$event/community-rules";
+        $rule = [
+            'title' => 'Respect',
+            'body' => 'Be kind',
+            'short_reminder' => 'Be kind',
+            'quiz_question' => 'Which action respects the site?',
+            'quiz_options' => ['Read the rules', 'Ignore the rules'],
+            'quiz_correct_answer' => 0,
+        ];
+
+        $id = $this->postJson($base, $rule, $headers)->assertCreated()
+            ->assertJsonPath('data.quiz_question', $rule['quiz_question'])
+            ->assertJsonPath('data.quiz_options', $rule['quiz_options'])
+            ->assertJsonPath('data.quiz_correct_answer', 0)
+            ->json('data.id');
+        $this->putJson("$base/settings", [
+            'is_enabled' => true,
+            'confirmation_phrase' => 'Agreed',
+            'phrase_mode' => 'PER_RULE',
+        ], $headers)->assertOk();
+
+        $this->putJson("$base/$id", [...$rule, 'title' => 'Updated'], $headers)
+            ->assertOk()
+            ->assertJsonPath('data.quiz_question', $rule['quiz_question'])
+            ->assertJsonPath('data.quiz_options', $rule['quiz_options'])
+            ->assertJsonPath('data.quiz_correct_answer', 0);
+        $this->putJson("$base/$id", [
+            ...$rule,
+            'quiz_options' => ['Same', ' same '],
+        ], $headers)->assertUnprocessable()->assertJsonValidationErrors('quiz_options');
+        $this->putJson("$base/$id", [
+            ...$rule,
+            'quiz_options' => ['Only one'],
+        ], $headers)->assertUnprocessable()->assertJsonValidationErrors('quiz_options');
+        $this->putJson("$base/$id", [
+            ...$rule,
+            'quiz_correct_answer' => 2,
+        ], $headers)->assertUnprocessable()->assertJsonValidationErrors('quiz_correct_answer');
+    }
+
     public function test_copy_preserves_per_rule_phrases_and_destination_versions(): void
     {
         [$owner, $accountId] = $this->createAccountOwner();

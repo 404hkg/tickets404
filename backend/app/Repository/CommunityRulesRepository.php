@@ -40,6 +40,7 @@ class CommunityRulesRepository implements CommunityRulesRepositoryInterface
 
     public function createRule(int $eventId, array $data): object
     {
+        $data = $this->encodeRuleData($data);
         $id = DB::table('event_community_rules')->insertGetId([...$data, 'event_id' => $eventId, 'created_at' => now(), 'updated_at' => now()]);
 
         return $this->rule($eventId, $id);
@@ -48,6 +49,7 @@ class CommunityRulesRepository implements CommunityRulesRepositoryInterface
     public function updateRule(int $eventId, int $ruleId, array $data): object
     {
         $this->rule($eventId, $ruleId);
+        $data = $this->encodeRuleData($data);
         DB::table('event_community_rules')->where('event_id', $eventId)->where('id', $ruleId)->whereNull('deleted_at')->update([...$data, 'updated_at' => now()]);
 
         return $this->rule($eventId, $ruleId);
@@ -62,5 +64,14 @@ class CommunityRulesRepository implements CommunityRulesRepositoryInterface
     public function deleteRules(int $eventId): void
     {
         DB::table('event_community_rules')->where('event_id', $eventId)->whereNull('deleted_at')->update(['deleted_at' => now(), 'updated_at' => now()]);
+    }
+
+    private function encodeRuleData(array $data): array
+    {
+        if (is_array($data['quiz_options'] ?? null)) {
+            $data['quiz_options'] = json_encode($data['quiz_options']);
+        }
+
+        return $data;
     }
 }
