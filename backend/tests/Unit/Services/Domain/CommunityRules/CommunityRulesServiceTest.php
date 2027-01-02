@@ -22,10 +22,11 @@ class CommunityRulesServiceTest extends TestCase
         $repository->shouldReceive('rules')->with(9)->andReturn(collect([(object) [
             'id' => 12, 'title' => 'Title', 'body' => 'Body', 'short_reminder' => 'Reminder',
             'is_group_only' => false, 'is_active' => true, 'confirmation_phrase' => 'Agree', 'sort_order' => 0, 'version' => 3,
+            'quiz_question' => 'Question?', 'quiz_options' => '["First","Second"]', 'quiz_correct_answer' => 0,
         ]]));
         $repository->shouldReceive('rules')->with(2)->andReturn(collect([(object) ['version' => 10]]));
         $repository->shouldReceive('deleteRules')->once()->with(2);
-        $repository->shouldReceive('createRule')->once()->with(2, Mockery::on(fn ($data) => $data['version'] === 11 && $data['confirmation_phrase'] === 'Agree' && ! isset($data['id'])))->andReturn((object) []);
+        $repository->shouldReceive('createRule')->once()->with(2, Mockery::on(fn ($data) => $data['version'] === 11 && $data['confirmation_phrase'] === 'Agree' && $data['quiz_question'] === 'Question?' && $data['quiz_options'] === ['First', 'Second'] && $data['quiz_correct_answer'] === 0 && ! isset($data['id'])))->andReturn((object) []);
         $repository->shouldReceive('saveSettings')->once()->with(2, ['is_enabled' => true, 'confirmation_phrase' => 'Yes', 'phrase_mode' => 'PER_RULE', 'rules_version' => 8])->andReturn((object) []);
 
         (new CommunityRulesService($repository))->copy(9, 2);
@@ -47,6 +48,7 @@ class CommunityRulesServiceTest extends TestCase
         $repository->shouldReceive('rules')->once()->with(1)->andReturn(collect([(object) [
             'id' => 1, 'title' => 'Title', 'body' => 'Body', 'short_reminder' => 'Reminder',
             'is_group_only' => false, 'is_active' => true, 'sort_order' => 0, 'version' => 1,
+            'quiz_question' => null, 'quiz_options' => null, 'quiz_correct_answer' => null,
         ]]));
         $this->expectException(ValidationException::class);
         (new CommunityRulesService($repository))->saveSettings(1, [
