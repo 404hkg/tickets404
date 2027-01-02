@@ -134,6 +134,7 @@ class CreateEventService
             'description' => $this->purifier->purify($eventData->getDescription()),
             'refund_policy' => $eventData->getRefundPolicy(),
             'require_refund_policy_acknowledgement' => $eventData->getRequireRefundPolicyAcknowledgement(),
+            'ticket_quantity_available' => $eventData->getTicketQuantityAvailable(),
             'timezone' => $eventData->getTimezone(),
             'currency' => $eventData->getCurrency(),
             'category' => $eventData->getCategory(),

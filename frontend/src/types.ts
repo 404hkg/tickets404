@@ -835,6 +835,7 @@ export interface EventDuplicatePayload extends EventBase {
     duplicate_ferry_sailings?: boolean;
     duplicate_community_rules?: boolean;
     duplicate_payment_settings?: boolean;
+    duplicate_refund_policy?: boolean;
 }
 
 export enum EventStatus {

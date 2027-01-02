@@ -57,6 +57,7 @@ class DuplicateEventAction extends BaseAction
                 duplicateFerrySailings: $request->validated('duplicate_ferry_sailings') ?? true,
                 duplicateCommunityRules: $request->validated('duplicate_community_rules') ?? true,
                 duplicatePaymentSettings: $request->validated('duplicate_payment_settings'),
+                duplicateRefundPolicy: $request->validated('duplicate_refund_policy') ?? true,
                 description: $request->validated('description'),
                 endDate: $request->validated('end_date'),
             ));

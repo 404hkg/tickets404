@@ -84,16 +84,15 @@
 @foreach($attendeeTicket['ferryBookings'] as $booking)
 <div style="margin-top: 8px; padding: 10px; border-left: 3px solid #4b5563;">
 <strong>{{ $booking['direction'] === 'OUTBOUND' ? __('Outbound ferry') : __('Return ferry') }}</strong><br>
+@if($booking['direction'] === 'OUTBOUND')
 <strong>{{ __('Departure time') }}: {{ Carbon::parse($booking['departs_at'])->setTimezone($event->getTimezone())->format('M j, g:i A') }}</strong><br>
-@if($booking['direction'] === 'RETURN' && filled($booking['arrival_label']))
-{{ __('Departing from') }}: {{ $booking['arrival_label'] }}<br>
-@endif
-<strong>{{ $booking['direction'] === 'OUTBOUND' ? __('Departing from') : __('Arriving at') }}: {{ $booking['departure_pier']['name'] }}</strong>@if($booking['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
-@if($booking['direction'] === 'OUTBOUND' && filled($booking['arrival_label']))
+<strong>{{ __('Departing from') }}: {{ $booking['departure_pier']['name'] }}</strong>@if($booking['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
+@if(filled($booking['arrival_label']))
 {{ __('Arriving at') }}: {{ $booking['arrival_label'] }}<br>
 @endif
-@if($booking['arrives_at'])
-{{ __('Arrival time') }}: {{ Carbon::parse($booking['arrives_at'])->setTimezone($event->getTimezone())->format('g:i A') }}<br>
+@else
+<strong>{{ __('Drop off at :pier', ['pier' => $booking['departure_pier']['name']]) }}</strong>@if($booking['departure_pier']['is_tbc']) ({{ __('TBC') }})@endif<br>
+<strong>{{ __('Departs island') }}: {{ Carbon::parse($booking['departs_at'])->setTimezone($event->getTimezone())->format('M j, g:i A') }}</strong><br>
 @endif
 @if($booking['boat_name'])
 {{ $booking['boat_name'] }}<br>
@@ -106,9 +105,6 @@
 </div>
 @endif
 @endforeach
-@if(collect($attendees)->contains(fn ($attendeeTicket) => collect($attendeeTicket['ferryBookings'])->contains(fn ($booking) => !empty($booking['arrives_at']))))
-<p>{{ __('Arrival times are estimates only and depend on boarding progress and sea conditions.') }}</p>
-@endif
 @endif
 
 @if($communityRuleReminders !== [])

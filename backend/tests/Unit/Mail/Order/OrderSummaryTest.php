@@ -114,7 +114,7 @@ class OrderSummaryTest extends TestCase
                 'direction' => 'RETURN',
                 'departure_pier' => ['name' => 'Island Pier', 'is_tbc' => false],
                 'departs_at' => '2026-11-05T16:00:00+00:00',
-                'arrives_at' => null,
+                'arrives_at' => '2026-11-05T17:00:00+00:00',
                 'arrival_label' => 'Island',
                 'boat_name' => null,
                 'price' => 0,
@@ -124,7 +124,12 @@ class OrderSummaryTest extends TestCase
         $this->assertStringContainsString('Outbound ferry', $html);
         $this->assertStringContainsString('Return ferry', $html);
         $this->assertStringContainsString('Departure time: Nov 5, 10:00 AM', $html);
-        $this->assertStringContainsString('Arrival time: 11:00 AM', $html);
+        $this->assertStringNotContainsString('Arrival time:', $html);
+        $this->assertStringNotContainsString('Arrival times are estimates only', $html);
+        $this->assertStringContainsString('Drop off at Island Pier', $html);
+        $this->assertStringContainsString('Departs island: Nov 5, 4:00 PM', $html);
+        $this->assertStringNotContainsString('Departing from: Island', $html);
+        $this->assertStringNotContainsString('Arriving at: Island Pier', $html);
         $this->assertStringContainsString('Sea Star', $html);
         $this->assertStringNotContainsString('$0.00', $html);
         $this->assertStringNotContainsString('· ·', $html);
@@ -146,7 +151,7 @@ class OrderSummaryTest extends TestCase
         $this->assertStringContainsString('$8.00', $html);
     }
 
-    public function test_order_summary_shows_arrival_estimate_remark_once(): void
+    public function test_order_summary_omits_arrival_estimates_for_multiple_attendees(): void
     {
         $attendees = [
             (new AttendeeDomainObject)->setId(90)->setFirstName('Alice')->setLastName('Guest'),
@@ -162,8 +167,9 @@ class OrderSummaryTest extends TestCase
         ];
         $html = $this->mailFor([], attendees: $attendees, attendeeFerryBookings: [90 => [$booking], 91 => [$booking]])->render();
 
-        $this->assertSame(1, substr_count($html, 'Arrival times are estimates only and depend on boarding progress and sea conditions.'));
-        $this->assertGreaterThan(strpos($html, 'Bob Guest'), strpos($html, 'Arrival times are estimates only'));
+        $this->assertStringContainsString('Bob Guest', $html);
+        $this->assertStringNotContainsString('Arrival time:', $html);
+        $this->assertStringNotContainsString('Arrival times are estimates only', $html);
     }
 
     public function test_order_summary_renders_return_pier_without_a_blank_departure(): void
@@ -178,7 +184,8 @@ class OrderSummaryTest extends TestCase
             'boat_name' => null,
         ]]])->render();
 
-        $this->assertStringContainsString('Arriving at: Central Pier', $html);
+        $this->assertStringContainsString('Drop off at Central Pier', $html);
+        $this->assertStringContainsString('Departs island: Nov 5, 10:00 AM', $html);
         $this->assertStringNotContainsString('Departing from', $html);
         $this->assertStringNotContainsString('· ·', $html);
     }

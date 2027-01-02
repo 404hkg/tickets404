@@ -125,6 +125,7 @@ class DuplicateEventService
         bool $duplicateFerrySailings = true,
         bool $duplicateCommunityRules = true,
         ?bool $duplicatePaymentSettings = null,
+        bool $duplicateRefundPolicy = true,
     ): EventDomainObject {
         $duplicatePaymentSettings ??= $duplicateSettings;
 
@@ -149,6 +150,7 @@ class DuplicateEventService
             $newEvent = $this->cloneExistingEvent(
                 event: $event,
                 cloneEventSettings: $duplicateSettings,
+                duplicateRefundPolicy: $duplicateRefundPolicy,
                 startDate: $startDate,
                 endDate: $endDate,
             );
@@ -257,6 +259,7 @@ class DuplicateEventService
     private function cloneExistingEvent(
         EventDomainObject $event,
         bool $cloneEventSettings,
+        bool $duplicateRefundPolicy,
         ?string $startDate = null,
         ?string $endDate = null,
     ): EventDomainObject {
@@ -267,6 +270,9 @@ class DuplicateEventService
             ->setTitle($event->getTitle())
             ->setCategory($event->getCategory())
             ->setDescription($event->getDescription())
+            ->setRefundPolicy($duplicateRefundPolicy ? $event->getRefundPolicy() : null)
+            ->setRequireRefundPolicyAcknowledgement($duplicateRefundPolicy && $event->getRequireRefundPolicyAcknowledgement())
+            ->setTicketQuantityAvailable($event->getTicketQuantityAvailable())
             ->setAttributes($event->getAttributes())
             ->setTimezone($event->getTimezone())
             ->setCurrency($event->getCurrency())

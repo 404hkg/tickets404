@@ -49,6 +49,30 @@ class DuplicateEventServiceTest extends TestCase
         ]);
     }
 
+    public function test_refund_policy_duplication_is_independent_of_settings_and_preserves_ticket_quantity(): void
+    {
+        $eventId = $this->insertEvent();
+        DB::table('events')->where('id', $eventId)->update([
+            'refund_policy' => '<p>Refunds within 7 days</p>',
+            'require_refund_policy_acknowledgement' => true,
+            'ticket_quantity_available' => 42,
+        ]);
+
+        $copied = $this->duplicate($eventId, duplicateSettings: false, duplicateRefundPolicy: true);
+        $omitted = $this->duplicate($eventId, duplicateSettings: true, duplicateRefundPolicy: false);
+        $default = $this->duplicate($eventId);
+
+        foreach ([$copied, $default] as $event) {
+            $this->assertSame('<p>Refunds within 7 days</p>', $event->getRefundPolicy());
+            $this->assertTrue($event->getRequireRefundPolicyAcknowledgement());
+            $this->assertSame(42, $event->getTicketQuantityAvailable());
+        }
+
+        $this->assertNull($omitted->getRefundPolicy());
+        $this->assertFalse($omitted->getRequireRefundPolicyAcknowledgement());
+        $this->assertSame(42, $omitted->getTicketQuantityAvailable());
+    }
+
     public function test_duplicating_excludes_occurrences_that_are_past_even_on_the_same_utc_day(): void
     {
         $eventId = $this->insertRecurringEvent();
@@ -682,6 +706,7 @@ class DuplicateEventServiceTest extends TestCase
         ?string $startDate = null,
         bool $duplicateSettings = false,
         ?bool $duplicatePaymentSettings = null,
+        bool $duplicateRefundPolicy = true,
     ): EventDomainObject {
         return $this->app->make(DuplicateEventService::class)->duplicateEvent(
             eventId: (string) $eventId,
@@ -704,6 +729,7 @@ class DuplicateEventServiceTest extends TestCase
             duplicateFerrySailings: $duplicateFerrySailings,
             duplicateCommunityRules: $duplicateCommunityRules,
             duplicatePaymentSettings: $duplicatePaymentSettings,
+            duplicateRefundPolicy: $duplicateRefundPolicy,
         );
     }
 
