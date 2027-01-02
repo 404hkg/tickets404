@@ -1,4 +1,5 @@
 import { test, expect } from '../../fixtures';
+import type { Page } from '@playwright/test';
 import { CheckoutPage } from '../../pages/checkout.page';
 import { OrderPage } from '../../pages/order.page';
 import {
@@ -9,8 +10,23 @@ import {
 } from '../../api/factory';
 import { uniqueEmail } from '../../utils/unique';
 
-test.describe('payment links and payment reporting', () => {
-  test('a buyer sends a payment link, someone else pays offline and reports it, and the organizer confirms', { tag: '@smoke' }, async ({ page, browser, authedPage, api, account, mailpit }) => {
+async function submitPaymentProof(page: Page, note?: string): Promise<void> {
+  await page.locator('input[type="file"]').setInputFiles({
+    name: 'receipt.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.4\n%%EOF\n'),
+  });
+  if (note) await page.getByLabel('Note (optional)').fill(note);
+  const response = page.waitForResponse(response =>
+    response.url().includes('/payment-proof') && response.request().method() === 'POST'
+  );
+  await page.getByRole('button', { name: 'Submit payment proof' }).click();
+  expect((await response).ok()).toBe(true);
+  await expect(page.getByText('Payment proof submitted — pending organizer review.')).toBeVisible();
+}
+
+test.describe('payment links and payment proof', () => {
+  test('a buyer sends a payment link, someone else submits proof, and the organizer confirms', { tag: '@smoke' }, async ({ page, browser, authedPage, api, account, mailpit }) => {
     const event = await createLiveEventWithPaidTicket(api, account.organizerId);
     await api.updateEventSettings(event.eventId, {
       payment_providers: ['STRIPE', 'OFFLINE'],
@@ -56,9 +72,16 @@ test.describe('payment links and payment reporting', () => {
     const payerContext = await browser.newContext({ ignoreHTTPSErrors: true });
     try {
       const payerPage = await payerContext.newPage();
+      const orderResponse = payerPage.waitForResponse(response =>
+        /\/order\/[^/?]+(?:\?|$)/.test(response.url()) && response.request().method() === 'GET'
+      );
       await payerPage.goto(paymentLink);
 
       await expect(payerPage.getByText("You've been asked to pay for this order")).toBeVisible();
+      const payerOrder = await (await orderResponse).json();
+      expect(payerOrder.data).not.toHaveProperty('first_name');
+      expect(payerOrder.data).not.toHaveProperty('last_name');
+      expect(payerOrder.data).not.toHaveProperty('email');
       await expect(payerPage.getByText('Ray Registrant')).toBeHidden();
       await expect(payerPage.getByText(buyerEmail)).toBeHidden();
       await expect(payerPage.getByText('undefined')).toBeHidden();
@@ -76,22 +99,13 @@ test.describe('payment links and payment reporting', () => {
 
       await api.updateEventSettings(event.eventId, { offline_payment_reporting_enabled: false });
       await payerPage.reload();
-      await expect(payerPage.getByTestId('report-offline-payment-button')).toBeHidden();
+      await expect(payerPage.getByRole('button', { name: 'Submit payment proof' })).toBeVisible();
       await api.updateEventSettings(event.eventId, { offline_payment_reporting_enabled: true });
       await payerPage.reload();
-      await payerPage.getByLabel('Note for the organizer (optional)').fill('Paid by Acme Ltd, PO 4471');
-      const reportResponse = payerPage.waitForResponse(response =>
-        response.url().includes('/report-offline-payment') && response.request().method() === 'POST'
-      );
-      await payerPage.getByTestId('report-offline-payment-button').click();
-      const report = await (await reportResponse).json();
-      expect(report.data).not.toHaveProperty('first_name');
-      expect(report.data).not.toHaveProperty('last_name');
-      expect(report.data).not.toHaveProperty('email');
-      await expect(payerPage.getByText("The organizer knows you've paid")).toBeVisible();
+      await submitPaymentProof(payerPage, 'Paid by Acme Ltd, PO 4471');
       await expect(payerPage.getByText('undefined')).toBeHidden();
       await payerPage.reload();
-      await expect(payerPage.getByText("The organizer knows you've paid")).toBeVisible();
+      await expect(payerPage.getByText('Payment proof submitted — pending organizer review.')).toBeVisible();
     } finally {
       await payerContext.close();
     }
@@ -99,7 +113,7 @@ test.describe('payment links and payment reporting', () => {
     const orders = new OrderPage(authedPage);
     await orders.goto(event.eventId);
     const row = orders.rowByEmail(buyerEmail);
-    await expect(row.getByText('Payment reported')).toBeVisible();
+    await expect(row.getByText('Proof submitted')).toBeVisible();
 
     await orders.chooseRowAction(buyerEmail, 'Mark as paid');
     await expect(row.getByText('Paid', { exact: true })).toBeVisible();
@@ -145,19 +159,17 @@ test.describe('payment links and payment reporting', () => {
       await expect(payerPage.getByRole('heading', { name: 'Guests' })).toBeHidden();
       await expect(payerPage.getByTestId('share-payment-details-button')).toBeHidden();
 
-      await payerPage.getByLabel('Note for the organizer (optional)').fill('Paid by Acme Ltd, PO 4471');
-      await payerPage.getByTestId('report-offline-payment-button').click();
-      await expect(payerPage.getByText("The organizer knows you've paid")).toBeVisible();
+      await submitPaymentProof(payerPage, 'Paid by Acme Ltd, PO 4471');
     } finally {
       await payerContext.close();
     }
 
     const orders = new OrderPage(authedPage);
     await orders.goto(event.eventId);
-    await expect(orders.rowByEmail(buyerEmail).getByText('Payment reported')).toBeVisible();
+    await expect(orders.rowByEmail(buyerEmail).getByText('Proof submitted')).toBeVisible();
   });
 
-  test('a buyer paying offline tells the organizer they have paid', async ({ page, authedPage, api, account, publicApi }) => {
+  test('a buyer paying offline submits proof for the organizer', async ({ page, authedPage, api, account, publicApi }) => {
     const event = await createLiveEventWithPaidTicket(api, account.organizerId);
     const order = await createAwaitingOfflineOrder(api, publicApi, event, { buyerEmail: uniqueEmail('reporter') });
 
@@ -167,27 +179,26 @@ test.describe('payment links and payment reporting', () => {
     const reference = page.getByTestId('payment-reference');
     await expect(reference).toContainText(placedOrder!.public_id);
     await expect(reference.getByRole('button', { name: 'Copy payment reference' })).toBeVisible();
-    await page.getByTestId('report-offline-payment-button').click();
-    await expect(page.getByText("The organizer knows you've paid")).toBeVisible();
+    await submitPaymentProof(page);
 
     await page.reload();
-    await expect(page.getByText("The organizer knows you've paid")).toBeVisible();
-    await expect(page.getByTestId('report-offline-payment-button')).toBeHidden();
+    await expect(page.getByText('Payment proof submitted — pending organizer review.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Submit payment proof' })).toBeVisible();
 
     const orders = new OrderPage(authedPage);
     await orders.goto(event.eventId);
-    await expect(orders.rowByEmail(order.buyerEmail).getByText('Payment reported')).toBeVisible();
+    await expect(orders.rowByEmail(order.buyerEmail).getByText('Proof submitted')).toBeVisible();
 
     await orders.chooseRowAction(order.buyerEmail, 'Manage order');
     const drawer = orders.detailsDrawer();
-    await expect(drawer.getByText('Payment reported by buyer')).toBeVisible();
-    await expect(drawer.getByText('Payment reported', { exact: true })).toBeVisible();
+    await expect(drawer.getByRole('heading', { name: 'Payment proof' })).toBeVisible();
+    await expect(drawer.getByRole('button', { name: 'Preview uploaded proof' })).toBeVisible();
 
     await orders.chooseDrawerAction('Mark as paid');
     await expect(drawer.getByText('Paid', { exact: true })).toBeVisible();
   });
 
-  test('buyers cannot report payments or create links when the organizer has not allowed it', async ({ page, api, account, publicApi }) => {
+  test('buyers can submit proof but cannot create links when the organizer has disabled them', async ({ page, api, account, publicApi }) => {
     const event = await createLiveEventWithPaidTicket(api, account.organizerId);
     const order = await createAwaitingOfflineOrder(api, publicApi, event, { buyerEmail: uniqueEmail('noreport') });
     await api.updateEventSettings(event.eventId, {
@@ -200,7 +211,7 @@ test.describe('payment links and payment reporting', () => {
     await expect(page.getByText(OFFLINE_PAYMENT_INSTRUCTIONS)).toBeVisible();
     await expect(page.getByTestId('payment-reference')).toBeHidden();
     await expect(page.getByTestId('share-payment-details-button')).toBeHidden();
-    await expect(page.getByTestId('report-offline-payment-button')).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Submit payment proof' })).toBeVisible();
 
     const checkout = new CheckoutPage(page);
     await checkout.gotoPublicEvent(event.eventId, event.slug);
