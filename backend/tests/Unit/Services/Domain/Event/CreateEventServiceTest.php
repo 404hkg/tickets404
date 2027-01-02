@@ -121,7 +121,8 @@ class CreateEventServiceTest extends TestCase
                 return $arg['title'] === $eventData->getTitle() &&
                     $arg['organizer_id'] === $eventData->getOrganizerId() &&
                     $arg['account_id'] === $eventData->getAccountId() &&
-                    $arg['category'] === $eventData->getCategory();
+                    $arg['category'] === $eventData->getCategory() &&
+                    $arg['ticket_quantity_available'] === 42;
             }))
             ->andReturn($eventData);
 
@@ -249,6 +250,7 @@ class CreateEventServiceTest extends TestCase
             $mock->shouldReceive('getDescription')->andReturn('Desc');
             $mock->shouldReceive('getRefundPolicy')->andReturnNull();
             $mock->shouldReceive('getRequireRefundPolicyAcknowledgement')->andReturnFalse();
+            $mock->shouldReceive('getTicketQuantityAvailable')->andReturnNull();
             $mock->shouldReceive('getLocationDetails')->andReturn(null);
             $mock->shouldReceive('getUserId')->andReturn(1);
             $mock->shouldReceive('getStatus')->andReturn('DRAFT');
@@ -583,6 +585,7 @@ class CreateEventServiceTest extends TestCase
             $mock->shouldReceive('getDescription')->andReturn('Test Description');
             $mock->shouldReceive('getRefundPolicy')->andReturnNull();
             $mock->shouldReceive('getRequireRefundPolicyAcknowledgement')->andReturnFalse();
+            $mock->shouldReceive('getTicketQuantityAvailable')->andReturn(42);
             $mock->shouldReceive('getLocationDetails')->andReturn('Test Location');
             $mock->shouldReceive('getUserId')->andReturn(1);
             $mock->shouldReceive('getStatus')->andReturn('active');
@@ -626,6 +629,7 @@ class CreateEventServiceTest extends TestCase
             $mock->shouldReceive('getDescription')->andReturn('Test Description');
             $mock->shouldReceive('getRefundPolicy')->andReturnNull();
             $mock->shouldReceive('getRequireRefundPolicyAcknowledgement')->andReturnFalse();
+            $mock->shouldReceive('getTicketQuantityAvailable')->andReturnNull();
             $mock->shouldReceive('getLocationDetails')->andReturn('Test Location');
             $mock->shouldReceive('getUserId')->andReturn(1);
             $mock->shouldReceive('getStatus')->andReturn('active');
