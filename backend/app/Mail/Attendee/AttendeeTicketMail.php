@@ -136,7 +136,11 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
      */
     private function tickets(): Collection
     {
-        return ($this->attendees ?? null) ?? collect([$this->attendee]);
+        return (($this->attendees ?? null) ?? collect([$this->attendee]))
+            ->filter(fn (AttendeeDomainObject $attendee) => $attendee->getProduct()?->getProductType() === ProductType::TICKET->name
+                && ! $attendee->getProduct()?->getIsAddonOnly()
+                && $attendee->getProduct()?->getType() !== 'DONATION')
+            ->values();
     }
 
     private function occurrenceFor(AttendeeDomainObject $attendee): ?EventOccurrenceDomainObject

@@ -42,6 +42,10 @@ class SendOrderDetailsService
                 domainObject: OrderItemDomainObject::class,
                 nested: [
                     new Relationship(
+                        domainObject: ProductDomainObject::class,
+                        name: 'product',
+                    ),
+                    new Relationship(
                         domainObject: EventOccurrenceDomainObject::class,
                         nested: [
                             new Relationship(domainObject: EventLocationDomainObject::class, name: 'event_location', nested: [

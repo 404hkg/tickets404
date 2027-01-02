@@ -71,7 +71,12 @@ test('shows compact ferry cards, pending details, return wording and direction-s
   await expect(confirmedCard).toContainText('Use the North Pier entrance.');
   await expect(pendingCard).toContainText('Pending');
   await expect(pendingCard).toHaveCSS('border-top-style', 'dashed');
+  await expect(pendingCard).toHaveCSS('opacity', '0.72');
   await expect(pendingCard).not.toContainText('Pending minimum passengers');
+  await pendingCard.hover();
+  await expect(pendingCard).toHaveCSS('opacity', '1');
+  await page.mouse.move(0, 0);
+  await expect(pendingCard).toHaveCSS('opacity', '0.72');
 
   const pendingHelp = page.getByText('What are “pending” sailings?', {exact: true});
   const helpBody = page.getByText(/“Pending” sailings will run if enough guests book before/);
@@ -90,6 +95,7 @@ test('shows compact ferry cards, pending details, return wording and direction-s
   await expect(confirmedCard).toContainText('10 seats remaining');
   await expect(confirmedCard).toContainText('Confirmed boat');
   await pending.check();
+  await expect(pendingCard).toHaveCSS('opacity', '1');
   await expect(confirmedCard).not.toContainText('Est. arrival');
   await expect(pendingCard).toContainText('Est. arrival');
   await expect(pendingCard).toContainText('Pending minimum passengers: 0 of 6 booked so far');

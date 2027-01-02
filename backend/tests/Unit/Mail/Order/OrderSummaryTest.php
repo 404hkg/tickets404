@@ -194,6 +194,33 @@ class OrderSummaryTest extends TestCase
         $this->assertStringNotContainsString('· ·', $html);
     }
 
+    public function test_confirmed_order_summary_lists_add_ons_as_support_without_ticket_links(): void
+    {
+        $addonProduct = (new ProductDomainObject)
+            ->setProductType(ProductType::TICKET->name)
+            ->setType('PAID')
+            ->setTitle('Fuel for the soundsystem')
+            ->setIsAddonOnly(true);
+        $attendees = [
+            (new AttendeeDomainObject)->setId(90)->setFirstName('Alice')->setLastName('Guest'),
+            (new AttendeeDomainObject)->setId(91)->setFirstName('Bob')->setLastName('Guest'),
+        ];
+        $html = $this->mailFor(
+            [],
+            attendees: $attendees,
+            orderItems: [
+                (new OrderItemDomainObject)
+                    ->setProductType(ProductType::TICKET->name)
+                    ->setProduct($addonProduct)
+                    ->setQuantity(1),
+            ],
+        )->render();
+
+        $this->assertStringContainsString('Thank you for your support!', $html);
+        $this->assertSame(1, substr_count($html, 'Fuel for the soundsystem'));
+        $this->assertStringNotContainsString('View Ticket', $html);
+    }
+
     private function mailFor(
         array $orderOccurrences,
         OrderStatus $status = OrderStatus::COMPLETED,
@@ -201,6 +228,7 @@ class OrderSummaryTest extends TestCase
         array $attendees = [],
         array $attendeeFerryBookings = [],
         array $communityRuleReminders = [],
+        array $orderItems = [],
     ): OrderSummary {
         $attendees = collect($attendees)->each(
             fn (AttendeeDomainObject $attendee) => $attendee->setProduct(
@@ -228,10 +256,13 @@ class OrderSummaryTest extends TestCase
             ->setTotalGross(42.50)
             ->setStatus($status->name)
             ->setAttendees($attendees)
-            ->setOrderItems(collect(array_map(
-                fn (EventOccurrenceDomainObject $occurrence) => (new OrderItemDomainObject)->setEventOccurrence($occurrence),
-                $orderOccurrences,
-            )));
+            ->setOrderItems(collect([
+                ...array_map(
+                    fn (EventOccurrenceDomainObject $occurrence) => (new OrderItemDomainObject)->setEventOccurrence($occurrence),
+                    $orderOccurrences,
+                ),
+                ...$orderItems,
+            ]));
 
         return new OrderSummary(
             order: $order,

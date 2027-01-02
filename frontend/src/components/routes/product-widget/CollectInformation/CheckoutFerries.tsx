@@ -78,9 +78,12 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
     const commonConfirmByDate = uniformConfirmByDate ? confirmByDates[0] : null;
     const refundWindows = allPendingSailings.map(sailing => sailing.refund_window_hours);
     const uniformRefundWindow = new Set(refundWindows).size <= 1;
-    const commonRefundWindow = uniformRefundWindow && refundWindows[0] != null
-        ? t`${refundWindows[0]} hours`
+    const firstRefundWindowHours = refundWindows[0];
+    const commonRefundWindow = uniformRefundWindow && firstRefundWindowHours != null
+        ? t`${firstRefundWindowHours} hours`
         : t`the sailing-specific window below`;
+    const introConfirmByDate = commonConfirmByDate ?? t`their confirm-by dates`;
+    const headingConfirmByDate = commonConfirmByDate ?? t`the sailing's confirm-by date`;
 
     const select = (direction: FerryDirection, id: number) => {
         const next = {...selections};
@@ -142,28 +145,35 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
             checked={sameBoats}
             onChange={event => setSame(event.currentTarget.checked)}
         />}
-        {directions.map(direction => requirements.sailings[direction].length > 0 && <Stack key={direction} gap="xs">
+        {directions.map(direction => {
+            if (requirements.sailings[direction].length === 0) {
+                return null;
+            }
+
+            const assignedCount = getAssignedCount(requirements, indices, selections, direction);
+
+            return <Stack key={direction} gap="xs">
             <Text fw={600}>{direction === 'OUTBOUND' ? t`Getting there` : t`Getting back`}</Text>
             {splitBoats && <Text
                 size="sm"
                 fw={500}
-                c={getAssignedCount(requirements, indices, selections, direction) === ticketCount ? 'green' : 'orange'}
+                c={assignedCount === ticketCount ? 'green' : 'orange'}
                 aria-live="polite"
             >
-                {t`Total assigned: ${getAssignedCount(requirements, indices, selections, direction)} / ${ticketCount}`}
+                {t`Total assigned: ${assignedCount} / ${ticketCount}`}
             </Text>}
             {requirements.sailings[direction].some(sailing => sailing.is_provisional) && <details className={classes.pendingSailingHelp}>
                 <summary>{t`What are “pending” sailings?`}</summary>
                 <div className={classes.pendingSailingHelpDetails}>
                     <Text size="sm">
-                        {t`“Pending” sailings will run if enough guests book before ${commonConfirmByDate ?? t`their confirm-by dates`}. Reserve your ticket first, then check your email regularly for updates.`}
+                        {t`“Pending” sailings will run if enough guests book before ${introConfirmByDate}. Reserve your ticket first, then check your email regularly for updates.`}
                     </Text>
                     <Text size="sm">
-                        <strong>{t`If minimum passengers are reached before ${commonConfirmByDate ?? t`the sailing's confirm-by date`}:`}</strong>{' '}
+                        <strong>{t`If minimum passengers are reached before ${headingConfirmByDate}:`}</strong>{' '}
                         {t`You’ll be notified by email and moved to that sailing automatically.`}
                     </Text>
                     <Text size="sm">
-                        <strong>{t`If minimum passengers are NOT reached before ${commonConfirmByDate ?? t`the sailing's confirm-by date`}:`}</strong>{' '}
+                        <strong>{t`If minimum passengers are NOT reached before ${headingConfirmByDate}:`}</strong>{' '}
                         {t`The sailing will be cancelled. You can either take another ferry or get a refund:`}
                     </Text>
                     <Text size="sm">
@@ -181,17 +191,22 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                             return null;
                         }
 
+                        const confirmByDateTime = formatDateWithLocale(sailing.confirmation_deadline_at, 'shortDateTime', timezone);
+
                         return <Text size="sm" key={`confirm-by-${sailing.id}-${sailing.direction}`}>
                             <strong>{sailing.departure_pier.name} · </strong>
-                            {t`Confirm by ${formatDateWithLocale(sailing.confirmation_deadline_at, 'shortDateTime', timezone)}`}
+                            {t`Confirm by ${confirmByDateTime}`}
                         </Text>;
                     })}
-                    {!uniformRefundWindow && allPendingSailings.filter(sailing => sailing.refund_window_hours != null).map(sailing => (
-                        <Text size="sm" key={`${sailing.id}-${sailing.direction}`}>
-                            <strong>{sailing.departure_pier.name} · {formatDateWithLocale(sailing.departs_at, 'shortDateTime', timezone)}:</strong>{' '}
-                            {t`${sailing.refund_window_hours} hours`}
-                        </Text>
-                    ))}
+                    {!uniformRefundWindow && allPendingSailings.filter(sailing => sailing.refund_window_hours != null).map(sailing => {
+                        const refundWindowHours = sailing.refund_window_hours;
+                        const departureDateTime = formatDateWithLocale(sailing.departs_at, 'shortDateTime', timezone);
+
+                        return <Text size="sm" key={`${sailing.id}-${sailing.direction}`}>
+                            <strong>{sailing.departure_pier.name} · {departureDateTime}:</strong>{' '}
+                            {t`${refundWindowHours} hours`}
+                        </Text>;
+                    })}
                 </div>
             </details>}
             {requirements.sailings[direction].map(sailing => {
@@ -258,7 +273,7 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                                 {departureTime}
                             </Text>
                             {sailing.departure_pier.is_tbc && <Badge size="xs" variant="light">{t`TBC`}</Badge>}
-                            {sailing.is_provisional && <Badge size="xs" color="yellow" variant="light">{t`Pending`}</Badge>}
+                            {sailing.is_provisional && <Badge size="xs" variant="light" className={classes.pendingFerrySailingBadge}>{t`Pending`}</Badge>}
                         </div>
                         <Text size="xs" c="dimmed" className={classes.ferrySailingDate}>{departureDate}</Text>
                     </div>
@@ -299,7 +314,7 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                             {t`Confirm by ${confirmationDeadline}`}
                         </Text>}
                     </Stack>}
-                    {sailing.is_provisional && !presentation.expanded && remainingPassengers != null && <>
+                    {sailing.is_provisional && !presentation.expanded && minPassengers != null && remainingPassengers != null && <>
                         <Text size="xs" c="dimmed" mt={4}>
                             {remainingPassengers === 1
                                 ? t`Need 1 more passenger to run`
@@ -415,6 +430,7 @@ export const CheckoutFerries = ({requirements, indices, names, selections, backu
                     </Stack>}
                 </Card>;
             })}
-        </Stack>)}
+        </Stack>;
+        })}
     </Stack>;
 };

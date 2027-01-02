@@ -9,6 +9,8 @@ use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
+use HiEvents\DomainObjects\OrderItemDomainObject;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\Status\OrderStatus;
@@ -145,6 +147,50 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertStringContainsString('https://example.com/order', $html);
         $this->assertStringNotContainsString('View Ticket', $html);
         $this->assertLessThan(strpos($html, 'General Admission'), strpos($html, 'View All Tickets'));
+    }
+
+    public function test_buyer_group_mail_keeps_add_ons_out_of_ticket_cards_and_lists_them_once(): void
+    {
+        $tickets = collect([
+            $this->attendee(101, 'a_first', $this->firstDate),
+            $this->attendee(102, 'a_second', $this->secondDate),
+        ]);
+        $addonProduct = (new ProductDomainObject)
+            ->setProductType(ProductType::TICKET->name)
+            ->setType('PAID')
+            ->setTitle('Fuel for the soundsystem')
+            ->setIsAddonOnly(true);
+        $addon = $this->attendee(103, 'a_addon', $this->firstDate)->setProduct($addonProduct);
+        $allAttendees = $tickets->push($addon);
+        $this->order
+            ->setEmail('buyer@example.com')
+            ->setAttendees($allAttendees)
+            ->setOrderItems(collect([
+                (new OrderItemDomainObject)
+                    ->setProductType(ProductType::TICKET->name)
+                    ->setProduct($addonProduct)
+                    ->setQuantity(1),
+            ]));
+
+        $mail = new AttendeeTicketMail(
+            order: $this->order,
+            attendee: $tickets->first(),
+            event: $this->event,
+            eventSettings: $this->settings,
+            organizer: $this->organizer,
+            attendees: $allAttendees,
+            orderUrl: 'https://example.com/order',
+        );
+        $html = $mail->render();
+        $ics = $this->icsFor($mail);
+
+        $this->assertSame(2, substr_count($html, 'General Admission'));
+        $this->assertSame(2, substr_count($html, 'border: 1px solid #e5e7eb'));
+        $this->assertSame(1, substr_count($html, 'Fuel for the soundsystem'));
+        $this->assertStringContainsString('Thank you for your support!', $html);
+        $this->assertStringContainsString('View All Tickets', $html);
+        $this->assertStringNotContainsString('View Ticket', $html);
+        $this->assertStringNotContainsString('UID:event-103', $ics);
     }
 
     public function test_grouped_mail_uses_plural_subject(): void
@@ -410,7 +456,9 @@ class GroupedAttendeeTicketMailTest extends TestCase
             ->setEmail('buyer@example.com')
             ->setEventOccurrenceId($occurrence->getId())
             ->setEventOccurrence($occurrence)
-            ->setProduct((new ProductDomainObject)->setTitle('General Admission'));
+            ->setProduct((new ProductDomainObject)
+                ->setProductType(ProductType::TICKET->name)
+                ->setTitle('General Admission'));
     }
 
     private function icsFor(AttendeeTicketMail $mail): string
