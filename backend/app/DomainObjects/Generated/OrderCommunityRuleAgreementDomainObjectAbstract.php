@@ -21,6 +21,7 @@ abstract class OrderCommunityRuleAgreementDomainObjectAbstract extends \HiEvents
     final public const CREATED_AT = 'created_at';
     final public const UPDATED_AT = 'updated_at';
     final public const RULE_CONFIRMATION_PHRASES = 'rule_confirmation_phrases';
+    final public const QUIZ_ANSWERS = 'quiz_answers';
 
     protected int $id;
     protected int $event_id;
@@ -33,6 +34,7 @@ abstract class OrderCommunityRuleAgreementDomainObjectAbstract extends \HiEvents
     protected ?string $created_at = null;
     protected ?string $updated_at = null;
     protected array|string|null $rule_confirmation_phrases = null;
+    protected array|string|null $quiz_answers = null;
 
     public function toArray(): array
     {
@@ -48,6 +50,7 @@ abstract class OrderCommunityRuleAgreementDomainObjectAbstract extends \HiEvents
                     'created_at' => $this->created_at ?? null,
                     'updated_at' => $this->updated_at ?? null,
                     'rule_confirmation_phrases' => $this->rule_confirmation_phrases ?? null,
+                    'quiz_answers' => $this->quiz_answers ?? null,
                 ];
     }
 
@@ -170,5 +173,16 @@ abstract class OrderCommunityRuleAgreementDomainObjectAbstract extends \HiEvents
     public function getRuleConfirmationPhrases(): array|string|null
     {
         return $this->rule_confirmation_phrases;
+    }
+
+    public function setQuizAnswers(array|string|null $quiz_answers): self
+    {
+        $this->quiz_answers = $quiz_answers;
+        return $this;
+    }
+
+    public function getQuizAnswers(): array|string|null
+    {
+        return $this->quiz_answers;
     }
 }

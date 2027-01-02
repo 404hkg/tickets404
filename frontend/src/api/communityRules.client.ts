@@ -9,6 +9,9 @@ export interface CommunityRule {
     body: string;
     short_reminder: string;
     confirmation_phrase: string | null;
+    quiz_question: string | null;
+    quiz_options: string[] | null;
+    quiz_correct_answer: number | null;
     is_group_only: boolean;
     is_active: boolean;
     sort_order: number;
@@ -22,7 +25,8 @@ export interface CommunityRuleSettings {
     rules_version: number;
 }
 
-export type CommunityRuleInput = Pick<CommunityRule, "title" | "body" | "short_reminder" | "confirmation_phrase" | "is_group_only" | "is_active">;
+export type CommunityRuleInput = Pick<CommunityRule, "title" | "body" | "short_reminder" | "confirmation_phrase" | "is_group_only" | "is_active"> &
+    Partial<Pick<CommunityRule, "quiz_question" | "quiz_options" | "quiz_correct_answer">>;
 export type CommunityRuleSettingsInput = Pick<CommunityRuleSettings, "is_enabled" | "confirmation_phrase" | "phrase_mode">;
 
 const base = (eventId: IdParam) => `events/${eventId}/community-rules`;

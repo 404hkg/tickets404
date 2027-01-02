@@ -37,6 +37,7 @@ type CopyOptionKey =
     | 'duplicate_email_templates'
     | 'duplicate_ferry_sailings'
     | 'duplicate_community_rules'
+    | 'duplicate_refund_policy'
     | 'duplicate_webhooks'
     | 'duplicate_payment_settings';
 
@@ -82,6 +83,7 @@ export const DuplicateEventModal = ({onClose, eventId}: DuplicateEventModalProps
             duplicate_email_templates: true,
             duplicate_ferry_sailings: true,
             duplicate_community_rules: true,
+            duplicate_refund_policy: true,
             duplicate_webhooks: true,
             duplicate_payment_settings: true,
         },
@@ -142,6 +144,7 @@ export const DuplicateEventModal = ({onClose, eventId}: DuplicateEventModalProps
                     description: productsSelected ? t`Order and attendee questions` : t`Order questions only. Attendee questions need products.`,
                 },
                 {key: 'duplicate_check_in_lists', label: t`Check-in lists`, requiresProducts: true},
+                {key: 'duplicate_refund_policy', label: t`Refund policy`},
                 {
                     key: 'duplicate_community_rules',
                     label: t`Community rules`,

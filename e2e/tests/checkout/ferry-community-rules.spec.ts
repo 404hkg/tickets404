@@ -535,6 +535,75 @@ test('selects ferries for each guest and agrees to rules before completing the o
   await expect(smallRow.getByLabel('Sailing occupancy')).toHaveCount(0);
 });
 
+for (const mode of ['SINGLE', 'PER_RULE'] as const) {
+    test(`checkout handles quiz and existing community rules in ${mode} mode`, async ({page, api, account, playwright}) => {
+      const event = await createLiveEventWithFreeTicket(api, account.organizerId);
+      const request = await playwright.request.newContext({
+        baseURL: API_BASE_URL,
+        ignoreHTTPSErrors: true,
+        extraHTTPHeaders: {Authorization: ['Bearer', account.token].join(' '), Accept: 'application/json'},
+      });
+      const createRule = async (data: object) => {
+        const response = await request.post(`events/${event.eventId}/community-rules`, {data});
+        expect(response.ok(), await response.text()).toBeTruthy();
+        return (await response.json()).data;
+      };
+      const quiz = await createRule({
+        title: 'Leave no trace', body: 'Take everything home.', short_reminder: 'Leave no trace',
+        is_group_only: false, is_active: true, quiz_question: 'Where does litter go?',
+        quiz_options: ['On the ground', 'In the bin'], quiz_correct_answer: 1,
+      });
+      const ordinary = await createRule({
+        title: 'Protect wildlife', body: 'Give animals space.', short_reminder: 'Give animals space',
+        is_group_only: false, is_active: true, confirmation_phrase: 'Give them space',
+      });
+      const group = await createRule({
+        title: 'Look after your group', body: 'Tell your friends.', short_reminder: 'Tell your friends',
+        is_group_only: true, is_active: true,
+      });
+      const settings = await request.put(`events/${event.eventId}/community-rules/settings`, {
+        data: {is_enabled: true, confirmation_phrase: 'Respect the island', phrase_mode: mode},
+      });
+      expect(settings.ok(), await settings.text()).toBeTruthy();
+      await request.dispose();
+
+      const checkout = new CheckoutPage(page);
+      await checkout.gotoPublicEvent(event.eventId, event.slug);
+      await checkout.setFirstProductQuantity(2);
+      await checkout.continueToCheckout();
+      await checkout.fillOrderDetails({firstName: 'Ferry', lastName: 'Buyer', email: uniqueEmail('rule-quiz')});
+      await page.getByRole('button', {name: 'Continue to community rules'}).click();
+      await expect(page.getByText('Where does litter go?')).toBeVisible();
+      await expect(page.getByRole('button', {name: 'Next'})).toBeDisabled();
+      await page.getByRole('radio', {name: 'On the ground'}).check();
+      await expect(page.getByText('Not quite. Please try again.')).toBeVisible();
+      await expect(page.getByRole('button', {name: 'Next'})).toBeDisabled();
+      await page.getByRole('radio', {name: 'In the bin'}).check();
+      await expect(page.getByText('Correct answer', {exact: true})).toBeVisible();
+      await page.getByRole('button', {name: 'Next'}).click();
+      if (mode === 'PER_RULE') {
+        await page.getByLabel(/Type the confirmation phrase/).fill('Give them space');
+      } else {
+        await page.getByLabel('I agree').check();
+      }
+      await page.getByRole('button', {name: 'Next'}).click();
+      await page.getByLabel('I agree').check();
+      await page.getByRole('button', {name: 'Next'}).click();
+      await page.getByLabel('I will').check();
+      if (mode === 'SINGLE') {
+        await page.getByLabel(/Type the confirmation phrase/).fill('Respect the island');
+      }
+      const completed = page.waitForRequest(request => request.method() === 'PUT' && /\/public\/events\/\d+\/order\/[^/]+$/.test(new URL(request.url()).pathname));
+      await checkout.completeFreeOrder();
+      const payload = (await completed).postDataJSON().community_rules;
+      expect(payload.quiz_answers).toEqual({[quiz.id]: 1});
+      expect(payload.agreed_rule_ids).toContain(group.id);
+      if (mode === 'PER_RULE') expect(payload.rule_confirmation_phrases[ordinary.id]).toBe('Give them space');
+      else expect(payload.agreed_rule_ids).toContain(ordinary.id);
+      await expect(page.getByText(`You're going to ${event.title}`)).toBeVisible();
+    });
+}
+
 test('switches phrase modes and checks each applicable rule during checkout', async ({page, authedPage, api, account, playwright}) => {
   const event = await createLiveEventWithFreeTicket(api, account.organizerId);
   const request = await playwright.request.newContext({

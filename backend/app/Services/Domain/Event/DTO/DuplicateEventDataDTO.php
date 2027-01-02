@@ -29,5 +29,6 @@ class DuplicateEventDataDTO extends BaseDTO
         public bool $duplicateFerrySailings = true,
         public bool $duplicateCommunityRules = true,
         public ?bool $duplicatePaymentSettings = null,
+        public bool $duplicateRefundPolicy = true,
     ) {}
 }

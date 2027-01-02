@@ -18,15 +18,14 @@ export const OfflinePaymentMethod = ({
         <div className={classes.title}>{t`How PayMe / FPS / Bank transfer works`}</div>
         <ol className={classes.steps} data-testid="pay-later-steps">
             <li>
-                <strong>{t`Click Place order first — do not transfer money yet.`}</strong>{" "}
-                {t`Your tickets and ferry seats are held, marked as unpaid.`}
+                <strong>{t`Place your order to reserve your tickets and ferry seats — don't pay yet.`}</strong>
             </li>
             <li>
                 {isPayer
-                    ? t`Your PayMe / FPS QR code, payment reference, and exact amount appear immediately on the next screen.`
-                    : t`Your PayMe / FPS QR code, payment reference, and exact amount appear immediately on the next screen (and are emailed to you).`}
+                    ? t`Payment details appear on the next screen.`
+                    : t`Payment details appear on the next screen and are emailed to you.`}
             </li>
-            <li>{t`The organizer confirms your order once your payment arrives.`}</li>
+            <li>{t`The organizer confirms your order when payment arrives.`}</li>
         </ol>
         <p>
             {paymentDueAt

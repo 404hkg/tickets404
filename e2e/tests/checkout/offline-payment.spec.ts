@@ -37,16 +37,15 @@ test.describe('offline payment checkout', () => {
     const paymentSteps = page.getByTestId('pay-later-steps');
     await expect(paymentSteps).toBeVisible();
     await expect(page.getByText('How PayMe / FPS / Bank transfer works')).toBeVisible();
-    await expect(page.getByText('Click Place order first — do not transfer money yet.', { exact: true })).toHaveCount(1);
     await expect(paymentSteps.locator('li')).toHaveCount(3);
     await expect(paymentSteps.locator('li').nth(0)).toHaveText(
-      'Click Place order first — do not transfer money yet. Your tickets and ferry seats are held, marked as unpaid.',
+      "Place your order to reserve your tickets and ferry seats — don't pay yet.",
     );
     await expect(paymentSteps.locator('li').nth(1)).toHaveText(
-      'Your PayMe / FPS QR code, payment reference, and exact amount appear immediately on the next screen (and are emailed to you).',
+      'Payment details appear on the next screen and are emailed to you.',
     );
     await expect(paymentSteps.locator('li').nth(2)).toHaveText(
-      'The organizer confirms your order once your payment arrives.',
+      'The organizer confirms your order when payment arrives.',
     );
     await expect(page.getByText(OFFLINE_PAYMENT_INSTRUCTIONS)).toBeHidden();
     await expect(page.getByText('FPS proxy: 1234567')).toBeHidden();

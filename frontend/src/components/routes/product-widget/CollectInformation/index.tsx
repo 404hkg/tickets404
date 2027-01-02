@@ -5,7 +5,9 @@ import {
     Button,
     Checkbox,
     NativeSelect,
+    Radio,
     Skeleton,
+    Stack,
     Switch,
     Text,
     TextInput,
@@ -104,6 +106,7 @@ export const CollectInformation = () => {
     const [agreedRuleIds, setAgreedRuleIds] = useState<number[]>([]);
     const [confirmationPhrase, setConfirmationPhrase] = useState('');
     const [ruleConfirmationPhrases, setRuleConfirmationPhrases] = useState<Record<number, string>>({});
+    const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
     const [willShareRules, setWillShareRules] = useState(false);
     const [checkoutErrors, setCheckoutErrors] = useState<string[]>([]);
     const [acknowledgedPolicy, setAcknowledgedPolicy] = useState<string | null>(null);
@@ -216,20 +219,22 @@ export const CollectInformation = () => {
     const phraseMatches = (actual: string, expected: string) => actual.trim().toLowerCase() === expected.trim().toLowerCase();
     const singlePhraseValid = () => confirmationPhrase.trim().toLocaleLowerCase()
         === requirements?.community_rules.settings.confirmation_phrase.trim().toLocaleLowerCase();
+    const ruleHasQuiz = (rule: typeof applicableRules[number]) => !!rule.quiz_question && !!rule.quiz_options?.length && rule.quiz_correct_answer != null;
     const ruleRequiresPhrase = (rule: typeof applicableRules[number]) => perRuleMode
-        && !rule.is_group_only && !!rule.confirmation_phrase?.trim();
+        && !ruleHasQuiz(rule) && !rule.is_group_only && !!rule.confirmation_phrase?.trim();
     const rulePhraseValid = (rule: typeof applicableRules[number]) => rule.is_group_only
         || !rule.confirmation_phrase?.trim()
         || phraseMatches(ruleConfirmationPhrases[rule.id] ?? '', rule.confirmation_phrase);
-    const ruleAgreed = (rule: typeof applicableRules[number]) => ruleRequiresPhrase(rule)
-        ? rulePhraseValid(rule)
-        : agreedRuleIds.includes(rule.id);
+    const ruleAgreed = (rule: typeof applicableRules[number]) => ruleHasQuiz(rule)
+        ? quizAnswers[rule.id] === rule.quiz_correct_answer
+        : ruleRequiresPhrase(rule) ? rulePhraseValid(rule) : agreedRuleIds.includes(rule.id);
     const rulesKey = JSON.stringify([requirements?.community_rules.settings, applicableRules]);
     useEffect(() => {
         setRuleStep(-1);
         setAgreedRuleIds([]);
         setConfirmationPhrase('');
         setRuleConfirmationPhrases({});
+        setQuizAnswers({});
         setWillShareRules(false);
     }, [rulesKey, eventId, orderShortId]);
     const ferryValid = !!requirements && ferrySelectionsValid(requirements, ticketIndices, ferrySelections, ferryBackupSelections);
@@ -529,6 +534,7 @@ export const CollectInformation = () => {
                     agreed_rule_ids: [...new Set(agreedRuleIds)],
                     confirmation_phrase: perRuleMode ? '' : applicableRules.length ? confirmationPhrase : requirements.community_rules.settings.confirmation_phrase,
                     ...(perRuleMode ? {rule_confirmation_phrases: ruleConfirmationPhrases} : {}),
+                    quiz_answers: quizAnswers,
                 },
             } : {}),
         });
@@ -1061,7 +1067,7 @@ export const CollectInformation = () => {
                         <Text size="sm">{t`${ruleStep + 1} of ${applicableRules.length}`}</Text>
                         <Text fw={700} size="lg">{applicableRules[ruleStep].title}</Text>
                         <Text style={{whiteSpace: 'pre-wrap'}}>{applicableRules[ruleStep].body}</Text>
-                        {!ruleRequiresPhrase(applicableRules[ruleStep]) && <Checkbox
+                        {!ruleHasQuiz(applicableRules[ruleStep]) && !ruleRequiresPhrase(applicableRules[ruleStep]) && <Checkbox
                             mt="md"
                             label={t`I agree`}
                             checked={agreedRuleIds.includes(applicableRules[ruleStep].id)}
@@ -1078,6 +1084,21 @@ export const CollectInformation = () => {
                             value={ruleConfirmationPhrases[applicableRules[ruleStep].id] ?? ''}
                             onChange={event => setRuleConfirmationPhrases({...ruleConfirmationPhrases, [applicableRules[ruleStep].id]: event.currentTarget.value})}
                         />}
+                        {ruleHasQuiz(applicableRules[ruleStep]) && <Radio.Group
+                            mt="md"
+                            label={applicableRules[ruleStep].quiz_question}
+                            value={quizAnswers[applicableRules[ruleStep].id] === undefined ? "" : String(quizAnswers[applicableRules[ruleStep].id])}
+                            onChange={value => setQuizAnswers({...quizAnswers, [applicableRules[ruleStep].id]: Number(value)})}
+                        >
+                            <Stack gap="xs" mt="xs">
+                                {applicableRules[ruleStep].quiz_options?.map((option, index) =>
+                                    <Radio key={index} value={String(index)} label={option}/>)}
+                            </Stack>
+                            {quizAnswers[applicableRules[ruleStep].id] !== undefined && <Text mt="xs" size="sm"
+                                c={ruleAgreed(applicableRules[ruleStep]) ? "green" : "red"} role="status">
+                                {ruleAgreed(applicableRules[ruleStep]) ? t`Correct answer` : t`Not quite. Please try again.`}
+                            </Text>}
+                        </Radio.Group>}
                         <Button type="button" mt="md" disabled={!ruleAgreed(applicableRules[ruleStep])}
                                 onClick={() => setRuleStep(ruleStep + 1)}>{t`Next`}</Button>
                     </> : <>

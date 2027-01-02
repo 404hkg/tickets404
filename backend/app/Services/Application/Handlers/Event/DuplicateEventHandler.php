@@ -39,6 +39,7 @@ class DuplicateEventHandler
             duplicateFerrySailings: $data->duplicateFerrySailings,
             duplicateCommunityRules: $data->duplicateCommunityRules,
             duplicatePaymentSettings: $data->duplicatePaymentSettings,
+            duplicateRefundPolicy: $data->duplicateRefundPolicy,
             description: $data->description,
             endDate: $data->endDate,
         );

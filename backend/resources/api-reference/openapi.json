@@ -4268,6 +4268,27 @@
                                   "null"
                                 ]
                               },
+                              "quiz_question": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "quiz_options": {
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "quiz_correct_answer": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
                               "is_group_only": {
                                 "type": "boolean"
                               },
@@ -4287,6 +4308,9 @@
                               "body",
                               "short_reminder",
                               "confirmation_phrase",
+                              "quiz_question",
+                              "quiz_options",
+                              "quiz_correct_answer",
                               "is_group_only",
                               "is_active",
                               "sort_order",
@@ -4387,6 +4411,30 @@
                       "null"
                     ]
                   },
+                  "quiz_question": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Optional multiple-choice question, up to 500 characters."
+                  },
+                  "quiz_options": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "description": "Two to four unique answer options, each up to 120 characters.",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "quiz_correct_answer": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Zero-based index of the correct option."
+                  },
                   "is_group_only": {
                     "type": "boolean"
                   },
@@ -4435,6 +4483,27 @@
                             "null"
                           ]
                         },
+                        "quiz_question": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "quiz_options": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "quiz_correct_answer": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
                         "is_group_only": {
                           "type": "boolean"
                         },
@@ -4454,6 +4523,9 @@
                         "body",
                         "short_reminder",
                         "confirmation_phrase",
+                        "quiz_question",
+                        "quiz_options",
+                        "quiz_correct_answer",
                         "is_group_only",
                         "is_active",
                         "sort_order",
@@ -4853,6 +4925,30 @@
                       "null"
                     ]
                   },
+                  "quiz_question": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Optional multiple-choice question, up to 500 characters."
+                  },
+                  "quiz_options": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "description": "Two to four unique answer options, each up to 120 characters.",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "quiz_correct_answer": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Zero-based index of the correct option."
+                  },
                   "is_group_only": {
                     "type": "boolean"
                   },
@@ -4901,6 +4997,27 @@
                             "null"
                           ]
                         },
+                        "quiz_question": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "quiz_options": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "quiz_correct_answer": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
                         "is_group_only": {
                           "type": "boolean"
                         },
@@ -4920,6 +5037,9 @@
                         "body",
                         "short_reminder",
                         "confirmation_phrase",
+                        "quiz_question",
+                        "quiz_options",
+                        "quiz_correct_answer",
                         "is_group_only",
                         "is_active",
                         "sort_order",
@@ -19903,6 +20023,27 @@
                                       "null"
                                     ]
                                   },
+                                  "quiz_question": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "quiz_options": {
+                                    "type": [
+                                      "array",
+                                      "null"
+                                    ],
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "quiz_correct_answer": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ]
+                                  },
                                   "sort_order": {
                                     "type": "integer"
                                   }
@@ -19914,6 +20055,9 @@
                                   "short_reminder",
                                   "is_group_only",
                                   "confirmation_phrase",
+                                  "quiz_question",
+                                  "quiz_options",
+                                  "quiz_correct_answer",
                                   "sort_order"
                                 ]
                               }
@@ -33889,6 +34033,17 @@
                   "type": "string",
                   "maxLength": 120
                 }
+              },
+              "quiz_answers": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                }
               }
             }
           }
@@ -34787,6 +34942,12 @@
             ]
           },
           "duplicate_payment_settings": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "duplicate_refund_policy": {
             "type": [
               "boolean",
               "null"

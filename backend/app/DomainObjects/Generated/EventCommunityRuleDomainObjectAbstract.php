@@ -23,6 +23,9 @@ abstract class EventCommunityRuleDomainObjectAbstract extends \HiEvents\DomainOb
     final public const UPDATED_AT = 'updated_at';
     final public const DELETED_AT = 'deleted_at';
     final public const CONFIRMATION_PHRASE = 'confirmation_phrase';
+    final public const QUIZ_QUESTION = 'quiz_question';
+    final public const QUIZ_OPTIONS = 'quiz_options';
+    final public const QUIZ_CORRECT_ANSWER = 'quiz_correct_answer';
 
     protected int $id;
     protected int $event_id;
@@ -37,6 +40,9 @@ abstract class EventCommunityRuleDomainObjectAbstract extends \HiEvents\DomainOb
     protected ?string $updated_at = null;
     protected ?string $deleted_at = null;
     protected ?string $confirmation_phrase = null;
+    protected ?string $quiz_question = null;
+    protected array|string|null $quiz_options = null;
+    protected ?int $quiz_correct_answer = null;
 
     public function toArray(): array
     {
@@ -54,6 +60,9 @@ abstract class EventCommunityRuleDomainObjectAbstract extends \HiEvents\DomainOb
                     'updated_at' => $this->updated_at ?? null,
                     'deleted_at' => $this->deleted_at ?? null,
                     'confirmation_phrase' => $this->confirmation_phrase ?? null,
+                    'quiz_question' => $this->quiz_question ?? null,
+                    'quiz_options' => $this->quiz_options ?? null,
+                    'quiz_correct_answer' => $this->quiz_correct_answer ?? null,
                 ];
     }
 
@@ -198,5 +207,38 @@ abstract class EventCommunityRuleDomainObjectAbstract extends \HiEvents\DomainOb
     public function getConfirmationPhrase(): ?string
     {
         return $this->confirmation_phrase;
+    }
+
+    public function setQuizQuestion(?string $quiz_question): self
+    {
+        $this->quiz_question = $quiz_question;
+        return $this;
+    }
+
+    public function getQuizQuestion(): ?string
+    {
+        return $this->quiz_question;
+    }
+
+    public function setQuizOptions(array|string|null $quiz_options): self
+    {
+        $this->quiz_options = $quiz_options;
+        return $this;
+    }
+
+    public function getQuizOptions(): array|string|null
+    {
+        return $this->quiz_options;
+    }
+
+    public function setQuizCorrectAnswer(?int $quiz_correct_answer): self
+    {
+        $this->quiz_correct_answer = $quiz_correct_answer;
+        return $this;
+    }
+
+    public function getQuizCorrectAnswer(): ?int
+    {
+        return $this->quiz_correct_answer;
     }
 }

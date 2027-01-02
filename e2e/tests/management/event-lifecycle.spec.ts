@@ -83,7 +83,14 @@ test.describe('event lifecycle', () => {
     await expect(dialog.getByRole('checkbox', { name: 'Check-in lists' })).toBeDisabled();
     await dialog.getByRole('checkbox', { name: 'Products' }).check();
     await expect(dialog.getByRole('checkbox', { name: 'Check-in lists' })).toBeChecked();
+    const refundPolicy = dialog.getByRole('checkbox', { name: 'Refund policy' });
+    await expect(refundPolicy).toBeChecked();
+    await refundPolicy.uncheck();
+    const duplicateRequest = authedPage.waitForRequest(request =>
+      request.method() === 'POST' && request.url().includes(`/events/${event.eventId}/duplicate`),
+    );
     await authedPage.getByRole('button', { name: 'Duplicate Event' }).click();
+    expect((await duplicateRequest).postDataJSON().duplicate_refund_policy).toBe(false);
 
     await authedPage.waitForURL(/\/manage\/event\/\d+/);
 

@@ -1446,6 +1446,153 @@ class FerryCheckoutTest extends TestCase
         }
     }
 
+    public function test_quiz_answers_are_required_and_checked_in_single_mode(): void
+    {
+        DB::table('event_community_rule_settings')->insert([
+            'event_id' => $this->eventId,
+            'is_enabled' => true,
+            'confirmation_phrase' => 'I agree',
+            'phrase_mode' => 'SINGLE',
+            'rules_version' => 1,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        $ruleId = $this->insertCommunityRule(null);
+        DB::table('event_community_rules')->where('id', $ruleId)->update([
+            'quiz_question' => 'Which action respects the site?',
+            'quiz_options' => json_encode(['Read the rules', 'Ignore the rules']),
+            'quiz_correct_answer' => 0,
+        ]);
+        $requirements = app(FerryCheckoutService::class)->requirements($this->eventId);
+        $this->assertSame(0, $requirements['community_rules']['rules'][0]['quiz_correct_answer']);
+        $this->assertSame(['Read the rules', 'Ignore the rules'], $requirements['community_rules']['rules'][0]['quiz_options']);
+
+        try {
+            $this->saveRequirements(['OUTBOUND' => $this->sailingId], [
+                'agreed_rule_ids' => [],
+                'confirmation_phrase' => 'I agree',
+                'quiz_answers' => [$ruleId => 1],
+            ]);
+            $this->fail('Expected wrong quiz answer validation');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey("community_rules.quiz_answers.$ruleId", $exception->errors());
+        }
+
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId], [
+            'agreed_rule_ids' => [],
+            'confirmation_phrase' => 'I agree',
+            'quiz_answers' => [$ruleId => 0],
+        ]);
+        $agreement = DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->first();
+        $this->assertSame([$ruleId], json_decode($agreement->agreed_rule_ids, true));
+        $this->assertSame([$ruleId => 0], json_decode($agreement->quiz_answers, true));
+        app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
+
+        DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->update([
+            'quiz_answers' => json_encode((object) [$ruleId => 1]),
+        ]);
+        $this->expectException(ValidationException::class);
+        app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
+    }
+
+    public function test_quiz_replaces_the_per_rule_phrase_while_other_rules_keep_their_phrase(): void
+    {
+        DB::table('event_community_rule_settings')->insert([
+            'event_id' => $this->eventId,
+            'is_enabled' => true,
+            'confirmation_phrase' => 'Global',
+            'phrase_mode' => 'PER_RULE',
+            'rules_version' => 1,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        $quizRuleId = $this->insertCommunityRule(null);
+        DB::table('event_community_rules')->where('id', $quizRuleId)->update([
+            'quiz_question' => 'Which action respects the site?',
+            'quiz_options' => json_encode(['Read the rules', 'Ignore the rules']),
+            'quiz_correct_answer' => 0,
+        ]);
+        $phraseRuleId = $this->insertCommunityRule('Respect everyone');
+
+        try {
+            $this->saveRequirements(['OUTBOUND' => $this->sailingId], [
+                'agreed_rule_ids' => [],
+                'rule_confirmation_phrases' => [$phraseRuleId => 'Respect everyone'],
+                'quiz_answers' => [$quizRuleId => 1],
+            ]);
+            $this->fail('Expected wrong quiz answer validation');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey("community_rules.quiz_answers.$quizRuleId", $exception->errors());
+        }
+
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId], [
+            'agreed_rule_ids' => [],
+            'rule_confirmation_phrases' => [$phraseRuleId => 'Respect everyone'],
+            'quiz_answers' => [$quizRuleId => 0],
+        ]);
+        $agreement = DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->first();
+        $this->assertEqualsCanonicalizing(
+            [$quizRuleId, $phraseRuleId],
+            json_decode($agreement->agreed_rule_ids, true),
+        );
+        $this->assertSame([$quizRuleId => 0], json_decode($agreement->quiz_answers, true));
+        $this->assertSame([$phraseRuleId => 'Respect everyone'], json_decode($agreement->rule_confirmation_phrases, true));
+        app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
+    }
+
+    public function test_group_only_quiz_is_required_only_for_group_orders(): void
+    {
+        DB::table('event_community_rule_settings')->insert([
+            'event_id' => $this->eventId,
+            'is_enabled' => true,
+            'confirmation_phrase' => 'I agree',
+            'phrase_mode' => 'SINGLE',
+            'rules_version' => 1,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        $ruleId = $this->insertCommunityRule(null, true);
+        DB::table('event_community_rules')->where('id', $ruleId)->update([
+            'quiz_question' => 'Which action respects the site?',
+            'quiz_options' => json_encode(['Read the rules', 'Ignore the rules']),
+            'quiz_correct_answer' => 0,
+        ]);
+
+        $this->saveRequirements(['OUTBOUND' => $this->sailingId], [
+            'agreed_rule_ids' => [],
+            'confirmation_phrase' => 'I agree',
+        ]);
+        $this->assertSame([], json_decode(DB::table('order_community_rule_agreements')->where('order_id', $this->orderId)->value('quiz_answers'), true) ?? []);
+
+        $this->insertAttendee($this->orderId, $this->productId, $this->priceId, $this->occurrenceId);
+        $createdProducts = DB::table('attendees')->where('order_id', $this->orderId)->get(['short_id'])
+            ->map(fn ($attendee) => new CreatedProductDataDTO(
+                productRequestData: new CompleteOrderProductDataDTO(
+                    product_price_id: $this->priceId,
+                    ferry_sailings: ['OUTBOUND' => $this->sailingId],
+                ),
+                shortId: $attendee->short_id,
+            ));
+
+        try {
+            DB::transaction(fn () => app(FerryCheckoutService::class)->saveForAttendees(
+                $this->order(),
+                $createdProducts,
+                ['agreed_rule_ids' => [], 'confirmation_phrase' => 'I agree'],
+            ));
+            $this->fail('Expected group quiz answer validation');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey("community_rules.quiz_answers.$ruleId", $exception->errors());
+        }
+
+        DB::transaction(fn () => app(FerryCheckoutService::class)->saveForAttendees(
+            $this->order(),
+            $createdProducts,
+            ['agreed_rule_ids' => [], 'confirmation_phrase' => 'I agree', 'quiz_answers' => [$ruleId => 0]],
+        ));
+        app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
+    }
+
     public function test_group_only_rule_is_checkbox_only_in_per_rule_mode(): void
     {
         DB::table('event_community_rule_settings')->insert([

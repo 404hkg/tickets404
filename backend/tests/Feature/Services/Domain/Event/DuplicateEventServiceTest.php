@@ -49,6 +49,30 @@ class DuplicateEventServiceTest extends TestCase
         ]);
     }
 
+    public function test_refund_policy_duplication_is_independent_of_settings_and_preserves_ticket_quantity(): void
+    {
+        $eventId = $this->insertEvent();
+        DB::table('events')->where('id', $eventId)->update([
+            'refund_policy' => '<p>Refunds within 7 days</p>',
+            'require_refund_policy_acknowledgement' => true,
+            'ticket_quantity_available' => 42,
+        ]);
+
+        $copied = $this->duplicate($eventId, duplicateSettings: false, duplicateRefundPolicy: true);
+        $omitted = $this->duplicate($eventId, duplicateSettings: true, duplicateRefundPolicy: false);
+        $default = $this->duplicate($eventId);
+
+        foreach ([$copied, $default] as $event) {
+            $this->assertSame('<p>Refunds within 7 days</p>', $event->getRefundPolicy());
+            $this->assertTrue($event->getRequireRefundPolicyAcknowledgement());
+            $this->assertSame(42, $event->getTicketQuantityAvailable());
+        }
+
+        $this->assertNull($omitted->getRefundPolicy());
+        $this->assertFalse($omitted->getRequireRefundPolicyAcknowledgement());
+        $this->assertSame(42, $omitted->getTicketQuantityAvailable());
+    }
+
     public function test_duplicating_excludes_occurrences_that_are_past_even_on_the_same_utc_day(): void
     {
         $eventId = $this->insertRecurringEvent();
@@ -392,6 +416,9 @@ class DuplicateEventServiceTest extends TestCase
             'sort_order' => 4,
             'version' => 3,
             'confirmation_phrase' => 'I will pack out',
+            'quiz_question' => 'Where should rubbish go?',
+            'quiz_options' => json_encode(['In the bin', 'On the path']),
+            'quiz_correct_answer' => 0,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
@@ -513,6 +540,9 @@ class DuplicateEventServiceTest extends TestCase
         $this->assertSame('Leave no trace', $newRule->title);
         $this->assertFalse((bool) $newRule->is_active);
         $this->assertSame('I will pack out', $newRule->confirmation_phrase);
+        $this->assertSame('Where should rubbish go?', $newRule->quiz_question);
+        $this->assertSame(['In the bin', 'On the path'], json_decode($newRule->quiz_options, true));
+        $this->assertSame(0, (int) $newRule->quiz_correct_answer);
         $this->assertSame(0, DB::table('attendee_ferry_bookings')->where('event_id', $newEvent->getId())->count());
         $this->assertSame(0, DB::table('ferry_waitlist_entries')->where('event_id', $newEvent->getId())->count());
         $this->assertSame(0, DB::table('order_community_rule_agreements')->where('event_id', $newEvent->getId())->count());
@@ -676,6 +706,7 @@ class DuplicateEventServiceTest extends TestCase
         ?string $startDate = null,
         bool $duplicateSettings = false,
         ?bool $duplicatePaymentSettings = null,
+        bool $duplicateRefundPolicy = true,
     ): EventDomainObject {
         return $this->app->make(DuplicateEventService::class)->duplicateEvent(
             eventId: (string) $eventId,
@@ -698,6 +729,7 @@ class DuplicateEventServiceTest extends TestCase
             duplicateFerrySailings: $duplicateFerrySailings,
             duplicateCommunityRules: $duplicateCommunityRules,
             duplicatePaymentSettings: $duplicatePaymentSettings,
+            duplicateRefundPolicy: $duplicateRefundPolicy,
         );
     }
 

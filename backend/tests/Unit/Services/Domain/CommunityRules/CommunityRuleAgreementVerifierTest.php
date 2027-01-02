@@ -34,4 +34,29 @@ class CommunityRuleAgreementVerifierTest extends TestCase
         $this->assertTrue($verifier->matches($settings, $rules, [1], ' i aGRee ', []));
         $this->assertFalse($verifier->matches($settings, $rules, [1], 'Other', [1 => 'Other']));
     }
+
+    public function test_quiz_answers_replace_per_rule_phrases_and_are_checked_in_both_modes(): void
+    {
+        $verifier = new CommunityRuleAgreementVerifier;
+        $rules = collect([
+            (object) [
+                'id' => 1,
+                'is_group_only' => false,
+                'confirmation_phrase' => null,
+                'quiz_options' => ['Read the rules', 'Ignore the rules'],
+                'quiz_correct_answer' => 0,
+            ],
+            (object) ['id' => 2, 'is_group_only' => false, 'confirmation_phrase' => 'Respect everyone'],
+        ]);
+        $perRuleSettings = (object) ['phrase_mode' => 'PER_RULE', 'confirmation_phrase' => 'Global'];
+
+        $this->assertTrue($verifier->matches($perRuleSettings, $rules, [1, 2], null, [2 => 'Respect everyone'], [1 => 0]));
+        $this->assertFalse($verifier->matches($perRuleSettings, $rules, [1, 2], null, [2 => 'Respect everyone'], [1 => 1]));
+        $this->assertFalse($verifier->matches($perRuleSettings, $rules, [1, 2], null, [2 => 'Respect everyone'], []));
+        $this->assertFalse($verifier->matches($perRuleSettings, $rules, [1, 2], null, [2 => 'Respect everyone'], [1 => 0, 2 => 0]));
+
+        $singleSettings = (object) ['phrase_mode' => 'SINGLE', 'confirmation_phrase' => 'Global'];
+        $this->assertTrue($verifier->matches($singleSettings, $rules, [1, 2], 'Global', [], [1 => 0]));
+        $this->assertFalse($verifier->matches($singleSettings, $rules, [1, 2], 'wrong', [], [1 => 0]));
+    }
 }

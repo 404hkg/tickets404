@@ -66,6 +66,34 @@ class DuplicateEventAccessTest extends TestCase
         $this->assertSame($eventCount + 1, DB::table('events')->count());
     }
 
+    public function test_refund_policy_option_defaults_to_copy_and_can_be_disabled(): void
+    {
+        DB::table('events')->where('id', $this->eventId)->update([
+            'refund_policy' => '<p>Refunds within 7 days</p>',
+            'require_refund_policy_acknowledgement' => true,
+        ]);
+        $organizerGrant = $this->addRestrictedAccountUser($this->accountId, organizerIds: [$this->organizerId]);
+        $headers = $this->headersFor($organizerGrant, $this->accountId);
+
+        $copiedId = $this->postJson("/events/{$this->eventId}/duplicate", $this->payload(), $headers)
+            ->assertOk()->json('data.id');
+        $omittedId = $this->postJson("/events/{$this->eventId}/duplicate", [
+            ...$this->payload(),
+            'duplicate_refund_policy' => false,
+        ], $headers)->assertOk()->json('data.id');
+
+        $this->assertDatabaseHas('events', [
+            'id' => $copiedId,
+            'refund_policy' => '<p>Refunds within 7 days</p>',
+            'require_refund_policy_acknowledgement' => true,
+        ]);
+        $this->assertDatabaseHas('events', [
+            'id' => $omittedId,
+            'refund_policy' => null,
+            'require_refund_policy_acknowledgement' => false,
+        ]);
+    }
+
     private function payload(): array
     {
         return [
