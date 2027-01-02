@@ -38,6 +38,12 @@ publicApi.interceptors.request.use((config) => {
             config.params = {...config.params, session_identifier: token};
         }
     }
+    if (orderShortId && typeof window !== 'undefined') {
+        const ownerAccessToken = new URLSearchParams(window.location.search).get('owner_access_token');
+        if (ownerAccessToken) {
+            config.params = {...config.params, owner_access_token: ownerAccessToken};
+        }
+    }
 
     return config;
 }, (error) => {

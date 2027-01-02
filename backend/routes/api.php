@@ -246,6 +246,7 @@ use HiEvents\Http\Actions\Ferry\CopyFerriesAction;
 use HiEvents\Http\Actions\Ferry\FerryBookingAction;
 use HiEvents\Http\Actions\Ferry\FerryPierAction;
 use HiEvents\Http\Actions\Ferry\FerrySailingAction;
+use HiEvents\Http\Actions\Ferry\Public\FerryAssignmentActionPublic;
 use HiEvents\Http\Actions\Ferry\Public\FerrySelfServiceActionPublic;
 use HiEvents\Http\Actions\Ferry\Public\FerryWaitlistActionPublic;
 use HiEvents\Http\Actions\Ferry\Public\ProvisionalFerryActionPublic;
@@ -379,6 +380,7 @@ use HiEvents\Http\Actions\Reports\GetOrganizerReportAction;
 use HiEvents\Http\Actions\Reports\GetReportAction;
 use HiEvents\Http\Actions\SelfService\EditAttendeePublicAction;
 use HiEvents\Http\Actions\SelfService\EditOrderPublicAction;
+use HiEvents\Http\Actions\SelfService\RequestOrderOwnerAccessLinkPublicAction;
 use HiEvents\Http\Actions\SelfService\ResendAttendeeTicketPublicAction;
 use HiEvents\Http\Actions\SelfService\ResendOrderConfirmationPublicAction;
 use HiEvents\Http\Actions\Sitemap\GetSitemapEventsAction;
@@ -1136,12 +1138,16 @@ $router->prefix('/public')->group(
 
         // Self-service order and attendee edits
         $router->prefix('/events/{event_id}/order/{order_short_id}')->group(function (Router $router): void {
+            $router->post('/request-access-link', RequestOrderOwnerAccessLinkPublicAction::class)
+                ->middleware('throttle:5,1,order-access-recovery');
             $router->patch('/', EditOrderPublicAction::class)->middleware('throttle:self-service-edit');
             $router->post('/resend-confirmation', ResendOrderConfirmationPublicAction::class)->middleware('throttle:self-service-email');
 
             $router->patch('/attendees/{attendee_short_id}', EditAttendeePublicAction::class)->middleware('throttle:self-service-edit');
             $router->post('/attendees/{attendee_short_id}/resend-ticket', ResendAttendeeTicketPublicAction::class)->middleware('throttle:self-service-email');
             $router->put('/attendees/{attendee_short_id}/seat', ChangeAttendeeSeatPublicAction::class)->middleware('throttle:self-service-edit');
+            $router->get('/ferry-assignments', [FerryAssignmentActionPublic::class, 'show'])->middleware('throttle:60,1,public-ferry-assignment-options');
+            $router->put('/ferry-assignments', [FerryAssignmentActionPublic::class, 'update'])->middleware('throttle:self-service-edit');
         });
 
         // Sitemap

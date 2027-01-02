@@ -352,7 +352,7 @@ function FerryContent() {
                                         <Text size="sm">{t`Booked`}: {guests} · {t`Waitlist hold`}: {sailing.waitlist_hold} · {t`Staff hold`}: {staff} · {t`Capacity`}: {capacity}</Text>
                                         <Text size="sm">{t`Waitlist entries`}: {sailing.waitlist_count}</Text>
                                         {sailing.min_passengers != null && <Text size="sm">
-                                            {t`${sailing.paid_opt_in_count} / ${sailing.min_passengers} paid`} · {sailing.confirmation_status}
+                                            {t`${sailing.paid_opt_in_count} / ${sailing.min_passengers} paid opt-ins`} · {sailing.confirmation_status}
                                             {sailing.confirmation_deadline_at && ` · ${prettyDate(sailing.confirmation_deadline_at, timezone)}`}
                                         </Text>}
                                         <Text size="sm">{t`Bookable capacity`}: {sailing.bookable_capacity} · {t`Available`}: {sailing.remaining_seats}</Text>

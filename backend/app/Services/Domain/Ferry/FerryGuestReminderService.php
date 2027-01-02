@@ -10,6 +10,8 @@ use HiEvents\Mail\Ferry\FerryGuestDetailsReminderMail;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\FerryBookingRepository;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
+use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Domain\Order\OrderOwnerAccessTokenService;
 use Illuminate\Contracts\Mail\Mailer;
 use Illuminate\Support\Facades\DB;
 
@@ -22,6 +24,8 @@ class FerryGuestReminderService
     public function __construct(
         private readonly FerryBookingRepository $bookingRepository,
         private readonly EventRepositoryInterface $eventRepository,
+        private readonly OrderRepositoryInterface $orderRepository,
+        private readonly OrderOwnerAccessTokenService $ownerAccessTokenService,
         private readonly Mailer $mailer,
     ) {}
 
@@ -95,9 +99,19 @@ class FerryGuestReminderService
             }
 
             $order = $bookings->first();
+            $orderDomainObject = $this->orderRepository->findById((int) $orderId);
+            if ($orderDomainObject === null) {
+                continue;
+            }
+
             $this->mailer->to($order->email)->locale($order->locale)->send(new FerryGuestDetailsReminderMail(
                 event: $event,
-                orderUrl: sprintf(Url::getFrontEndUrlFromConfig(Url::ORDER_SUMMARY), $eventId, $order->short_id),
+                orderUrl: sprintf(Url::getFrontEndUrlFromConfig(Url::ORDER_SUMMARY, [
+                    'owner_access_token' => $this->ownerAccessTokenService->tokenFor($orderDomainObject),
+                ]),
+                    $eventId,
+                    $order->short_id,
+                ),
             ));
         }
     }

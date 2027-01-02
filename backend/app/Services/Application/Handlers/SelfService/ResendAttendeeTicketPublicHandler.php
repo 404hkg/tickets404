@@ -11,6 +11,7 @@ use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\SelfService\DTO\ResendEmailPublicDTO;
+use HiEvents\Services\Domain\Order\OrderOwnerAuthorizationService;
 use HiEvents\Services\Domain\SelfService\SelfServiceResendEmailService;
 use Symfony\Component\Routing\Exception\ResourceNotFoundException;
 
@@ -23,6 +24,7 @@ class ResendAttendeeTicketPublicHandler
         private readonly OrderRepositoryInterface $orderRepository,
         private readonly EventRepositoryInterface $eventRepository,
         private readonly SelfServiceResendEmailService $selfServiceResendEmailService,
+        private readonly OrderOwnerAuthorizationService $ownerAuthorizationService,
     ) {}
 
     /**
@@ -32,6 +34,7 @@ class ResendAttendeeTicketPublicHandler
     {
         $this->loadAndValidateEvent($dto->eventId);
         $order = $this->loadAndValidateOrder($dto->orderShortId, $dto->eventId);
+        $this->ownerAuthorizationService->authorize($order, $dto->ownerAccessToken);
 
         if ($order->isOrderCancelled()) {
             throw new ResourceConflictException(

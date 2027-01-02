@@ -834,6 +834,7 @@ export interface EventDuplicatePayload extends EventBase {
     duplicate_email_templates?: boolean;
     duplicate_ferry_sailings?: boolean;
     duplicate_community_rules?: boolean;
+    duplicate_payment_settings?: boolean;
 }
 
 export enum EventStatus {
@@ -1473,6 +1474,7 @@ export interface ProductPurchaseExportFilters {
 }
 
 export interface Order {
+    owner_access?: boolean;
     id: IdParam;
     seats?: OrderSeat[];
     short_id: string;
@@ -1529,6 +1531,7 @@ export interface Order {
     offline_payment_note?: string | null;
     payment_due_at?: string | null;
     payment_proof_submitted_at?: string | null;
+    payment_proof_token?: string;
     payment_proof_method?: string | null;
     payment_proof_reference?: string | null;
     payment_proof_note?: string | null;

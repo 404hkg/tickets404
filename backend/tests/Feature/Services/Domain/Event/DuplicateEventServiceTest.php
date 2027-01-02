@@ -597,6 +597,70 @@ class DuplicateEventServiceTest extends TestCase
         );
     }
 
+    public function test_payment_and_invoicing_settings_are_copied_without_other_settings(): void
+    {
+        $eventId = $this->insertEventWithPaymentSettings();
+
+        $copy = $this->duplicate($eventId, duplicatePaymentSettings: true);
+        DB::table('events')->where('id', $eventId)->update(['deleted_at' => now()]);
+
+        $settings = DB::table('event_settings')->where('event_id', $copy->getId())->first();
+        $this->assertSame(['STRIPE', 'OFFLINE'], json_decode($settings->payment_providers, true));
+        $this->assertSame('<p>Pay by FPS</p>', $settings->offline_payment_instructions);
+        $this->assertSame('1234567', $settings->fps_proxy_value);
+        $this->assertSame('https://example.test/payme.png', $settings->payme_qr_image_url);
+        $this->assertTrue($settings->enable_invoicing);
+        $this->assertSame('ACME-', $settings->invoice_prefix);
+        $this->assertNotSame('Source support', $settings->support_email);
+    }
+
+    public function test_payment_and_invoicing_settings_can_be_left_out_of_copied_settings(): void
+    {
+        $eventId = $this->insertEventWithPaymentSettings();
+
+        $copy = $this->duplicate($eventId, duplicateSettings: true, duplicatePaymentSettings: false);
+
+        $settings = DB::table('event_settings')->where('event_id', $copy->getId())->first();
+        $this->assertSame(['STRIPE'], json_decode($settings->payment_providers, true));
+        $this->assertNull($settings->offline_payment_instructions);
+        $this->assertNull($settings->fps_proxy_value);
+        $this->assertNull($settings->payme_qr_image_url);
+        $this->assertFalse($settings->enable_invoicing);
+        $this->assertSame('Duplicate Organizer', $settings->organization_name);
+        $this->assertSame('source-support@example.test', $settings->support_email);
+    }
+
+    public function test_payment_and_invoicing_settings_follow_settings_when_not_specified(): void
+    {
+        $eventId = $this->insertEventWithPaymentSettings();
+
+        $copy = $this->duplicate($eventId, duplicateSettings: true);
+
+        $this->assertSame('1234567', DB::table('event_settings')->where('event_id', $copy->getId())->value('fps_proxy_value'));
+    }
+
+    private function insertEventWithPaymentSettings(): int
+    {
+        $eventId = $this->insertEvent();
+        DB::table('event_settings')->insert([
+            'event_id' => $eventId,
+            'support_email' => 'source-support@example.test',
+            'payment_providers' => json_encode(['STRIPE', 'OFFLINE']),
+            'offline_payment_instructions' => '<p>Pay by FPS</p>',
+            'fps_qr_enabled' => true,
+            'fps_proxy_type' => 'FPS_ID',
+            'fps_proxy_value' => '1234567',
+            'payme_qr_image_url' => 'https://example.test/payme.png',
+            'enable_invoicing' => true,
+            'invoice_prefix' => 'ACME-',
+            'organization_name' => 'Acme Ltd',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return $eventId;
+    }
+
     private function duplicate(
         int $eventId,
         bool $duplicateProducts = false,
@@ -610,6 +674,8 @@ class DuplicateEventServiceTest extends TestCase
         bool $duplicateFerrySailings = false,
         bool $duplicateCommunityRules = false,
         ?string $startDate = null,
+        bool $duplicateSettings = false,
+        ?bool $duplicatePaymentSettings = null,
     ): EventDomainObject {
         return $this->app->make(DuplicateEventService::class)->duplicateEvent(
             eventId: (string) $eventId,
@@ -618,7 +684,7 @@ class DuplicateEventServiceTest extends TestCase
             startDate: $startDate ?? now()->utc()->addDays(10)->toDateTimeString(),
             duplicateProducts: $duplicateProducts,
             duplicateQuestions: $duplicateQuestions,
-            duplicateSettings: false,
+            duplicateSettings: $duplicateSettings,
             duplicatePromoCodes: $duplicatePromoCodes,
             duplicateCapacityAssignments: false,
             duplicateCheckInLists: $duplicateCheckInLists,
@@ -631,6 +697,7 @@ class DuplicateEventServiceTest extends TestCase
             duplicateEmailTemplates: $duplicateEmailTemplates,
             duplicateFerrySailings: $duplicateFerrySailings,
             duplicateCommunityRules: $duplicateCommunityRules,
+            duplicatePaymentSettings: $duplicatePaymentSettings,
         );
     }
 

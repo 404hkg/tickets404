@@ -15,5 +15,6 @@ class ChangeAttendeeSeatPublicDTO extends BaseDataObject
         public readonly string $seat_uid,
         public readonly string $ip_address,
         public readonly ?string $user_agent,
+        public readonly ?string $owner_access_token = null,
     ) {}
 }

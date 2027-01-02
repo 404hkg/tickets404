@@ -5,7 +5,9 @@ namespace Tests\Feature\Http\Ferry;
 use HiEvents\Mail\Ferry\FerryGuestDetailsReminderMail;
 use HiEvents\Models\Order;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
+use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Domain\Ferry\FerryGuestReminderService;
+use HiEvents\Services\Domain\Order\OrderOwnerAccessTokenService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -73,7 +75,7 @@ class FerryGuestEditCutoffTest extends TestCase
     {
         $this->travelTo('2027-02-27 02:44:00');
 
-        $this->patchJson($this->url, ['first_name' => 'Alex', 'last_name' => 'Chan'])->assertOk();
+        $this->patchJson($this->ownerUrl(), ['first_name' => 'Alex', 'last_name' => 'Chan'])->assertOk();
 
         $this->assertDatabaseHas('attendees', ['id' => $this->attendeeId, 'first_name' => 'Alex', 'last_name' => 'Chan']);
     }
@@ -82,7 +84,7 @@ class FerryGuestEditCutoffTest extends TestCase
     {
         $this->travelTo('2027-02-27 02:46:00');
 
-        $this->patchJson($this->url, ['first_name' => 'Alex'])->assertConflict();
+        $this->patchJson($this->ownerUrl(), ['first_name' => 'Alex'])->assertConflict();
 
         $this->assertDatabaseMissing('attendees', ['id' => $this->attendeeId, 'first_name' => 'Alex']);
     }
@@ -100,6 +102,16 @@ class FerryGuestEditCutoffTest extends TestCase
             app(EventRepositoryInterface::class)->findById($this->eventId),
             'https://example.test/summary',
         ))->render());
+    }
+
+    public function test_buyer_is_reminded_when_guests_still_have_placeholder_names(): void
+    {
+        DB::table('attendees')->where('id', $this->attendeeId)->update(['first_name' => 'Ferry', 'last_name' => 'Buyer – Guest 2']);
+        $this->travelTo('2027-02-26 00:00:00');
+
+        app(FerryGuestReminderService::class)->sendDueReminders();
+
+        Mail::assertQueued(FerryGuestDetailsReminderMail::class, fn ($mail) => $mail->hasTo('buyer@example.test'));
     }
 
     public function test_buyer_is_reminded_before_a_long_change_cutoff_closes(): void
@@ -123,5 +135,12 @@ class FerryGuestEditCutoffTest extends TestCase
 
         Mail::assertNothingQueued();
         $this->assertNull(DB::table('orders')->where('id', $this->orderId)->value('ferry_guest_reminder_sent_at'));
+    }
+
+    private function ownerUrl(): string
+    {
+        return $this->url.'?owner_access_token='.app(OrderOwnerAccessTokenService::class)->tokenFor(
+            app(OrderRepositoryInterface::class)->findById($this->orderId),
+        );
     }
 }

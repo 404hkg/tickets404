@@ -29,7 +29,7 @@ test.describe('buyer seat changes', () => {
     await api.updateSeatMapRules(event.eventId, {prevent_orphan_seats: true, max_seats_per_order: null, allow_seat_change: true});
     const order = await createSeatedOrder(publicApi, event, [HELD_SEAT]);
 
-    await page.goto(`/checkout/${event.eventId}/${order.orderShortId}/summary`);
+    await page.goto(`/checkout/${event.eventId}/${order.orderShortId}/summary?session_identifier=${order.sessionId}`);
     await expect(page.getByText('Premium Seat · Stalls · A-10')).toBeVisible();
 
     await openChooser(page);
@@ -47,7 +47,7 @@ test.describe('buyer seat changes', () => {
     await api.updateSeatMapRules(event.eventId, {prevent_orphan_seats: true, max_seats_per_order: null, allow_seat_change: true});
     const order = await createSeatedOrder(publicApi, event, [HELD_SEAT]);
 
-    await page.goto(`/checkout/${event.eventId}/${order.orderShortId}/summary`);
+    await page.goto(`/checkout/${event.eventId}/${order.orderShortId}/summary?session_identifier=${order.sessionId}`);
     await openChooser(page);
     await expect(chooserSeat(page, HELD_SEAT)).not.toHaveAttribute('data-state', 'free');
     await chooseSeat(page, FREE_SEAT);
@@ -65,7 +65,7 @@ test.describe('buyer seat changes', () => {
     await api.updateSeatMapRules(event.eventId, {prevent_orphan_seats: true, max_seats_per_order: null, allow_seat_change: true});
     const order = await createSeatedOrder(publicApi, event, [HELD_SEAT]);
 
-    await page.goto(`/checkout/${event.eventId}/${order.orderShortId}/summary`);
+    await page.goto(`/checkout/${event.eventId}/${order.orderShortId}/summary?session_identifier=${order.sessionId}`);
     await openChooser(page);
     await chooseSeat(page, FAR_SEAT);
     await expect(page.getByText('Your seat has been changed')).toBeVisible();

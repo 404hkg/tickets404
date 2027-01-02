@@ -96,6 +96,40 @@ class FerryBookingTest extends TestCase
         $this->assertStringNotContainsString('Bob', $csv);
     }
 
+    public function test_paid_provisional_opt_ins_are_listed_with_their_fallback(): void
+    {
+        $backupId = $this->sailing();
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update([
+            'min_passengers' => 6, 'confirmation_status' => 'PROVISIONAL', 'confirmation_deadline_at' => now()->addHours(2),
+        ]);
+        $paid = $this->booking('COMPLETED', null, 'Backup', 'PAYMENT_RECEIVED', $backupId);
+        DB::table('attendee_ferry_bookings')->where('id', $paid['booking'])->update([
+            'provisional_sailing_id' => $this->sailingId, 'backup_sailing_id' => $backupId, 'provisional_paid_at' => now(),
+        ]);
+
+        $this->getJson($this->base().'/sailings', $this->headers())->assertOk()
+            ->assertJsonPath('data.0.paid_opt_in_count', 1)
+            ->assertJsonPath('data.0.booked_count', 0);
+        $this->getJson($this->base()."/sailings/{$this->sailingId}/bookings", $this->headers())
+            ->assertOk()->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.attendee_name', 'Backup Example')
+            ->assertJsonPath('data.0.provisional_status', 'OPTED_IN')
+            ->assertJsonPath('data.0.backup_sailing_id', $backupId);
+        $csv = $this->get($this->base()."/sailings/{$this->sailingId}/bookings/export", $this->headers())
+            ->assertOk()->streamedContent();
+        $this->assertStringContainsString('"Opted in (provisional)","Backup sailing: ', $csv);
+        $this->getJson($this->base()."/sailings/{$backupId}/bookings", $this->headers())
+            ->assertOk()->assertJsonPath('data.0.provisional_status', null);
+
+        DB::table('attendee_ferry_bookings')->where('id', $paid['booking'])->update([
+            'ferry_sailing_id' => $this->sailingId, 'backup_sailing_id' => null,
+            'refund_if_not_running' => true, 'provisional_paid_at' => null,
+        ]);
+        $csv = $this->get($this->base()."/sailings/{$this->sailingId}/bookings/export", $this->headers())
+            ->assertOk()->streamedContent();
+        $this->assertStringContainsString('"Pending confirmation","Refund if cancelled"', $csv);
+    }
+
     public function test_sailing_edits_cannot_reduce_bookable_capacity_below_active_bookings(): void
     {
         $this->booking('RESERVED', now()->addHour(), 'Alice');

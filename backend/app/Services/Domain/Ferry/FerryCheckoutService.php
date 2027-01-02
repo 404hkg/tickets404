@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Domain\Ferry;
 
+use HiEvents\DomainObjects\Enums\ProductPriceType;
 use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\Repository\FerryBookingRepository;
@@ -116,8 +117,10 @@ class FerryCheckoutService
     public function quote(OrderDomainObject $order, Collection $products): float
     {
         $event = DB::table('events')->where('id', $order->getEventId())->lockForUpdate()->first() ?? abort(404);
+        $nonGuestProductIds = $this->nonGuestProductIds($order->getEventId());
         $ticketPriceIds = $order->getOrderItems()
-            ->filter(fn ($item) => $item->getProductType() === ProductType::TICKET->name)
+            ->filter(fn ($item) => $item->getProductType() === ProductType::TICKET->name
+                && ! in_array($item->getProductId(), $nonGuestProductIds, true))
             ->map(fn ($item) => $item->getProductPriceId())->all();
         $existingAttendees = $order->getEmail() === null
             ? collect()
@@ -187,7 +190,10 @@ class FerryCheckoutService
             ->where('order_id', $order->getId())
             ->get()
             ->keyBy('short_id');
-        $count = $attendees->count();
+        $nonGuestProductIds = $this->nonGuestProductIds($order->getEventId());
+        $count = $attendees
+            ->reject(fn ($attendee) => in_array((int) $attendee->product_id, $nonGuestProductIds, true))
+            ->count();
         $selectedByDirection = ['OUTBOUND' => [], 'RETURN' => []];
         $waitlistSelections = ['OUTBOUND' => [], 'RETURN' => []];
 
@@ -200,6 +206,9 @@ class FerryCheckoutService
                 throw ValidationException::withMessages([
                     'products' => __('Every submitted ticket must correspond to an attendee.'),
                 ]);
+            }
+            if (in_array((int) $attendee->product_id, $nonGuestProductIds, true)) {
+                continue;
             }
             $selections = $productData->productRequestData->ferry_sailings ?? [];
             $waitlist = $productData->productRequestData->ferry_waitlist ?? [];
@@ -463,8 +472,10 @@ class FerryCheckoutService
             return;
         }
 
-        $attendees = DB::table('attendees')->where('order_id', $order->getId())->get(['id']);
-        if ($attendees->isEmpty()) {
+        $nonGuestProductIds = $this->nonGuestProductIds($order->getEventId());
+        $attendees = DB::table('attendees')->where('order_id', $order->getId())
+            ->whereNotIn('product_id', $nonGuestProductIds)->get(['id']);
+        if ($attendees->isEmpty() && $this->hasGuestItems($order->getId(), $nonGuestProductIds)) {
             throw ValidationException::withMessages([
                 'order' => $this->checkoutError($order, __('Attendees must be provided before checkout can continue.')),
             ]);
@@ -559,6 +570,27 @@ class FerryCheckoutService
                 'community_rules' => $this->checkoutError($order, __('Please acknowledge all required community rules and enter the confirmation phrase.')),
             ]);
         }
+    }
+
+    private function nonGuestProductIds(int $eventId): array
+    {
+        return DB::table('products')
+            ->where('event_id', $eventId)
+            ->where(fn ($query) => $query->where('is_addon_only', true)
+                ->orWhere('type', ProductPriceType::DONATION->name))
+            ->pluck('id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+    }
+
+    private function hasGuestItems(int $orderId, array $nonGuestProductIds): bool
+    {
+        return DB::table('order_items')
+            ->where('order_id', $orderId)
+            ->where('product_type', ProductType::TICKET->name)
+            ->whereNotIn('product_id', $nonGuestProductIds)
+            ->whereNull('deleted_at')
+            ->exists();
     }
 
     private function checkoutError(OrderDomainObject $order, string $message): string

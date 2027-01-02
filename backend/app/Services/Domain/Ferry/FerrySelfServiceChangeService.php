@@ -3,6 +3,7 @@
 namespace HiEvents\Services\Domain\Ferry;
 
 use Carbon\Carbon;
+use HiEvents\DomainObjects\Enums\ProductPriceType;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\DomainObjects\Status\OrderPaymentStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
@@ -114,6 +115,190 @@ class FerrySelfServiceChangeService
         return $this->options($email, $orderShortId);
     }
 
+    public function assignments(int $eventId, string $orderShortId): array
+    {
+        $order = $this->paidEventOrder($eventId, $orderShortId);
+        $event = DB::table('events')->where('id', $eventId)->first() ?? abort(404);
+        $sailings = $this->sailings($eventId);
+        $bookings = $this->guestBookings($order)->get();
+
+        if ($bookings->unique('attendee_id')->count() < 2) {
+            return ['directions' => []];
+        }
+
+        $directions = $bookings->groupBy('direction')->sortKeys()->map(function (Collection $rows, string $direction) use ($event, $sailings) {
+            $heldSeats = $rows->countBy('ferry_sailing_id');
+
+            return [
+                'direction' => $direction,
+                'attendees' => $rows->sortBy('attendee_id')->map(fn (object $booking) => [
+                    'short_id' => $booking->short_id,
+                    'first_name' => $booking->first_name,
+                    'last_name' => $booking->last_name,
+                    'sailing_id' => (int) $booking->ferry_sailing_id,
+                ])->values()->all(),
+                'sailings' => $sailings
+                    ->filter(fn (object $sailing) => $sailing->direction === $direction
+                        && ($heldSeats->has($sailing->id)
+                            || ($this->isOffered($sailing) && ! FerryDeparture::isClosedToChanges($sailing, $event))))
+                    ->map(fn (object $sailing) => [
+                        ...$this->sailingData($event, $sailing),
+                        'held_seats' => $heldSeats->get($sailing->id, 0),
+                        'is_offered' => $this->isOffered($sailing),
+                    ])->values()->all(),
+            ];
+        });
+
+        return ['directions' => $directions->values()->all()];
+    }
+
+    /**
+     * @param  array<int, array{attendee_short_id: string, sailing_id: int}>  $assignments
+     *
+     * @throws ValidationException
+     */
+    public function reassign(int $eventId, string $orderShortId, array $assignments): array
+    {
+        DB::transaction(function () use ($eventId, $orderShortId, $assignments) {
+            $event = DB::table('events')->where('id', $eventId)->lockForUpdate()->first() ?? abort(404);
+            $order = $this->paidEventOrder($eventId, $orderShortId, lock: true);
+            DB::table('event_ferry_sailings')->where('event_id', $eventId)->orderBy('id')->lockForUpdate()->get(['id']);
+            $sailings = $this->sailings($eventId);
+            $bookings = $this->guestBookings($order)->lockForUpdate()->get();
+            if ($bookings->unique('attendee_id')->count() < 2) {
+                abort(404);
+            }
+
+            $plans = collect($assignments)
+                ->groupBy(fn (array $assignment) => $sailings->get($assignment['sailing_id'])?->direction
+                    ?? $this->rejectAssignment(__('Please select an available ferry sailing.')))
+                ->map(fn (Collection $requested, string $direction) => $this->planReassignment(
+                    $event,
+                    $sailings,
+                    $bookings->where('direction', $direction),
+                    $requested,
+                ))
+                ->filter(fn (Collection $moves) => $moves->isNotEmpty());
+
+            $relocations = $plans->flatten(1)->filter(fn (array $move) => (int) $move['seat']->ferry_sailing_id !== $move['to']);
+            foreach ($relocations->countBy('to') as $sailingId => $seats) {
+                if ($this->waitlist->availableSeats($eventId, $sailingId) < $seats) {
+                    $this->rejectAssignment(__('The selected ferry sailing is full.'));
+                }
+            }
+
+            $waitlistSailingIds = collect();
+            foreach ($plans as $direction => $moves) {
+                $waitlistSailingIds = $waitlistSailingIds->merge($this->waitlist->releaseEntriesForMovedAttendees(
+                    $eventId,
+                    (int) $order->id,
+                    $direction,
+                    $moves->pluck('attendee_id')->all(),
+                ));
+            }
+
+            foreach ($relocations as $move) {
+                $this->moveBooking($move['seat'], $move['to']);
+            }
+            $this->handOverSeats($plans->flatten(1));
+
+            $freedSailingIds = $relocations->map(fn (array $move) => (int) $move['seat']->ferry_sailing_id);
+            foreach ($freedSailingIds->merge($waitlistSailingIds)->unique()->sort() as $sailingId) {
+                $this->waitlist->processAvailableSeats($eventId, $sailingId);
+            }
+
+            foreach ($plans->flatten(1)->groupBy(fn (array $move) => $move['from'].':'.$move['to']) as $moved) {
+                $this->notifications->queueMovedGuestAfterCommit(
+                    $eventId,
+                    $moved->map(fn (array $move) => (int) $move['seat']->id)->all(),
+                    $this->ferries->sailing($eventId, $moved->first()['from']),
+                    $this->ferries->sailing($eventId, $moved->first()['to']),
+                );
+            }
+        });
+
+        return $this->assignments($eventId, $orderShortId);
+    }
+
+    private function planReassignment(object $event, Collection $sailings, Collection $bookings, Collection $requested): Collection
+    {
+        if ($requested->pluck('attendee_short_id')->duplicates()->isNotEmpty()) {
+            $this->rejectAssignment(__('Attendees must not be duplicated.'));
+        }
+        $bookingsByShortId = $bookings->keyBy('short_id');
+        $movers = $requested->map(function (array $assignment) use ($bookingsByShortId) {
+            $booking = $bookingsByShortId->get($assignment['attendee_short_id']) ?? abort(404);
+
+            return [
+                'attendee_id' => (int) $booking->attendee_id,
+                'from' => (int) $booking->ferry_sailing_id,
+                'to' => (int) $assignment['sailing_id'],
+                'seat' => $booking,
+            ];
+        })->filter(fn (array $move) => $move['from'] !== $move['to'])->values();
+
+        foreach ($movers as $move) {
+            foreach ([$sailings->get($move['from']), $sailings->get($move['to'])] as $sailing) {
+                if ($sailing === null || $sailing->deleted_at !== null || FerryDeparture::isClosedToChanges($sailing, $event)) {
+                    $this->rejectAssignment(__('Ferry assignments can no longer be changed because the change cutoff has passed.'));
+                }
+            }
+        }
+
+        $heldSeats = $movers->pluck('seat')->groupBy('ferry_sailing_id');
+        $planned = $movers->map(fn (array $move) => [
+            ...$move,
+            'seat' => $heldSeats->get($move['to'])?->shift(),
+        ]);
+        $spareSeats = $heldSeats->flatten(1);
+
+        return $planned->map(function (array $move) use ($sailings, $spareSeats) {
+            if ($move['seat'] !== null) {
+                return $move;
+            }
+            if (! $this->isOffered($sailings->get($move['to']))) {
+                $this->rejectAssignment(__('Please select an available ferry sailing.'));
+            }
+
+            return [...$move, 'seat' => $spareSeats->shift()];
+        });
+    }
+
+    private function handOverSeats(Collection $moves): void
+    {
+        DB::table('ferry_provisional_action_tokens')
+            ->whereIn('booking_id', $moves->pluck('seat.id')->all())
+            ->whereNull('used_at')
+            ->update(['used_at' => now(), 'updated_at' => now()]);
+
+        DB::table('attendee_ferry_bookings')
+            ->whereIn('id', $moves->map(fn (array $move) => $move['seat']->id))
+            ->update(['status' => 'RELEASED']);
+
+        foreach ($moves as $move) {
+            DB::table('attendee_ferry_bookings')->where('id', $move['seat']->id)->update([
+                'attendee_id' => $move['attendee_id'],
+                'status' => $move['seat']->status,
+                'updated_at' => now(),
+            ]);
+        }
+    }
+
+    private function guestBookings(object $order): Builder
+    {
+        return $this->bookings($order)
+            ->join('products', 'products.id', '=', 'attendees.product_id')
+            ->where('products.is_addon_only', false)
+            ->where('products.type', '!=', ProductPriceType::DONATION->name);
+    }
+
+    private function paidEventOrder(int $eventId, string $orderShortId, bool $lock = false): object
+    {
+        $email = DB::table('orders')->where('short_id', $orderShortId)->where('event_id', $eventId)->value('email') ?? abort(404);
+
+        return $this->paidOrder($email, $orderShortId, $lock);
+    }
+
     private function paidOrder(string $email, string $orderShortId, bool $lock = false): object
     {
         $query = DB::table('orders')
@@ -143,6 +328,7 @@ class FerrySelfServiceChangeService
             ->select([
                 'attendee_ferry_bookings.id', 'attendee_ferry_bookings.attendee_id',
                 'attendee_ferry_bookings.direction', 'attendee_ferry_bookings.ferry_sailing_id',
+                'attendee_ferry_bookings.status',
                 'attendee_ferry_bookings.provisional_sailing_id', 'attendee_ferry_bookings.backup_sailing_id',
                 'attendees.short_id', 'attendees.first_name', 'attendees.last_name',
             ]);
@@ -196,13 +382,10 @@ class FerrySelfServiceChangeService
             'price_fixed' => true,
             'updated_at' => now(),
         ]);
-        if ($booking->provisional_sailing_id === null) {
-            DB::table('ferry_provisional_action_tokens')
-                ->where('booking_id', $booking->id)
-                ->where('action', 'KEEP_BACKUP')
-                ->whereNull('used_at')
-                ->update(['used_at' => now(), 'updated_at' => now()]);
-        }
+        DB::table('ferry_provisional_action_tokens')
+            ->where('booking_id', $booking->id)
+            ->whereNull('used_at')
+            ->update(['used_at' => now(), 'updated_at' => now()]);
     }
 
     private function attendeeData(object $event, object $booking, Collection $sailings, Collection $options): array
@@ -268,6 +451,14 @@ class FerrySelfServiceChangeService
 
         return DB::table('attendees')->where('order_id', $order->id)->whereIn('id', $attendeeIds)
             ->orderBy('id')->pluck('short_id')->all();
+    }
+
+    /**
+     * @throws ValidationException
+     */
+    private function rejectAssignment(string $message): never
+    {
+        throw ValidationException::withMessages(['assignments' => $message]);
     }
 
     /**

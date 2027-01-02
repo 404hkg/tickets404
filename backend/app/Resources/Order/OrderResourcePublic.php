@@ -22,8 +22,13 @@ class OrderResourcePublic extends BaseResource
     public function toArray(Request $request): array
     {
         $includePostCheckoutData = $this->getStatus() === OrderStatus::COMPLETED->name;
+        $hasOwnerAccess = $request->attributes->get('order_owner_access', true);
 
         return [
+            $this->mergeWhen($request->attributes->has('order_owner_access'), [
+                /** @var bool */
+                'owner_access' => $hasOwnerAccess,
+            ]),
             'short_id' => $this->getShortId(),
             'total_before_additions' => $this->getTotalBeforeAdditions(),
             'total_tax' => $this->getTotalTax(),
@@ -45,9 +50,11 @@ class OrderResourcePublic extends BaseResource
                 ! is_null($this->getReservedUntil()),
                 fn () => Carbon::createFromTimeString($this->getReservedUntil())->isPast(),
             ),
-            'first_name' => $this->getFirstName(),
-            'last_name' => $this->getLastName(),
-            'email' => $this->getEmail(),
+            $this->mergeWhen($hasOwnerAccess, [
+                'first_name' => $this->getFirstName(),
+                'last_name' => $this->getLastName(),
+                'email' => $this->getEmail(),
+            ]),
             'public_id' => $this->getPublicId(),
             'is_payment_required' => $this->isPaymentRequired(),
             'payment_link_created_at' => $this->getPaymentLinkCreatedAt(),
@@ -56,6 +63,9 @@ class OrderResourcePublic extends BaseResource
             'payment_due_at' => $this->getPaymentDueAt(),
             'payment_proof_submitted_at' => $this->getPaymentProofSubmittedAt(),
             'fps_qr_payload' => $this->getFpsQrPayload(),
+            $this->mergeWhen($this->getPaymentProofUploadToken() !== null, fn () => [
+                'payment_proof_token' => $this->getPaymentProofUploadToken(),
+            ]),
             $this->mergeWhen($this->getPaymentLinkUrl() !== null && ($this->isOrderReserved() || $this->isOrderAwaitingOfflinePayment()), fn () => [
                 'payment_link_url' => $this->getPaymentLinkUrl(),
             ]),
@@ -69,11 +79,11 @@ class OrderResourcePublic extends BaseResource
                 ),
             ),
             'latest_invoice' => $this->when(
-                ! is_null($this->getLatestInvoice()),
+                $hasOwnerAccess && ! is_null($this->getLatestInvoice()),
                 fn () => (new InvoiceResourcePublic($this->getLatestInvoice()))->toArray($request),
             ),
             'address' => $this->when(
-                ! is_null($this->getAddress()),
+                $hasOwnerAccess && ! is_null($this->getAddress()),
                 fn () => $this->getAddress()
             ),
             'order_items' => $this->when(
@@ -84,11 +94,11 @@ class OrderResourcePublic extends BaseResource
             ),
             /** @var array<int, AttendeeResourcePublic> */
             'attendees' => $this->when(
-                ! is_null($this->getAttendees()),
+                $hasOwnerAccess && ! is_null($this->getAttendees()),
                 fn () => AttendeeResourcePublic::collection($this->getAttendees(), $includePostCheckoutData),
             ),
             'seats' => $this->when(
-                ! is_null($this->getSeatClaims()),
+                $hasOwnerAccess && ! is_null($this->getSeatClaims()),
                 fn () => $this->getSeatClaims()->map(fn (SeatClaimDomainObject $claim) => [
                     'seat_uid' => $claim->getSeatUid(),
                     'seat_label' => $claim->getSeatLabel(),

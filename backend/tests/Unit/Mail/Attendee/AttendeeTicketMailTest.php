@@ -9,6 +9,7 @@ use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
+use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Mail\Attendee\AttendeeTicketMail;
 use ReflectionClass;
 use Tests\TestCase;
@@ -63,7 +64,7 @@ class AttendeeTicketMailTest extends TestCase
             $this->event = $event;
             $this->attendee = $attendee;
             $this->occurrence = $occurrence;
-            $this->order = new OrderDomainObject;
+            $this->order = (new OrderDomainObject)->setStatus(OrderStatus::COMPLETED->name);
             $this->organizer = new OrganizerDomainObject;
             $this->eventSettings = new EventSettingDomainObject;
             $this->renderedTemplate = null;

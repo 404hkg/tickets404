@@ -23,6 +23,7 @@ use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Attendee\DTO\ResendAttendeeTicketDTO;
 use HiEvents\Services\Application\Handlers\Attendee\ResendAttendeeTicketHandler;
 use HiEvents\Services\Application\Handlers\SelfService\SelfServiceValidationTrait;
+use HiEvents\Services\Domain\Order\OrderOwnerAuthorizationService;
 use Throwable;
 
 class ChangeAttendeeSeatPublicHandler
@@ -37,6 +38,7 @@ class ChangeAttendeeSeatPublicHandler
         private readonly OccurrenceLookupService $occurrenceLookup,
         private readonly AttendeeSeatMoveService $seatMoveService,
         private readonly ResendAttendeeTicketHandler $resendAttendeeTicketHandler,
+        private readonly OrderOwnerAuthorizationService $ownerAuthorizationService,
     ) {}
 
     /**
@@ -51,6 +53,9 @@ class ChangeAttendeeSeatPublicHandler
         $this->loadAndValidateEvent($change->event_id);
 
         $order = $this->orderRepository->findByShortId($change->order_short_id);
+        if ($order !== null && $order->getEventId() === $change->event_id) {
+            $this->ownerAuthorizationService->authorize($order, $change->owner_access_token);
+        }
         $attendee = $order === null || $order->getEventId() !== $change->event_id ? null : $this->attendeeRepository
             ->loadRelation(new Relationship(domainObject: AttendeeCheckInDomainObject::class, name: 'check_ins'))
             ->findFirstWhere([

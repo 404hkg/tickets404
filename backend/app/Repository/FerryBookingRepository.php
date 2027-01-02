@@ -103,7 +103,8 @@ class FerryBookingRepository
             ->join('attendees', 'attendees.id', '=', 'attendee_ferry_bookings.attendee_id')
             ->leftJoin('products', 'products.id', '=', 'attendees.product_id')
             ->where('attendee_ferry_bookings.event_id', $eventId)
-            ->where('attendee_ferry_bookings.ferry_sailing_id', $sailingId)
+            ->where(fn ($query) => $query->where('attendee_ferry_bookings.ferry_sailing_id', $sailingId)
+                ->orWhere('attendee_ferry_bookings.provisional_sailing_id', $sailingId))
             ->where(fn ($query) => $query->whereIn('attendee_ferry_bookings.id', $activeIds)
                 ->orWhere(fn ($cancelled) => $cancelled
                     ->where('attendee_ferry_bookings.status', 'RELEASED')
@@ -132,7 +133,8 @@ class FerryBookingRepository
                 'attendee_ferry_bookings.created_at', 'attendees.first_name', 'attendees.last_name',
                 'attendees.email', 'orders.short_id as order_short_id', 'orders.status as order_status',
                 'attendee_ferry_bookings.status as booking_status', 'products.title as ticket_name',
-                'attendee_ferry_bookings.refund_if_not_running',
+                'attendee_ferry_bookings.refund_if_not_running', 'attendee_ferry_bookings.provisional_sailing_id',
+                'attendee_ferry_bookings.backup_sailing_id', 'attendee_ferry_bookings.provisional_paid_at',
             ])->map(fn ($row) => [
                 'id' => (int) $row->id,
                 'attendee_id' => (int) $row->attendee_id,
@@ -146,6 +148,13 @@ class FerryBookingRepository
                 'booking_status' => $row->booking_status,
                 'refund_if_not_running' => (bool) filter_var($row->refund_if_not_running, FILTER_VALIDATE_BOOLEAN),
                 'ticket_name' => $row->ticket_name,
+                'provisional_status' => match (true) {
+                    (int) $row->provisional_sailing_id !== $sailingId => null,
+                    $row->provisional_paid_at !== null && $row->order_status === 'COMPLETED' => 'OPTED_IN',
+                    default => 'PENDING_CONFIRMATION',
+                },
+                'backup_sailing_id' => (int) $row->provisional_sailing_id === $sailingId && $row->backup_sailing_id !== null
+                    ? (int) $row->backup_sailing_id : null,
             ]);
     }
 

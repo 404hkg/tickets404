@@ -10,6 +10,7 @@ use HiEvents\DomainObjects\CheckInListDomainObject;
 use HiEvents\DomainObjects\Enums\EventType;
 use HiEvents\DomainObjects\Enums\FeatureFlag;
 use HiEvents\DomainObjects\Enums\ImageType;
+use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\Enums\QuestionBelongsTo;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventLocationDomainObject;
@@ -18,6 +19,7 @@ use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\Generated\EmailTemplateDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\EventDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\EventLocationDomainObjectAbstract;
+use HiEvents\DomainObjects\Generated\EventSettingDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\QuestionDomainObjectAbstract;
 use HiEvents\DomainObjects\ImageDomainObject;
 use HiEvents\DomainObjects\ProductCategoryDomainObject;
@@ -42,7 +44,9 @@ use HiEvents\Repository\Interfaces\EmailTemplateRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventLocationRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventOccurrenceRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
+use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
+use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use HiEvents\Repository\Interfaces\ProductOccurrenceVisibilityRepositoryInterface;
 use HiEvents\Repository\Interfaces\ProductPriceOccurrenceOverrideRepositoryInterface;
 use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
@@ -90,6 +94,8 @@ class DuplicateEventService
         private readonly HomepageSectionImageCloneService $homepageSectionImageCloneService,
         private readonly QuestionRepositoryInterface $questionRepository,
         private readonly EmailTemplateRepositoryInterface $emailTemplateRepository,
+        private readonly EventSettingsRepositoryInterface $eventSettingsRepository,
+        private readonly OrganizerRepositoryInterface $organizerRepository,
     ) {}
 
     /**
@@ -118,7 +124,10 @@ class DuplicateEventService
         ?string $endDate = null,
         bool $duplicateFerrySailings = true,
         bool $duplicateCommunityRules = true,
+        ?bool $duplicatePaymentSettings = null,
     ): EventDomainObject {
+        $duplicatePaymentSettings ??= $duplicateSettings;
+
         if ($duplicateProducts
             && $this->eventSeatMapLookupService->existsForEvent((int) $eventId)
             && ! $this->featureFlagService->isEnabled(FeatureFlag::SEATING, (int) $accountId)) {
@@ -143,6 +152,10 @@ class DuplicateEventService
                 startDate: $startDate,
                 endDate: $endDate,
             );
+
+            if ($duplicatePaymentSettings !== $duplicateSettings) {
+                $this->applyPaymentSettings($event, $newEvent->getId(), copyFromSource: $duplicatePaymentSettings);
+            }
 
             $this->cloneEventLocation($event, $newEvent->getId());
 
@@ -266,6 +279,47 @@ class DuplicateEventService
             startDate: $startDate,
             endDate: $endDate,
             eventSettings: $cloneEventSettings ? $event->getEventSettings() : null,
+        );
+    }
+
+    private function applyPaymentSettings(EventDomainObject $event, int $newEventId, bool $copyFromSource): void
+    {
+        $defaults = [
+            'payment_providers' => [PaymentProviders::STRIPE->value],
+            'offline_payment_instructions' => null,
+            'allow_orders_awaiting_offline_payment_to_check_in' => false,
+            'offline_payment_order_reference_enabled' => true,
+            'offline_payment_reporting_enabled' => true,
+            'offline_payment_hold_hours' => 24,
+            'offline_payment_reupload_hours' => 12,
+            'offline_payment_help_note' => null,
+            'fps_qr_enabled' => false,
+            'fps_proxy_type' => null,
+            'fps_proxy_value' => null,
+            'fps_payee_name' => null,
+            'payme_qr_image_url' => null,
+            'payme_paylink_url' => null,
+            'payme_display_name' => null,
+            'payme_instructions' => null,
+            'payment_links_enabled' => false,
+            'payment_link_expiry_hours' => 72,
+            'require_billing_address' => false,
+            'enable_invoicing' => false,
+            'invoice_label' => __('Invoice'),
+            'invoice_prefix' => 'INV-',
+            'invoice_start_number' => 1,
+            'invoice_payment_terms_days' => null,
+            'invoice_notes' => null,
+            'invoice_tax_details' => null,
+            'organization_name' => $this->organizerRepository->findById($event->getOrganizerId())->getName(),
+            'organization_address' => null,
+        ];
+
+        $settings = $this->eventSettingsRepository->findFirstWhere([EventSettingDomainObjectAbstract::EVENT_ID => $newEventId]);
+
+        $this->eventSettingsRepository->updateFromArray(
+            $settings->getId(),
+            $copyFromSource ? array_intersect_key($event->getEventSettings()->toArray(), $defaults) : $defaults,
         );
     }
 

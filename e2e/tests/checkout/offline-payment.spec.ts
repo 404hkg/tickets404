@@ -78,6 +78,14 @@ test.describe('offline payment checkout', () => {
     await expect(page.getByText('Contact the organizer for payment help.').first()).toBeVisible();
     await mailpit.waitForMessage(buyerEmail, { subjectContains: 'Order placed: payment needed' });
 
+    await page.locator('input[type="file"]').setInputFiles({
+      name: 'receipt.pdf',
+      mimeType: 'application/pdf',
+      buffer: Buffer.from('%PDF-1.4\n%%EOF\n'),
+    });
+    await page.getByRole('button', { name: 'Submit payment proof' }).click();
+    await expect(page.getByText('Payment proof submitted — pending organizer review.')).toBeVisible();
+
     const emailsBeforePayment = (await mailpit.search(buyerEmail)).length;
     const orderShortId = page.url().match(/\/checkout\/\d+\/([^/?]+)\/summary/)![1];
     const orderId = await api.findOrderIdByShortId(event.eventId, orderShortId);

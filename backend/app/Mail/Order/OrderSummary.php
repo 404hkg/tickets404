@@ -14,6 +14,7 @@ use HiEvents\Mail\Concerns\ProvidesEventContent;
 use HiEvents\Services\Domain\Email\DTO\RenderedEmailTemplateDTO;
 use HiEvents\Services\Domain\Lineup\DTO\EmailLineupHighlightsDTO;
 use HiEvents\Services\Domain\Order\InvoicePdfRenderer;
+use HiEvents\Services\Domain\Order\OrderOwnerAccessTokenService;
 use HiEvents\Services\Domain\Order\OrderPaymentProofTokenService;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
@@ -102,9 +103,12 @@ class OrderSummary extends BaseMail implements ContainsEventContent
                 'orderUrl' => sprintf(
                     Url::getFrontEndUrlFromConfig(
                         Url::ORDER_SUMMARY,
-                        $this->order->isOrderAwaitingOfflinePayment()
-                            ? ['proof_token' => app(OrderPaymentProofTokenService::class)->tokenFor($this->order)]
-                            : [],
+                        array_filter([
+                            'proof_token' => $this->order->isOrderAwaitingOfflinePayment()
+                                ? app(OrderPaymentProofTokenService::class)->tokenFor($this->order)
+                                : null,
+                            'owner_access_token' => app(OrderOwnerAccessTokenService::class)->tokenFor($this->order),
+                        ]),
                     ),
                     $this->event->getId(),
                     $this->order->getShortId(),

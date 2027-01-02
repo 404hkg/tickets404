@@ -28,7 +28,8 @@ import {eventCheckoutPath} from "../../../../utilites/urlHelper.ts";
 import {dateToBrowserTz} from "../../../../utilites/dates.ts";
 import {formatAddress} from "../../../../utilites/addressUtilities.ts";
 import {getEventLocationDisplay, resolveEventLocation} from "../../../../utilites/effectiveLocation.ts";
-import {getAttendeeProductTitle} from "../../../../utilites/products.ts";
+import {getAttendeeProductTitle, isGuestProduct} from "../../../../utilites/products.ts";
+import {FerryAssignments} from "./FerryAssignments";
 import {showSuccess, showError} from "../../../../utilites/notifications.tsx";
 
 import {Card} from "../../../common/Card";
@@ -50,6 +51,7 @@ import {useEditAttendeePublic} from "../../../../mutations/useEditAttendeePublic
 import {useEditOrderPublic} from "../../../../mutations/useEditOrderPublic";
 import {useResendAttendeeTicketPublic} from "../../../../mutations/useResendAttendeeTicketPublic";
 import {useResendOrderConfirmationPublic} from "../../../../mutations/useResendOrderConfirmationPublic";
+import {useRequestOrderOwnerAccessLink} from "../../../../mutations/useRequestOrderOwnerAccessLink";
 
 import {Attendee, Event, IdParam, LocationType, Order, Product} from "../../../../types.ts";
 import classes from './OrderSummaryAndProducts.module.scss';
@@ -225,12 +227,12 @@ const WelcomeHeader = ({order, event, allowSelfEdit, isPayer}: {
                 </div>
             )}
             <div className={classes.welcomeMessage}>{message}</div>
-            {isPayer && isCompleted && (
+            {isPayer && isCompleted && registrantName && order.email && (
                 <div className={classes.confirmationText}>
                     {t`Thank you. ${registrantName}'s order is confirmed and their confirmation has been emailed to`} <strong>{order.email}</strong>
                 </div>
             )}
-            {isPayer && isAwaitingPayment && (
+            {isPayer && isAwaitingPayment && registrantName && (
                 <div className={classes.confirmationText}>
                     {t`Pay using the instructions below. ${registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives.`}
                 </div>
@@ -575,6 +577,7 @@ export const OrderSummaryAndProducts = () => {
     const [editingAttendee, setEditingAttendee] = useState<Attendee | null>(null);
     const [editOrderModalOpened, setEditOrderModalOpened] = useState(false);
     const isPayer = !!order?.is_payment_link_payer;
+    const guestAttendees = (order?.attendees ?? []).filter(attendee => isGuestProduct(attendee.product));
 
     useEffect(() => {
         if (eventId && order && (order.status === 'COMPLETED' || order.status === 'AWAITING_OFFLINE_PAYMENT')) {
@@ -586,6 +589,7 @@ export const OrderSummaryAndProducts = () => {
     const editOrderMutation = useEditOrderPublic();
     const resendAttendeeTicketMutation = useResendAttendeeTicketPublic();
     const resendOrderConfirmationMutation = useResendOrderConfirmationPublic();
+    const requestOwnerAccessLinkMutation = useRequestOrderOwnerAccessLink();
 
     const allowSelfEdit = (event?.settings?.allow_attendee_self_edit ?? false) && !isPayer;
 
@@ -724,6 +728,40 @@ export const OrderSummaryAndProducts = () => {
         return <OrderStatus order={order}/>;
     }
 
+    if (!order.owner_access) {
+        return (
+            <CheckoutContent>
+                <CheckoutStepTitle title={t`Summary`}/>
+                {isPayer ? <WelcomeHeader order={order} event={event} allowSelfEdit={false} isPayer/> : <Alert color="blue" title={t`Verify order ownership`} mb="lg">
+                    <Text size="sm" mb="md">
+                        {t`This order link does not include owner access. Request a fresh secure link sent to the buyer email address to view guest details or manage the order.`}
+                    </Text>
+                    <Button
+                        loading={requestOwnerAccessLinkMutation.isPending}
+                        onClick={() => requestOwnerAccessLinkMutation.mutate(
+                            {eventId: eventId!, orderShortId: orderShortId!},
+                            {
+                                onSuccess: () => showSuccess(t`If the order is eligible, an access link will be sent to the buyer email address.`),
+                                onError: () => showError(t`Could not request an access link. Please try again later.`),
+                            }
+                        )}
+                    >
+                        {t`Email me a secure order link`}
+                    </Button>
+                </Alert>}
+                <InlineOrderSummary event={event} order={order} showBuyerProtection={false} defaultExpanded={false}/>
+                {order?.status === 'AWAITING_OFFLINE_PAYMENT' && <OfflinePaymentInstructions
+                    order={order}
+                    event={event}
+                    canShare={!isPayer}
+                />}
+                {isPayer && order.status === 'AWAITING_OFFLINE_PAYMENT' && event.settings?.offline_payment_reporting_enabled && (
+                    <ReportOfflinePayment order={order} event={event}/>
+                )}
+            </CheckoutContent>
+        );
+    }
+
     return (
         <>
             <CheckoutContent>
@@ -795,7 +833,7 @@ export const OrderSummaryAndProducts = () => {
 
                 {(order.status === 'COMPLETED' && !isPayer) && <AddToCalendarCTA event={event} occurrence={order.order_items?.[0]?.event_occurrence}/>}
 
-                {(!isPayer && order?.attendees && order.attendees.length > 0) && (
+                {(!isPayer && guestAttendees.length > 0) && (
                     <>
                         <Group justify="space-between" align="center">
                             <h1 className={classes.heading}>
@@ -814,15 +852,20 @@ export const OrderSummaryAndProducts = () => {
                             </Button>
                         </Group>
 
-                        {allowSelfEdit && order.attendees.length > 1 && order.attendees.some(attendee => attendee.ferry_bookings?.length) && (
+                        {allowSelfEdit && guestAttendees.length > 1 && guestAttendees.some(attendee => attendee.ferry_bookings?.length) && (
                             <Text size="sm" c="dimmed" mb="sm">
                                 {t`Add each guest's name and email before the ferry change cutoff, so they receive their own ticket and sailing updates.`}
                             </Text>
                         )}
 
+                        {allowSelfEdit && order.status === 'COMPLETED' && guestAttendees.length > 1
+                            && guestAttendees.some(attendee => attendee.ferry_bookings?.length) && (
+                            <FerryAssignments eventId={eventId} orderShortId={orderShortId as string} timezone={event.timezone}/>
+                        )}
+
                         <Card>
                             <div className={classes.guestList}>
-                                {order.attendees.map((attendee) => (
+                                {guestAttendees.map((attendee) => (
                                     <GuestListItem
                                         key={attendee.id}
                                         attendee={attendee}

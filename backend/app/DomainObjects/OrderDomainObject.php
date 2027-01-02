@@ -41,6 +41,8 @@ class OrderDomainObject extends Generated\OrderDomainObjectAbstract implements I
 
     private ?string $paymentLinkUrl = null;
 
+    private ?string $paymentProofUploadToken = null;
+
     private bool $accessedViaPaymentLink = false;
 
     protected ?string $payment_due_at = null;
@@ -495,6 +497,18 @@ class OrderDomainObject extends Generated\OrderDomainObjectAbstract implements I
     public function getSessionIdentifier(): ?string
     {
         return $this->sessionIdentifier;
+    }
+
+    public function setPaymentProofUploadToken(?string $paymentProofUploadToken): OrderDomainObject
+    {
+        $this->paymentProofUploadToken = $paymentProofUploadToken;
+
+        return $this;
+    }
+
+    public function getPaymentProofUploadToken(): ?string
+    {
+        return $this->paymentProofUploadToken;
     }
 
     public function setPaymentLinkUrl(?string $paymentLinkUrl): OrderDomainObject

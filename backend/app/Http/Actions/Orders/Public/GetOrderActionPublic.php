@@ -7,6 +7,7 @@ use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Resources\Order\OrderResourcePublic;
 use HiEvents\Services\Application\Handlers\Order\DTO\GetOrderPublicDTO;
 use HiEvents\Services\Application\Handlers\Order\GetOrderPublicHandler;
+use HiEvents\Services\Domain\Order\OrderOwnerAuthorizationService;
 use HiEvents\Services\Infrastructure\Session\CheckoutSessionManagementService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -16,9 +17,11 @@ class GetOrderActionPublic extends BaseAction
     public function __construct(
         private readonly GetOrderPublicHandler $getOrderPublicHandler,
         private readonly CheckoutSessionManagementService $sessionService,
+        private readonly OrderOwnerAuthorizationService $ownerAuthorizationService,
     ) {}
 
     #[QueryParameter('session_identifier', description: 'Checkout session identifier issued when the order was created, or a payment-link token. A checkout session identifier also sets the checkout session cookie on the response.', type: 'string')]
+    #[QueryParameter('owner_access_token', description: 'Signed order-owner access token included in order emails.', type: 'string')]
     public function __invoke(int $eventId, string $orderShortId, Request $request): JsonResponse
     {
         $order = $this->getOrderPublicHandler->handle(new GetOrderPublicDTO(
@@ -26,6 +29,11 @@ class GetOrderActionPublic extends BaseAction
             orderShortId: $orderShortId,
             includeEventInResponse: $this->isIncludeRequested($request, 'event'),
         ));
+
+        $request->attributes->set(
+            'order_owner_access',
+            $this->ownerAuthorizationService->allows($order, $request->query('owner_access_token')),
+        );
 
         $response = $this->resourceResponse(
             resource: OrderResourcePublic::class,

@@ -71,14 +71,26 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
     public function envelope(): Envelope
     {
         $replacements = ['event' => Str::limit($this->event->getTitle(), 50)];
-        $subject = $this->renderedTemplate?->subject ?? ($this->tickets()->count() > 1
-            ? __('🎟️ Your Tickets for :event', $replacements)
-            : __('🎟️ Your Ticket for :event', $replacements));
+        $subject = $this->renderedTemplate?->subject ?? $this->defaultSubject($replacements);
 
         return new Envelope(
             replyTo: $this->eventSettings->getSupportEmail(),
             subject: $subject,
         );
+    }
+
+    /**
+     * @param  array<string, string>  $replacements
+     */
+    private function defaultSubject(array $replacements): string
+    {
+        if ($this->order->isOrderAwaitingOfflinePayment()) {
+            return __('Your order for :event is pending confirmation', $replacements);
+        }
+
+        return $this->tickets()->count() > 1
+            ? __('🎟️ Your Tickets for :event', $replacements)
+            : __('🎟️ Your Ticket for :event', $replacements);
     }
 
     public function content(): Content
@@ -95,19 +107,6 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
         }
 
         $tickets = $this->tickets();
-        $orderAttendees = $this->order->getAttendees();
-        $ticketIds = $tickets->map(fn (AttendeeDomainObject $attendee) => $attendee->getId())->sort()->values();
-        $orderAttendeeIds = $orderAttendees?->map(fn (AttendeeDomainObject $attendee) => $attendee->getId())->sort()->values();
-        $orderUrl = $tickets->count() > 1
-            && $orderAttendeeIds !== null
-            && $ticketIds->unique()->count() === $ticketIds->count()
-            && $ticketIds->all() === $orderAttendeeIds->all()
-                ? sprintf(
-                    Url::getFrontEndUrlFromConfig(Url::ORDER_SUMMARY),
-                    $this->event->getId(),
-                    $this->order->getShortId(),
-                )
-                : null;
 
         return new Content(
             markdown: 'emails.orders.attendee-ticket',
@@ -116,7 +115,7 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
                 'eventSettings' => $this->eventSettings,
                 'organizer' => $this->organizer,
                 'order' => $this->order,
-                'orderUrl' => $orderUrl,
+                'orderUrl' => null,
                 'lineup' => $this->lineup,
                 'communityRuleReminders' => $this->communityRuleReminders ?? [],
                 'tickets' => $tickets

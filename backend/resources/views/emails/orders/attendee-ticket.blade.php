@@ -23,7 +23,11 @@
 @endphp
 
 <x-mail::message>
+@if($order->isOrderAwaitingOfflinePayment())
+# {{ __('Your order for :event is pending confirmation', ['event' => $event->getTitle()]) }}
+@else
 # {{ __('You\'re going to') }} {{ $event->getTitle() }}! 🎉
+@endif
 
 @if($order->isOrderAwaitingOfflinePayment())
 <div style="border-radius: 4px; background-color: #f8d7da; color: #842029; margin-bottom: 1.5rem; padding: 1rem;">

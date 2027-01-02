@@ -8,6 +8,8 @@ use HiEvents\DomainObjects\Status\EventStatus;
 use HiEvents\Http\ResponseCodes;
 use HiEvents\Models\AccountConfiguration;
 use HiEvents\Models\User;
+use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Domain\Order\OrderOwnerAccessTokenService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -271,8 +273,12 @@ class SeatingTenancyTest extends TestCase
 
     private function changeSeat(int $eventId, string $orderShortId, string $attendeeShortId, string $seatUid): TestResponse
     {
+        $token = app(OrderOwnerAccessTokenService::class)->tokenFor(
+            app(OrderRepositoryInterface::class)->findByShortId($orderShortId),
+        );
+
         return $this->putJson(
-            "/public/events/$eventId/order/$orderShortId/attendees/$attendeeShortId/seat",
+            "/public/events/$eventId/order/$orderShortId/attendees/$attendeeShortId/seat?owner_access_token=$token",
             ['seat_uid' => $seatUid],
         );
     }

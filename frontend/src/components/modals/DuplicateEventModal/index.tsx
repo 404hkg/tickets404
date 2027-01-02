@@ -37,7 +37,8 @@ type CopyOptionKey =
     | 'duplicate_email_templates'
     | 'duplicate_ferry_sailings'
     | 'duplicate_community_rules'
-    | 'duplicate_webhooks';
+    | 'duplicate_webhooks'
+    | 'duplicate_payment_settings';
 
 type DuplicateEventFormValues = Record<CopyOptionKey, boolean> & {
     title: string;
@@ -82,6 +83,7 @@ export const DuplicateEventModal = ({onClose, eventId}: DuplicateEventModalProps
             duplicate_ferry_sailings: true,
             duplicate_community_rules: true,
             duplicate_webhooks: true,
+            duplicate_payment_settings: true,
         },
         validate: {
             title: (value) => (value.trim() ? null : t`Give the new event a name`),
@@ -128,6 +130,7 @@ export const DuplicateEventModal = ({onClose, eventId}: DuplicateEventModalProps
                 {key: 'duplicate_promo_codes', label: t`Promo codes`, description: t`Usage counts start at zero`},
                 {key: 'duplicate_capacity_assignments', label: t`Capacity assignments`, requiresProducts: true},
                 {key: 'duplicate_affiliates', label: t`Affiliates`, description: t`Sales totals start at zero`},
+                {key: 'duplicate_payment_settings', label: t`Payment & invoicing`, description: t`FPS/PayMe QR codes, payment instructions, and invoice details`},
             ],
         },
         {
@@ -169,7 +172,7 @@ export const DuplicateEventModal = ({onClose, eventId}: DuplicateEventModalProps
         {
             title: t`Branding & emails`,
             options: [
-                {key: 'duplicate_settings', label: t`Settings`, description: t`Checkout, payments, homepage design and SEO`},
+                {key: 'duplicate_settings', label: t`Settings`, description: t`Checkout, homepage design and SEO`},
                 {key: 'duplicate_event_cover_image', label: t`Cover image`},
                 {key: 'duplicate_ticket_logo', label: t`Ticket logo`},
                 {key: 'duplicate_email_templates', label: t`Email templates`, description: t`Custom order and ticket emails for this event`},

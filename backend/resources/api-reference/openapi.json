@@ -11848,6 +11848,23 @@
                           },
                           "ticket_name": {
                             "type": "string"
+                          },
+                          "provisional_status": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "OPTED_IN",
+                              "PENDING_CONFIRMATION",
+                              null
+                            ]
+                          },
+                          "backup_sailing_id": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
                           }
                         },
                         "required": [
@@ -11862,7 +11879,9 @@
                           "order_status",
                           "booking_status",
                           "refund_if_not_running",
-                          "ticket_name"
+                          "ticket_name",
+                          "provisional_status",
+                          "backup_sailing_id"
                         ]
                       }
                     }
@@ -12258,6 +12277,23 @@
                             },
                             "ticket_name": {
                               "type": "string"
+                            },
+                            "provisional_status": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "OPTED_IN",
+                                "PENDING_CONFIRMATION",
+                                null
+                              ]
+                            },
+                            "backup_sailing_id": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
                             }
                           },
                           "required": [
@@ -12272,7 +12308,9 @@
                             "order_status",
                             "booking_status",
                             "refund_if_not_running",
-                            "ticket_name"
+                            "ticket_name",
+                            "provisional_status",
+                            "backup_sailing_id"
                           ]
                         },
                         "source_sailing": {
@@ -14021,6 +14059,412 @@
                 "schema": {
                   "type": "array",
                   "items": {}
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests. Retry once the rate limit window resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/public/events/{eventId}/order/{orderShortId}/ferry-assignments": {
+      "get": {
+        "operationId": "ferryAssignmentActionPublic.show",
+        "summary": "Ferry Assignment (public)",
+        "tags": [
+          "Ferry / Public"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "orderShortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "directions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "direction": {
+                            "type": "string"
+                          },
+                          "attendees": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "short_id": {
+                                  "type": "string"
+                                },
+                                "first_name": {
+                                  "type": "string"
+                                },
+                                "last_name": {
+                                  "type": "string"
+                                },
+                                "sailing_id": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "short_id",
+                                "first_name",
+                                "last_name",
+                                "sailing_id"
+                              ]
+                            }
+                          },
+                          "sailings": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "direction": {
+                                  "type": "string"
+                                },
+                                "departs_at": {
+                                  "type": "string"
+                                },
+                                "departure_pier": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "name"
+                                  ]
+                                },
+                                "remaining_seats": {
+                                  "type": "integer"
+                                },
+                                "online_status": {
+                                  "type": "string"
+                                },
+                                "held_seats": {
+                                  "type": "integer"
+                                },
+                                "is_offered": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "direction",
+                                "departs_at",
+                                "departure_pier",
+                                "remaining_seats",
+                                "online_status",
+                                "held_seats",
+                                "is_offered"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "direction",
+                          "attendees",
+                          "sailings"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "directions"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests. Retry once the rate limit window resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "put": {
+        "operationId": "ferryAssignmentActionPublic.update",
+        "summary": "Ferry Assignment (public)",
+        "tags": [
+          "Ferry / Public"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "orderShortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "assignments": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "attendee_short_id": {
+                          "type": "string",
+                          "maxLength": 255
+                        },
+                        "sailing_id": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "required": [
+                        "attendee_short_id",
+                        "sailing_id"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 200
+                  }
+                },
+                "required": [
+                  "assignments"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "directions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "direction": {
+                            "type": "string"
+                          },
+                          "attendees": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "short_id": {
+                                  "type": "string"
+                                },
+                                "first_name": {
+                                  "type": "string"
+                                },
+                                "last_name": {
+                                  "type": "string"
+                                },
+                                "sailing_id": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "short_id",
+                                "first_name",
+                                "last_name",
+                                "sailing_id"
+                              ]
+                            }
+                          },
+                          "sailings": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "direction": {
+                                  "type": "string"
+                                },
+                                "departs_at": {
+                                  "type": "string"
+                                },
+                                "departure_pier": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "name"
+                                  ]
+                                },
+                                "remaining_seats": {
+                                  "type": "integer"
+                                },
+                                "online_status": {
+                                  "type": "string"
+                                },
+                                "held_seats": {
+                                  "type": "integer"
+                                },
+                                "is_offered": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "direction",
+                                "departs_at",
+                                "departure_pier",
+                                "remaining_seats",
+                                "online_status",
+                                "held_seats",
+                                "is_offered"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "direction",
+                          "attendees",
+                          "sailings"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "directions"
+                  ]
                 }
               }
             }
@@ -18958,6 +19402,14 @@
             }
           },
           {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "include",
             "in": "query",
             "description": "Comma-separated list of relations to include in the response.",
@@ -19025,6 +19477,14 @@
             "name": "orderShortId",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
             "schema": {
               "type": "string"
             }
@@ -20027,6 +20487,13 @@
             "name": "orderShortId",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner_access_token",
+            "in": "query",
             "schema": {
               "type": "string"
             }
@@ -27768,6 +28235,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -27799,7 +28274,7 @@
               }
             }
           },
-          "404": {
+          "400": {
             "description": "",
             "content": {
               "application/json": {
@@ -27822,7 +28297,7 @@
               }
             }
           },
-          "400": {
+          "404": {
             "description": "",
             "content": {
               "application/json": {
@@ -27900,6 +28375,91 @@
         "security": []
       }
     },
+    "/public/events/{eventId}/order/{orderShortId}/request-access-link": {
+      "post": {
+        "operationId": "selfService.requestOrderOwnerAccessLinkPublicAction",
+        "summary": "Request Order Owner Access Link (public)",
+        "tags": [
+          "Self Service"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "orderShortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "const": "If the order is eligible, an access link will be sent to the buyer email address."
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests. Retry once the rate limit window resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
     "/public/events/{eventId}/order/{orderShortId}/resend-confirmation": {
       "post": {
         "operationId": "selfService.resendOrderConfirmationPublicAction",
@@ -27920,6 +28480,14 @@
             "name": "orderShortId",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
             "schema": {
               "type": "string"
             }
@@ -28041,6 +28609,14 @@
             "name": "attendeeShortId",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
             "schema": {
               "type": "string"
             }
@@ -28178,6 +28754,14 @@
             "name": "attendeeShortId",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner_access_token",
+            "in": "query",
+            "description": "Signed order-owner access token included in order emails.",
             "schema": {
               "type": "string"
             }
@@ -34201,6 +34785,12 @@
               "boolean",
               "null"
             ]
+          },
+          "duplicate_payment_settings": {
+            "type": [
+              "boolean",
+              "null"
+            ]
           }
         },
         "required": [
@@ -38113,6 +38703,9 @@
       "OrderResourcePublic": {
         "type": "object",
         "properties": {
+          "owner_access": {
+            "type": "boolean"
+          },
           "short_id": {
             "type": "string"
           },
@@ -38235,6 +38828,12 @@
             ]
           },
           "fps_qr_payload": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payment_proof_token": {
             "type": [
               "string",
               "null"
@@ -38448,9 +39047,6 @@
           "payment_status",
           "currency",
           "reserved_until",
-          "first_name",
-          "last_name",
-          "email",
           "public_id",
           "is_payment_required",
           "payment_link_created_at",
@@ -39920,6 +40516,16 @@
           "type": {
             "type": "string"
           },
+          "product_type": {
+            "type": "string",
+            "enum": [
+              "TICKET",
+              "GENERAL"
+            ]
+          },
+          "is_addon_only": {
+            "type": "boolean"
+          },
           "event_id": {
             "type": "integer"
           },
@@ -39943,6 +40549,8 @@
           "id",
           "title",
           "type",
+          "product_type",
+          "is_addon_only",
           "event_id",
           "product_category_id"
         ],

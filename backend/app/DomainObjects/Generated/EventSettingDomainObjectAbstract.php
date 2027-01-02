@@ -143,6 +143,28 @@ abstract class EventSettingDomainObjectAbstract extends AbstractDomainObject
 
     final public const PAYMENT_LINK_EXPIRY_HOURS = 'payment_link_expiry_hours';
 
+    final public const FPS_PROXY_TYPE = 'fps_proxy_type';
+
+    final public const FPS_PROXY_VALUE = 'fps_proxy_value';
+
+    final public const FPS_PAYEE_NAME = 'fps_payee_name';
+
+    final public const FPS_QR_ENABLED = 'fps_qr_enabled';
+
+    final public const PAYME_QR_IMAGE_URL = 'payme_qr_image_url';
+
+    final public const PAYME_PAYLINK_URL = 'payme_paylink_url';
+
+    final public const PAYME_DISPLAY_NAME = 'payme_display_name';
+
+    final public const PAYME_INSTRUCTIONS = 'payme_instructions';
+
+    final public const OFFLINE_PAYMENT_HOLD_HOURS = 'offline_payment_hold_hours';
+
+    final public const OFFLINE_PAYMENT_REUPLOAD_HOURS = 'offline_payment_reupload_hours';
+
+    final public const OFFLINE_PAYMENT_HELP_NOTE = 'offline_payment_help_note';
+
     final public const RESALE_REFUND_INCLUDE_PROCESSING_FEE = 'resale_refund_include_processing_fee';
 
     protected int $id;
@@ -275,6 +297,28 @@ abstract class EventSettingDomainObjectAbstract extends AbstractDomainObject
 
     protected int $payment_link_expiry_hours = 72;
 
+    protected ?string $fps_proxy_type = null;
+
+    protected ?string $fps_proxy_value = null;
+
+    protected ?string $fps_payee_name = null;
+
+    protected bool $fps_qr_enabled = false;
+
+    protected ?string $payme_qr_image_url = null;
+
+    protected ?string $payme_paylink_url = null;
+
+    protected ?string $payme_display_name = null;
+
+    protected ?string $payme_instructions = null;
+
+    protected int $offline_payment_hold_hours = 24;
+
+    protected int $offline_payment_reupload_hours = 12;
+
+    protected ?string $offline_payment_help_note = null;
+
     protected bool $resale_refund_include_processing_fee = false;
 
     public function toArray(): array
@@ -345,6 +389,17 @@ abstract class EventSettingDomainObjectAbstract extends AbstractDomainObject
             'offline_payment_order_reference_enabled' => $this->offline_payment_order_reference_enabled ?? null,
             'payment_links_enabled' => $this->payment_links_enabled ?? null,
             'payment_link_expiry_hours' => $this->payment_link_expiry_hours ?? null,
+            'fps_proxy_type' => $this->fps_proxy_type ?? null,
+            'fps_proxy_value' => $this->fps_proxy_value ?? null,
+            'fps_payee_name' => $this->fps_payee_name ?? null,
+            'fps_qr_enabled' => $this->fps_qr_enabled ?? null,
+            'payme_qr_image_url' => $this->payme_qr_image_url ?? null,
+            'payme_paylink_url' => $this->payme_paylink_url ?? null,
+            'payme_display_name' => $this->payme_display_name ?? null,
+            'payme_instructions' => $this->payme_instructions ?? null,
+            'offline_payment_hold_hours' => $this->offline_payment_hold_hours ?? null,
+            'offline_payment_reupload_hours' => $this->offline_payment_reupload_hours ?? null,
+            'offline_payment_help_note' => $this->offline_payment_help_note ?? null,
             'resale_refund_include_processing_fee' => $this->resale_refund_include_processing_fee ?? null,
         ];
     }
@@ -1128,6 +1183,138 @@ abstract class EventSettingDomainObjectAbstract extends AbstractDomainObject
     public function getPaymentLinkExpiryHours(): int
     {
         return $this->payment_link_expiry_hours;
+    }
+
+    public function setFpsProxyType(?string $fps_proxy_type): self
+    {
+        $this->fps_proxy_type = $fps_proxy_type;
+
+        return $this;
+    }
+
+    public function getFpsProxyType(): ?string
+    {
+        return $this->fps_proxy_type;
+    }
+
+    public function setFpsProxyValue(?string $fps_proxy_value): self
+    {
+        $this->fps_proxy_value = $fps_proxy_value;
+
+        return $this;
+    }
+
+    public function getFpsProxyValue(): ?string
+    {
+        return $this->fps_proxy_value;
+    }
+
+    public function setFpsPayeeName(?string $fps_payee_name): self
+    {
+        $this->fps_payee_name = $fps_payee_name;
+
+        return $this;
+    }
+
+    public function getFpsPayeeName(): ?string
+    {
+        return $this->fps_payee_name;
+    }
+
+    public function setFpsQrEnabled(bool $fps_qr_enabled): self
+    {
+        $this->fps_qr_enabled = $fps_qr_enabled;
+
+        return $this;
+    }
+
+    public function getFpsQrEnabled(): bool
+    {
+        return $this->fps_qr_enabled;
+    }
+
+    public function setPaymeQrImageUrl(?string $payme_qr_image_url): self
+    {
+        $this->payme_qr_image_url = $payme_qr_image_url;
+
+        return $this;
+    }
+
+    public function getPaymeQrImageUrl(): ?string
+    {
+        return $this->payme_qr_image_url;
+    }
+
+    public function setPaymePaylinkUrl(?string $payme_paylink_url): self
+    {
+        $this->payme_paylink_url = $payme_paylink_url;
+
+        return $this;
+    }
+
+    public function getPaymePaylinkUrl(): ?string
+    {
+        return $this->payme_paylink_url;
+    }
+
+    public function setPaymeDisplayName(?string $payme_display_name): self
+    {
+        $this->payme_display_name = $payme_display_name;
+
+        return $this;
+    }
+
+    public function getPaymeDisplayName(): ?string
+    {
+        return $this->payme_display_name;
+    }
+
+    public function setPaymeInstructions(?string $payme_instructions): self
+    {
+        $this->payme_instructions = $payme_instructions;
+
+        return $this;
+    }
+
+    public function getPaymeInstructions(): ?string
+    {
+        return $this->payme_instructions;
+    }
+
+    public function setOfflinePaymentHoldHours(int $offline_payment_hold_hours): self
+    {
+        $this->offline_payment_hold_hours = $offline_payment_hold_hours;
+
+        return $this;
+    }
+
+    public function getOfflinePaymentHoldHours(): int
+    {
+        return $this->offline_payment_hold_hours;
+    }
+
+    public function setOfflinePaymentReuploadHours(int $offline_payment_reupload_hours): self
+    {
+        $this->offline_payment_reupload_hours = $offline_payment_reupload_hours;
+
+        return $this;
+    }
+
+    public function getOfflinePaymentReuploadHours(): int
+    {
+        return $this->offline_payment_reupload_hours;
+    }
+
+    public function setOfflinePaymentHelpNote(?string $offline_payment_help_note): self
+    {
+        $this->offline_payment_help_note = $offline_payment_help_note;
+
+        return $this;
+    }
+
+    public function getOfflinePaymentHelpNote(): ?string
+    {
+        return $this->offline_payment_help_note;
     }
 
     public function setResaleRefundIncludeProcessingFee(bool $resale_refund_include_processing_fee): self

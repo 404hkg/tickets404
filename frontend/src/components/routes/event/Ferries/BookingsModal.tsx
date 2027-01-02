@@ -79,6 +79,18 @@ export function BookingsModal({eventId, sailing, sailings, piers, timezone, onCl
             ].filter(Boolean).join(" · "),
         };
     });
+    const fallbackLabel = (booking: FerryBooking) => {
+        const backup = sailings.find(item => item.id === booking.backup_sailing_id);
+        if (backup) {
+            const label = [
+                prettyDate(backup.departs_at, timezone),
+                piers.find(pier => pier.id === backup.departure_pier_id)?.name,
+                backup.boat_name,
+            ].filter(Boolean).join(" · ");
+            return t`Backup sailing: ${label}`;
+        }
+        return booking.provisional_status && booking.refund_if_not_running ? t`Refund if cancelled` : null;
+    };
     const resetMove = () => {
         setSelected(null);
         setTarget(null);
@@ -115,8 +127,12 @@ export function BookingsModal({eventId, sailing, sailings, piers, timezone, onCl
                         <Table.Tbody>{rows.map(booking => <Table.Tr key={booking.id}>
                             <Table.Td>{booking.attendee_name}</Table.Td><Table.Td>{booking.email}</Table.Td>
                             <Table.Td>{booking.order_short_id}</Table.Td><Table.Td><StatusBadge status={booking.order_status}/></Table.Td>
-                            <Table.Td><StatusBadge status={booking.booking_status}/>{booking.refund_if_not_running && <Text size="xs">{t`Refund fallback selected at checkout`}</Text>}</Table.Td><Table.Td>{booking.ticket_name}</Table.Td>
-                            <Table.Td>{booking.booking_status !== "RELEASED" && <WriteAccess><Button variant="subtle" onClick={() => {resetMove(); setSelected(booking);}}>{t`Move booking`}</Button></WriteAccess>}</Table.Td>
+                            <Table.Td><StatusBadge status={booking.booking_status}/>
+                                {booking.provisional_status && <Badge color="yellow" variant="light">{booking.provisional_status === "OPTED_IN" ? t`Opted in (provisional)` : t`Pending confirmation`}</Badge>}
+                                {fallbackLabel(booking) && <Text size="xs">{fallbackLabel(booking)}</Text>}
+                                {!booking.provisional_status && booking.refund_if_not_running && <Text size="xs">{t`Refund fallback selected at checkout`}</Text>}
+                            </Table.Td><Table.Td>{booking.ticket_name}</Table.Td>
+                            <Table.Td>{booking.booking_status !== "RELEASED" && booking.ferry_sailing_id === sailing.id && <WriteAccess><Button variant="subtle" onClick={() => {resetMove(); setSelected(booking);}}>{t`Move booking`}</Button></WriteAccess>}</Table.Td>
                         </Table.Tr>)}</Table.Tbody>
                     </Table>
                 </Table.ScrollContainer>)}

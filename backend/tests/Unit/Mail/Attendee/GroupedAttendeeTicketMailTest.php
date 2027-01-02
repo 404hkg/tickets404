@@ -70,7 +70,7 @@ class GroupedAttendeeTicketMailTest extends TestCase
             ->setStatus(OrderStatus::COMPLETED->name);
     }
 
-    public function test_complete_grouped_mail_has_one_order_button_and_one_card_per_ticket(): void
+    public function test_complete_grouped_mail_keeps_ticket_links_without_linking_to_the_whole_order(): void
     {
         $attendees = collect([
             $this->attendee(101, 'a_first', $this->firstDate),
@@ -83,13 +83,13 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertStringContainsString('Thu, Nov 5, 2026', $html);
         $this->assertStringContainsString('Thu, Nov 12, 2026', $html);
         $this->assertStringContainsString('Late show', $html);
-        $this->assertStringContainsString($this->orderUrl(), $html);
-        $this->assertSame(1, substr_count($html, 'View Tickets'));
-        $this->assertSame(1, substr_count($html, 'class="button button-primary"'));
-        $this->assertStringNotContainsString('/product/10/a_first', $html);
-        $this->assertStringNotContainsString('/product/10/a_second', $html);
+        $this->assertStringNotContainsString($this->orderUrl(), $html);
+        $this->assertSame(2, substr_count($html, 'View Ticket'));
+        $this->assertStringNotContainsString('class="button button-primary"', $html);
+        $this->assertStringContainsString('/product/10/a_first', $html);
+        $this->assertStringContainsString('/product/10/a_second', $html);
         $this->assertSame(2, substr_count($html, 'border: 1px solid #e5e7eb'));
-        $this->assertLessThan(strpos($html, 'Date &amp; Time:'), strpos($html, 'View Tickets'));
+        $this->assertGreaterThan(strpos($html, 'Date &amp; Time:'), strpos($html, 'View Ticket'));
         $this->assertSame(2, substr_count($html, 'General Admission'));
         $this->assertSame(2, substr_count($html, 'Sam Buyer'));
         $this->assertStringNotContainsString('Attendee:', $html);
@@ -114,18 +114,14 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertSame(2, substr_count($html, 'Sam Buyer'));
     }
 
-    public function test_grouped_mail_requires_exact_order_attendee_ids(): void
+    public function test_grouped_mail_does_not_expose_an_order_url(): void
     {
         $first = $this->attendee(101, 'a_first', $this->firstDate);
         $second = $this->attendee(102, 'a_second', $this->secondDate);
-        $other = $this->attendee(103, 'a_other', $this->secondDate);
         $mail = $this->mail(collect([$first, $second]));
 
-        $this->assertNull($mail->content()->with['orderUrl']);
-        $this->order->setAttendees(collect([$first, $other]));
-        $this->assertNull($mail->content()->with['orderUrl']);
         $this->order->setAttendees(collect([$second, $first]));
-        $this->assertSame($this->orderUrl(), $mail->content()->with['orderUrl']);
+        $this->assertNull($mail->content()->with['orderUrl']);
     }
 
     public function test_grouped_mail_uses_plural_subject(): void
@@ -163,6 +159,34 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $this->assertStringNotContainsString($this->orderUrl(), $html);
         $this->assertStringNotContainsString('/product/10/a_other', $html);
         $this->assertLessThan(strpos($html, 'Date &amp; Time:'), strpos($html, 'View Ticket'));
+    }
+
+    public function test_pending_offline_payment_mail_uses_pending_confirmation_subject_and_heading(): void
+    {
+        $this->order->setStatus(OrderStatus::AWAITING_OFFLINE_PAYMENT->name);
+        $attendees = collect([
+            $this->attendee(101, 'a_first', $this->firstDate),
+            $this->attendee(102, 'a_second', $this->secondDate),
+        ]);
+        $this->order->setAttendees($attendees);
+
+        $mail = $this->mail($attendees);
+        $html = $mail->render();
+
+        $this->assertSame('Your order for Jazz Nights is pending confirmation', $mail->envelope()->subject);
+        $this->assertStringContainsString('Your order for Jazz Nights is pending confirmation', $html);
+        $this->assertStringNotContainsString('🎉', $html);
+        $this->assertStringNotContainsString('You\'re going to', html_entity_decode($html, ENT_QUOTES));
+    }
+
+    public function test_confirmed_mail_keeps_celebratory_heading(): void
+    {
+        $attendees = collect([$this->attendee(101, 'a_first', $this->firstDate)]);
+        $this->order->setAttendees($attendees);
+
+        $html = html_entity_decode($this->mail($attendees)->render(), ENT_QUOTES);
+
+        $this->assertStringContainsString('You\'re going to Jazz Nights! 🎉', $html);
     }
 
     public function test_ticket_mail_renders_ferry_booking_and_community_reminders(): void

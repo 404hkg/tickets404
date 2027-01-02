@@ -565,6 +565,7 @@ class FerryCheckoutTest extends TestCase
         DB::table('ferry_provisional_action_tokens')->insert([
             'event_id' => $this->eventId,
             'booking_id' => $booking->id,
+            'attendee_id' => $this->attendeeId,
             'provisional_sailing_id' => $this->sailingId,
             'action' => 'KEEP_BACKUP',
             'token_hash' => hash('sha256', $token),
@@ -1496,6 +1497,62 @@ class FerryCheckoutTest extends TestCase
         }
 
         $this->assertNull(DB::table('event_ferry_sailings')->where('id', $this->sailingId)->value('deleted_at'));
+    }
+
+    public function test_add_ons_do_not_take_ferry_seats(): void
+    {
+        DB::table('event_ferry_sailings')->where('id', $this->sailingId)->update(['capacity' => 2]);
+        $this->insertAttendee($this->orderId, $this->productId, $this->priceId, $this->occurrenceId);
+        $addOnPriceId = $this->insertAddOn();
+        $created = DB::table('attendees')->where('order_id', $this->orderId)->orderBy('id')->get()
+            ->map(fn ($attendee) => new CreatedProductDataDTO(
+                productRequestData: new CompleteOrderProductDataDTO(
+                    product_price_id: (int) $attendee->product_price_id,
+                    ferry_sailings: (int) $attendee->product_price_id === $addOnPriceId
+                        ? null : ['OUTBOUND' => $this->sailingId],
+                ),
+                shortId: $attendee->short_id,
+            ));
+
+        DB::transaction(fn () => app(FerryCheckoutService::class)->saveForAttendees($this->order(), $created, null));
+
+        $this->assertSame(
+            [$this->priceId, $this->priceId],
+            DB::table('attendee_ferry_bookings')
+                ->join('attendees', 'attendees.id', '=', 'attendee_ferry_bookings.attendee_id')
+                ->where('attendee_ferry_bookings.order_id', $this->orderId)
+                ->pluck('attendees.product_price_id')->map(fn ($id) => (int) $id)->all(),
+        );
+    }
+
+    public function test_add_on_only_orders_skip_ferry_selection(): void
+    {
+        DB::table('attendees')->where('order_id', $this->orderId)->delete();
+        DB::table('order_items')->where('order_id', $this->orderId)->delete();
+        $addOnPriceId = $this->insertAddOn();
+        $shortId = DB::table('attendees')->where('order_id', $this->orderId)->value('short_id');
+
+        DB::transaction(fn () => app(FerryCheckoutService::class)->saveForAttendees($this->order(), collect([
+            new CreatedProductDataDTO(
+                productRequestData: new CompleteOrderProductDataDTO(product_price_id: $addOnPriceId),
+                shortId: $shortId,
+            ),
+        ]), null));
+        app(FerryCheckoutService::class)->assertCheckoutRequirementsMet($this->order());
+
+        $this->assertSame(0, DB::table('attendee_ferry_bookings')->where('order_id', $this->orderId)->count());
+        $this->assertSame(0, DB::table('ferry_waitlist_entries')->where('order_id', $this->orderId)->count());
+    }
+
+    private function insertAddOn(): int
+    {
+        $productId = $this->insertProduct(ProductType::TICKET->name);
+        DB::table('products')->where('id', $productId)->update(['is_addon_only' => true]);
+        $priceId = $this->insertPrice($productId, null);
+        $this->insertOrderItem($this->orderId, $productId, $priceId, $this->occurrenceId, 1);
+        $this->insertAttendee($this->orderId, $productId, $priceId, $this->occurrenceId);
+
+        return $priceId;
     }
 
     private function saveRequirements(array $ferrySailings, ?array $communityRules = null, array $backups = [], array $refunds = []): void
